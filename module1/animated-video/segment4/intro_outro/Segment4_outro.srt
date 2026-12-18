@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,953
+Structured output holds the model to a form our code can read.
+
+2
+00:00:05,303 --> 00:00:10,365
+The schema fixes syntax and types, and our code still checks values.
+
+3
+00:00:10,715 --> 00:00:15,728
+A refused or broken reply gets one retry, then goes to a person.
+
+4
+00:00:16,078 --> 00:00:18,678
+And a schema checks the shape only,
+
+5
+00:00:18,858 --> 00:00:22,745
+so we open one output and ask which fields could be invented.
+
+6
+00:00:23,095 --> 00:00:26,145
+The overnight ticket importer was where we tried it,
+
+7
+00:00:26,325 --> 00:00:29,488
+and any code that reads a reply can lean on it.
+
+8
+00:00:29,838 --> 00:00:33,714
+Every step after the model now gets data it can check.

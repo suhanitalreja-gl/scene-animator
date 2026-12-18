@@ -1,0 +1,82 @@
+{
+ "lead": "A model reply that reads well can still break the next step. This page keeps the points from the video that you will use again: how structured output holds a reply to a form, what a schema removes and what our own code still checks, and what to do with a reply that cannot be used.",
+ "outcomes": "specify a tool for a coding agent to build with structured output a script can check; write a short success criteria list and a test set before adding features.",
+ "reading_time": "about 10 minutes",
+ "skipped_note": "Scene 2 (the agenda) is not repeated here.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "Answers as Data",
+   "sub": "A friendly note in front of the data broke the import",
+   "caption": "The opening scene shows the overnight triage script, the model reply and the importer that stopped.",
+   "html": "<ul>\n<li><b>A friendly sentence broke the import.</b> A support team triages tickets overnight with a model, and an importer routes each ticket on the answer. After three weeks the model replied, “Sure! Here is the JSON you asked for,” then the data, then a note offering to adjust anything.</li>\n<li><b>A person shrugs at that reply. The importer stops at it,</b> because the wording is not part of the format.</li>\n<li><b>Every field was present.</b> The wrapping around them was wrong, and nothing downstream could tell until it failed. A night of tickets went unrouted.</li>\n<li><b>JSON</b> is a plain-text format for data, with named fields and values in a fixed shape.</li>\n</ul><div class=\"panel\"><div class=\"t\">The question for this video</div><p>How does the next step know that an answer is usable before it acts on it?</p></div>"
+  },
+  {
+   "scene": 3,
+   "title": "Three terms we will use",
+   "sub": "A fixed shape, a form that describes it, a reply that fails it",
+   "caption": "Three terms are defined using the triage step: structured output, schema and malformed output.",
+   "html": "<table><thead><tr><th>Term</th><th>What it is</th></tr></thead><tbody>\n<tr><td><b>Structured output</b></td><td>The model’s answer arriving as data in a known shape, with nothing before it and nothing after it, which lets a script check it.</td></tr>\n<tr><td><b>Schema</b></td><td>A written-down form that lists every field, the type of each value and which fields are required.</td></tr>\n<tr><td><b>Malformed output</b></td><td>A reply that fails the shape the next step expects, through broken syntax, a missing field or a wrong type. The example: a bracket missing, a field absent and the priority written as the word “urgent” where a number belongs.</td></tr>\n</tbody></table>"
+  },
+  {
+   "scene": 4,
+   "title": "Asking in words, or a locked form",
+   "sub": "The model follows the schema while it writes",
+   "caption": "Asking in words is set beside a locked form that refuses a reply of the wrong shape.",
+   "html": "<table><thead><tr><th>Approach</th><th>How it behaves</th></tr></thead><tbody>\n<tr><td><b>Asking in words</b></td><td>Works about as well as emailing a vendor for invoice details. Most replies look fine; some add a note, some skip a field, one types the total as words. Nothing stops a reply from drifting.</td></tr>\n<tr><td><b>Structured output</b></td><td>Like a locked web form that refuses to save when the total is words where a number belongs. The model follows the schema while it writes, so a reply that breaks the shape never appears.</td></tr>\n</tbody></table><ul>\n<li><b>Watch the name.</b> Many providers offer a JSON mode, which promises valid JSON and nothing about the fields. OpenAI’s documentation says both modes produce valid JSON, but only Structured Outputs keeps to the schema, and it recommends Structured Outputs whenever possible.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>When we pick the setting, the name matters.</p></div>"
+  },
+  {
+   "scene": 5,
+   "title": "A schema in code",
+   "sub": "The contract, the model fills it, our code checks it",
+   "caption": "The Python code is split into four groups, labelled contract, model fills it, our own check and hand to a person.",
+   "html": "<pre>class Triage(BaseModel):\n    category: str\n    priority: int\n    needs_human: bool\n\ndef triage(ticket):\n    try:\n        r = client.messages.parse(model=\"claude-haiku-5-5\",\n            messages=ticket, output_format=Triage)\n    except Exception:\n        return None\n    if not 1 &lt;= r.parsed_output.priority &lt;= 4:\n        return None\n    return r.parsed_output</pre><ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li><b>The contract.</b> The Triage class lists three fields: a category as text, a priority as a whole number and a flag for whether a person must look. Pydantic, a Python library for describing data, builds the schema from it.</li>\n<li><b>The model fills it.</b> One call sends the contract and the ticket to a small Claude model and returns an object already filled in.</li>\n<li><b>Our own check.</b> A limit such as one to four may vanish before the schema reaches the model, so our code checks the range after the call.</li>\n<li><b>Hand to a person.</b> On a refusal, a truncated reply or a bad value the function returns nothing. The caller can retry once and, if that fails, pass the ticket to a person.</li>\n</ol><p class=\"src\">Model IDs change, so confirm the one in the code is current. The slide notes that this one comes from a single source.</p>",
+   "slide_width": "54%"
+  },
+  {
+   "scene": 6,
+   "title": "What it removes, what stays ours",
+   "sub": "Three failures go away; the value checks stay in our code",
+   "caption": "Three failures the format removes are shown beside the checks that stay in our own code.",
+   "html": "<table><thead><tr><th>Removed by the format (Anthropic’s list)</th><th>Still ours</th></tr></thead><tbody>\n<tr><td><b>Parsing errors from invalid JSON syntax</b></td><td>Value limits, such as a minimum value</td></tr>\n<tr><td><b>Missing required fields</b></td><td>Business rules, such as rejecting a lead that arrives without a next step</td></tr>\n<tr><td><b>Inconsistent data types</b></td><td></td></tr>\n</tbody></table><ul>\n<li><b>Those are the three faults in the reply that broke the import,</b> and our script no longer has to look for them.</li>\n<li><b>Why value checks stay ours.</b> Providers support only part of what a schema language can say. The Python library strips a limit such as a minimum value before sending the schema, notes it in the field description and still validates the response against our original. A note in a description only asks the model politely, and only our code can enforce it.</li>\n</ul><div class=\"panel\"><div class=\"t\">The split</div><p>The format arrives clean, and the business rule stays with us. The range check stays in our function.</p></div>",
+   "slide_width": "72%"
+  },
+  {
+   "scene": 7,
+   "title": "A reply the router cannot use",
+   "sub": "Refused, cut off or invalid: one retry, then a person",
+   "caption": "Three unusable replies are shown arriving at the router, each with the same handling.",
+   "html": "<table><thead><tr><th>Reply</th><th>What happens</th></tr></thead><tbody>\n<tr><td><b>Refusal</b></td><td>The model declines for safety reasons. OpenAI’s Responses API returns it as a separate item, so there is no data to read and the router sees a reply with no fields at all.</td></tr>\n<tr><td><b>Cut off</b></td><td>The reply hits the token limit, the closing brace never arrives and the data stops mid-field.</td></tr>\n<tr><td><b>Invalid value</b></td><td>The reply parses cleanly and every field is present, yet the priority says 7 on a scale of 1 to 4.</td></tr>\n</tbody></table><ul>\n<li><b>Native strict modes buy reliable parsing,</b> and we still pay for code that handles each of these.</li>\n</ul><div class=\"panel\"><div class=\"t\">The handling is the same for all three</div><p>Retry once, because a second attempt costs little. If that fails too, the ticket goes to a person. A loop that retries without limit spends money and never finishes, and a person can at least read the ticket.</p></div>",
+   "slide_width": "96%"
+  },
+  {
+   "scene": 8,
+   "title": "The same pattern at volume",
+   "sub": "A validator checks every row before it goes any further",
+   "caption": "A folder of supplier PDFs flows through the model into a validator and a review queue.",
+   "html": "<ul>\n<li><b>Extraction at volume.</b> A data team turns a folder of supplier PDFs into rows matching a schema with a supplier, a date and a total. The model fills the rows.</li>\n<li><b>A validator in our code reads every row</b> and passes the ones that fit. A row with a negative total, or a date in the wrong century, goes to a review queue for a person. The schema could not enforce those ranges, so the validator does.</li>\n<li><b>Log extraction has the same shape.</b> One pipeline asks the model for an incident record, validates the returned text against that record’s schema, and only then inserts rows into the warehouse, which prevents parsing errors from stopping the run.</li>\n<li><b>A lead chooses between three routes:</b> native structured output, output returned through a tool call, or JSON requested in the prompt alone.</li>\n</ul><div class=\"panel\"><div class=\"t\">Whichever route we pick</div><p>Native modes buy reliable parsing, and the validator and the review queue stay on the bill.</p></div>"
+  },
+  {
+   "scene": 9,
+   "title": "Shape is not truth",
+   "sub": "A schema checks the form of an answer, never whether it is right",
+   "caption": "A schema check passes while a wrong total goes through, and a required field forces an invented date.",
+   "html": "<ul>\n<li><b>A schema guarantees shape only.</b> It guarantees that the total is a number and every required field is present. It cannot guarantee that the number matches the invoice. Both checks come back green, and the wrong total goes through.</li>\n<li><b>The quieter trap: a required field.</b> An HR screening step reads candidate emails and fills in a start date. If the field is required and an email never mentions a date, the model has to produce something, and it produces an invented date.</li>\n<li><b>The remedy is to mark the field optional,</b> so the model returns null when the email says nothing. A missing date is then an honest gap that a person can chase.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>A valid reply can still hold the wrong content, so a grader still has to check truth. Anthropic’s documentation promises valid, parseable output for downstream processing, and that is all it promises.</p></div>"
+  },
+  {
+   "scene": 10,
+   "title": "Format after the thinking",
+   "sub": "Reason in free text first, then apply the format",
+   "caption": "The slide orders three steps: reason in free text, apply the format, then check in our code.",
+   "html": "<ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li>The model reasons in free text first.</li>\n<li>We apply the format.</li>\n<li>Our code checks the result.</li>\n</ol><ul>\n<li><b>The cost.</b> A finance analyst asks the model to weigh three contract clauses and answer in a rigid schema in one call, so the model must follow the format while it is still reasoning. One study of format restrictions found a significant decline in reasoning ability, and the stricter the format, the larger the drop.</li>\n<li><b>One study is a strong hint, not a rule.</b></li>\n<li><b>Plain classification like triage can still use one call,</b> which saves time and tokens. Flat schemas with few optional fields also avoid slow compilation and complexity errors.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>Strict formats belong at the handover, after the thinking ends.</p></div><p class=\"src\">Source named in the video: the study of format restrictions called Let Me Speak Freely.</p>"
+  },
+  {
+   "scene": 11,
+   "title": "What we established",
+   "sub": "Five points, in the order we met them",
+   "caption": "The closing slide lists the five points the video built up.",
+   "html": "<ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li>The friendly sentence next to the data broke the import, and the fix is an answer the next step can check.</li>\n<li>Asking in words gets a reply, while structured output holds the model to a form.</li>\n<li>The schema removes broken syntax, missing fields and wrong types, and our own code still checks values such as a priority from one to four.</li>\n<li>A reply that comes back refused, cut off or invalid gets one retry, then goes to a person.</li>\n<li>A schema checks shape and never truth.</li>\n</ol><div class=\"done\"><div class=\"t\">Done when</div>\n<div><i></i><span>I can say what structured output, a schema and malformed output are.</span></div>\n<div><i></i><span>I can say what the schema removes and which value checks stay in my code.</span></div>\n<div><i></i><span>I can handle a refused, cut off or invalid reply with one retry, then a person.</span></div>\n<div><i></i><span>I can open one output and ask which fields the model could have invented.</span></div></div><p class=\"src\">One habit to try: before we trust a batch, open one output and ask which fields the model could have invented.</p>",
+   "slide_width": "80%"
+  }
+ ]
+}

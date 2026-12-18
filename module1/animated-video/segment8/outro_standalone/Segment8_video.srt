@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:03,990
+A task has steps we could write, and a goal needs a stop.
+
+2
+00:00:04,340 --> 00:00:09,202
+Every prompt puts the instruction first, then reasons, then checks.
+
+3
+00:00:09,552 --> 00:00:14,640
+TCR names the output, and GCS adds the stop and the hand back.
+
+4
+00:00:14,990 --> 00:00:19,390
+The prompt lives in a versioned file, with a reason for each change,
+
+5
+00:00:19,570 --> 00:00:23,020
+and every test case runs again after every edit.
+
+6
+00:00:23,370 --> 00:00:26,020
+The Friday edit showed how it plays out,
+
+7
+00:00:26,200 --> 00:00:28,988
+and so will any prompt we put in front of customers.
+
+8
+00:00:29,338 --> 00:00:32,994
+Monday’s test run now points at the line that broke it.

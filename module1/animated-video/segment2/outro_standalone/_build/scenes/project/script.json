@@ -1,0 +1,94 @@
+{
+  "title": "Foundations and Prompting for Agents: Defining a Tool: outro",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 2,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Defining a Tool",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A tool reaches the model as a name, a description and a schema.",
+          "dur": 4.453,
+          "beat": "Principle card 1 rises in",
+          "gap": 0.35
+        },
+        {
+          "id": "outroc2",
+          "text": "The description says when to use it, and when to leave it alone.",
+          "dur": 3.925,
+          "beat": "Principle card 2 rises in",
+          "gap": 0.35
+        },
+        {
+          "id": "outroc3",
+          "text": "The schema lists the fields, so nothing gets invented.",
+          "dur": 3.275,
+          "beat": "Principle card 3 rises in",
+          "gap": 0.35
+        },
+        {
+          "id": "outroc4",
+          "text": "And each tool says what it reads, what it does and what it keeps,",
+          "dur": 3.574,
+          "beat": "Principle card 4 rises in",
+          "gap": 0.18
+        },
+        {
+          "id": "outroc5",
+          "text": "so a wrong call stays small.",
+          "dur": 2.175,
+          "beat": "Holds the finished picture",
+          "gap": 0.35
+        },
+        {
+          "id": "outroc6",
+          "text": "That was the order lookup,",
+          "dur": 1.226,
+          "beat": "The known card (The order lookup) appears top right",
+          "gap": 0.18
+        },
+        {
+          "id": "outroc7",
+          "text": "and every other tool we define gets the same treatment.",
+          "dur": 3.374,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any tool we define",
+          "gap": 0.35
+        },
+        {
+          "id": "outroc8",
+          "text": "A colleague can now read our tool aloud and know when to call it.",
+          "dur": 3.942,
+          "beat": "All cards get a blue outline and a green check lands on the stack",
+          "gap": 0.35
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "A good teacher talking to one person beside them. Relaxed, unhurried, conversational.",
+    "Code words are read as words."
+  ],
+  "pronounce": {
+    "JSON": "jay son",
+    "poka-yoke": "poe kah yoke ay",
+    "SWE-bench": "swee bench",
+    "get_order": "get order",
+    "draft_customer_email": "draft customer email",
+    "lookup_policy": "lookup policy",
+    "github_list_prs": "git hub list P Rs",
+    "slack_send_message": "slack send message",
+    "github_pr": "git hub P R",
+    "additionalProperties": "additional properties",
+    "order_id": "order I D",
+    "ORD-": "O R D",
+    "Anthropic's": "Anthropic's"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

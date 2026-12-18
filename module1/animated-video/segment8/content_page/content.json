@@ -1,0 +1,84 @@
+{
+ "lead": "One Friday edit to a prompt broke three test cases, and nobody could tell why. This page keeps the points from the video that you will use again: how to tell a task from a goal, what goes in every prompt, and how to keep a prompt as a versioned file with its reasons recorded.",
+ "outcomes": "tell a task from a goal; write a complete G/T C S prompt with a stop and a hand-back for a goal, keep the prompt as a versioned file that records why each change was made, and tell TCR from GCS.",
+ "reading_time": "about 10 minutes",
+ "skipped_note": "Scene 2 (the agenda) is not repeated here.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "Prompts as Code",
+   "sub": "One Friday fix, three red cases on Monday",
+   "caption": "The opening scene sets up a Friday prompt edit and the Monday test failures.",
+   "html": "<ul>\n<li><b>One short line fixed the complaint.</b> A shipment agent kept telling customers late parcels were on time. Adding a line to quote the courier’s own delay notice cleared it.</li>\n<li><b>Then three saved test cases failed.</b> Nothing else changed over the weekend, so the Friday line is the suspect, but nobody can say it is the cause. The prompt was edited in place and last week’s wording is gone.</li>\n<li><b>This pattern is called whack-a-mole.</b> Fixing one case breaks another without warning. It is most common in a sprawling prompt with an edge case stuffed in for every complaint.</li>\n</ul><div class=\"panel\"><div class=\"t\">The question for this video</div><p>The cure is a record of what changed and why, kept beside the prompt itself. What does that record look like, and where do we keep it?</p></div>"
+  },
+  {
+   "scene": 3,
+   "title": "Task against goal",
+   "sub": "A known output, or an outcome with an open route",
+   "caption": "Two cards face each other: a task with the expense example and a goal with the cost-overrun example.",
+   "html": "<table><thead><tr><th></th><th>Task</th><th>Goal</th></tr></thead><tbody>\n<tr><td><b>Example</b></td><td>Convert the expense export into one summary line per cost centre</td><td>Find out why operating costs came in above plan, using only the finance folder</td></tr>\n<tr><td><b>What we know</b></td><td>What the answer looks like, and we could write the steps</td><td>The route is open: which files first, what counts as a driver, when the evidence is enough</td></tr>\n<tr><td><b>Prompt needs</b></td><td>The output stated exactly. No stopping rule, because the work itself is the boundary</td><td>A stopping condition and a hand-back trigger</td></tr>\n</tbody></table><ul>\n<li><b>A stopping condition</b> tells the agent when it is finished or out of budget.</li>\n<li><b>A hand-back trigger</b> names the judgement calls we keep for ourselves.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>A task is bounded work with a known output. A goal is an outcome with an open route, and it needs a stop and a hand-back.</p></div>",
+   "slide_width": "72%"
+  },
+  {
+   "scene": 4,
+   "title": "One question sorts the work",
+   "sub": "Could we write the steps ourselves?",
+   "caption": "The slide walks the sorting question through a launch email and a courier performance review.",
+   "html": "<ul>\n<li><b>Ask: could we write the steps ourselves, and would we want the agent to follow them?</b> If yes, it is a task. Rewriting a launch email to fit a word limit and routing support tickets by a known rule both pass.</li>\n<li><b>If the steps depend on what the agent finds, it is a goal.</b> A review of the courier’s on-time performance for last quarter cannot be planned in advance, because it depends on the shipment log. A goal needs a stop line before we send it.</li>\n<li><b>In everyday terms,</b> a one-off prompt in a chat is usually a task, and long-running delegated work toward an outcome is usually a goal.</li>\n</ul><div class=\"panel\"><div class=\"t\">What the answer tells us</div><p>How much to write: an exact output for a task, and an outcome with a stop and a hand-back for a goal.</p></div>"
+  },
+  {
+   "scene": 5,
+   "title": "Three blocks in every prompt",
+   "sub": "Goal or task, context, success criteria",
+   "caption": "The slide shows a shipment agent prompt split into its three blocks, with success criteria ticked off.",
+   "html": "<table><thead><tr><th>Block</th><th>What goes in it</th></tr></thead><tbody>\n<tr><td><b>Goal or task</b></td><td>What the agent should accomplish, in one or two sentences. Clear, direct instructions work best. For a goal, the stop and the hand-back sit here too.</td></tr>\n<tr><td><b>Context</b></td><td>Usually the most room. Models generalise from the reason behind an instruction, so name the audience, say what happens with the result, and list the exact files to rely on and nothing else.</td></tr>\n<tr><td><b>Success criteria</b></td><td>Five to seven lines, most important first, each answerable yes or no in under a minute.</td></tr>\n</tbody></table><ul>\n<li><b>Writing the criteria forces a decision</b> about what a good result looks like before we send the prompt. Most people skip that step.</li>\n<li><b>The same list</b> later becomes the sheet we grade the output against.</li>\n</ul><div class=\"panel\"><div class=\"t\">The template</div><p>Every prompt has these three blocks in this order. We call it G/T C S, for goal or task, context and success criteria.</p></div>",
+   "slide_width": "72%"
+  },
+  {
+   "scene": 6,
+   "title": "TCR against GCS",
+   "sub": "One names the output, the other adds a stop and a hand-back",
+   "caption": "The slide shows the task form (TCR) and the goal form (GCS) side by side.",
+   "html": "<table><thead><tr><th></th><th>TCR (task work)</th><th>GCS (goal work)</th></tr></thead><tbody>\n<tr><td><b>States</b></td><td>The output exactly, then stops</td><td>The outcome, then the stopping condition, then the hand-back trigger</td></tr>\n<tr><td><b>Why</b></td><td>Current models follow instructions literally: “can you suggest changes” gets suggestions, “change this function” gets changes</td><td>A general instruction usually beats a hand-written plan</td></tr>\n<tr><td><b>Stop line</b></td><td>None</td><td>Three parts in total</td></tr>\n</tbody></table><ul>\n<li><b>The route a model finds</b> often turns out better than the one we would have prescribed.</li>\n<li><b>A fixed plan can’t anticipate</b> what the agent meets. If it says open the first file, then the second, one locked file derails every step after it.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>For a goal, describe what must be true at the end and let the agent choose the route.</p></div>",
+   "slide_width": "72%"
+  },
+  {
+   "scene": 7,
+   "title": "The stop and the hand-back",
+   "sub": "Two lines a goal needs, each restated as a check",
+   "caption": "The slide gives an example of each extra line, then turns them into yes or no checks.",
+   "html": "<ul>\n<li><b>Stopping condition.</b> “Process the 500 most recent shipments, then stop and report how many remain.” Without it, on a large log, the agent may run until the budget does.</li>\n<li><b>Hand-back trigger.</b> A marketing agent gets: stop and ask before recommending a cut of more than 30% to any single campaign.</li>\n<li><b>Which actions deserve a trigger?</b> Reversible, local actions can run to completion. Actions that are hard to undo, touch shared systems or are visible to others should wait for us.</li>\n<li><b>Restate each line as a check.</b> A stop written once is a hope. Copy each into the success criteria: did the agent stop at 500, and did it ask before any cut above 30%?</li>\n<li><b>Too many rules? Split the prompt.</b> With more than five to seven hard constraints, use two prompts. The first reasons in free text, and the second applies the format and carries any actions, since rigid structure imposed mid-reasoning degrades the reasoning.</li>\n</ul>"
+  },
+  {
+   "scene": 8,
+   "title": "A versioned prompt file",
+   "sub": "Version three, and the reason it exists",
+   "caption": "The slide shows the shipment prompt file at version 3 with its change log, then a benefits-policy example.",
+   "html": "<ul>\n<li><b>A versioned prompt file</b> is the prompt saved as a file where every change stays on record, dated and reversible, with the reason written beside it. Here it is <code>prompts/shipment_agent.md</code> in the team’s repository, under version control.</li>\n<li><b>Friday’s line goes in as version 3.</b> Its change-log entry says to hand back any customer legal threat, since two test cases failed. The reason takes one line to write, and it is the line Monday’s reader needs.</li>\n<li><b>Rerun every test case,</b> the two that failed and all the rest. Two now pass and none breaks, so version 3 ships. Had one broken, the file would show what to undo.</li>\n<li><b>The same habit in HR.</b> A benefits-policy agent mixes up US and UK parental leave rules. The HR lead adds a clarifying rule and two contrast examples, logs the ticket in the commit message, and reruns the policy cases to confirm the US answers still pass.</li>\n</ul><pre>v3: hand back any customer legal threat.\nWhy: two test cases failed.</pre><div class=\"panel\"><div class=\"t\">The rule</div><p>Record the reason beside every change, then rerun all the cases.</p></div>",
+   "slide_width": "78%"
+  },
+  {
+   "scene": 9,
+   "title": "Prompts as application code",
+   "sub": "Edit, record why, rerun, review and release",
+   "caption": "The slide shows the four stops of the loop for a prompt file and a quote from OpenAI’s prompting guide.",
+   "html": "<table><thead><tr><th>Stop</th><th>What happens</th></tr></thead><tbody>\n<tr><td><b>1. Edit the file</b></td><td>Change the prompt</td></tr>\n<tr><td><b>2. Record why</b></td><td>Write the reason in the change log</td></tr>\n<tr><td><b>3. Rerun the cases</b></td><td>Every test case, after every change</td></tr>\n<tr><td><b>4. Review and release</b></td><td>The lead decides. A prompt change that skips review is a code change that skipped review</td></tr>\n</tbody></table><ul>\n<li><b>OpenAI’s prompting guide</b> says to treat prompts as application code: keep every production prompt in versioned modules, and ship and roll back edits with history, review, release tags and automated tests.</li>\n<li><b>Pin the model snapshot.</b> OpenAI recommends pinning production applications to specific model snapshots, because even different snapshots of models within the same family could produce different results. A model upgrade is a prompt change and earns the same rerun.</li>\n<li><b>Hosted prompt objects ended.</b> OpenAI’s reusable hosted prompt objects shut down on 30 November 2026, and its migration guide moves teams to versioned prompts in their own application code.</li>\n</ul><p class=\"src\">Source named in the video: OpenAI’s prompting guide and migration guide.</p>",
+   "slide_width": "58%"
+  },
+  {
+   "scene": 10,
+   "title": "When a task becomes a goal",
+   "sub": "The same words, more input, a new need for a stop",
+   "caption": "The slide shows one summarising prompt changing from a task to a goal as the input grows to forty files.",
+   "html": "<ul>\n<li><b>More input can turn a task into a goal.</b> Summarising one courier report is a task. Keep the words, hand the agent forty files, and we can no longer check every result by eye. It now needs a stopping condition.</li>\n<li><b>Acting on outside systems does the same.</b> Posting or sending means a mistake leaves our desk.</li>\n<li><b>The reverse also happens.</b> A goal with one obvious route is a task with extra ceremony.</li>\n<li><b>The distinction does one job well:</b> it tells us whether to write a stop and a hand-back. It makes a poor filing system for every prompt we own.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>Ask the question again whenever the input grows, and record the answer in a new version of the file.</p></div>"
+  },
+  {
+   "scene": 11,
+   "title": "What we established",
+   "sub": "Five points, in the order we met them",
+   "caption": "The closing slide lists the five points the video built up.",
+   "html": "<ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li>A task has steps we could write, and a goal needs a stop and a hand-back.</li>\n<li>Every prompt puts the instruction first, the reasons second and the checks last.</li>\n<li>TCR names the output exactly, and GCS adds the stop and the hand-back.</li>\n<li>The prompt lives in a versioned file that records the reason for each change, and every test case runs again after every edit.</li>\n<li>A task that outgrows our checks becomes a goal.</li>\n</ol>\n<div class=\"done\"><div class=\"t\">Done when</div>\n<div><i></i><span>I can sort a request into a task or a goal by asking whether we could write the steps.</span></div>\n<div><i></i><span>I can write a prompt with goal or task, context and success criteria, plus a stop and a hand-back for a goal.</span></div>\n<div><i></i><span>I can say how TCR differs from GCS.</span></div>\n<div><i></i><span>I can keep a prompt as a versioned file, record why each change was made, and rerun every case after it.</span></div></div>\n<p class=\"src\">Write the reason next to the change before saving it.</p>",
+   "slide_width": "80%"
+  }
+ ]
+}

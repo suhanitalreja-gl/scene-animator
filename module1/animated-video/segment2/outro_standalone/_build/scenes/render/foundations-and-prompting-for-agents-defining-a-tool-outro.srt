@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:04,953
+A tool reaches the model as a name, a description and a schema.
+
+2
+00:00:05,303 --> 00:00:09,228
+The description says when to use it, and when to leave it alone.
+
+3
+00:00:09,578 --> 00:00:12,853
+The schema lists the fields, so nothing gets invented.
+
+4
+00:00:13,203 --> 00:00:16,777
+And each tool says what it reads, what it does and what it keeps,
+
+5
+00:00:16,957 --> 00:00:19,132
+so a wrong call stays small.
+
+6
+00:00:19,482 --> 00:00:20,708
+That was the order lookup,
+
+7
+00:00:20,888 --> 00:00:24,262
+and every other tool we define gets the same treatment.
+
+8
+00:00:24,612 --> 00:00:28,554
+A colleague can now read our tool aloud and know when to call it.

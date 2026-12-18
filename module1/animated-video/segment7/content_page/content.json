@@ -1,0 +1,84 @@
+{
+ "lead": "One vague line leaves the agent guessing the rest. This page keeps the points from the video that you will use again: what a system prompt holds, how to write instructions with reasons, how to pick examples, and when a prompt is the wrong fix.",
+ "outcomes": "write a complete system prompt for an agent, keep it as a versioned file, and tell a structured prompt from a goal-based one.",
+ "reading_time": "about 10 minutes",
+ "skipped_note": "Scene 2 (the agenda) is not repeated here.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "Instructions and Examples",
+   "sub": "One line of prompt leaves the agent guessing the rest",
+   "caption": "The opening scene shows a one-line prompt and the three different replies it produced.",
+   "html": "<ul>\n<li><b>One line, three replies.</b> A freight team gives its shipment agent the single line “you are a helpful assistant”. A customer asks where a pallet is. One reply runs to four paragraphs and apologises twice, one says “in transit” and nothing more, one offers a long note on customs law nobody asked for.</li>\n<li><b>All three are fair readings.</b> The agent has to guess everything the line leaves out, and it guesses differently each time.</li>\n<li><b>A real prompt also needs a stop line,</b> the rule that says when the work is finished and when a person takes over.</li>\n</ul><div class=\"panel\"><div class=\"t\">The question for this video</div><p>What do we need to tell an agent, and how do we say it so the reading comes out the same each time?</p></div>"
+  },
+  {
+   "scene": 3,
+   "title": "Three terms we use from here",
+   "sub": "A standing document, a direction with a reason, a worked case",
+   "caption": "The definition slide separates the system prompt, the instructions and the examples.",
+   "html": "<table><thead><tr><th>Term</th><th>What it is</th><th>Example</th></tr></thead><tbody>\n<tr><td><b>System prompt</b></td><td>The standing instructions an agent reads on every turn: a document the team wrote once, the same from one call to the next</td><td>The whole document</td></tr>\n<tr><td><b>Instructions</b></td><td>Lines of direction, and the useful ones carry their reason</td><td>Reply in plain prose, because the reply lands in an email. Quote only dates the tracking system returns, since a wrong date costs a customer a day</td></tr>\n<tr><td><b>Examples</b></td><td>Cases we have worked through</td><td>A real customer question paired with the reply a careful colleague would send</td></tr>\n</tbody></table><div class=\"panel\"><div class=\"t\">Why keep them apart</div><p>They fail in different ways. A missing reason produces one kind of mistake and a missing example produces another, so each needs its own fix.</p></div>",
+   "slide_width": "64%"
+  },
+  {
+   "scene": 4,
+   "title": "What a system prompt holds",
+   "sub": "Role, rules, tool guidance and stop rules",
+   "caption": "The excerpt slide shows a ten-line system prompt with four labelled groups.",
+   "html": "<pre>&lt;role&gt;You are the shipment agent for a freight team.&lt;/role&gt;\n&lt;rules&gt;\n    Write in plain prose, because replies go in emails.\n    Quote only dates the tracking system returns.\n&lt;/rules&gt;\n&lt;tools&gt;Call track_shipment before any status answer.&lt;/tools&gt;\n&lt;stop&gt;\n    Stop once the customer has a date and a next step.\n    Hand back any claim for damaged goods.\n&lt;/stop&gt;</pre><table><thead><tr><th>Group</th><th>What it holds</th></tr></thead><tbody>\n<tr><td><b>Role</b></td><td>Who the agent works for, in one sentence</td></tr>\n<tr><td><b>Rules</b></td><td>What every reply must do</td></tr>\n<tr><td><b>Tool guidance</b></td><td>The lookup to call before answering a status question, so the agent reads a date and never invents one</td></tr>\n<tr><td><b>Stop rules</b></td><td>When the work is finished, and which cases go to a person</td></tr>\n</tbody></table><ul>\n<li><b>XML tags</b> around each group keep the groups apart, so the model never mistakes a rule for an example.</li>\n<li><b>Where it goes:</b> Anthropic's API takes it in a system field and OpenAI's in an instructions field, each separate from the customer's message. The customer's message changes on every call, the system prompt does not.</li>\n</ul>",
+   "slide_width": "50%"
+  },
+  {
+   "scene": 5,
+   "title": "Instructions with reasons",
+   "sub": "Say what to do, and say why",
+   "caption": "The comparison slide sets a ban beside a rule that says what to do and why.",
+   "html": "<table><thead><tr><th>Draft</th><th>Rule</th><th>Problem or gain</th></tr></thead><tbody>\n<tr><td><b>First</b></td><td>Do not use markdown</td><td>Works some of the time, but names the very thing we want gone and gives the model nothing to reason from</td></tr>\n<tr><td><b>Second</b></td><td>Write in plain prose, because the reply goes into a customer email</td><td>Describes the result we want and carries a reason</td></tr>\n</tbody></table><ul>\n<li><b>Models generalize from reasons.</b> An agent that knows the reply lands in an email will also skip headings and bullet lists, which nobody banned.</li>\n<li><b>Anthropic's guidance</b> advises explaining the motivation behind each rule so the model generalizes accurately.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>Phrase a rule as an action, with its reason attached. A reason costs one clause, and it covers the cases we forgot to write down.</p></div>"
+  },
+  {
+   "scene": 6,
+   "title": "The agent follows the words",
+   "sub": "A question about suggestions earns suggestions",
+   "caption": "The comparison slide shows two requests with one different verb and the two results.",
+   "html": "<table><thead><tr><th>Request</th><th>What the agent returns</th></tr></thead><tbody>\n<tr><td><b>Can you suggest changes?</b></td><td>A tidy list of suggestions, and the function stays exactly as it was</td></tr>\n<tr><td><b>Change this function.</b></td><td>The edited function, ready to paste back into the file</td></tr>\n</tbody></table><ul>\n<li><b>Current models follow instructions literally,</b> so the verb we choose decides what we get.</li>\n<li><b>The function, the agent and the politeness were the same.</b> One verb differed.</li>\n<li><b>This matters more for agents than for chat,</b> because an agent acts on what it reads.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>If we mean make the edit, we say so. If we want a review before anything changes, we say that, and we name who sees it.</p></div>"
+  },
+  {
+   "scene": 7,
+   "title": "Examples for the edges",
+   "sub": "Three worked reviews, checked before the change merges",
+   "caption": "The process slide shows three examples added to a prompt and then a test-set gate.",
+   "html": "<p>A code-review agent keeps missing functions that work but ignore what happens when the call fails. Instructions describe the habit, but a worked review shows it, so the team adds three examples, each a real change paired with the review a senior colleague wrote.</p><table><thead><tr><th>Example</th><th>Why it is there</th></tr></thead><tbody>\n<tr><td><b>A change with no error handling</b></td><td>The problem the agent keeps missing</td></tr>\n<tr><td><b>A clean change that needs no comment</b></td><td>Shows when to say nothing</td></tr>\n<tr><td><b>A change that looks wrong but is correct</b></td><td>An agent shown only problems learns to find problems everywhere</td></tr>\n</tbody></table><ul>\n<li><b>Anthropic recommends three to five examples</b> for best results. Pick the edge cases, because the easy ones already work.</li>\n<li><b>The gate:</b> run the agent against the test set, the fixed cases it faces every time, and compare the pass rate before and after. If it holds or rises, the change merges.</li>\n<li><b>Examples go stale.</b> When the codebase moves and the examples stay put, they mislead the agent with full confidence. Review them whenever the standards change.</li>\n</ul>",
+   "slide_width": "62%"
+  },
+  {
+   "scene": 8,
+   "title": "A role sets the voice",
+   "sub": "Tone moves with the role; accuracy needs its own check",
+   "caption": "The comparison slide sets what a role changes against what it does not.",
+   "html": "<table><thead><tr><th>A role changes</th><th>A role does not change</th></tr></thead><tbody>\n<tr><td><b>Tone and framing: a veteran freight coordinator gives brisk, professional replies</b></td><td>Factual accuracy. In some tests it lowered it</td></tr>\n</tbody></table><ul>\n<li><b>Anthropic's guidance:</b> a role in the system prompt focuses the model's behavior and tone, and even a single sentence makes a difference.</li>\n<li><b>The risk:</b> a confident coordinator's voice can sound certain about a delivery date the agent invented.</li>\n<li><b>The fix:</b> the date comes from the tracking tool, with a separate check that the date in the reply matches the date the tool returned.</li>\n</ul><div class=\"panel\"><div class=\"t\">The colleague test</div><p>Show the whole prompt to a colleague who knows little about the job and ask them to follow it. If that person would get lost, the model will too.</p></div>",
+   "slide_width": "64%"
+  },
+  {
+   "scene": 9,
+   "title": "A stable front costs less",
+   "sub": "Cached reads cost a tenth of fresh input",
+   "caption": "The number slide shows the cached read price against the fresh input price.",
+   "html": "<p>Every call carries the same role, rules, tool descriptions and examples. With prompt caching, when the front of a request matches the last one, the provider reads it from a cache.</p><table><thead><tr><th>Input</th><th>Relative cost on Claude</th></tr></thead><tbody>\n<tr><td><b>Fresh input</b></td><td>1</td></tr>\n<tr><td><b>Cached read</b></td><td>About one tenth, a saving of 90%</td></tr>\n</tbody></table><ul>\n<li><b>Order matters.</b> Tool definitions, the system prompt and the examples go first and stay the same. The parts that change go last.</li>\n<li><b>What breaks the cache:</b> editing the system prompt partway through a conversation, or adding a tool at the front. The next call pays full price and runs slower.</li>\n<li><b>Prices change every few months,</b> so the ratio is the part to remember.</li>\n</ul><div class=\"panel\"><div class=\"t\">The habit</div><p>A lead sets the habit of a stable front, and the bill shows it.</p></div>",
+   "slide_width": "64%"
+  },
+  {
+   "scene": 10,
+   "title": "When the prompt is the wrong fix",
+   "sub": "Each patch to the prompt breaks another case",
+   "caption": "The process slide shows each prompt patch fixing one test and breaking another.",
+   "html": "<p>The agent fails a test when it promises a delivery date for a pallet held in customs. Someone adds a line about customs. The agent now mentions customs in every reply, so that test passes and a different one turns red. A second line fixes that one and a third case breaks. After a dozen rounds the prompt is long and nobody remembers why the sixth line is there.</p><ul>\n<li><b>Whack-a-mole.</b> Engineers call this regression: stuffing every edge case into a sprawling system prompt means each fix breaks another case.</li>\n<li><b>Anthropic's documentation</b> says not every success criterion or failing test is best solved by prompt engineering.</li>\n<li><b>Other fixes:</b> a different model may fix a problem of speed or cost more easily, and a stubborn edge case may belong in a check that runs outside the prompt.</li>\n</ul><div class=\"panel\"><div class=\"t\">The question to ask</div><p>Before we write the next line, would a different fix hold?</p></div>"
+  },
+  {
+   "scene": 11,
+   "title": "What we established",
+   "sub": "Five points, in the order we met them",
+   "caption": "The closing slide lists the five points the video built up.",
+   "html": "<ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li>The system prompt carries the role, the rules, the tool guidance and the stop rules, and each part has a job.</li>\n<li>Each instruction says what to do and gives its reason, and we name the action we want because the agent reads it literally.</li>\n<li>A few examples cover the edges, and a role sets the voice without raising accuracy.</li>\n<li>A stable front keeps calls cheaper.</li>\n<li>A prompt is one fix among several.</li>\n</ol><div class=\"done\"><div class=\"t\">Done when</div>\n<div><i></i><span>I can name the four groups in a system prompt.</span></div>\n<div><i></i><span>I can rewrite a ban as an action with its reason.</span></div>\n<div><i></i><span>I can pick examples that cover the edge cases, and check the change against a test set.</span></div>\n<div><i></i><span>I can say when more prompt is the wrong fix.</span></div></div><p class=\"src\">Before shipping, show the prompt to a colleague who knows little about the job, and listen to where they get lost.</p>",
+   "slide_width": "80%"
+  }
+ ]
+}

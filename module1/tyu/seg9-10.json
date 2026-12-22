@@ -1,0 +1,262 @@
+[
+ {
+  "question_name": "Model tier definition",
+  "difficulty_level": "easy",
+  "question_text": "A vendor offers four models for a ticket-sorting job, from a small, quick one to a very large, slow one. What is the best name and description for these four size classes?",
+  "correct_comments_html": "The four size classes are model tiers. Each tier is a class of model that trades capability for price and speed, so a larger tier is more capable but costs more and answers more slowly. Incorrect: Option A, this describes release history, whereas the four classes are sizes offered side by side at different prices. Incorrect: Option C, the classes are not volume allowances; they differ in capability, price and speed. Incorrect: Option D, speed varies by class, but no response time is guaranteed and capability and price also change.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: The four size classes are model tiers. Each tier is a class of model that trades capability for price and speed, so a larger tier is more capable but costs more and answers more slowly.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: this describes release history, whereas the four classes are sizes offered side by side at different prices.<br>Option C: the classes are not volume allowances; they differ in capability, price and speed.<br>Option D: speed varies by class, but no response time is guaranteed and capability and price also change.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Model versions, each one a newer release that replaces the previous model"
+   },
+   {
+    "correct": true,
+    "answer_text": "Model tiers, each class trading capability for price and speed"
+   },
+   {
+    "correct": false,
+    "answer_text": "Pricing plans, each one setting how many tickets a team may send monthly"
+   },
+   {
+    "correct": false,
+    "answer_text": "Service levels, each one guaranteeing how quickly a vendor answers tickets"
+   }
+  ],
+  "srt_timestamp": "00:02:22"
+ },
+ {
+  "question_name": "Frontier to small tier price ratio",
+  "difficulty_level": "easy",
+  "question_text": "A finance head is planning a budget and compares a vendor's frontier tier with its small tier. Per token, how do the two prices relate?",
+  "correct_comments_html": "A million output tokens cost forty dollars on the frontier tier and fifty cents on the small tier, and input shows the same eighty times gap. The sentence to carry into budget planning is that the frontier tier costs eighty times the small tier per token. Incorrect: Option A, eight dollars per million input tokens is a price, not the ratio; the gap between the ends is eighty times. Incorrect: Option B, five times is the output-to-input ratio within a tier, not the gap between tiers. Incorrect: Option D, the eighty times gap holds on both input and output prices.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: A million output tokens cost forty dollars on the frontier tier and fifty cents on the small tier, and input shows the same eighty times gap. The sentence to carry into budget planning is that the frontier tier costs eighty times the small tier per token.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: eight dollars per million input tokens is a price, not the ratio; the gap between the ends is eighty times.<br>Option B: five times is the output-to-input ratio within a tier, not the gap between tiers.<br>Option D: the eighty times gap holds on both input and output prices.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The frontier tier costs about eight times as much as the small tier, matching the vendor's headline rate"
+   },
+   {
+    "correct": false,
+    "answer_text": "The frontier tier costs about five times as much, because output is billed at five times input"
+   },
+   {
+    "correct": true,
+    "answer_text": "The frontier tier costs about eighty times as much as the small tier"
+   },
+   {
+    "correct": false,
+    "answer_text": "The frontier tier costs about eighty times as much on input but only about five times on output"
+   }
+  ],
+  "srt_timestamp": "00:05:18"
+ },
+ {
+  "question_name": "Cost per completed task",
+  "difficulty_level": "easy",
+  "question_text": "A team wants a fair basis for comparing a cheap model with an expensive one on a ticket workload. Which measure should it use?",
+  "correct_comments_html": "A price per token is only half a price, because the work still has to be finished. A cheap model that needs three runs and a human fix can cost more than an expensive one that finishes in one run, so models are compared on cost per completed task. Incorrect: Option B, the list price ignores reruns and manual repairs, so it is only half a price. Incorrect: Option C, list prices come before retries and thinking tokens, so a real bill runs higher. Incorrect: Option D, latency matters, but it says nothing about what it costs to get work finished.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: A price per token is only half a price, because the work still has to be finished. A cheap model that needs three runs and a human fix can cost more than an expensive one that finishes in one run, so models are compared on cost per completed task.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: the list price ignores reruns and manual repairs, so it is only half a price.<br>Option C: list prices come before retries and thinking tokens, so a real bill runs higher.<br>Option D: latency matters, but it says nothing about what it costs to get work finished.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Cost per completed task, counting retries and human fixes"
+   },
+   {
+    "correct": false,
+    "answer_text": "Cost per million tokens, because the vendor publishes it for every tier"
+   },
+   {
+    "correct": false,
+    "answer_text": "Cost per month at list price, because it fixes the budget in advance"
+   },
+   {
+    "correct": false,
+    "answer_text": "Average response time per ticket, because speed is what customers see"
+   }
+  ],
+  "srt_timestamp": "00:07:00"
+ },
+ {
+  "question_name": "Thinking tokens billing",
+  "difficulty_level": "easy",
+  "question_text": "An operations team receives a two-line answer from a reasoning model, yet the usage bill covers far more text than that. How are the model's hidden thinking tokens billed?",
+  "correct_comments_html": "Reasoning tokens are billed as output tokens, and output costs five times input on the tiers described. A short visible answer can therefore sit on top of a large hidden spend. Incorrect: Option A, thinking is written by the model, so it counts as output, not input. Incorrect: Option B, the meter counts every token of thinking whether or not anyone reads it. Incorrect: Option C, thinking is metered per token at the output rate rather than as a fixed fee.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: Reasoning tokens are billed as output tokens, and output costs five times input on the tiers described. A short visible answer can therefore sit on top of a large hidden spend.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: thinking is written by the model, so it counts as output, not input.<br>Option B: the meter counts every token of thinking whether or not anyone reads it.<br>Option C: thinking is metered per token at the output rate rather than as a fixed fee.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "As input tokens, at the lower rate, because they are never shown to the user"
+   },
+   {
+    "correct": false,
+    "answer_text": "At no charge, because only the displayed answer is metered by the vendor"
+   },
+   {
+    "correct": false,
+    "answer_text": "At a flat fee per call, separate from the per-token rates the vendor publishes"
+   },
+   {
+    "correct": true,
+    "answer_text": "As output tokens, at the higher output rate"
+   }
+  ],
+  "srt_timestamp": "00:12:30"
+ },
+ {
+  "question_name": "What the effort level controls",
+  "difficulty_level": "easy",
+  "question_text": "Beyond the length of its thinking, what else does raising the effort level change for an agent?",
+  "correct_comments_html": "Effort controls more than the length of thinking. At high effort the same agent reads many files, calls more tools and checks again before it commits, which is why it generates many more tokens than at low effort. Incorrect: Option A, effort is a dial on one model; changing the tier is a separate decision. Incorrect: Option C, effort is a behavioural signal, not a strict token budget. Incorrect: Option D, thread and cache behaviour belong to the token surface, not to the effort setting.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: Effort controls more than the length of thinking. At high effort the same agent reads many files, calls more tools and checks again before it commits, which is why it generates many more tokens than at low effort.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: effort is a dial on one model; changing the tier is a separate decision.<br>Option C: effort is a behavioural signal, not a strict token budget.<br>Option D: thread and cache behaviour belong to the token surface, not to the effort setting.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Which model tier answers the request, moving it to a larger and costlier class"
+   },
+   {
+    "correct": true,
+    "answer_text": "How much it reads, how many tools it calls and how far it pushes"
+   },
+   {
+    "correct": false,
+    "answer_text": "The strict token budget it may spend before the call is cut off"
+   },
+   {
+    "correct": false,
+    "answer_text": "How long a conversation thread is kept before the cache expires and clears"
+   }
+  ],
+  "srt_timestamp": "00:15:20"
+ },
+ {
+  "question_name": "Cost of a long conversation thread",
+  "difficulty_level": "easy",
+  "question_text": "An operations team keeps one chat thread open for days and asks the agent a new, unrelated question every few minutes. Why does each question keep getting more expensive?",
+  "correct_comments_html": "Each turn resends the whole conversation, together with any attached documents, so turn forty also re-reads the thirty-nine before it. Starting a new conversation when a message does not need the earlier ones stops that repeated cost. Incorrect: Option A, the tier stays the same; the extra cost comes from the volume of tokens sent. Incorrect: Option B, effort does not rise by itself as a thread lengthens. Incorrect: Option D, no such surcharge applies; the existing per-token rates simply apply to a growing amount of text.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: Each turn resends the whole conversation, together with any attached documents, so turn forty also re-reads the thirty-nine before it. Starting a new conversation when a message does not need the earlier ones stops that repeated cost.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: the tier stays the same; the extra cost comes from the volume of tokens sent.<br>Option B: effort does not rise by itself as a thread lengthens.<br>Option D: no such surcharge applies; the existing per-token rates simply apply to a growing amount of text.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Longer threads push the model into a higher tier, which carries a higher list price"
+   },
+   {
+    "correct": false,
+    "answer_text": "Each new question raises the effort level automatically, so thinking grows with the thread"
+   },
+   {
+    "correct": true,
+    "answer_text": "Every turn sends the whole conversation back, so earlier turns are re-read"
+   },
+   {
+    "correct": false,
+    "answer_text": "Vendors add a surcharge per turn once a thread passes a set number of messages"
+   }
+  ],
+  "srt_timestamp": "00:17:33"
+ },
+ {
+  "question_name": "Where to start by task or goal",
+  "difficulty_level": "medium",
+  "question_text": "A support director runs a ticket-sorting task whose results can be checked at a glance. Separately, an operations head gives an agent a goal that runs for an hour and can only be judged at the end. Which starting tiers fit best?",
+  "correct_comments_html": "A task has criteria that can be checked quickly, so a failed attempt costs only one glance and the work can start in the middle tier. A goal may fail only at the end of an hour, so a cheap attempt wastes the whole hour and the goal should start at the top. Incorrect: Option A, a cheap failure on the goal would only show after the hour had been spent. Incorrect: Option B, the ticket task fails visibly at the cost of one glance, so it does not need to start at the top. Incorrect: Option C, this reverses the logic, putting the strongest model on the cheap-to-check work and the weakest on the costly-to-fail work.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: A task has criteria that can be checked quickly, so a failed attempt costs only one glance and the work can start in the middle tier. A goal may fail only at the end of an hour, so a cheap attempt wastes the whole hour and the goal should start at the top.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: a cheap failure on the goal would only show after the hour had been spent.<br>Option B: the ticket task fails visibly at the cost of one glance, so it does not need to start at the top.<br>Option C: this reverses the logic, putting the strongest model on the cheap-to-check work and the weakest on the costly-to-fail work.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Start both in the small tier and upgrade only where the tests show a gap"
+   },
+   {
+    "correct": false,
+    "answer_text": "Start both at the top tier and step down once the tests keep passing"
+   },
+   {
+    "correct": false,
+    "answer_text": "Start the ticket task at the top tier and the hour-long goal in the small tier"
+   },
+   {
+    "correct": true,
+    "answer_text": "Start the ticket task in the middle tier and the hour-long goal at the top tier"
+   }
+  ],
+  "srt_timestamp": "00:08:37"
+ },
+ {
+  "question_name": "Low effort first, rerun failures",
+  "difficulty_level": "medium",
+  "question_text": "A logistics head cannot tell in advance which of two thousand daily summaries are hard. The team has written pass or fail criteria that a script can check. Which approach lowers cost most without lowering the pass rate?",
+  "correct_comments_html": "Most cases never need the expensive run, so running everything cheaply first and rerunning only the failures cuts cost while the pass rate holds. It works because a machine-checkable criterion identifies which cases failed. Incorrect: Option B, this pays for the expensive run on every case, including the many that never needed it. Incorrect: Option C, without a check there is no way to tell which cases failed, so quality is left to chance. Incorrect: Option D, this still sets one dial for all cases rather than escalating only the ones that fail.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Most cases never need the expensive run, so running everything cheaply first and rerunning only the failures cuts cost while the pass rate holds. It works because a machine-checkable criterion identifies which cases failed.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: this pays for the expensive run on every case, including the many that never needed it.<br>Option C: without a check there is no way to tell which cases failed, so quality is left to chance.<br>Option D: this still sets one dial for all cases rather than escalating only the ones that fail.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Run all cases at low effort, check them, and rerun only failures at high effort"
+   },
+   {
+    "correct": false,
+    "answer_text": "Run every case at high effort, so that no summary is ever left under-thought"
+   },
+   {
+    "correct": false,
+    "answer_text": "Run every case at low effort and accept whatever the agent returns without checking"
+   },
+   {
+    "correct": false,
+    "answer_text": "Test a sample at high effort and apply the best-performing setting to every case"
+   }
+  ],
+  "srt_timestamp": "00:19:47"
+ },
+ {
+  "question_name": "Competence edge of AI tools",
+  "difficulty_level": "hard",
+  "question_text": "A field study found that AI improved quality and speed on tasks inside a model's competence, yet consultants using it were less likely to reach the right answer on one task just outside it. A COO wants to extend AI to a new class of work. What is the soundest conclusion?",
+  "correct_comments_html": "The study showed that the model sounds equally sure inside and outside its competence, and a bigger tier only shifts the edge slightly. The evidence worth paying for is the organisation's own test cases, which show whether the model is good enough on that particular work. Incorrect: Option A, a bigger model only moves the edge a little, and past it answers remain fluent but wrong. Incorrect: Option B, the model sounded as sure as ever, so its tone gives no warning that it is outside its competence. Incorrect: Option D, gains appeared on tasks inside the model's competence, which is not the same as only easy work.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: The study showed that the model sounds equally sure inside and outside its competence, and a bigger tier only shifts the edge slightly. The evidence worth paying for is the organisation's own test cases, which show whether the model is good enough on that particular work.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: a bigger model only moves the edge a little, and past it answers remain fluent but wrong.<br>Option B: the model sounded as sure as ever, so its tone gives no warning that it is outside its competence.<br>Option D: gains appeared on tasks inside the model's competence, which is not the same as only easy work.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Move to the largest model available, since a bigger tier removes the competence edge entirely"
+   },
+   {
+    "correct": false,
+    "answer_text": "Roll out widely and let staff use the model's confident wording to flag doubtful answers"
+   },
+   {
+    "correct": true,
+    "answer_text": "Test the model on that work first, because fluent answers can still be wrong"
+   },
+   {
+    "correct": false,
+    "answer_text": "Restrict AI to routine work permanently, since quality gains appear only on easy tasks"
+   }
+  ],
+  "srt_timestamp": "00:10:31"
+ },
+ {
+  "question_name": "Maximum effort without measurement",
+  "difficulty_level": "hard",
+  "question_text": "A transformation owner proposes setting every step of an agent to maximum effort on the frontier model, with no measurement, to protect quality. Which response is best?",
+  "correct_comments_html": "Anthropic's guidance says max adds significant cost for relatively small quality gains, and OpenAI says to use extra high only when your own tests show a clear benefit. Studies also found that more thinking can lower success, so effort should be set from measurement rather than by default. Incorrect: Option A, evidence shows more thinking can lower success and abandon correct answers, and max adds significant cost for small gains. Incorrect: Option C, hard jobs benefit from extra thinking, but the top settings are justified only by the team's own tests. Incorrect: Option D, effort is often a better lever than switching models, so tuning effort comes before changing the tier.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: Anthropic's guidance says max adds significant cost for relatively small quality gains, and OpenAI says to use extra high only when your own tests show a clear benefit. Studies also found that more thinking can lower success, so effort should be set from measurement rather than by default.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: evidence shows more thinking can lower success and abandon correct answers, and max adds significant cost for small gains.<br>Option C: hard jobs benefit from extra thinking, but the top settings are justified only by the team's own tests.<br>Option D: effort is often a better lever than switching models, so tuning effort comes before changing the tier.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Approve, because more thinking reliably gives better answers and the extra cost is small beside the risk of errors"
+   },
+   {
+    "correct": true,
+    "answer_text": "Decline, because max adds large cost for small gains; raise effort only where tests show benefit"
+   },
+   {
+    "correct": false,
+    "answer_text": "Approve it for planning and debugging steps, since those are hard and need no further testing"
+   },
+   {
+    "correct": false,
+    "answer_text": "Decline, but switch to a smaller tier instead, since tier is a better lever than effort"
+   }
+  ],
+  "srt_timestamp": "00:22:59"
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "question_name": "Red lines as agent hand-back points",
+  "difficulty_level": "easy",
+  "question_text": "When a manager briefs an AI agent before leaving it to work alone, what are the red lines?",
+  "correct_comments_html": "Red lines are the decisions that belong to people. They mark the points where the agent stops and brings the work back, which a good analyst would ask about before starting. An agent never asks, so these points must be written down in advance. Incorrect: Standing instructions are what the agent reads on every turn, whereas red lines are specific stopping points for human decisions. Incorrect: Ceilings on steps or spend are limits enforced by the harness, which is a different exit from handing back to a person. Incorrect: Checks on status and cause are success criteria that define done, not the decisions reserved for people.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: Red lines are the decisions that belong to people. They mark the points where the agent stops and brings the work back, which a good analyst would ask about before starting. An agent never asks, so these points must be written down in advance.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Standing instructions are what the agent reads on every turn, whereas red lines are specific stopping points for human decisions.<br>Option B: Ceilings on steps or spend are limits enforced by the harness, which is a different exit from handing back to a person.<br>Option D: Checks on status and cause are success criteria that define done, not the decisions reserved for people.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The instructions the agent re-reads at the start of every turn it takes"
+   },
+   {
+    "correct": false,
+    "answer_text": "The ceilings on steps or spend that cut a run off without anyone deciding"
+   },
+   {
+    "correct": true,
+    "answer_text": "The points where the agent stops and hands the work to a person"
+   },
+   {
+    "correct": false,
+    "answer_text": "The checks confirming every shipment has a status and every late one a cause"
+   }
+  ],
+  "srt_timestamp": "00:01:10"
+ },
+ {
+  "question_name": "Meaning of the give up exit",
+  "difficulty_level": "easy",
+  "question_text": "In a framework for ending agent runs, what does the give up exit mean?",
+  "correct_comments_html": "Give up means that a limit stopped the run and the agent states the reason. Nothing was finished, yet nothing is left in doubt, for example when a data feed fails three times in a row. Incorrect: That describes the done exit, where every success criterion is met. Incorrect: That describes the hand back exit, where the run pauses for a person to decide. Incorrect: Giving up is not the model's own judgement about effort, because a limit set outside the model ends the run.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Give up means that a limit stopped the run and the agent states the reason. Nothing was finished, yet nothing is left in doubt, for example when a data feed fails three times in a row.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: That describes the done exit, where every success criterion is met.<br>Option C: That describes the hand back exit, where the run pauses for a person to decide.<br>Option D: Giving up is not the model's own judgement about effort, because a limit set outside the model ends the run.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "A limit stopped the run, and the agent states the reason it stopped"
+   },
+   {
+    "correct": false,
+    "answer_text": "Every success criterion was met and the final summary was returned to the team"
+   },
+   {
+    "correct": false,
+    "answer_text": "The run paused at a point where a person has to make the decision"
+   },
+   {
+    "correct": false,
+    "answer_text": "The model judged that further effort was not worthwhile and chose to quit"
+   }
+  ],
+  "srt_timestamp": "00:02:45"
+ },
+ {
+  "question_name": "Model signal versus confirmed done",
+  "difficulty_level": "easy",
+  "question_text": "A shipment agent has written its vendor summary and ends its turn without requesting another tool. What does this establish?",
+  "correct_comments_html": "Ending the turn without asking for a tool is the model's signal. The word done comes from code, which reads the answer against the success criteria, such as every shipment having a status and every late one a cause. Incorrect: A model can sound finished and still have skipped a shipment, so its signal alone does not make the work done. Incorrect: A hand back is raised by a rule in code when a person must decide, which is not what an ordinary end of turn means. Incorrect: The harness raises hard limits, whereas the check against the success criteria is run by the team's own code after the model signals.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: Ending the turn without asking for a tool is the model's signal. The word done comes from code, which reads the answer against the success criteria, such as every shipment having a status and every late one a cause.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A model can sound finished and still have skipped a shipment, so its signal alone does not make the work done.<br>Option C: A hand back is raised by a rule in code when a person must decide, which is not what an ordinary end of turn means.<br>Option D: The harness raises hard limits, whereas the check against the success criteria is run by the team's own code after the model signals.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The work is done, because the model is the authority on its own completion"
+   },
+   {
+    "correct": true,
+    "answer_text": "A signal from the model that code must still check against the success criteria"
+   },
+   {
+    "correct": false,
+    "answer_text": "A hand back, because the run has paused and now awaits a person's decision"
+   },
+   {
+    "correct": false,
+    "answer_text": "A confirmation from the harness that every shipment has a status and cause"
+   }
+  ],
+  "srt_timestamp": "00:03:30"
+ },
+ {
+  "question_name": "Harness counters ending a stuck run",
+  "difficulty_level": "easy",
+  "question_text": "A shipment agent keeps hitting the same missing data on one courier's feed. What ends this run?",
+  "correct_comments_html": "Give up is raised by the harness, not by the model. A counter or flag in the code notices three failed lookups, or a step limit, and ends the run with a note on the reason and the state. Incorrect: The model decides none of these stops, so relying on its own sense of being stuck leaves the run open. Incorrect: A prompt instruction is only a request, and a model that feels sure will not obey it reliably, so a code limit is needed. Incorrect: Manual cancellation does not scale to unattended runs, and the point is that the harness closes the gate without anyone watching.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: Give up is raised by the harness, not by the model. A counter or flag in the code notices three failed lookups, or a step limit, and ends the run with a note on the reason and the state.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: The model decides none of these stops, so relying on its own sense of being stuck leaves the run open.<br>Option B: A prompt instruction is only a request, and a model that feels sure will not obey it reliably, so a code limit is needed.<br>Option C: Manual cancellation does not scale to unattended runs, and the point is that the harness closes the gate without anyone watching.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The model recognises that it is stuck and decides on its own to stop"
+   },
+   {
+    "correct": false,
+    "answer_text": "A prompt instruction asking the agent to stop whenever it feels unsure"
+   },
+   {
+    "correct": false,
+    "answer_text": "A reviewer who watches the run and cancels it when progress stalls"
+   },
+   {
+    "correct": true,
+    "answer_text": "A counter in the code that closes the run after three failed lookups"
+   }
+  ],
+  "srt_timestamp": "00:04:18"
+ },
+ {
+  "question_name": "Hand back pauses and resumes the run",
+  "difficulty_level": "easy",
+  "question_text": "A shipment agent finishes its analysis and wants to claim a courier credit above the amount the business has set. What should happen?",
+  "correct_comments_html": "A credit above the limit is a hand back. The code pauses the run and saves where it stands, a person reads the proposed action, and the run resumes from the saved point without repeating a finished step. Incorrect: Submitting first removes the point of the gate, because a claim posted in a shared finance system is hard to reverse. Incorrect: Restarting from scratch is wasteful, since a hand back saves the state so the run can resume without repeating finished steps. Incorrect: The model's own confidence is a poor reason to skip a person, because a fluent answer can sound sure and still be wrong.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: A credit above the limit is a hand back. The code pauses the run and saves where it stands, a person reads the proposed action, and the run resumes from the saved point without repeating a finished step.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Submitting first removes the point of the gate, because a claim posted in a shared finance system is hard to reverse.<br>Option C: Restarting from scratch is wasteful, since a hand back saves the state so the run can resume without repeating finished steps.<br>Option D: The model's own confidence is a poor reason to skip a person, because a fluent answer can sound sure and still be wrong.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The claim is submitted and then flagged for a person to review later"
+   },
+   {
+    "correct": true,
+    "answer_text": "Code pauses the run and saves its state until a person approves or rejects"
+   },
+   {
+    "correct": false,
+    "answer_text": "The run ends, and a new run starts from scratch once a person approves"
+   },
+   {
+    "correct": false,
+    "answer_text": "The agent rates its own confidence in the claim and proceeds if it is high"
+   }
+  ],
+  "srt_timestamp": "00:05:50"
+ },
+ {
+  "question_name": "Reversibility test for gating actions",
+  "difficulty_level": "easy",
+  "question_text": "Which of these shipment-agent actions can run to completion without anyone watching?",
+  "correct_comments_html": "The test is whether an action can be undone and stays inside the team's own files. Sorting late shipments passes, so a mistake costs a rerun and little else. Incorrect: Sending the summary to the courier fails the test, because other people see it and it cannot be recalled. Incorrect: A claim in a shared finance system touches a shared system and is hard to reverse, so it waits for a person. Incorrect: Changing a production schema is hard to reverse and affects shared systems, so it is held behind the gate.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: The test is whether an action can be undone and stays inside the team's own files. Sorting late shipments passes, so a mistake costs a rerun and little else.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Sending the summary to the courier fails the test, because other people see it and it cannot be recalled.<br>Option B: A claim in a shared finance system touches a shared system and is hard to reverse, so it waits for a person.<br>Option C: Changing a production schema is hard to reverse and affects shared systems, so it is held behind the gate.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Sending the finished summary directly to the courier's account manager"
+   },
+   {
+    "correct": false,
+    "answer_text": "Posting a claim for the credit in the shared finance system"
+   },
+   {
+    "correct": false,
+    "answer_text": "Changing a production schema to repair a failing data pipeline"
+   },
+   {
+    "correct": true,
+    "answer_text": "Sorting late shipments by cause within the team's own files"
+   }
+  ],
+  "srt_timestamp": "00:07:40"
+ },
+ {
+  "question_name": "Who raises the hand back signal",
+  "difficulty_level": "medium",
+  "question_text": "A director wants clarity on who raises the hand-back signal when a credit exceeds the approved limit. Which design is sound?",
+  "correct_comments_html": "Hand back comes from a rule in code. The prompt names the situation in plain words, and the code spots the credit above the limit and stops the run, so the model cannot talk its way past it. The model supplies meaning, the harness supplies hard limits and the team's rules supply the red lines. Incorrect: A prompt rule alone is only a request, so leaving the model to stop itself gives no enforcement. Incorrect: A step counter is a hard limit that raises give up, and it knows nothing about the size of a credit. Incorrect: Live human monitoring does not fit unattended runs, and the signal still has to be raised by code that pauses the run.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: Hand back comes from a rule in code. The prompt names the situation in plain words, and the code spots the credit above the limit and stops the run, so the model cannot talk its way past it. The model supplies meaning, the harness supplies hard limits and the team's rules supply the red lines.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A prompt rule alone is only a request, so leaving the model to stop itself gives no enforcement.<br>Option B: A step counter is a hard limit that raises give up, and it knows nothing about the size of a credit.<br>Option D: Live human monitoring does not fit unattended runs, and the signal still has to be raised by code that pauses the run.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The model, which is told in the prompt to stop whenever it spots such a credit"
+   },
+   {
+    "correct": false,
+    "answer_text": "The harness step counter, which closes the run once a fixed number of steps have passed"
+   },
+   {
+    "correct": true,
+    "answer_text": "A rule in code that spots the credit, with the prompt only naming the situation"
+   },
+   {
+    "correct": false,
+    "answer_text": "A reviewer watching each run live who halts it when a credit looks too large"
+   }
+  ],
+  "srt_timestamp": "00:06:53"
+ },
+ {
+  "question_name": "Risk of setting the approval gate too low",
+  "difficulty_level": "medium",
+  "question_text": "A finance head required sign-off on every agent action. Two months on, reviewers approve stacks of polished summaries without reading them. What is the most sound conclusion?",
+  "correct_comments_html": "A team that approves everything soon stops reading, so a gate set too low becomes a failure of its own. OWASP lists this as human-agent trust exploitation. The remedy is to gate only actions that are hard to reverse, touch shared systems or are visible to others. Incorrect: Seeing every action is not the same as checking it, and adding reviewers does not stop approvals without reading. Incorrect: Retraining treats a design flaw as a people problem, and gating everything keeps the volume that causes approval without reading. Incorrect: A confidence score from the model is a poor reason to skip a person, because fluent answers can sound sure and still be wrong.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: A team that approves everything soon stops reading, so a gate set too low becomes a failure of its own. OWASP lists this as human-agent trust exploitation. The remedy is to gate only actions that are hard to reverse, touch shared systems or are visible to others.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: Seeing every action is not the same as checking it, and adding reviewers does not stop approvals without reading.<br>Option C: Retraining treats a design flaw as a people problem, and gating everything keeps the volume that causes approval without reading.<br>Option D: A confidence score from the model is a poor reason to skip a person, because fluent answers can sound sure and still be wrong.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "The gate is set too low and now carries risk, so reserve it for hard-to-reverse actions"
+   },
+   {
+    "correct": false,
+    "answer_text": "The gate is working, since every action is seen by a person, so add more reviewers"
+   },
+   {
+    "correct": false,
+    "answer_text": "Reviewers need retraining, and the gate should stay on every action to protect the business"
+   },
+   {
+    "correct": false,
+    "answer_text": "The gate should be replaced by the model's own confidence score for each action"
+   }
+  ],
+  "srt_timestamp": "00:08:39"
+ },
+ {
+  "question_name": "Calibrating review as an agent matures",
+  "difficulty_level": "hard",
+  "question_text": "A COO launching a shipment agent wants to cut review workload without raising exposure to errors that compound. Which rollout is strongest?",
+  "correct_comments_html": "The right setting depends on how well the team knows the agent. Early sign-off on medium and high risk writes costs review time but exposes the edge cases for the test set, and low-risk actions move to automatic once pass rates settle. Incorrect: Model confidence is a poor reason to skip a person, because a fluent answer can sound sure and still be wrong. Incorrect: A gate on every action for a year is set too low, so reviewers stop reading and the review itself becomes a risk. Incorrect: A cost limit does not stop a write that nobody meant to allow, and errors compound because each step builds on the last.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: The right setting depends on how well the team knows the agent. Early sign-off on medium and high risk writes costs review time but exposes the edge cases for the test set, and low-risk actions move to automatic once pass rates settle.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Model confidence is a poor reason to skip a person, because a fluent answer can sound sure and still be wrong.<br>Option B: A gate on every action for a year is set too low, so reviewers stop reading and the review itself becomes a risk.<br>Option D: A cost limit does not stop a write that nobody meant to allow, and errors compound because each step builds on the last.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Let the agent skip review on any action where the model reports high confidence in its answer"
+   },
+   {
+    "correct": false,
+    "answer_text": "Keep sign-off on every action until a full year of clean runs has built enough trust"
+   },
+   {
+    "correct": true,
+    "answer_text": "Start with sign-off on medium and high risk writes, then automate low-risk actions once pass rates settle"
+   },
+   {
+    "correct": false,
+    "answer_text": "Automate all actions now, and rely on the cost limit to catch any damaging errors later"
+   }
+  ],
+  "srt_timestamp": "00:09:25"
+ },
+ {
+  "question_name": "Verifying done against the environment",
+  "difficulty_level": "hard",
+  "question_text": "An unattended agent ends its turn with a message that all 500 shipments are processed. Before the summary reaches the vendor, which check is most reliable?",
+  "correct_comments_html": "Done starts as the model's signal and becomes true only when code confirms it against the environment. A summary is a claim, and a dozen shipments could have no status at all. Checking a saved row or a passing test costs almost nothing and does not rely on the model's own words. Incorrect: Stopping tool requests is only the model's signal, and a model that sounds finished may have skipped shipments. Incorrect: A confidence figure is still the model's own words, and a fluent answer can sound sure and still be wrong. Incorrect: A second model reading the summary still checks only text, so it cannot detect shipments missing from the database.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: Done starts as the model's signal and becomes true only when code confirms it against the environment. A summary is a claim, and a dozen shipments could have no status at all. Checking a saved row or a passing test costs almost nothing and does not rely on the model's own words.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Stopping tool requests is only the model's signal, and a model that sounds finished may have skipped shipments.<br>Option B: A confidence figure is still the model's own words, and a fluent answer can sound sure and still be wrong.<br>Option C: A second model reading the summary still checks only text, so it cannot detect shipments missing from the database.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Confirm that the model stopped requesting tools, which is its signal that the work is complete"
+   },
+   {
+    "correct": false,
+    "answer_text": "Ask the model to state how confident it is that every one of the shipments was covered"
+   },
+   {
+    "correct": false,
+    "answer_text": "Have a second model read the summary and confirm that it reads as complete and accurate"
+   },
+   {
+    "correct": true,
+    "answer_text": "Have code verify that each shipment has a saved status and each late one a cause"
+   }
+  ],
+  "srt_timestamp": "00:10:25"
+ }
+]

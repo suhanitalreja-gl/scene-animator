@@ -1,0 +1,843 @@
+1
+00:00:28,000 --> 00:00:31,000
+Consider a team that has built a shipment agent,
+
+2
+00:00:31,000 --> 00:00:34,000
+one that reads the carrier’s delay notices
+
+3
+00:00:33,000 --> 00:00:36,000
+and drafts a note to the customer.
+
+4
+00:00:36,000 --> 00:00:39,000
+They try it on three orders, and all three notes come back right.
+
+5
+00:00:41,000 --> 00:00:44,000
+Someone says it worked on the three things we tried,
+
+6
+00:00:43,000 --> 00:00:46,000
+and that sounds like enough.
+
+7
+00:00:46,000 --> 00:00:49,000
+Then the team adds a feature, a lookup for a second carrier.
+
+8
+00:00:51,000 --> 00:00:54,000
+They try the same three orders again,
+
+9
+00:00:53,000 --> 00:00:56,000
+get three good notes, and ship it.
+
+10
+00:00:55,000 --> 00:00:58,000
+A week later a customer writes in about an order nobody tried,
+
+11
+00:00:59,000 --> 00:01:02,000
+one with two delays stacked on each other,
+
+12
+00:01:02,000 --> 00:01:05,000
+and the note covers only one of them.
+
+13
+00:01:05,000 --> 00:01:08,000
+The customer is polite, and the team still owes an answer.
+
+14
+00:01:09,000 --> 00:01:12,000
+Did the new feature cause that?
+
+15
+00:01:11,000 --> 00:01:14,000
+Perhaps.
+
+16
+00:01:12,000 --> 00:01:15,000
+Was the old agent any better on that order?
+
+17
+00:01:16,000 --> 00:01:19,000
+Perhaps not.
+
+18
+00:01:17,000 --> 00:01:20,000
+We cannot say, because nobody wrote that case down before the change.
+
+19
+00:01:22,000 --> 00:01:25,000
+Three tries gave us a feeling,
+
+20
+00:01:24,000 --> 00:01:27,000
+and nobody can compare a feeling from one week to the next.
+
+21
+00:01:28,000 --> 00:01:31,000
+So how would we have known?
+
+22
+00:01:30,000 --> 00:01:33,000
+That is the question for this segment,
+
+23
+00:01:32,000 --> 00:01:35,000
+and it starts with what we mean by right.
+
+24
+00:01:35,000 --> 00:01:38,000
+That fourth case raises five questions,
+
+25
+00:01:39,000 --> 00:01:42,000
+and we take them in the order a careful team would.
+
+26
+00:01:42,000 --> 00:01:45,000
+First we give four terms an exact meaning:
+
+27
+00:01:44,000 --> 00:01:47,000
+success criteria, test case, test set and eval.
+
+28
+00:01:49,000 --> 00:01:52,000
+Then we turn a weak list of criteria into lines
+
+29
+00:01:52,000 --> 00:01:55,000
+that we can check in a minute each.
+
+30
+00:01:55,000 --> 00:01:58,000
+After that we find out how far to trust the agent
+
+31
+00:01:57,000 --> 00:02:00,000
+when it grades its own work.
+
+32
+00:02:00,000 --> 00:02:03,000
+Next we settle how many cases we need
+
+33
+00:02:02,000 --> 00:02:05,000
+before we write the first feature.
+
+34
+00:02:05,000 --> 00:02:08,000
+And last we look inside one case,
+
+35
+00:02:07,000 --> 00:02:10,000
+so we know what goes into it.
+
+36
+00:02:10,000 --> 00:02:13,000
+The shipment agent gets one order that arrived late.
+
+37
+00:02:14,000 --> 00:02:17,000
+We want to know whether the note it drafts is right,
+
+38
+00:02:16,000 --> 00:02:19,000
+and right needs a meaning we can check.
+
+39
+00:02:19,000 --> 00:02:22,000
+So we write yes-or-no lines about the note.
+
+40
+00:02:22,000 --> 00:02:25,000
+It names the carrier.
+
+41
+00:02:24,000 --> 00:02:27,000
+It gives the new delivery date.
+
+42
+00:02:26,000 --> 00:02:29,000
+It adds no promise the carrier has not made.
+
+43
+00:02:29,000 --> 00:02:32,000
+Those lines are the success criteria,
+
+44
+00:02:32,000 --> 00:02:35,000
+and the agent can pass or fail each one.
+
+45
+00:02:35,000 --> 00:02:38,000
+Next we pair that order with what a good note must contain,
+
+46
+00:02:39,000 --> 00:02:42,000
+and one such pair is a test case.
+
+47
+00:02:42,000 --> 00:02:45,000
+Keep twenty or more cases together, fixed, and we have a test set.
+
+48
+00:02:47,000 --> 00:02:50,000
+Then we run the agent on every case and grade each note, line by line.
+
+49
+00:02:52,000 --> 00:02:55,000
+Anthropic describes an eval as a test for an AI system:
+
+50
+00:02:56,000 --> 00:02:59,000
+give it an input,
+
+51
+00:02:57,000 --> 00:03:00,000
+then apply grading logic to its output to measure success.
+
+52
+00:03:02,000 --> 00:03:05,000
+So an eval is the whole loop, the cases, the run and the grading.
+
+53
+00:03:07,000 --> 00:03:10,000
+Why keep the set fixed?
+
+54
+00:03:09,000 --> 00:03:12,000
+Because a set that changes between runs cannot
+
+55
+00:03:12,000 --> 00:03:15,000
+tell us whether the agent changed.
+
+56
+00:03:15,000 --> 00:03:18,000
+Suppose a finance team asks an agent for the quarterly report
+
+57
+00:03:19,000 --> 00:03:22,000
+and writes one line of criteria.
+
+58
+00:03:22,000 --> 00:03:25,000
+The report is accurate, well-cited and professionally formatted.
+
+59
+00:03:26,000 --> 00:03:29,000
+Everyone nods, because it sounds like a standard.
+
+60
+00:03:29,000 --> 00:03:32,000
+Then the agent hands in its finished work,
+
+61
+00:03:32,000 --> 00:03:35,000
+and nobody can say whether it passed.
+
+62
+00:03:35,000 --> 00:03:38,000
+We find tidy tables and a few footnotes, and still no way to answer.
+
+63
+00:03:40,000 --> 00:03:43,000
+Accurate to whom, and checked how?
+
+64
+00:03:43,000 --> 00:03:46,000
+That one line holds three requirements,
+
+65
+00:03:46,000 --> 00:03:49,000
+and each of them starts an argument.
+
+66
+00:03:49,000 --> 00:03:52,000
+So we rewrite it as lines that have an answer.
+
+67
+00:03:52,000 --> 00:03:55,000
+Every figure names its source file and cell,
+
+68
+00:03:56,000 --> 00:03:59,000
+and we check that by looking.
+
+69
+00:03:58,000 --> 00:04:01,000
+Percentages carry two decimal places, and we check that by counting.
+
+70
+00:04:03,000 --> 00:04:06,000
+No figure outside Q three changed,
+
+71
+00:04:07,000 --> 00:04:10,000
+since the second half of any edit is where agents slip.
+
+72
+00:04:11,000 --> 00:04:14,000
+Urgent items come before routine ones.
+
+73
+00:04:13,000 --> 00:04:16,000
+And the finished file is one table in the review folder.
+
+74
+00:04:17,000 --> 00:04:20,000
+Five lines, and a yes or a no waits at the end of each.
+
+75
+00:04:22,000 --> 00:04:25,000
+Someone else could grade the same report and reach the same answer,
+
+76
+00:04:26,000 --> 00:04:29,000
+which the first line never allowed.
+
+77
+00:04:29,000 --> 00:04:32,000
+Each line in that list has to pass five gates
+
+78
+00:04:32,000 --> 00:04:35,000
+before we keep it.
+
+79
+00:04:33,000 --> 00:04:36,000
+The first gate is one requirement.
+
+80
+00:04:36,000 --> 00:04:39,000
+Accurate and well organised is two lines pretending to be one,
+
+81
+00:04:41,000 --> 00:04:44,000
+and if one part can pass while the other fails, we split it.
+
+82
+00:04:45,000 --> 00:04:48,000
+The second gate is a yes or a no.
+
+83
+00:04:48,000 --> 00:04:51,000
+A line saying every figure names its source file and cell
+
+84
+00:04:51,000 --> 00:04:54,000
+has an answer, and a line saying citations are good starts a debate.
+
+85
+00:04:56,000 --> 00:04:59,000
+The third gate is that we can check it by looking,
+
+86
+00:04:58,000 --> 00:05:01,000
+counting or searching, like under four hundred words,
+
+87
+00:05:02,000 --> 00:05:05,000
+or the file is in the review folder.
+
+88
+00:05:04,000 --> 00:05:07,000
+We save our judgment for the few qualities that need it.
+
+89
+00:05:08,000 --> 00:05:11,000
+The fourth gate is time.
+
+90
+00:05:10,000 --> 00:05:13,000
+Nobody checks a line that takes ten minutes,
+
+91
+00:05:13,000 --> 00:05:16,000
+so we ask the agent to make checking easy,
+
+92
+00:05:16,000 --> 00:05:19,000
+with a page number beside every quote.
+
+93
+00:05:19,000 --> 00:05:22,000
+The last gate covers the whole list,
+
+94
+00:05:21,000 --> 00:05:24,000
+which stays at five to seven lines.
+
+95
+00:05:24,000 --> 00:05:27,000
+Compliance drops as instructions stack up,
+
+96
+00:05:27,000 --> 00:05:30,000
+and the first lines get the most attention.
+
+97
+00:05:30,000 --> 00:05:33,000
+A list that keeps growing means the job needs two prompts.
+
+98
+00:05:35,000 --> 00:05:38,000
+Those gates tell us how to build a line.
+
+99
+00:05:37,000 --> 00:05:40,000
+They do not say which lines to write,
+
+100
+00:05:40,000 --> 00:05:43,000
+and the best material is the mistakes we have already seen.
+
+101
+00:05:44,000 --> 00:05:47,000
+Say the agent once put a figure into a report
+
+102
+00:05:46,000 --> 00:05:49,000
+that appears in none of the source files,
+
+103
+00:05:49,000 --> 00:05:52,000
+and nobody caught it for a week,
+
+104
+00:05:51,000 --> 00:05:54,000
+until someone happened to check by hand.
+
+105
+00:05:54,000 --> 00:05:57,000
+What line would have caught it? This one:
+
+106
+00:05:56,000 --> 00:05:59,000
+no numbers appear that are absent from the source files.
+
+107
+00:06:00,000 --> 00:06:03,000
+Now every report passes under that check,
+
+108
+00:06:03,000 --> 00:06:06,000
+and an invented figure stops there.
+
+109
+00:06:05,000 --> 00:06:08,000
+Each mistake we have met earns its own line.
+
+110
+00:06:08,000 --> 00:06:11,000
+Edits earn two lines.
+
+111
+00:06:11,000 --> 00:06:14,000
+When we ask the agent to update the Q three figures,
+
+112
+00:06:14,000 --> 00:06:17,000
+we need one line saying they match the workbook
+
+113
+00:06:18,000 --> 00:06:21,000
+and another saying no figure outside Q three changed.
+
+114
+00:06:22,000 --> 00:06:25,000
+And remember the step limit on the shipment agent.
+
+115
+00:06:25,000 --> 00:06:28,000
+A stop written once at the top of a prompt is a hope.
+
+116
+00:06:28,000 --> 00:06:31,000
+Written again as a line we verify, it joins the grade.
+
+117
+00:06:32,000 --> 00:06:35,000
+So one more line reads that the agent stopped within eight steps.
+
+118
+00:06:38,000 --> 00:06:41,000
+One more use for the list goes at the very end of the prompt,
+
+119
+00:06:41,000 --> 00:06:44,000
+as a line that asks the agent to check its answer
+
+120
+00:06:44,000 --> 00:06:47,000
+against these criteria.
+
+121
+00:06:46,000 --> 00:06:49,000
+The agent reads its own output line by line and fixes what it finds.
+
+122
+00:06:51,000 --> 00:06:54,000
+This catches errors, especially in code and arithmetic, so we use it.
+
+123
+00:06:56,000 --> 00:06:59,000
+Can it also be the grader? Only as a first pass,
+
+124
+00:07:00,000 --> 00:07:03,000
+since a model rates its own output too highly.
+
+125
+00:07:03,000 --> 00:07:06,000
+The session that produced the work already believes it.
+
+126
+00:07:06,000 --> 00:07:09,000
+That is why the audit needs a different grader.
+
+127
+00:07:09,000 --> 00:07:12,000
+A fresh session, a different model
+
+128
+00:07:12,000 --> 00:07:15,000
+or a colleague reads the same output against the same lines,
+
+129
+00:07:16,000 --> 00:07:19,000
+without the first session’s confidence.
+
+130
+00:07:18,000 --> 00:07:21,000
+And when the output moves money, changes a policy or sends a message,
+
+131
+00:07:23,000 --> 00:07:26,000
+a person reviews it before anyone acts.
+
+132
+00:07:26,000 --> 00:07:29,000
+Picture an agent that drafts a supplier payment
+
+133
+00:07:29,000 --> 00:07:32,000
+and reports that every line passed.
+
+134
+00:07:30,000 --> 00:07:33,000
+The finance lead still reads it, because the payment is real money,
+
+135
+00:07:31,000 --> 00:07:34,000
+and a pass from the author is only a pass from the author.
+
+136
+00:07:34,000 --> 00:07:37,000
+So how many cases do we need before the first feature?
+
+137
+00:07:37,000 --> 00:07:40,000
+Many teams assume hundreds, and so they put the work off.
+
+138
+00:07:41,000 --> 00:07:44,000
+Anthropic’s guidance on evaluating agents says that twenty to fifty
+
+139
+00:07:45,000 --> 00:07:48,000
+simple tasks drawn from real failures is enough to start.
+
+140
+00:07:50,000 --> 00:07:53,000
+The reason is that early changes to an agent have large effects,
+
+141
+00:07:54,000 --> 00:07:57,000
+so a small set is enough to see them.
+
+142
+00:07:57,000 --> 00:08:00,000
+We take the floor of that range, which is twenty cases,
+
+143
+00:08:01,000 --> 00:08:04,000
+written before the first feature.
+
+144
+00:08:03,000 --> 00:08:06,000
+Real failures matter more than invented ones,
+
+145
+00:08:06,000 --> 00:08:09,000
+since a failure that already happened is a case we know is hard.
+
+146
+00:08:11,000 --> 00:08:14,000
+Anthropic also recommends writing evals
+
+147
+00:08:13,000 --> 00:08:16,000
+before the agent can pass them,
+
+148
+00:08:16,000 --> 00:08:19,000
+and it calls that eval-driven development.
+
+149
+00:08:18,000 --> 00:08:21,000
+Twenty is where we start, small enough to finish
+
+150
+00:08:21,000 --> 00:08:24,000
+and large enough to catch a change that breaks something.
+
+151
+00:08:25,000 --> 00:08:28,000
+Hamel Husain, who publishes a guide to evaluating AI systems,
+
+152
+00:08:30,000 --> 00:08:33,000
+says in his guide from the first of September, twenty twenty-six,
+
+153
+00:08:34,000 --> 00:08:37,000
+that repeatable suites often grow past a hundred cases.
+
+154
+00:08:39,000 --> 00:08:42,000
+So the set grows as failures arrive,
+
+155
+00:08:41,000 --> 00:08:44,000
+and each new failure becomes a new case.
+
+156
+00:08:46,000 --> 00:08:49,000
+Data teams already work this way, so their cases make a good model.
+
+157
+00:08:51,000 --> 00:08:54,000
+Picture a team with twenty-five SQL questions,
+
+158
+00:08:54,000 --> 00:08:57,000
+each with a known answer, graded by exact match.
+
+159
+00:08:58,000 --> 00:09:01,000
+When one fails because a table was never described,
+
+160
+00:09:01,000 --> 00:09:04,000
+the fix is the missing description.
+
+161
+00:09:04,000 --> 00:09:07,000
+The shipment agent gets the same treatment.
+
+162
+00:09:06,000 --> 00:09:09,000
+One case is a few lines of JSON, a plain text format of named fields.
+
+163
+00:09:12,000 --> 00:09:15,000
+The input is the question about order eighty-eight twelve.
+
+164
+00:09:16,000 --> 00:09:19,000
+The expected result says what a good note holds,
+
+165
+00:09:19,000 --> 00:09:22,000
+which is both delay causes.
+
+166
+00:09:21,000 --> 00:09:24,000
+The check says how we grade it,
+
+167
+00:09:23,000 --> 00:09:26,000
+by looking for the customs hold and the port closure in the note.
+
+168
+00:09:27,000 --> 00:09:30,000
+A last field marks the case as normal or awkward,
+
+169
+00:09:31,000 --> 00:09:34,000
+since a set of easy cases proves very little.
+
+170
+00:09:34,000 --> 00:09:37,000
+Each case is small and stands alone,
+
+171
+00:09:37,000 --> 00:09:40,000
+so we can add one the day a failure appears.
+
+172
+00:09:40,000 --> 00:09:43,000
+OpenAI’s guidance asks for twenty
+
+173
+00:09:42,000 --> 00:09:45,000
+or more sample inputs covering normal and edge cases.
+
+174
+00:09:47,000 --> 00:09:50,000
+Anthropic adds the test for a good case:
+
+175
+00:09:50,000 --> 00:09:53,000
+two domain experts would independently
+
+176
+00:09:52,000 --> 00:09:55,000
+reach the same pass or fail verdict.
+
+177
+00:09:56,000 --> 00:09:59,000
+That leaves the question of timing, and teams tend to get it wrong.
+
+178
+00:10:00,000 --> 00:10:03,000
+They say a test set needs hundreds of cases and a proper tool,
+
+179
+00:10:04,000 --> 00:10:07,000
+so it waits until after launch.
+
+180
+00:10:07,000 --> 00:10:10,000
+Anthropic observes that teams procrastinate in just this way,
+
+181
+00:10:12,000 --> 00:10:15,000
+and that evals become much harder to reverse-engineer after launch,
+
+182
+00:10:16,000 --> 00:10:19,000
+when nobody remembers what the agent was meant to do.
+
+183
+00:10:19,000 --> 00:10:22,000
+Early on, the failures are fresh.
+
+184
+00:10:22,000 --> 00:10:25,000
+We remember the order that went wrong, and why.
+
+185
+00:10:25,000 --> 00:10:28,000
+A fresh failure comes with its context:
+
+186
+00:10:28,000 --> 00:10:31,000
+the order, the carrier data, what the customer expected.
+
+187
+00:10:32,000 --> 00:10:35,000
+A case written while that is clear stays clear
+
+188
+00:10:34,000 --> 00:10:37,000
+for whoever runs it next.
+
+189
+00:10:37,000 --> 00:10:40,000
+Hamel Husain gives the starting advice in one line:
+
+190
+00:10:40,000 --> 00:10:43,000
+start with error analysis, not infrastructure.
+
+191
+00:10:43,000 --> 00:10:46,000
+That means reading the outputs, finding what went wrong
+
+192
+00:10:47,000 --> 00:10:50,000
+and writing the case, before choosing any tool.
+
+193
+00:10:50,000 --> 00:10:53,000
+The tools can wait for a later week.
+
+194
+00:10:53,000 --> 00:10:56,000
+The cases can start with the failures we already remember.
+
+195
+00:10:56,000 --> 00:10:59,000
+So before we write the next feature for the shipment agent,
+
+196
+00:10:59,000 --> 00:11:02,000
+we write its first five cases from real failures,
+
+197
+00:11:02,000 --> 00:11:05,000
+and the set is under way.
+
+198
+00:11:06,000 --> 00:11:09,000
+So what began as three tries now gives us
+
+199
+00:11:09,000 --> 00:11:12,000
+something to run again and again.
+
+200
+00:11:11,000 --> 00:11:14,000
+The criteria are lines with a yes or a no at the end,
+
+201
+00:11:15,000 --> 00:11:18,000
+each checked in a minute, one requirement to a line,
+
+202
+00:11:19,000 --> 00:11:22,000
+with the mistakes we have already seen ruled out by name.
+
+203
+00:11:22,000 --> 00:11:25,000
+The agent’s own check counts as a first pass,
+
+204
+00:11:25,000 --> 00:11:28,000
+and a fresh grader or a person does the audit.
+
+205
+00:11:28,000 --> 00:11:31,000
+Twenty cases drawn from real failures come before the first feature,
+
+206
+00:11:32,000 --> 00:11:35,000
+and each case holds an input, an expected result and a check.
+
+207
+00:11:37,000 --> 00:11:40,000
+The smallest step is to write the first five cases
+
+208
+00:11:40,000 --> 00:11:43,000
+from real failures before the next feature.
+
+209
+00:11:43,000 --> 00:11:46,000
+Once those exist, every run needs saving
+
+210
+00:11:46,000 --> 00:11:49,000
+so we can read a failed case afterwards,
+
+211
+00:11:49,000 --> 00:11:52,000
+which is where the next segment starts.

@@ -1,0 +1,835 @@
+1
+00:00:28,000 --> 00:00:31,000
+Think of a time we handed a piece of work to a junior analyst
+
+2
+00:00:32,000 --> 00:00:35,000
+and then went into meetings for the afternoon.
+
+3
+00:00:34,000 --> 00:00:37,000
+Say it was a review of a courier’s on-time performance,
+
+4
+00:00:38,000 --> 00:00:41,000
+covering the five hundred most recent shipments in a log.
+
+5
+00:00:42,000 --> 00:00:45,000
+Before we leave, the analyst needs three answers from us,
+
+6
+00:00:46,000 --> 00:00:49,000
+and most of us have been caught out by at least one of them.
+
+7
+00:00:49,000 --> 00:00:52,000
+What does finished look like?
+
+8
+00:00:51,000 --> 00:00:54,000
+Without an answer, we come back to a half-done file
+
+9
+00:00:54,000 --> 00:00:57,000
+or to a spreadsheet that has grown for hours.
+
+10
+00:00:57,000 --> 00:01:00,000
+How long should the analyst keep going when stuck, before telling us?
+
+11
+00:01:02,000 --> 00:01:05,000
+Without an answer, an afternoon disappears into one missing column.
+
+12
+00:01:07,000 --> 00:01:10,000
+And which decisions belong to us?
+
+13
+00:01:10,000 --> 00:01:13,000
+Those are the red lines,
+
+14
+00:01:11,000 --> 00:01:14,000
+the points where the analyst stops and brings us the file.
+
+15
+00:01:15,000 --> 00:01:18,000
+A good analyst asks all three before starting.
+
+16
+00:01:19,000 --> 00:01:22,000
+An agent never asks.
+
+17
+00:01:21,000 --> 00:01:24,000
+It does what the prompt allows for as long as the loop turns.
+
+18
+00:01:26,000 --> 00:01:29,000
+So the answers have to be written down first,
+
+19
+00:01:28,000 --> 00:01:31,000
+and they are the three ways an agent’s run can end.
+
+20
+00:01:33,000 --> 00:01:36,000
+Those three answers raise five questions,
+
+21
+00:01:36,000 --> 00:01:39,000
+and we take them in the order a careful analyst would ask them.
+
+22
+00:01:40,000 --> 00:01:43,000
+First we name the three exits and give each a plain definition:
+
+23
+00:01:44,000 --> 00:01:47,000
+done, give up and hand back.
+
+24
+00:01:47,000 --> 00:01:50,000
+Then we look at who signals each one,
+
+25
+00:01:49,000 --> 00:01:52,000
+since the model, the harness and our own code each play a part.
+
+26
+00:01:54,000 --> 00:01:57,000
+Next comes the line that decides which actions wait for a person.
+
+27
+00:01:55,000 --> 00:01:58,000
+After that we weigh the cost of asking too often
+
+28
+00:01:57,000 --> 00:02:00,000
+against the cost of asking too rarely.
+
+29
+00:01:58,000 --> 00:02:01,000
+Last, we check a finished claim against what really happened.
+
+30
+00:02:01,000 --> 00:02:04,000
+The shipment agent gets its afternoon alone with the log,
+
+31
+00:02:04,000 --> 00:02:07,000
+and it can end that afternoon in three different ways.
+
+32
+00:02:08,000 --> 00:02:11,000
+Suppose it works through all five hundred shipments,
+
+33
+00:02:11,000 --> 00:02:14,000
+ticks every success criterion and returns the vendor summary.
+
+34
+00:02:15,000 --> 00:02:18,000
+That run ended well, and we call it done.
+
+35
+00:02:18,000 --> 00:02:21,000
+Now suppose the courier’s data feed fails three times in a row,
+
+36
+00:02:22,000 --> 00:02:25,000
+and the harness stops the run and says why.
+
+37
+00:02:25,000 --> 00:02:28,000
+Nothing was finished, yet nothing was left in doubt,
+
+38
+00:02:29,000 --> 00:02:32,000
+so we call this one give up.
+
+39
+00:02:31,000 --> 00:02:34,000
+And suppose the agent reaches a courier credit
+
+40
+00:02:34,000 --> 00:02:37,000
+above the amount we set.
+
+41
+00:02:36,000 --> 00:02:39,000
+The run pauses there, because a person has to decide,
+
+42
+00:02:39,000 --> 00:02:42,000
+and we call that hand back.
+
+43
+00:02:41,000 --> 00:02:44,000
+So done means every success criterion is met.
+
+44
+00:02:45,000 --> 00:02:48,000
+Give up means a limit stopped the run
+
+45
+00:02:48,000 --> 00:02:51,000
+and the agent states the reason.
+
+46
+00:02:50,000 --> 00:02:53,000
+Hand back means the run paused for a person to decide.
+
+47
+00:02:53,000 --> 00:02:56,000
+Each one is easy to recognise once we have written it down in advance.
+
+48
+00:02:58,000 --> 00:03:01,000
+Without names for them, an agent can stop
+
+49
+00:03:01,000 --> 00:03:04,000
+and leave us guessing which kind of stop it was.
+
+50
+00:03:05,000 --> 00:03:08,000
+Of the three exits, done is the one we meet most,
+
+51
+00:03:08,000 --> 00:03:11,000
+and it starts with the model.
+
+52
+00:03:10,000 --> 00:03:13,000
+When the shipment agent has written its vendor summary,
+
+53
+00:03:13,000 --> 00:03:16,000
+it ends its turn without asking for another tool.
+
+54
+00:03:16,000 --> 00:03:19,000
+In Anthropic’s API, the stop reason is then no longer tool use,
+
+55
+00:03:22,000 --> 00:03:25,000
+and that is the model’s signal.
+
+56
+00:03:24,000 --> 00:03:27,000
+Should we believe it?
+
+57
+00:03:26,000 --> 00:03:29,000
+Not yet, because a model that sounds finished
+
+58
+00:03:28,000 --> 00:03:31,000
+may have skipped a shipment.
+
+59
+00:03:30,000 --> 00:03:33,000
+So our code reads the answer against the success criteria,
+
+60
+00:03:34,000 --> 00:03:37,000
+for example that every shipment has a status
+
+61
+00:03:37,000 --> 00:03:40,000
+and every late one has a cause.
+
+62
+00:03:40,000 --> 00:03:43,000
+If the answer meets them, the function returns done.
+
+63
+00:03:44,000 --> 00:03:47,000
+If it does not, the run goes to a person with the answer attached.
+
+64
+00:03:48,000 --> 00:03:51,000
+So the signal comes from the model,
+
+65
+00:03:50,000 --> 00:03:53,000
+and the word done comes from our code.
+
+66
+00:03:53,000 --> 00:03:56,000
+The check itself is ordinary code that answers yes or no
+
+67
+00:03:57,000 --> 00:04:00,000
+for each criterion, so it costs almost nothing to run.
+
+68
+00:04:01,000 --> 00:04:04,000
+That small cost is worth paying on every run.
+
+69
+00:04:05,000 --> 00:04:08,000
+We write those few lines once,
+
+70
+00:04:07,000 --> 00:04:10,000
+and every agent we build can use them unchanged.
+
+71
+00:04:12,000 --> 00:04:15,000
+Sometimes the agent cannot finish,
+
+72
+00:04:15,000 --> 00:04:18,000
+and then the harness has to be the one that says so.
+
+73
+00:04:18,000 --> 00:04:21,000
+Picture an order for the shipment agent
+
+74
+00:04:20,000 --> 00:04:23,000
+to process the five hundred most recent shipments,
+
+75
+00:04:24,000 --> 00:04:27,000
+then stop and tell us how many remain.
+
+76
+00:04:27,000 --> 00:04:30,000
+That order is itself a limit.
+
+77
+00:04:29,000 --> 00:04:32,000
+Remember the step limit and the cost limit in dollars?
+
+78
+00:04:33,000 --> 00:04:36,000
+A step limit ends a run that keeps looping.
+
+79
+00:04:36,000 --> 00:04:39,000
+Three failed lookups end a run
+
+80
+00:04:38,000 --> 00:04:41,000
+that keeps hitting the same missing data.
+
+81
+00:04:41,000 --> 00:04:44,000
+A reply cut off by the length limit ends a run
+
+82
+00:04:44,000 --> 00:04:47,000
+that cannot finish its answer,
+
+83
+00:04:46,000 --> 00:04:49,000
+and a refusal ends a run the model will not continue.
+
+84
+00:04:49,000 --> 00:04:52,000
+The model decides none of these,
+
+85
+00:04:52,000 --> 00:04:55,000
+since a counter or a flag in the code does.
+
+86
+00:04:55,000 --> 00:04:58,000
+When a gate closes, the run leaves a note
+
+87
+00:04:58,000 --> 00:05:01,000
+with the reason and the state:
+
+88
+00:05:00,000 --> 00:05:03,000
+say, five hundred shipments processed
+
+89
+00:05:03,000 --> 00:05:06,000
+and two hundred and twelve remaining.
+
+90
+00:05:05,000 --> 00:05:08,000
+With that note a person can pick the work up without starting over.
+
+91
+00:05:09,000 --> 00:05:12,000
+We can also write a plain phrase into the prompt for giving up
+
+92
+00:05:12,000 --> 00:05:15,000
+and a different one for handing back,
+
+93
+00:05:14,000 --> 00:05:17,000
+so the code can tell the two apart.
+
+94
+00:05:18,000 --> 00:05:21,000
+The third exit needs a person,
+
+95
+00:05:20,000 --> 00:05:23,000
+and the agent has to know ahead of time which moments those are.
+
+96
+00:05:24,000 --> 00:05:27,000
+Suppose the shipment agent has finished its analysis
+
+97
+00:05:27,000 --> 00:05:30,000
+and now wants to claim a service credit from the courier,
+
+98
+00:05:30,000 --> 00:05:33,000
+for an amount over the limit we set.
+
+99
+00:05:33,000 --> 00:05:36,000
+The prompt carries a rule for that moment:
+
+100
+00:05:36,000 --> 00:05:39,000
+any credit above the limit waits for approval.
+
+101
+00:05:39,000 --> 00:05:42,000
+Is a rule in a prompt enough? It is only a request,
+
+102
+00:05:43,000 --> 00:05:46,000
+so our code enforces it before the claim goes out.
+
+103
+00:05:47,000 --> 00:05:50,000
+The code pauses the run and saves where it stands.
+
+104
+00:05:50,000 --> 00:05:53,000
+A person reads the proposed action and approves or rejects it.
+
+105
+00:05:55,000 --> 00:05:58,000
+OpenAI’s Agents SDK surfaces pending approvals for this purpose,
+
+106
+00:06:00,000 --> 00:06:03,000
+and when the person answers, the run resumes from the saved point
+
+107
+00:06:03,000 --> 00:06:06,000
+without repeating a finished step.
+
+108
+00:06:06,000 --> 00:06:09,000
+The same pattern works outside operations.
+
+109
+00:06:09,000 --> 00:06:12,000
+A pipeline-repair agent is done when its tests pass,
+
+110
+00:06:13,000 --> 00:06:16,000
+and it hands back whenever its fix would change a production schema.
+
+111
+00:06:17,000 --> 00:06:20,000
+In both cases the rule is written in plain words for the model
+
+112
+00:06:21,000 --> 00:06:24,000
+and enforced by code that the model cannot talk its way past.
+
+113
+00:06:26,000 --> 00:06:29,000
+Once we have met all three exits,
+
+114
+00:06:29,000 --> 00:06:32,000
+the next question is who raises the signal for each one,
+
+115
+00:06:33,000 --> 00:06:36,000
+since that decides where our checks go.
+
+116
+00:06:35,000 --> 00:06:38,000
+Inside the loop the agent reasons, calls a tool and reads the result,
+
+117
+00:06:40,000 --> 00:06:43,000
+round after round, until something ends it.
+
+118
+00:06:43,000 --> 00:06:46,000
+Done comes from the model, which stops asking for tools,
+
+119
+00:06:47,000 --> 00:06:50,000
+and then our code confirms it.
+
+120
+00:06:49,000 --> 00:06:52,000
+The shipment agent says it has covered all five hundred,
+
+121
+00:06:53,000 --> 00:06:56,000
+and the code checks that every shipment has a status.
+
+122
+00:06:56,000 --> 00:06:59,000
+Give up comes from the harness.
+
+123
+00:06:58,000 --> 00:07:01,000
+Nobody asks the model whether it feels like quitting,
+
+124
+00:07:02,000 --> 00:07:05,000
+since a counter notices when the step limit arrives.
+
+125
+00:07:05,000 --> 00:07:08,000
+Hand back comes from a rule in code.
+
+126
+00:07:07,000 --> 00:07:10,000
+The prompt names the situation,
+
+127
+00:07:09,000 --> 00:07:12,000
+and the code spots the courier credit above the limit
+
+128
+00:07:12,000 --> 00:07:15,000
+and stops the run.
+
+129
+00:07:14,000 --> 00:07:17,000
+So the model supplies the meaning,
+
+130
+00:07:16,000 --> 00:07:19,000
+the harness supplies the hard limits,
+
+131
+00:07:19,000 --> 00:07:22,000
+and our rules supply the red lines.
+
+132
+00:07:22,000 --> 00:07:25,000
+OpenAI’s practical guide to building agents draws the same split
+
+133
+00:07:26,000 --> 00:07:29,000
+between the model’s own signals and the harness’s fixed exits.
+
+134
+00:07:32,000 --> 00:07:35,000
+Deciding which actions go behind the gate falls to us.
+
+135
+00:07:36,000 --> 00:07:39,000
+How do we choose? One test settles most cases.
+
+136
+00:07:40,000 --> 00:07:43,000
+We ask whether the action can be undone
+
+137
+00:07:42,000 --> 00:07:45,000
+and whether it stays inside our own files.
+
+138
+00:07:45,000 --> 00:07:48,000
+Reading the shipment log, drafting the vendor summary
+
+139
+00:07:48,000 --> 00:07:51,000
+and sorting late shipments by cause all pass,
+
+140
+00:07:52,000 --> 00:07:55,000
+so they run to completion without anyone watching.
+
+141
+00:07:55,000 --> 00:07:58,000
+These are cheap to repeat,
+
+142
+00:07:56,000 --> 00:07:59,000
+so a mistake costs us a rerun and little else.
+
+143
+00:08:00,000 --> 00:08:03,000
+Sending the summary to the courier,
+
+144
+00:08:03,000 --> 00:08:06,000
+posting a claim in a shared finance system
+
+145
+00:08:06,000 --> 00:08:09,000
+and changing a production schema fail it.
+
+146
+00:08:08,000 --> 00:08:11,000
+They are hard to reverse, they touch shared systems,
+
+147
+00:08:12,000 --> 00:08:15,000
+or other people see them, so they wait for a person.
+
+148
+00:08:16,000 --> 00:08:19,000
+Where we set that line has a price.
+
+149
+00:08:18,000 --> 00:08:21,000
+A low threshold means more review time and lower risk.
+
+150
+00:08:22,000 --> 00:08:25,000
+A high threshold means more autonomy and more exposure to errors
+
+151
+00:08:26,000 --> 00:08:29,000
+that compound, because each step builds on the last.
+
+152
+00:08:30,000 --> 00:08:33,000
+So whoever owns the workflow sets the line,
+
+153
+00:08:34,000 --> 00:08:37,000
+and a lead can take the cost of each setting into a planning meeting.
+
+154
+00:08:39,000 --> 00:08:42,000
+Setting the line too low is a failure of its own.
+
+155
+00:08:42,000 --> 00:08:45,000
+A team that approves everything soon stops reading,
+
+156
+00:08:46,000 --> 00:08:49,000
+and OWASP, the group that publishes security risks
+
+157
+00:08:49,000 --> 00:08:52,000
+for agent applications,
+
+158
+00:08:51,000 --> 00:08:54,000
+lists human-agent trust exploitation as ASI nine.
+
+159
+00:08:55,000 --> 00:08:58,000
+A stack of polished summaries stamped without reading
+
+160
+00:08:58,000 --> 00:09:01,000
+is how that risk gets in.
+
+161
+00:09:00,000 --> 00:09:03,000
+Setting the line too high fails differently:
+
+162
+00:09:04,000 --> 00:09:07,000
+a write slips through that nobody meant to allow,
+
+163
+00:09:07,000 --> 00:09:10,000
+or a retry loop spins unnoticed and spends money.
+
+164
+00:09:11,000 --> 00:09:14,000
+The middle setting depends on how well we know the agent.
+
+165
+00:09:15,000 --> 00:09:18,000
+Early in a rollout, we can require sign-off
+
+166
+00:09:17,000 --> 00:09:20,000
+on every medium and high risk write, which costs review time
+
+167
+00:09:22,000 --> 00:09:25,000
+and also shows us the edge cases for the test set.
+
+168
+00:09:25,000 --> 00:09:28,000
+Once the pass rates settle, low-risk actions can move to automatic.
+
+169
+00:09:30,000 --> 00:09:33,000
+One signal does not belong in this balance,
+
+170
+00:09:33,000 --> 00:09:36,000
+which is asking the model how confident it feels.
+
+171
+00:09:37,000 --> 00:09:40,000
+A fluent answer can sound sure and still be wrong,
+
+172
+00:09:40,000 --> 00:09:43,000
+so a confidence figure from the model
+
+173
+00:09:42,000 --> 00:09:45,000
+is a poor reason to skip a person.
+
+174
+00:09:46,000 --> 00:09:49,000
+Everything so far assumes that done is true
+
+175
+00:09:49,000 --> 00:09:52,000
+whenever the agent says so,
+
+176
+00:09:51,000 --> 00:09:54,000
+and that assumption deserves one more look.
+
+177
+00:09:54,000 --> 00:09:57,000
+Anthropic’s own article on evaluating agents describes a flight agent
+
+178
+00:09:58,000 --> 00:10:01,000
+whose transcript ends with the words your flight has been booked.
+
+179
+00:10:02,000 --> 00:10:05,000
+The test that matters is whether the reservation exists
+
+180
+00:10:05,000 --> 00:10:08,000
+in the database, and in that example it did not.
+
+181
+00:10:09,000 --> 00:10:12,000
+The transcript made a claim, and the database held the outcome.
+
+182
+00:10:13,000 --> 00:10:16,000
+The same gap can open with the shipment agent.
+
+183
+00:10:16,000 --> 00:10:19,000
+Its summary can say that all five hundred shipments are processed
+
+184
+00:10:19,000 --> 00:10:22,000
+while a dozen have no status at all.
+
+185
+00:10:22,000 --> 00:10:25,000
+That is why the check in our code reads the environment,
+
+186
+00:10:25,000 --> 00:10:28,000
+such as a passing test or a saved row,
+
+187
+00:10:28,000 --> 00:10:31,000
+and leaves the model’s own words out of it.
+
+188
+00:10:31,000 --> 00:10:34,000
+Anthropic’s guidance for unattended agents puts it in one line:
+
+189
+00:10:35,000 --> 00:10:38,000
+treat a text-only end of turn as a report,
+
+190
+00:10:38,000 --> 00:10:41,000
+and look elsewhere for proof that the task is done.
+
+191
+00:10:41,000 --> 00:10:44,000
+This also answers the question this module started with.
+
+192
+00:10:46,000 --> 00:10:49,000
+A sentence can sound finished and still be wrong,
+
+193
+00:10:49,000 --> 00:10:52,000
+and we find out by checking.
+
+194
+00:10:52,000 --> 00:10:55,000
+So where does that leave the afternoon we handed over?
+
+195
+00:10:56,000 --> 00:10:59,000
+Every run ends in one of three exits,
+
+196
+00:10:59,000 --> 00:11:02,000
+and the answers we write down before leaving name each of them.
+
+197
+00:11:03,000 --> 00:11:06,000
+Done starts with the model’s signal
+
+198
+00:11:05,000 --> 00:11:08,000
+and becomes true only when our code confirms it.
+
+199
+00:11:08,000 --> 00:11:11,000
+A hand-back pauses the run for a person,
+
+200
+00:11:11,000 --> 00:11:14,000
+and the rule for it lives in the prompt and in code.
+
+201
+00:11:14,000 --> 00:11:17,000
+Reversible work runs on to the end,
+
+202
+00:11:18,000 --> 00:11:21,000
+while hard-to-reverse work waits at the gate.
+
+203
+00:11:20,000 --> 00:11:23,000
+A done is a claim until the database, the tests
+
+204
+00:11:23,000 --> 00:11:26,000
+or a saved row confirm it.
+
+205
+00:11:26,000 --> 00:11:29,000
+We write the stop as a line we can check,
+
+206
+00:11:28,000 --> 00:11:31,000
+such as stopped after five hundred shipments and said how many remain.
+
+207
+00:11:32,000 --> 00:11:35,000
+That line is also the first of the standing instructions
+
+208
+00:11:35,000 --> 00:11:38,000
+an agent reads on every turn,
+
+209
+00:11:38,000 --> 00:11:41,000
+which is where we go next.

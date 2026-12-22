@@ -1,0 +1,262 @@
+[
+ {
+  "question_name": "Why a short vague prompt produces inconsistent replies",
+  "difficulty_level": "easy",
+  "question_text": "A freight team gives its shipment agent one line of instruction: 'You are a helpful assistant'. Asked where a pallet is, the agent sends a four-paragraph reply on one occasion, a two-word reply on another and a long note on customs law on a third. What best explains this inconsistency?",
+  "correct_comments_html": "The one-line instruction leaves most expectations unstated, so the agent has to guess what the team meant by helpful and guesses differently each time. Incorrect: the model is not the weak point here, because the gap is in what the agent was told. Incorrect: the variation comes from guessing, not from adapting to the customer's mood. Incorrect: adding any extra lines does not help unless they state what is wanted.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: A short, vague prompt hands the guessing to the model. The agent never saw what the team meant by helpful, so it fills the gaps itself and fills them differently on each call. All three replies were fair readings of the same single line.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: The problem is the missing information in the prompt, not the capability of the model, so a stronger model would still have to guess.<br>Option B: The variation is not deliberate adaptation to the customer. It is the agent guessing differently each time, and none of the three replies was what the team wanted.<br>Option D: Length alone does not fix the problem. Extra lines only help if they state what the agent needs to know and when the work is finished.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The underlying model is too weak for freight enquiries, so moving to a more capable model is the first fix to try"
+   },
+   {
+    "correct": false,
+    "answer_text": "The agent adapts reply length to each customer's mood, so the variation shows it is working as intended"
+   },
+   {
+    "correct": true,
+    "answer_text": "The one-line instruction leaves most expectations unstated, so the agent guesses what is wanted and guesses differently each time"
+   },
+   {
+    "correct": false,
+    "answer_text": "The instruction is too short to be read reliably, so adding any extra lines will make the replies consistent"
+   }
+  ],
+  "srt_timestamp": "00:00:53"
+ },
+ {
+  "question_name": "Instructions versus examples inside a system prompt",
+  "difficulty_level": "easy",
+  "question_text": "A system prompt holds two kinds of material, instructions and examples. Which statement describes them accurately?",
+  "correct_comments_html": "Instructions are lines of direction that tell the agent what to do and why, while examples are cases already worked through that show what good looks like. Incorrect: swapping the two definitions reverses their roles. Incorrect: both kinds sit in the same standing document written by the team, not supplied by the customer. Incorrect: they are not interchangeable, because they fail in different ways and each needs its own fix.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: The system prompt is the standing document, and it holds two kinds of material. Instructions are lines of direction, the useful ones carrying their reason. Examples are worked cases, such as a real customer question paired with the reply a careful colleague would send.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: This swaps the definitions. Instructions are lines of direction, and examples are the worked cases.<br>Option C: Both kinds are written by the team once and stay the same from call to call. Only the customer's message changes with each call.<br>Option D: The two kinds fail differently, since a missing reason causes one kind of mistake and a missing example another, so one cannot always stand in for the other.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Instructions tell the agent what to do and why, while examples are worked cases that show what good looks like"
+   },
+   {
+    "correct": false,
+    "answer_text": "Instructions are worked cases of a good reply, while examples are lines of direction that carry their reasons"
+   },
+   {
+    "correct": false,
+    "answer_text": "Instructions are written once by the team, while examples are supplied by the customer with each new message"
+   },
+   {
+    "correct": false,
+    "answer_text": "Instructions and examples serve the same purpose, so a missing reason can always be fixed by adding another example"
+   }
+  ],
+  "srt_timestamp": "00:02:24"
+ },
+ {
+  "question_name": "Stop rules in a system prompt",
+  "difficulty_level": "easy",
+  "question_text": "A shipment agent's system prompt has four groups of lines. Which group tells the agent when its work is finished and which cases, such as damaged-goods claims, a person takes over?",
+  "correct_comments_html": "The stop rules say when the work is finished and which cases go to a person. Incorrect: the role only says who the agent works for. Incorrect: the rules cover what every reply must do. Incorrect: tool guidance names the lookup to call before answering.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: The system prompt needs four groups of lines: the role, the rules, tool guidance and the stop rules. The stop rules are the group that says when the work is finished and which cases, such as any claim for damaged goods, go to a person.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: The role is one sentence on who the agent works for. It does not set the point at which work ends or is handed over.<br>Option B: The rules say what every reply must do, but they do not define completion or handover.<br>Option C: Tool guidance names the lookup to call before answering a status question, so the agent never invents a date, and it does not decide handover.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The role, because it sets who the agent works for and where its authority ends"
+   },
+   {
+    "correct": false,
+    "answer_text": "The rules, because they set what every reply must do and so decide when a reply is complete"
+   },
+   {
+    "correct": false,
+    "answer_text": "The tool guidance, because it names the lookup that must run before the agent answers"
+   },
+   {
+    "correct": true,
+    "answer_text": "The stop rules, which say when work is finished and which cases go to a person"
+   }
+  ],
+  "srt_timestamp": "00:03:20"
+ },
+ {
+  "question_name": "Why the system prompt sits apart from the customer message",
+  "difficulty_level": "easy",
+  "question_text": "A team builds an agent on a provider's API that takes the system prompt in a field separate from the customer's message. What does that split reflect?",
+  "correct_comments_html": "The customer's message changes on every call while the system prompt does not, so the standing part is written once. Incorrect: the system prompt is read on every turn, not only the first. Incorrect: it is not optional guidance that the model may ignore. Incorrect: the split is about what changes, not about billing.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Both Anthropic's and OpenAI's APIs keep the standing instructions apart from the customer's message. The message changes on every call and the system prompt does not, so the team writes the standing part once.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: The system prompt is the standing instructions an agent reads on every turn, not only at the start of a conversation.<br>Option C: The system prompt carries the team's standing instructions, and nothing in the split makes it optional or ignorable.<br>Option D: The split exists because one part changes and one stays fixed, not because the fields are billed at different rates.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "The customer's message changes on every call, while the system prompt does not, so the standing part is written once"
+   },
+   {
+    "correct": false,
+    "answer_text": "The system prompt is read only on the first call of a conversation, and the customer's messages are read afterwards"
+   },
+   {
+    "correct": false,
+    "answer_text": "The system prompt is optional guidance that the model may ignore when a customer's message conflicts with it"
+   },
+   {
+    "correct": false,
+    "answer_text": "The two fields are billed at different rates, so separating them lets the team control cost per call"
+   }
+  ],
+  "srt_timestamp": "00:04:06"
+ },
+ {
+  "question_name": "Agents read instructions literally",
+  "difficulty_level": "easy",
+  "question_text": "A developer asks an agent 'Can you suggest changes?' about a function. The agent returns a list of suggestions and leaves the function untouched, though the developer wanted it edited. What should the team conclude?",
+  "correct_comments_html": "The agent answered the question it was asked, since a question about suggestions earns suggestions. The team should say the action it wants. Incorrect: a stronger role does not change what was asked. Incorrect: replacing the model misses that the request itself was the cause. Incorrect: politeness was not the issue, the verb was.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: Current models follow instructions literally, so the verb chosen decides what is returned. Asking for suggestions earned suggestions, while asking to change the function returns the edited function. This matters more for agents, because an agent acts on what it reads.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A stronger role sets tone and framing, but it would not change the fact that the request asked only for suggestions.<br>Option B: The agent did not misjudge anything. It answered the request as worded, so a different model would behave the same way.<br>Option C: Both requests were polite and reasonable. Only one verb differed, so firmness is not the issue.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The agent is being unhelpful and needs a stronger role statement to make it take initiative"
+   },
+   {
+    "correct": false,
+    "answer_text": "The agent misjudged intent, so the model should be replaced with one that infers unstated wishes"
+   },
+   {
+    "correct": false,
+    "answer_text": "The request was too polite, so instructions to agents should be phrased as firm commands"
+   },
+   {
+    "correct": true,
+    "answer_text": "The agent read the request literally, so the team should say the action it wants"
+   }
+  ],
+  "srt_timestamp": "00:06:23"
+ },
+ {
+  "question_name": "Choosing examples that cover the edge cases",
+  "difficulty_level": "easy",
+  "question_text": "A team's code-review agent keeps missing functions that ignore what happens when a call fails. The team decides to add worked examples to the system prompt. Which choice of examples is best?",
+  "correct_comments_html": "A small set of three to five edge cases works best, and it should include a change that looks wrong but is correct. Such a case stops the agent from learning to find problems everywhere. Incorrect: routine cases that already work add little. Incorrect: showing only problems teaches the agent that every change has one. Incorrect: a large set goes beyond the three to five examples recommended and goes stale more easily.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: The easy cases already work, so examples should cover the edges. Three to five examples is the recommended range, and one of them should be a change that looks wrong but is correct. An agent shown only problems learns to find problems everywhere.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Routine changes are cases the agent already handles well, so they teach it nothing about the awkward edges.<br>Option C: Showing only flawed changes teaches the agent to see problems in every change, including correct ones.<br>Option D: A long set far exceeds the three to five examples recommended, and more examples also means more to review when standards change.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Several routine changes that the agent already reviews well, so it learns what normal looks like"
+   },
+   {
+    "correct": true,
+    "answer_text": "Three to five edge cases, including a change that looks wrong but is correct"
+   },
+   {
+    "correct": false,
+    "answer_text": "Only changes with missing error handling, so that the agent concentrates entirely on the problem it keeps missing"
+   },
+   {
+    "correct": false,
+    "answer_text": "Around twenty past reviews covering every kind of change, so that no case is left out"
+   }
+  ],
+  "srt_timestamp": "00:07:24"
+ },
+ {
+  "question_name": "Writing a rule as an action with its reason",
+  "difficulty_level": "medium",
+  "question_text": "An agent's replies go straight into customer emails. The rule 'Do not use markdown' works only some of the time, and the team also wants to avoid headings and bullet lists, which nobody banned. Which rewrite best covers formatting cases the team has not thought to list?",
+  "correct_comments_html": "A rule that names the action wanted and carries its reason lets the model generalise. An agent that knows the reply lands in an email will also skip headings and bullet lists. Incorrect: a longer list of bans still covers only what is listed. Incorrect: stressing a ban adds emphasis but no reason to reason from. Incorrect: a tone instruction does not describe the formatting result wanted.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: The weak first draft names the very thing to avoid and gives the model nothing to reason from. The better draft describes the result wanted and attaches a reason. Models generalise from reasons, so an agent that knows the reply goes into a customer email also avoids headings and bullet lists. A reason costs one clause and covers cases nobody wrote down.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This is still a list of bans with no reason, so it covers only the symbols named and nothing the team forgot.<br>Option B: Adding emphasis does not give the model a reason to generalise from, and it repeats the ban that works only some of the time.<br>Option C: This gives a reason but describes tone, not the formatting result wanted, so it does not address headings, bullet lists or asterisks.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Never use markdown, headings, bullet lists, asterisks or any other formatting symbols in any reply."
+   },
+   {
+    "correct": false,
+    "answer_text": "Do not use markdown. This rule is critical and must be followed in every reply without exception."
+   },
+   {
+    "correct": false,
+    "answer_text": "Write in a formal professional register, because customers expect freight companies to sound businesslike."
+   },
+   {
+    "correct": true,
+    "answer_text": "Write in plain prose, because the reply goes into a customer email."
+   }
+  ],
+  "srt_timestamp": "00:05:29"
+ },
+ {
+  "question_name": "What invalidates the prompt cache",
+  "difficulty_level": "medium",
+  "question_text": "A support agent sends the same long front section on every call: tool definitions, the system prompt and examples. The provider caches it, so reading it costs far less than fresh input. Midway through a busy day, an operations lead edits the system prompt and adds a tool at the front. What is the likely result?",
+  "correct_comments_html": "The saving depends on the front of the request staying stable. Editing the system prompt or adding a tool at the front invalidates the cache, so the next call pays full price and runs slower. Incorrect: the cache is not partial, because a changed front breaks the match. Incorrect: caching applies to the stable front, not the changing customer message. Incorrect: a changed front earns no larger discount.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: When the front of a request matches the last one, the provider reads it from a cache at about a tenth of the fresh input price. That saving only holds while the front stays the same. Editing the system prompt midway, or adding a tool at the front, invalidates the cache, so the next call pays full price and runs slower.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: The cache matches on the front of the request, so a change at the front breaks the match and the whole section is read at full price again.<br>Option C: The customer's message is the part that changes and goes last. Caching saves money on the stable front section.<br>Option D: A longer or altered front gains no extra discount. The change simply forces the next call to pay full price.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Only the edited lines are charged at full price, and the rest of the front section is still read from the cache"
+   },
+   {
+    "correct": true,
+    "answer_text": "The cache is invalidated, so the next call pays full price for the front section and runs slower"
+   },
+   {
+    "correct": false,
+    "answer_text": "Costs are unaffected, because caching applies only to the customer's message that changes on each call"
+   },
+   {
+    "correct": false,
+    "answer_text": "The next call is unaffected, but later calls cost less because a longer front section earns a larger discount"
+   }
+  ],
+  "srt_timestamp": "00:09:55"
+ },
+ {
+  "question_name": "A role sets tone, not accuracy",
+  "difficulty_level": "hard",
+  "question_text": "A freight team opens its shipment agent's prompt with 'You are a veteran freight coordinator', and replies turn brisk and professional. Some replies still quote delivery dates the agent invented. What should a leader conclude?",
+  "correct_comments_html": "A role sets tone and framing but does not raise factual accuracy, and a confident voice can make an invented date sound certain. The date must come from the tracking tool and be checked. Incorrect: a richer persona does not make the agent verify facts. Incorrect: the role is useful for tone, so removing it is not the answer. Incorrect: confident wording is not evidence of correctness.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: A role focuses tone and behaviour, even in a single sentence, but it does not raise factual accuracy and in some tests lowered it. The coordinator's voice can sound certain about an invented date, so the date has to come from the tracking tool, with a separate check that it matches what the tool returned.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: A more detailed persona still only shapes tone and framing. It does not make the agent check facts.<br>Option C: The role does what it is meant to do for tone, and the issue is the source of the dates, not the persona's existence.<br>Option D: A confident voice is exactly what can disguise an invented date, so it is no evidence that the dates are correct.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "The role sets tone, not accuracy, so dates must come from the tracking tool and be checked against its output"
+   },
+   {
+    "correct": false,
+    "answer_text": "The role should be made more detailed, because a richer persona makes the agent verify facts before replying"
+   },
+   {
+    "correct": false,
+    "answer_text": "The role should be removed, because a confident persona lowers factual accuracy and gives the team no benefit"
+   },
+   {
+    "correct": false,
+    "answer_text": "The role is working as intended, so reviewers can rely on the confident voice as evidence the dates are correct"
+   }
+  ],
+  "srt_timestamp": "00:08:22"
+ },
+ {
+  "question_name": "When adding more prompt is the wrong fix",
+  "difficulty_level": "hard",
+  "question_text": "A shipment agent promised a delivery date for a pallet held in customs and failed a test. A customs line added to the system prompt fixed it, but each of the last dozen similar fixes broke another test case and the prompt is now long. What should the head of operations conclude?",
+  "correct_comments_html": "Stuffing every edge case into a sprawling prompt causes regressions, where each fix breaks another case. Not every failing test is best solved by prompt engineering, so the next fix should consider options such as a check that runs outside the prompt. Incorrect: reasons help but do not stop a sprawling prompt from regressing. Incorrect: loosening the tests hides the failures. Incorrect: a different model mainly helps with speed or cost.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: This pattern is whack-a-mole. Each added line fixes one case and breaks another, and after a dozen rounds nobody remembers why a line is there. Anthropic's guidance says not every failing test is best solved by prompt engineering, so before writing the next line the team should ask whether a different fix, such as a check outside the prompt, would hold.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Reasons make individual rules generalise better, but the problem here is the sprawl of edge-case lines, which still causes regressions.<br>Option B: Loosening the test set would hide the regressions rather than solve them, and a long prompt full of patches is not a normal cost.<br>Option D: A different model may help with speed or cost, but it is not the only remedy, and a stubborn edge case may belong in a check outside the prompt.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Each added line should carry its reason so the model generalises, which will stop later fixes from breaking other cases"
+   },
+   {
+    "correct": false,
+    "answer_text": "The test set is too demanding and should be loosened, since a long prompt is the normal price of covering edge cases"
+   },
+   {
+    "correct": true,
+    "answer_text": "Stuffing edge cases into the prompt causes regressions, so the next fix should weigh alternatives such as a check outside the prompt"
+   },
+   {
+    "correct": false,
+    "answer_text": "The model is the root cause, so switching to a different model is the only remedy worth testing next"
+   }
+  ],
+  "srt_timestamp": "00:10:56"
+ }
+]

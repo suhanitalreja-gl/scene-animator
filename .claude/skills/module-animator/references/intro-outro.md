@@ -15,7 +15,7 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/source/intro_outro/
 | On screen | The speaker, full screen | One slide, "Key principles", speaker PIP bottom-right |
 | We produce | A text file the speaker reads, and a blank slot of that length at the start of the video | The last scene of the video, voiced, with the gray PIP box |
 | Length | About 30 s, 65 to 88 words | About 30 s, 65 to 88 words |
-| Structure | Hello, Why it matters, The easy way through | Principles written down, Known to unknown, Output |
+| Structure | Hello, Why it matters, The approach | Principles written down, Known to unknown, Output |
 | Input | `segment{N}/source/intro_outro/Segment{N}_intro.txt` | `segment{N}/source/intro_outro/outro.yaml` |
 
 ## Design principles
@@ -34,25 +34,25 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/source/intro_outro/
    - lists of three everywhere ("fix it, explain it or trust it");
    - stock set-phrases beyond the banned list ("The way through is", "unlock", "journey");
    - every outro built on one template and ending on the same line;
-   - tidy, writerly closers. Prefer what someone would say aloud: "That somebody is us." "Annoying, but at least we know."
+   - tidy, writerly closers. State the last fact plainly and stop.
    Give each video its own shape. Read every script aloud once before it is approved.
 5. **One worked example, named once.** The video's running example (Emma's expense report) appears in the intro to
-   anchor the topic and in the outro as the "known" half of known to unknown, once in each. (Inside the segment itself
-   it runs through every scene: `narration.md`, section 4.)
+   anchor the topic and in the outro as the "known" half of known to unknown, once in each. (Inside the segment itself it appears only in the
+   scenes where it adds something, with the same names and numbers each time: `narration.md`, section 4.)
 6. **Approve the words before building anything.** Draft all intros and outro scripts as text, show them together,
    revise, and build the slides only after approval.
 
-### 2. Intro: Hello, Why it matters, The easy way through
+### 2. Intro: Hello, Why it matters, The approach
 
 | Part | Job | Length | Example (Version Control with Git) |
 |---|---|---|---|
 | Hello | A short greeting, nothing more | One sentence | "Hi everyone." |
-| Why it matters | A concrete situation the learner will meet, and what it costs or risks | 2 to 4 short sentences | "Most of us have a folder like this somewhere: report, report final, report final two, and one called final real. Nobody remembers which one works. Now add a coding agent that can change five files in a few seconds, and it gets messy quickly." |
-| The easy way through | The fix is smaller than it sounds: what the video gives, in plain words, and the example it uses | 2 to 3 sentences | "Version control sorts that out. We keep one folder, Git keeps a history of every change, and we can always go back. It's less work than it sounds, and VS Code already has it built in." |
+| Why it matters | A concrete engineering situation, and what it costs or risks | 2 to 4 sentences | "A repository folder often holds four versions of one script, and no record says which of them runs. An agent that edits five files in seconds makes that ambiguity a production risk, because a faulty change cannot be isolated or reverted." |
+| The approach | What the video covers and the worked example it uses | 2 to 3 sentences | "Version control addresses this. One working copy and a commit history record every change, and any earlier state can be restored. The video applies Git to an expense-report project." |
 
 - The intro ends on the solution. Do not hand over to scene 1 with "Let's start": scene 1 already opens that way.
-- Format notes in the file: speaker full screen; delivery "relaxed and conversational, like explaining something to a
-  colleague"; any pronunciation the speaker needs.
+- Format notes in the file: speaker full screen; delivery "direct and formal, a practitioner briefing colleagues"; any
+  pronunciation the speaker needs.
 - File: `<video>/intro_outro/Segment{N}_intro.txt`, from `assets/intro-template.txt` (STRUCTURE block with the three
   parts, then SCRIPT as spoken).
 

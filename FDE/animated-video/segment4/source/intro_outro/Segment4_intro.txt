@@ -1,0 +1,12 @@
+INTRO: Goals Before Steps
+Format: speaker full screen, talking to camera. About 30 seconds.
+Delivery: direct and formal, a practitioner briefing colleagues.
+Pronunciation: no special cases.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A short request to an agent can trigger a long chain of tool calls built on a reading of the task nobody intended. The cost surfaces late, as rework or as a decision resting on the wrong evidence.
+3. The approach: Goal-style prompting addresses this by specifying the end state and the constraints, and leaving the route to the agent. We apply it to an illustrative healthcare case, summarising prior authorisation requests for a clinical reviewer.
+
+SCRIPT (as spoken)
+Hi everyone. A short request to an agent can trigger a long chain of tool calls built on a reading of the task nobody intended. The cost surfaces late, as rework or as a decision resting on the wrong evidence. Goal-style prompting addresses this by specifying the end state and the constraints, and leaving the route to the agent. We apply it to an illustrative healthcare case, summarising prior authorisation requests for a clinical reviewer.

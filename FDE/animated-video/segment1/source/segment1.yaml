@@ -1,0 +1,601 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 1
+title: How Models Behave
+description: How a language model generates text, what it processes, how much it holds, how it reasons, why outputs vary and what each call costs.
+example: insurer claims delay
+topic: "1. How LLMs Behave. 1.1 What an LLM actually does: next-token prediction, and why that explains both how fluent it is and how it fails. 1.2 Tokens and tokenization: what a token is and how text, code and numbers get split into tokens. 1.3 The context window: what fits in it, how the model forgets what falls out, \"lost in the middle\" effects, and why the model has no memory between calls. 1.4 Reasoning vs. non-reasoning vs. hybrid models: \"thinking\" before answering, when extended reasoning helps and when it only adds cost, and how hybrid models switch between modes. 1.5 Non-determinism: temperature and sampling, why the same prompt gives different outputs, and what that means for reliability and testing. 1.6 Token cost and latency: input vs. output tokens, how reasoning tokens and long contexts drive cost, and the tradeoffs between cost, speed and quality."
+learning_outcomes:
+  - "Explain how LLMs behave (context windows, reasoning vs non-reasoning vs hybrid models, non-determinism, token cost) (supported in all three briefs; 1.3 forgetting and the middle effect stated as what the studies measured; direct, reasoning and hybrid stated as teaching shorthand)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"next-token" is read "next token". Liu and Gema are read as written; Zhou is read "Joe". "Thinking Machines Lab" is plain English words.'
+  - Numbers in words ("one thousand one hundred and eighty-six"), years as "twenty twenty-five", money as "two dollars per million", percentages in words.
+pronounce:
+  next-token: "next token"
+  Zhou: "Joe"
+slides:
+  - layout: cover
+    title: How Models Behave
+    subtitle: Confident output, no evidence
+    tagline: What determines a model’s behaviour?
+    idea: A person sends one identical request to a model twice; two different responses arrive, each tagged high confidence, with no evidence under either
+    labels: [Identical request, Response one, Response two, High confidence, No evidence]
+    narration: >
+      A team builds a feature on a large language model, and one identical request returns two different answers. Both read as equally confident, and neither cites anything a reviewer could verify. For a system that a business will act on, this is a reliability problem, and it originates in how the model performs inference, from next-token prediction through to sampling. So which properties of a model determine what it returns, how far we can trust it, and what each call costs?
+    cues:
+      - text: "A team builds a feature on a large language model,"
+        beat: "A team and a model appear"
+      - text: "and one identical request returns two different answers."
+        beat: "The request reaches the model twice and two different responses appear"
+      - text: "Both read as equally confident,"
+        beat: "Each response gets a High confidence tag"
+      - text: "and neither cites anything a reviewer could verify."
+        beat: "A dotted No evidence mark appears under each response"
+      - text: "For a system that a business will act on,"
+        beat: "The two responses are outlined together"
+      - text: "this is a reliability problem,"
+        beat: "The outline holds and the arrow between them lights"
+      - text: "and it originates in how the model performs inference,"
+        beat: "A ring circles the model"
+      - text: "from next-token prediction through to sampling."
+        beat: "Next-token prediction and Sampling pills appear under the model"
+      - text: "So which properties of a model determine what it returns,"
+        beat: "Two question tiles appear: what it returns, how far to trust"
+      - text: "how far we can trust it, and what each call costs?"
+        beat: "The third tile appears: what it costs"
+  - layout: agenda
+    title: What this video covers
+    tagline: In this video we will
+    idea: Four numbered chips appear as each item is spoken; the first carries three term pills
+    labels: [Three terms, Three model types, Output variation, Cost and latency]
+    bullets:
+      - Define next-token prediction, token and context window.
+      - Compare direct, reasoning and hybrid models.
+      - Explain why an identical prompt gives different outputs.
+      - Estimate a call’s cost and latency.
+    narration: >
+      Answering that requires the core mechanism first, since every later behaviour depends on it. We define next-token prediction, the token and the context window, which cover how a model generates, what it processes and how much it can hold. We then compare direct, reasoning and hybrid models. Next, we explain why an identical prompt produces different outputs. Finally, we estimate the cost and latency of a single call.
+    cues:
+      - text: "Answering that requires the core mechanism first,"
+        beat: "Chip one and its number appear"
+      - text: "since every later behaviour depends on it."
+        beat: "Empty numbers two to four wait below"
+      - text: "We define next-token prediction, the token and the context window,"
+        beat: "Item one appears with its three term pills"
+      - text: "which cover how a model generates,"
+        beat: "The next-token pill lights"
+      - text: "what it processes and how much it can hold."
+        beat: "The token and context window pills light"
+      - text: "We then compare direct, reasoning and hybrid models."
+        beat: "Item two appears"
+      - text: "Next, we explain why an identical prompt produces different outputs."
+        beat: "Item three appears"
+      - text: "Finally, we estimate the cost and latency of a single call."
+        beat: "Item four appears"
+  - layout: list
+    title: Module objectives
+    tagline: By the end of this module, we will be able to
+    idea: Six short outcome lines build in two groups of three
+    labels: [How models behave, What an agent adds, The agent loop, Goals over steps, Prompt or discovery, Evaluate outputs]
+    bullets:
+      - Explain how language models behave
+      - Describe what an agent is and adds
+      - Walk through the agent loop
+      - Choose goals over scripted steps, using GCS
+      - Judge when a prompt is enough, and run discovery
+      - Evaluate outputs and detect hallucinations
+    narration: >
+      These behaviours underpin the whole module, and its objectives build directly on them. By the end, you will be able to explain how language models behave, and describe what an agent adds: an agent is a system in which a model plans and acts through tools across several steps. You will trace the agent loop, and write prompts that specify an outcome using the Goal, Context, Success pattern. You will judge when a single prompt is sufficient, and run discovery, the work of establishing a client’s actual problem before the team builds anything. Finally, you will evaluate model outputs and detect hallucinations.
+    cues:
+      - text: "These behaviours underpin the whole module,"
+        beat: "Six empty numbered rows appear"
+      - text: "and its objectives build directly on them."
+        beat: "The numbers light in order"
+      - text: "By the end, you will be able to explain how language models behave,"
+        beat: "Objective one appears"
+      - text: "and describe what an agent adds:"
+        beat: "Objective two appears"
+      - text: "an agent is a system in which a model plans"
+        beat: "A note on what an agent is appears"
+      - text: "and acts through tools across several steps."
+        beat: "The note gains tools and several steps"
+      - text: "You will trace the agent loop, and write prompts"
+        beat: "Objective three appears"
+      - text: "that specify an outcome using the Goal, Context, Success pattern."
+        beat: "Objective four and the GCS note appear"
+      - text: "You will judge when a single prompt is sufficient, and run discovery,"
+        beat: "Objective five appears"
+      - text: "the work of establishing a client’s actual problem"
+        beat: "A note on discovery appears"
+      - text: "before the team builds anything."
+        beat: "The discovery note lights"
+      - text: "Finally, you will evaluate model outputs and detect hallucinations."
+        beat: "Objective six appears"
+  - layout: definition
+    title: Next-token prediction
+    tagline: The model predicts the next token
+    idea: The term with its definition, then the stem Claims are slow because with three candidate words; staffing is picked and a yellow badge says no evidence supports it
+    labels: [Next-token prediction, Likeliest next text, Staffing, Volume, Weather, No supporting evidence]
+    narration: >
+      Model behaviour traces back to one core operation. A large language model predicts the text that should come next, which we call next-token prediction. At every step it assigns a probability to each candidate token, selects one, appends it to the sequence and repeats. Pretraining optimises next-token likelihood, not factual accuracy, and later tuning does not guarantee it. This accounts for both the fluency and the failure mode. Probable continuations read well, and no step in the loop verifies a claim against a system of record, so a well-formed answer can be false. Consider an illustrative case that we follow throughout. The chief operating officer of a mid-size general insurer reports that claims are too slow. Complaints are rising, the regulator is asking questions, and the board wants an AI solution this quarter. A Forward Deployed Engineer, who builds such solutions alongside the client, asks an assistant why claims are slow. Given the prefix claims are slow because, the model weighs staffing, volume and weather as candidates, and selects staffing. Nothing in the case links staffing to the delay. The sentence sounds confident because of how the model generated it, and that confidence carries no evidence.
+    cues:
+      - text: "Model behaviour traces back to one core operation."
+        beat: "The model appears"
+      - text: "A large language model predicts the text that should come next,"
+        beat: "The sequence feeds the model and the definition label appears"
+      - text: "which we call next-token prediction."
+        beat: "The term appears as a large label"
+      - text: "At every step it assigns a probability to each candidate token,"
+        beat: "Probability bars grow for candidate tokens"
+      - text: "selects one, appends it to the sequence and repeats."
+        beat: "One candidate is chosen and joins the sequence"
+      - text: "Pretraining optimises next-token likelihood, not factual accuracy,"
+        beat: "A training note: likelihood is optimised"
+      - text: "and later tuning does not guarantee it."
+        beat: "A second note: accuracy is not guaranteed"
+      - text: "This accounts for both the fluency and the failure mode."
+        beat: "Fluency and failure tags appear on the loop"
+      - text: "Probable continuations read well,"
+        beat: "The fluent tag lights"
+      - text: "and no step in the loop verifies a claim against a system of record,"
+        beat: "A system of record stands unconnected to the loop"
+      - text: "so a well-formed answer can be false."
+        beat: "A False claim possible warning appears"
+      - text: "Consider an illustrative case that we follow throughout."
+        beat: "An Illustrative case pill replaces the mechanism"
+      - text: "The chief operating officer of a mid-size general insurer reports"
+        beat: "The chief operating officer and the insurer appear"
+      - text: "that claims are too slow."
+        beat: "The speech tile says claims are too slow"
+      - text: "Complaints are rising, the regulator is asking questions,"
+        beat: "Complaints and regulator pills appear"
+      - text: "and the board wants an AI solution this quarter."
+        beat: "The board pill appears"
+      - text: "A Forward Deployed Engineer,"
+        beat: "The Forward Deployed Engineer appears"
+      - text: "who builds such solutions alongside the client,"
+        beat: "A path joins the engineer to the client"
+      - text: "asks an assistant why claims are slow."
+        beat: "The engineer’s question reaches the assistant"
+      - text: "Given the prefix claims are slow because, the model weighs staffing,"
+        beat: "The stem appears with three candidate words"
+      - text: "volume and weather as candidates, and selects staffing."
+        beat: "An arrow picks staffing and it completes the sentence"
+      - text: "Nothing in the case links staffing to the delay."
+        beat: "A case evidence card shows no link"
+      - text: "The sentence sounds confident because of how the model generated it,"
+        beat: "A Sounds confident tag lights the sentence"
+      - text: "and that confidence carries no evidence."
+        beat: "A yellow No supporting evidence badge appears"
+    sources:
+      - claim: A large language model predicts the text that should come next
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/cookbook/articles/how_to_work_with_large_language_models
+        date: 2023-01-20
+      - claim: The model chooses a token from a distribution, appends it and predicts again; training provides no truth label
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://arxiv.org/pdf/1904.09751
+        date: 2019-04-22
+      - claim: The insurer case (COO says claims are too slow, rising complaints, regulator asking questions, board wants an AI solution within the quarter)
+        refs: [module-inputs]
+        date: 2026-12-24
+      - claim: The completion that blames staffing is illustrative; nothing in the case connects staffing to delay
+        refs: [research-brief-chatgpt]
+  - layout: definition
+    title: Token
+    tagline: Budgets count tokens
+    idea: The term and its definition, then the sum 2 + 2 = 4 cut into five cells on one row and seven on another
+    labels: [Token, A piece of text, Five tokens, Seven tokens, Two encodings, Count tokens]
+    narration: >
+      The model predicts one token at a time, so the token is the unit that matters. A token can be a word, part of a word, punctuation, a space attached to a fragment, or a group of digits. An encoding is the fixed scheme that maps text to tokens, and different model families use different encodings. The engineering consequence is that identical text can produce different token counts. The sum two plus two equals four can come to five tokens under one encoding and seven under another, since they group the spaces differently. Identifiers and numbers split unevenly too. As an illustration, the claim number one two three four five in the insurer’s claims export might split as one hundred and twenty-three followed by forty-five, while another encoding separates every digit. The split also affects behaviour: in tested models, changing the grouping of digits changed addition accuracy. Word counts therefore make an unreliable budget, so we count tokens with the encoding of the model we deploy. Those counts matter because every call has a fixed token capacity.
+    cues:
+      - text: "The model predicts one token at a time,"
+        beat: "The model and one token tile appear"
+      - text: "so the token is the unit that matters."
+        beat: "The large term Token and its definition appear"
+      - text: "A token can be a word, part of a word, punctuation,"
+        beat: "Word, part of word and punctuation pills appear"
+      - text: "a space attached to a fragment, or a group of digits."
+        beat: "Space fragment and digit group pills appear"
+      - text: "An encoding is the fixed scheme that maps text to tokens,"
+        beat: "An Encoding label links text to tokens"
+      - text: "and different model families use different encodings."
+        beat: "A second encoding appears"
+      - text: "The engineering consequence is that identical text"
+        beat: "The sum appears as the same text"
+      - text: "can produce different token counts."
+        beat: "Two empty rows wait for the counts"
+      - text: "The sum two plus two equals four"
+        beat: "The sum is highlighted"
+      - text: "can come to five tokens under one encoding and seven under another,"
+        beat: "Five cells and seven cells build with their counts"
+      - text: "since they group the spaces differently."
+        beat: "The space cells light"
+      - text: "Identifiers and numbers split unevenly too."
+        beat: "The digit cells light"
+      - text: "As an illustration, the claim number one two three four five"
+        beat: "The five-cell row lights"
+      - text: "in the insurer’s claims export might split"
+        beat: "The two rows light in turn"
+      - text: "as one hundred and twenty-three followed by forty-five,"
+        beat: "The first row lights"
+      - text: "while another encoding separates every digit."
+        beat: "The seven-cell row lights"
+      - text: "The split also affects behaviour: in tested models,"
+        beat: "The digit cells light again"
+      - text: "changing the grouping of digits changed addition accuracy."
+        beat: "The digit cells stay lit"
+      - text: "Word counts therefore make an unreliable budget,"
+        beat: "The takeaway tile appears under the rows"
+      - text: "so we count tokens with the encoding of the model we deploy."
+        beat: "The tile is underlined"
+      - text: "Those counts matter because every call has a fixed token capacity."
+        beat: "A capacity frame closes round the rows"
+    sources:
+      - claim: "\"2 + 2 = 4\" takes five tokens under one encoding and seven under another, because spaces group differently (published example, 2022)"
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken
+        date: 2022-12-16
+      - claim: Never budget by word count alone
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken
+        date: 2022-12-16
+      - claim: Singh and Strouse (2024) found digit grouping changed addition accuracy in the models they tested
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/abs/2402.14903
+        date: 2024-02-22
+        contradiction: "The Claude brief says no source it read shows examples of code or number splitting."
+        side_taken: Two briefs source the numbers claim, so the narration states it scoped to tested models and makes no claim about code.
+      - claim: The claim number one two three four five split into 123 and 45 is an illustrative sketch, not a measured count
+        refs: [research-brief-chatgpt]
+  - layout: process
+    title: Context window
+    tagline: The text one call can hold
+    idea: A window frame fills block by block with the call’s text; one more block does not fit and falls outside, faint
+    labels: [Context window, Instructions, History, Claims export, Question, Older history]
+    narration: >
+      That capacity is the context window, the maximum number of tokens one call can hold. System instructions, conversation history, retrieved documents, the query and the generated output all share it. When the material exceeds the window, the application has to truncate or summarise, and whatever it drops never reaches the model. The model is also stateless between calls, since each request is independent. A chat that appears to remember is an application resending the prior turns. Fitting inside the window also offers no guarantee of use. Long inputs can show an effect known as lost in the middle. Liu and colleagues reported in twenty twenty-three that the models they tested often used evidence near the start or end more reliably than evidence in between. Suppose the claims export contains one sentence stating that nobody owns triage, the first sorting of new claims. Buried midway through, that sentence may escape the model. Omitted from the input, it is unavailable altogether, which is a separate failure with a separate fix. Context is therefore a finite budget, to be spent on what the task needs.
+    cues:
+      - text: "That capacity is the context window,"
+        beat: "An empty window frame appears"
+      - text: "the maximum number of tokens one call can hold."
+        beat: "The definition label appears"
+      - text: "System instructions, conversation history, retrieved documents,"
+        beat: "Instructions, History and Claims export blocks drop in"
+      - text: "the query and the generated output all share it."
+        beat: "Question and Output blocks drop in"
+      - text: "When the material exceeds the window, the application has to truncate"
+        beat: "The frame edge lights as material presses on it"
+      - text: "or summarise, and whatever it drops never reaches the model."
+        beat: "Older history falls outside, faint"
+      - text: "The model is also stateless between calls,"
+        beat: "The history block dims as a new call starts"
+      - text: "since each request is independent."
+        beat: "The frame blinks empty of memory"
+      - text: "A chat that appears to remember"
+        beat: "The history block returns"
+      - text: "is an application resending the prior turns."
+        beat: "An arrow carries prior turns back into the window"
+      - text: "Fitting inside the window also offers no guarantee of use."
+        beat: "All blocks light together"
+      - text: "Long inputs can show an effect known as lost in the middle."
+        beat: "The middle block is marked"
+      - text: "Liu and colleagues reported in twenty twenty-three"
+        beat: "Start, middle and end markers appear"
+      - text: "that the models they tested often used evidence near the start"
+        beat: "The top block lights"
+      - text: "or end more reliably than evidence in between."
+        beat: "The top and bottom blocks light over the middle"
+      - text: "Suppose the claims export contains one sentence stating"
+        beat: "A thin sentence bar appears inside the claims export"
+      - text: "that nobody owns triage, the first sorting of new claims."
+        beat: "The sentence bar is highlighted"
+      - text: "Buried midway through, that sentence may escape the model."
+        beat: "The sentence bar fades into the middle"
+      - text: "Omitted from the input, it is unavailable altogether,"
+        beat: "The sentence bar leaves an empty dashed slot"
+      - text: "which is a separate failure with a separate fix."
+        beat: "The dashed slot lights"
+      - text: "Context is therefore a finite budget,"
+        beat: "The frame edge lights as a budget"
+      - text: "to be spent on what the task needs."
+        beat: "The blocks light one by one"
+    sources:
+      - claim: Each text generation request is independent and stateless; a conversation is built by resending earlier messages
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/conversation-state
+      - claim: Liu and colleagues (2023) found evidence near the start or end of a long input often worked better than evidence in the middle, in the models they tested
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2307.03172
+        date: 2023-07-06
+        contradiction: "The Gemini brief reports a later study where raw length mattered less than rival similar passages (small open models)."
+        side_taken: The narration states what Liu and colleagues measured, scoped to the models they tested, and claims no universal rule.
+      - claim: Context is a finite resource with diminishing marginal returns
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+      - claim: The buried sentence about triage ownership, and an absent sentence as a separate failure, are illustrative
+        refs: [research-brief-chatgpt]
+  - layout: comparison
+    title: Direct and reasoning models
+    tagline: Reasoning adds cost; accuracy gains depend on the task
+    idea: Two cards face each other; the reasoning card’s path passes through a hidden reasoning circle with a cost tag; a hybrid badge with mode and budget joins them
+    labels: [Direct, Reasoning, Reasoning tokens, "More tokens, more latency", Hybrid, Mode, Budget]
+    narration: >
+      Models also differ in how much computation they spend before answering. A direct model produces the answer from the input in a single pass. A reasoning model first generates intermediate tokens, for planning and checking, and then answers. The reply omits those reasoning tokens, yet they occupy the context window and the provider bills them as output. A hybrid model supports both modes: each request can enable or disable reasoning, or cap it with a token budget. Treat the three labels as shorthand for how much inference precedes the answer. More reasoning adds tokens and latency, and its effect on accuracy depends on the task. Gema and colleagues reported in twenty twenty-five that longer reasoning lowered accuracy on some task families, including counting with distractors. Zhou and colleagues found in twenty twenty-six that returns diminished at higher budgets, and that models sometimes abandoned a correct answer. For the insurer, extracting the chief operating officer’s stated concern from meeting notes is a direct task. Reconciling the service standard with the claims export on when the claims clock starts, the point from which delay counts, may justify reasoning.
+    cues:
+      - text: "Models also differ"
+        beat: "Two empty cards appear"
+      - text: "in how much computation they spend before answering."
+        beat: "Direct and Reasoning head the cards"
+      - text: "A direct model produces the answer from the input in a single pass."
+        beat: "The direct path runs input to answer in one pass"
+      - text: "A reasoning model first generates intermediate tokens,"
+        beat: "The reasoning path passes through a hidden circle"
+      - text: "for planning and checking, and then answers."
+        beat: "Dots turn in the hidden circle and the answer appears"
+      - text: "The reply omits those reasoning tokens,"
+        beat: "The reply hides the circle contents"
+      - text: "yet they occupy the context window"
+        beat: "An In context window tag appears"
+      - text: "and the provider bills them as output."
+        beat: "A Billed as output tag appears"
+      - text: "A hybrid model supports both modes:"
+        beat: "A Hybrid badge joins the two cards"
+      - text: "each request can enable or disable reasoning,"
+        beat: "The mode switch flips"
+      - text: "or cap it with a token budget."
+        beat: "The budget bar fills"
+      - text: "Treat the three labels as shorthand"
+        beat: "The two cards light"
+      - text: "for how much inference precedes the answer."
+        beat: "The two paths light in turn"
+      - text: "More reasoning adds tokens and latency,"
+        beat: "A More tokens, more latency tag appears"
+      - text: "and its effect on accuracy depends on the task."
+        beat: "An accuracy depends on task tag appears"
+      - text: "Gema and colleagues reported in twenty twenty-five"
+        beat: "The Gema tile appears"
+      - text: "that longer reasoning lowered accuracy on some task families,"
+        beat: "It reads lower accuracy on some tasks"
+      - text: "including counting with distractors."
+        beat: "The tile lights for distractors"
+      - text: "Zhou and colleagues found in twenty twenty-six"
+        beat: "The Zhou tile appears"
+      - text: "that returns diminished at higher budgets,"
+        beat: "It reads diminishing returns"
+      - text: "and that models sometimes abandoned a correct answer."
+        beat: "It adds correct answers abandoned"
+      - text: "For the insurer,"
+        beat: "The findings leave and the cards stand clear"
+      - text: "extracting the chief operating officer’s stated concern"
+        beat: "The direct input becomes meeting notes"
+      - text: "from meeting notes is a direct task."
+        beat: "The direct caption reads find stated concern"
+      - text: "Reconciling the service standard"
+        beat: "The reasoning input becomes two documents"
+      - text: "with the claims export on when the claims clock starts,"
+        beat: "The reasoning caption reads reconcile two start points"
+      - text: "the point from which delay counts, may justify reasoning."
+        beat: "The reasoning card lights"
+    sources:
+      - claim: Reasoning tokens never appear in the message content, occupy the context window and are billed as output tokens
+        refs: [research-brief-claude, research-brief-chatgpt]
+        url: https://developers.openai.com/api/docs/guides/reasoning
+      - claim: One hybrid design (2025) combines thinking and non-thinking modes in one model with a thinking budget
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://arxiv.org/abs/2505.09388
+        date: 2025-05-14
+      - claim: Gema and colleagues (2025) showed longer reasoning can lower accuracy on some task families, including counting with distractors
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2507.14417
+        date: 2025-07-19
+      - claim: Zhou and colleagues (2026) found diminishing returns at higher budgets and cases of abandoning correct answers
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2604.10739
+        date: 2026-04-12
+      - claim: The direct extraction and the clock reconciliation tasks are illustrative (documents are the stand-ins Meeting notes, Service standard, Claims export)
+        refs: [research-brief-chatgpt]
+  - layout: number
+    title: Same prompt, different outputs
+    tagline: Temperature zero still varies
+    idea: One prompt card fans out to three different answers with a temperature slider set high; the slider moves to zero and 1,000 requests and 80 different completions count up
+    labels: ["Why are claims slow?", Too few handlers, Old claims system, Rising volume, Temperature, Zero, "1,000 requests", 80 different completions, Documented experiment, Split at token 103, Server load and batching]
+    narration: >
+      Fixing the reasoning mode still leaves the output variable, and the cause lies in token selection. Under sampling, the model draws each token from its probability distribution. Temperature rescales that distribution: a high value flattens it, so less probable tokens win more often, and a low value concentrates it on the leading candidate. Each token conditions the next, so a single different choice can send two responses down separate paths. Run the claims question repeatedly at a high temperature, and the answers might cite too few handlers, then an old claims system, then rising volume. A temperature of zero gives greedy decoding, which takes the top-scoring token every time and in principle yields one output. Hosted inference can break that assumption. In September twenty twenty-five, Thinking Machines Lab sent one thousand identical requests to a large open model at temperature zero and received eighty distinct completions. All agreed for the first one hundred and two tokens and diverged at token one hundred and three. The inference kernels were not batch-invariant: server load set the batch size, and batch size shifted the floating-point results enough to change the top token. A single run therefore establishes little, so we run each test case several times and evaluate the spread of outcomes.
+    cues:
+      - text: "Fixing the reasoning mode still leaves the output variable,"
+        beat: "The claims question card appears"
+      - text: "and the cause lies in token selection."
+        beat: "The temperature slider appears"
+      - text: "Under sampling, the model draws each token"
+        beat: "Probability bars grow"
+      - text: "from its probability distribution."
+        beat: "One bar is drawn as the chosen token"
+      - text: "Temperature rescales that distribution:"
+        beat: "The slider knob moves and the bars respond"
+      - text: "a high value flattens it, so less probable tokens win more often,"
+        beat: "The bars flatten as the knob goes high"
+      - text: "and a low value concentrates it on the leading candidate."
+        beat: "The bars concentrate as the knob goes low"
+      - text: "Each token conditions the next, so a single different choice"
+        beat: "The knob returns high and one choice is picked"
+      - text: "can send two responses down separate paths."
+        beat: "Two paths fork from that choice"
+      - text: "Run the claims question repeatedly at a high temperature,"
+        beat: "The claims question sends a run to the model"
+      - text: "and the answers might cite too few handlers,"
+        beat: "The first answer appears: too few handlers"
+      - text: "then an old claims system, then rising volume."
+        beat: "Old claims system and rising volume appear"
+      - text: "A temperature of zero gives greedy decoding,"
+        beat: "The knob slides to Zero"
+      - text: "which takes the top-scoring token every time"
+        beat: "The top bar alone lights"
+      - text: "and in principle yields one output."
+        beat: "One output card appears"
+      - text: "Hosted inference can break that assumption."
+        beat: "A crack mark breaks the single output"
+      - text: "In September twenty twenty-five,"
+        beat: "The experiment label and month appear"
+      - text: "Thinking Machines Lab sent one thousand identical requests"
+        beat: "The figure 1,000 requests appears"
+      - text: "to a large open model at temperature zero"
+        beat: "The temperature Zero label lights"
+      - text: "and received eighty distinct completions."
+        beat: "80 different completions counts up"
+      - text: "All agreed for the first one hundred and two tokens"
+        beat: "First 102 tokens shown as a matching run"
+      - text: "and diverged at token one hundred and three."
+        beat: "First split at token 103 appears"
+      - text: "The inference kernels were not batch-invariant:"
+        beat: "A Server load and batching badge appears"
+      - text: "server load set the batch size, and batch size shifted"
+        beat: "The badge lights"
+      - text: "the floating-point results enough to change the top token."
+        beat: "The split label lights"
+      - text: "A single run therefore establishes little,"
+        beat: "The figures dim for one run"
+      - text: "so we run each test case several times"
+        beat: "A test-case tile appears"
+      - text: "and evaluate the spread of outcomes."
+        beat: "Three run marks spread under the tile"
+    sources:
+      - claim: Sampling draws a continuation from a probability distribution and temperature reshapes it; a different token changes later predictions
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/pdf/1904.09751
+        date: 2019-04-22
+      - claim: Thinking Machines Lab (September 2025) ran one large open model 1,000 times at temperature zero and got 80 unique completions; all matched for the first 102 tokens and split at token 103
+        refs: [research-brief-claude]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+      - claim: The cause is a lack of batch invariance; batch size depends on server load
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+      - claim: Messina and Scotta (2026) discuss batch composition and floating-point arithmetic as causes of divergent outputs for identical inputs
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2604.22411
+        date: 2026-04-24
+      - claim: The three answers about slow claims are illustrative
+        refs: [research-brief-chatgpt]
+  - layout: process
+    title: Cost and latency of a call
+    tagline: The provider bills every input and output token
+    idea: One usage bar for one call; the input segment fills at once, the output segment grows token by token with the reasoning share shaded inside, then the cost formula appears beneath
+    labels: [75 input, "1,186 output", "1,024 reasoning", Input plus output cost, Illustrative rates]
+    narration: >
+      Repeated runs multiply spend, which makes the cost of one call worth estimating. Input tokens are everything we send, and output tokens are everything the model generates, including any reasoning tokens. Inference runs in two phases. Prefill processes the whole prompt, and decode then generates the output one token at a time, so a long answer adds more latency than an equally long prompt. Take a usage record with seventy-five input tokens and one thousand one hundred and eighty-six output tokens, of which one thousand and twenty-four are reasoning. Apply those counts to one run of the claims question, at illustrative rates of two dollars per million input tokens and ten dollars per million output tokens. Each count multiplied by its rate, then summed, comes to about one point two cents. Input accounts for about one percent, and reasoning alone for about eighty-five percent. Adding reasoning as a separate line item would nearly double the estimate, which is wrong, since the output count already includes it. Cost, latency and quality therefore trade against one another, and extra reasoning or longer context earns its place when evaluation shows a better answer.
+    cues:
+      - text: "Repeated runs multiply spend,"
+        beat: "The empty usage bar appears"
+      - text: "which makes the cost of one call worth estimating."
+        beat: "The bar is framed as one call"
+      - text: "Input tokens are everything we send,"
+        beat: "The input segment fills at once"
+      - text: "and output tokens are everything the model generates,"
+        beat: "The output segment outline appears"
+      - text: "including any reasoning tokens."
+        beat: "The reasoning share is shaded inside output"
+      - text: "Inference runs in two phases."
+        beat: "Prefill and decode markers appear"
+      - text: "Prefill processes the whole prompt,"
+        beat: "The input segment pulses under prefill"
+      - text: "and decode then generates the output one token at a time,"
+        beat: "The output grows token by token"
+      - text: "so a long answer adds more latency than an equally long prompt."
+        beat: "A latency clock bar follows the output"
+      - text: "Take a usage record with seventy-five input tokens"
+        beat: "The input label shows 75"
+      - text: "and one thousand one hundred and eighty-six output tokens,"
+        beat: "The output label shows 1,186"
+      - text: "of which one thousand and twenty-four are reasoning."
+        beat: "The reasoning label shows 1,024"
+      - text: "Apply those counts to one run of the claims question,"
+        beat: "A claims question tag attaches to the bar"
+      - text: "at illustrative rates of two dollars per million input tokens"
+        beat: "The input rate appears with an illustrative badge"
+      - text: "and ten dollars per million output tokens."
+        beat: "The output rate appears"
+      - text: "Each count multiplied by its rate, then summed,"
+        beat: "The formula line builds"
+      - text: "comes to about one point two cents."
+        beat: "The result about 1.2 cents appears"
+      - text: "Input accounts for about one percent,"
+        beat: "About 1% sits under input"
+      - text: "and reasoning alone for about eighty-five percent."
+        beat: "About 85% sits under reasoning"
+      - text: "Adding reasoning as a separate line item"
+        beat: "A second reasoning block appears as an extra line"
+      - text: "would nearly double the estimate,"
+        beat: "The doubled total appears"
+      - text: "which is wrong, since the output count already includes it."
+        beat: "A stop mark crosses the extra block"
+      - text: "Cost, latency and quality therefore trade against one another,"
+        beat: "The bar lights whole"
+      - text: "and extra reasoning or longer context earns its place"
+        beat: "The reasoning share pulses"
+      - text: "when evaluation shows a better answer."
+        beat: "The output segment holds lit"
+    sources:
+      - claim: Prefill processes the entire input prompt; decoding then emits output tokens one at a time
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2403.02310
+        date: 2024-03-04
+      - claim: A cloud provider's usage example shows 75 input tokens and 1,186 output tokens, of which 1,024 were reasoning tokens (page dated 15 December 2026)
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning
+        date: 2026-12-15
+        contradiction: "The ChatGPT brief uses a different usage example: 81 input and 1,035 output tokens, including 832 reasoning tokens, 1,116 total."
+        side_taken: The narration uses the 75 and 1,186 example from the page dated 15 December 2026; both show reasoning tokens counted inside output.
+        monitor: true
+      - claim: "Illustrative rates of 2 dollars per million input and 10 dollars per million output tokens (invented, never a price list); 75 x 2/1M = 0.00015, 1,186 x 10/1M = 0.01186, total 0.01201 dollars, about 1.2 cents; input about 1 percent; reasoning 0.01024, about 85 percent; counting reasoning twice gives 0.02225, nearly double"
+        refs: [research-brief-chatgpt]
+      - claim: Reasoning tokens already sit inside output, so adding them again overstates cost
+        refs: [research-brief-chatgpt, research-brief-claude]
+  - layout: summary
+    title: What we established
+    tagline: Run the claims question three times
+    idea: Five points build one per line in the order taught, then all light with the tip beneath; the two sounds-sure answer cards return as a small anchor
+    labels: [Next-token prediction, Tokens and context, Reasoning cost, Output variation, Billed tokens]
+    bullets:
+      - Models generate probable text
+      - Tokens and the context window bound each call
+      - Reasoning adds cost, only sometimes accuracy
+      - Identical prompts can give different outputs
+      - Providers bill input and output tokens
+    narration: >
+      A language model generates probable text, so a confident answer remains unverified until we check it against a source of record. The model operates on tokens, and the context window bounds each call, with no state carried between calls and no guarantee that the model uses everything inside. Reasoning adds tokens and latency, and improves accuracy only on some tasks. Identical prompts can produce different outputs, even at temperature zero, and the provider bills every input and output token. One practice follows: run the claims question at least three times before relying on any answer. So far the model has only produced text, and the next video examines what changes when it can act on what it reads.
+    cues:
+      - text: "A language model generates probable text,"
+        beat: "Point one appears"
+      - text: "so a confident answer remains unverified"
+        beat: "The two cover answer cards return"
+      - text: "until we check it against a source of record."
+        beat: "Point one lights as unverified"
+      - text: "The model operates on tokens, and the context window bounds each call,"
+        beat: "Point two appears"
+      - text: "with no state carried between calls"
+        beat: "Point two lights"
+      - text: "and no guarantee that the model uses everything inside."
+        beat: "The answer cards dim"
+      - text: "Reasoning adds tokens and latency,"
+        beat: "Point three appears"
+      - text: "and improves accuracy only on some tasks."
+        beat: "Point three lights"
+      - text: "Identical prompts can produce different outputs,"
+        beat: "Point four appears"
+      - text: "even at temperature zero,"
+        beat: "Point four lights"
+      - text: "and the provider bills every input and output token."
+        beat: "Point five appears"
+      - text: "One practice follows: run the claims question at least three times"
+        beat: "All five light and the tip appears"
+      - text: "before relying on any answer."
+        beat: "The tip is underlined"
+      - text: "So far the model has only produced text,"
+        beat: "The points settle"
+      - text: "and the next video examines what changes"
+        beat: "The tip stays lit"
+      - text: "when it can act on what it reads."
+        beat: "The tip holds"

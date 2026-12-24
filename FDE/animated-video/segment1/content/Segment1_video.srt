@@ -1,0 +1,839 @@
+1
+00:00:00,500 --> 00:00:01,718
+Hi everyone.
+
+2
+00:00:02,068 --> 00:00:05,276
+A language model can return two different answers
+
+3
+00:00:05,336 --> 00:00:10,364
+to one identical request, each stated with the same confidence.
+
+4
+00:00:10,714 --> 00:00:13,603
+When a client is about to act on that output,
+
+5
+00:00:13,783 --> 00:00:17,477
+the inconsistency becomes an operational risk.
+
+6
+00:00:17,827 --> 00:00:22,216
+The behaviour follows from how models generate and process text.
+
+7
+00:00:22,566 --> 00:00:26,858
+We cover prediction, tokens, context, reasoning,
+
+8
+00:00:27,038 --> 00:00:31,788
+output variation and cost, applied to an illustrative case:
+
+9
+00:00:31,968 --> 00:00:34,468
+an insurer whose claims take too long.
+
+10
+00:00:35,968 --> 00:00:39,561
+A team builds a feature on a large language model,
+
+11
+00:00:39,741 --> 00:00:43,296
+and one identical request returns two different answers.
+
+12
+00:00:43,646 --> 00:00:46,757
+Both read as equally confident,
+
+13
+00:00:46,937 --> 00:00:50,618
+and neither cites anything a reviewer could verify.
+
+14
+00:00:50,968 --> 00:00:53,593
+For a system that a business will act on,
+
+15
+00:00:53,773 --> 00:00:56,120
+this is a reliability problem,
+
+16
+00:00:56,300 --> 00:01:00,036
+and it originates in how the model performs inference,
+
+17
+00:01:00,216 --> 00:01:03,022
+from next-token prediction through to sampling.
+
+18
+00:01:03,372 --> 00:01:07,344
+So which properties of a model determine what it returns,
+
+19
+00:01:07,524 --> 00:01:11,242
+how far we can trust it, and what each call costs?
+
+20
+00:01:12,742 --> 00:01:16,779
+Answering that requires the core mechanism first,
+
+21
+00:01:16,959 --> 00:01:19,973
+since every later behaviour depends on it.
+
+22
+00:01:20,323 --> 00:01:24,809
+We define next-token prediction, the token and the context window,
+
+23
+00:01:24,989 --> 00:01:27,114
+which cover how a model generates,
+
+24
+00:01:27,294 --> 00:01:30,100
+what it processes and how much it can hold.
+
+25
+00:01:30,450 --> 00:01:34,644
+We then compare direct, reasoning and hybrid models.
+
+26
+00:01:34,994 --> 00:01:39,980
+Next, we explain why an identical prompt produces different outputs.
+
+27
+00:01:40,330 --> 00:01:44,994
+Finally, we estimate the cost and latency of a single call.
+
+28
+00:01:46,494 --> 00:01:50,170
+These behaviours underpin the whole module,
+
+29
+00:01:50,350 --> 00:01:53,114
+and its objectives build directly on them.
+
+30
+00:01:53,464 --> 00:01:58,242
+By the end, you will be able to explain how language models behave,
+
+31
+00:01:58,422 --> 00:02:01,019
+and describe what an agent adds:
+
+32
+00:02:01,199 --> 00:02:03,866
+an agent is a system in which a model plans
+
+33
+00:02:03,926 --> 00:02:07,245
+and acts through tools across several steps.
+
+34
+00:02:07,595 --> 00:02:10,248
+You will trace the agent loop, and write prompts
+
+35
+00:02:10,308 --> 00:02:15,683
+that specify an outcome using the Goal, Context, Success pattern.
+
+36
+00:02:16,033 --> 00:02:20,575
+You will judge when a single prompt is sufficient, and run discovery,
+
+37
+00:02:20,755 --> 00:02:23,574
+the work of establishing a client’s actual problem
+
+38
+00:02:23,634 --> 00:02:25,953
+before the team builds anything.
+
+39
+00:02:26,303 --> 00:02:31,778
+Finally, you will evaluate model outputs and detect hallucinations.
+
+40
+00:02:33,278 --> 00:02:37,385
+Model behaviour traces back to one core operation.
+
+41
+00:02:37,735 --> 00:02:41,735
+A large language model predicts the text that should come next,
+
+42
+00:02:41,915 --> 00:02:44,012
+which we call next-token prediction.
+
+43
+00:02:44,362 --> 00:02:48,904
+At every step it assigns a probability to each candidate token,
+
+44
+00:02:49,084 --> 00:02:53,111
+selects one, appends it to the sequence and repeats.
+
+45
+00:02:53,461 --> 00:02:58,989
+Pretraining optimises next-token likelihood, not factual accuracy,
+
+46
+00:02:59,169 --> 00:03:02,002
+and later tuning does not guarantee it.
+
+47
+00:03:02,352 --> 00:03:06,200
+This accounts for both the fluency and the failure mode.
+
+48
+00:03:06,550 --> 00:03:09,230
+Probable continuations read well,
+
+49
+00:03:09,410 --> 00:03:13,799
+and no step in the loop verifies a claim against a system of record,
+
+50
+00:03:13,979 --> 00:03:16,937
+so a well-formed answer can be false.
+
+51
+00:03:17,287 --> 00:03:20,968
+Consider an illustrative case that we follow throughout.
+
+52
+00:03:21,318 --> 00:03:25,360
+The chief operating officer of a mid-size general insurer reports
+
+53
+00:03:25,420 --> 00:03:27,892
+that claims are too slow.
+
+54
+00:03:28,242 --> 00:03:33,020
+Complaints are rising, the regulator is asking questions,
+
+55
+00:03:33,200 --> 00:03:36,519
+and the board wants an AI solution this quarter.
+
+56
+00:03:36,869 --> 00:03:38,772
+A Forward Deployed Engineer,
+
+57
+00:03:38,952 --> 00:03:42,327
+who builds such solutions alongside the client,
+
+58
+00:03:42,507 --> 00:03:45,451
+asks an assistant why claims are slow.
+
+59
+00:03:45,801 --> 00:03:50,829
+Given the prefix claims are slow because, the model weighs staffing,
+
+60
+00:03:51,009 --> 00:03:55,190
+volume and weather as candidates, and selects staffing.
+
+61
+00:03:55,540 --> 00:03:58,929
+Nothing in the case links staffing to the delay.
+
+62
+00:03:59,279 --> 00:04:03,959
+The sentence sounds confident because of how the model generated it,
+
+63
+00:04:04,139 --> 00:04:07,010
+and that confidence carries no evidence.
+
+64
+00:04:08,510 --> 00:04:11,367
+The model predicts one token at a time,
+
+65
+00:04:11,547 --> 00:04:14,324
+so the token is the unit that matters.
+
+66
+00:04:14,674 --> 00:04:19,022
+A token can be a word, part of a word, punctuation,
+
+67
+00:04:19,202 --> 00:04:23,049
+a space attached to a fragment, or a group of digits.
+
+68
+00:04:23,399 --> 00:04:27,260
+An encoding is the fixed scheme that maps text to tokens,
+
+69
+00:04:27,440 --> 00:04:30,759
+and different model families use different encodings.
+
+70
+00:04:31,109 --> 00:04:34,234
+The engineering consequence is that identical text
+
+71
+00:04:34,294 --> 00:04:36,781
+can produce different token counts.
+
+72
+00:04:37,131 --> 00:04:39,797
+The sum two plus two equals four
+
+73
+00:04:39,857 --> 00:04:44,677
+can come to five tokens under one encoding and seven under another,
+
+74
+00:04:44,857 --> 00:04:47,607
+since they group the spaces differently.
+
+75
+00:04:47,957 --> 00:04:51,734
+Identifiers and numbers split unevenly too.
+
+76
+00:04:52,084 --> 00:04:56,793
+As an illustration, the claim number one two three four five
+
+77
+00:04:56,853 --> 00:04:59,714
+in the insurer’s claims export might split
+
+78
+00:04:59,774 --> 00:05:03,468
+as one hundred and twenty-three followed by forty-five,
+
+79
+00:05:03,648 --> 00:05:06,662
+while another encoding separates every digit.
+
+80
+00:05:07,012 --> 00:05:10,915
+The split also affects behaviour: in tested models,
+
+81
+00:05:11,095 --> 00:05:14,998
+changing the grouping of digits changed addition accuracy.
+
+82
+00:05:15,348 --> 00:05:19,001
+Word counts therefore make an unreliable budget,
+
+83
+00:05:19,181 --> 00:05:22,861
+so we count tokens with the encoding of the model we deploy.
+
+84
+00:05:23,211 --> 00:05:27,728
+Those counts matter because every call has a fixed token capacity.
+
+85
+00:05:29,228 --> 00:05:32,724
+That capacity is the context window,
+
+86
+00:05:32,904 --> 00:05:35,973
+the maximum number of tokens one call can hold.
+
+87
+00:05:36,323 --> 00:05:41,226
+System instructions, conversation history, retrieved documents,
+
+88
+00:05:41,406 --> 00:05:45,017
+the query and the generated output all share it.
+
+89
+00:05:45,367 --> 00:05:50,034
+When the material exceeds the window, the application has to truncate
+
+90
+00:05:50,094 --> 00:05:54,913
+or summarise, and whatever it drops never reaches the model.
+
+91
+00:05:55,263 --> 00:05:58,555
+The model is also stateless between calls,
+
+92
+00:05:58,735 --> 00:06:01,554
+since each request is independent.
+
+93
+00:06:01,904 --> 00:06:03,793
+A chat that appears to remember
+
+94
+00:06:03,853 --> 00:06:07,742
+is an application resending the prior turns.
+
+95
+00:06:08,092 --> 00:06:12,717
+Fitting inside the window also offers no guarantee of use.
+
+96
+00:06:13,067 --> 00:06:17,928
+Long inputs can show an effect known as lost in the middle.
+
+97
+00:06:18,278 --> 00:06:21,153
+Liu and colleagues reported in twenty twenty-three
+
+98
+00:06:21,213 --> 00:06:25,171
+that the models they tested often used evidence near the start
+
+99
+00:06:25,231 --> 00:06:28,912
+or end more reliably than evidence in between.
+
+100
+00:06:29,262 --> 00:06:32,817
+Suppose the claims export contains one sentence stating
+
+101
+00:06:32,877 --> 00:06:38,002
+that nobody owns triage, the first sorting of new claims.
+
+102
+00:06:38,352 --> 00:06:43,408
+Buried midway through, that sentence may escape the model.
+
+103
+00:06:43,758 --> 00:06:47,897
+Omitted from the input, it is unavailable altogether,
+
+104
+00:06:48,077 --> 00:06:51,230
+which is a separate failure with a separate fix.
+
+105
+00:06:51,580 --> 00:06:54,191
+Context is therefore a finite budget,
+
+106
+00:06:54,371 --> 00:06:57,030
+to be spent on what the task needs.
+
+107
+00:06:58,530 --> 00:07:00,276
+Models also differ
+
+108
+00:07:00,336 --> 00:07:04,197
+in how much computation they spend before answering.
+
+109
+00:07:04,547 --> 00:07:08,977
+A direct model produces the answer from the input in a single pass.
+
+110
+00:07:09,327 --> 00:07:13,077
+A reasoning model first generates intermediate tokens,
+
+111
+00:07:13,257 --> 00:07:16,410
+for planning and checking, and then answers.
+
+112
+00:07:16,760 --> 00:07:20,135
+The reply omits those reasoning tokens,
+
+113
+00:07:20,315 --> 00:07:22,815
+yet they occupy the context window
+
+114
+00:07:22,875 --> 00:07:25,597
+and the provider bills them as output.
+
+115
+00:07:25,947 --> 00:07:29,031
+A hybrid model supports both modes:
+
+116
+00:07:29,211 --> 00:07:32,599
+each request can enable or disable reasoning,
+
+117
+00:07:32,779 --> 00:07:34,613
+or cap it with a token budget.
+
+118
+00:07:34,963 --> 00:07:37,421
+Treat the three labels as shorthand
+
+119
+00:07:37,481 --> 00:07:41,134
+for how much inference precedes the answer.
+
+120
+00:07:41,484 --> 00:07:45,553
+More reasoning adds tokens and latency,
+
+121
+00:07:45,733 --> 00:07:49,094
+and its effect on accuracy depends on the task.
+
+122
+00:07:49,444 --> 00:07:52,444
+Gema and colleagues reported in twenty twenty-five
+
+123
+00:07:52,504 --> 00:07:57,379
+that longer reasoning lowered accuracy on some task families,
+
+124
+00:07:57,559 --> 00:08:00,004
+including counting with distractors.
+
+125
+00:08:00,354 --> 00:08:03,493
+Zhou and colleagues found in twenty twenty-six
+
+126
+00:08:03,553 --> 00:08:06,525
+that returns diminished at higher budgets,
+
+127
+00:08:06,705 --> 00:08:10,358
+and that models sometimes abandoned a correct answer.
+
+128
+00:08:10,708 --> 00:08:12,027
+For the insurer,
+
+129
+00:08:12,207 --> 00:08:15,791
+extracting the chief operating officer’s stated concern
+
+130
+00:08:15,851 --> 00:08:18,573
+from meeting notes is a direct task.
+
+131
+00:08:18,923 --> 00:08:20,701
+Reconciling the service standard
+
+132
+00:08:20,761 --> 00:08:24,663
+with the claims export on when the claims clock starts,
+
+133
+00:08:24,843 --> 00:08:28,934
+the point from which delay counts, may justify reasoning.
+
+134
+00:08:30,434 --> 00:08:34,832
+Fixing the reasoning mode still leaves the output variable,
+
+135
+00:08:35,012 --> 00:08:37,651
+and the cause lies in token selection.
+
+136
+00:08:38,001 --> 00:08:41,321
+Under sampling, the model draws each token
+
+137
+00:08:41,381 --> 00:08:43,575
+from its probability distribution.
+
+138
+00:08:43,925 --> 00:08:46,633
+Temperature rescales that distribution:
+
+139
+00:08:46,813 --> 00:08:51,661
+a high value flattens it, so less probable tokens win more often,
+
+140
+00:08:51,841 --> 00:08:55,507
+and a low value concentrates it on the leading candidate.
+
+141
+00:08:55,857 --> 00:09:00,441
+Each token conditions the next, so a single different choice
+
+142
+00:09:00,501 --> 00:09:03,848
+can send two responses down separate paths.
+
+143
+00:09:04,198 --> 00:09:08,351
+Run the claims question repeatedly at a high temperature,
+
+144
+00:09:08,531 --> 00:09:11,517
+and the answers might cite too few handlers,
+
+145
+00:09:11,697 --> 00:09:15,419
+then an old claims system, then rising volume.
+
+146
+00:09:15,769 --> 00:09:19,325
+A temperature of zero gives greedy decoding,
+
+147
+00:09:19,505 --> 00:09:22,574
+which takes the top-scoring token every time
+
+148
+00:09:22,634 --> 00:09:25,203
+and in principle yields one output.
+
+149
+00:09:25,553 --> 00:09:28,415
+Hosted inference can break that assumption.
+
+150
+00:09:28,765 --> 00:09:30,848
+In September twenty twenty-five,
+
+151
+00:09:31,028 --> 00:09:35,139
+Thinking Machines Lab sent one thousand identical requests
+
+152
+00:09:35,199 --> 00:09:38,421
+to a large open model at temperature zero
+
+153
+00:09:38,481 --> 00:09:41,537
+and received eighty distinct completions.
+
+154
+00:09:41,887 --> 00:09:45,012
+All agreed for the first one hundred and two tokens
+
+155
+00:09:45,072 --> 00:09:48,669
+and diverged at token one hundred and three.
+
+156
+00:09:49,019 --> 00:09:51,922
+The inference kernels were not batch-invariant:
+
+157
+00:09:52,102 --> 00:09:56,532
+server load set the batch size, and batch size shifted
+
+158
+00:09:56,592 --> 00:10:00,495
+the floating-point results enough to change the top token.
+
+159
+00:10:00,845 --> 00:10:03,998
+A single run therefore establishes little,
+
+160
+00:10:04,178 --> 00:10:07,317
+so we run each test case several times
+
+161
+00:10:07,377 --> 00:10:09,970
+and evaluate the spread of outcomes.
+
+162
+00:10:11,470 --> 00:10:14,896
+Repeated runs multiply spend,
+
+163
+00:10:15,076 --> 00:10:18,368
+which makes the cost of one call worth estimating.
+
+164
+00:10:18,718 --> 00:10:21,773
+Input tokens are everything we send,
+
+165
+00:10:21,953 --> 00:10:25,689
+and output tokens are everything the model generates,
+
+166
+00:10:25,869 --> 00:10:28,508
+including any reasoning tokens.
+
+167
+00:10:28,858 --> 00:10:31,817
+Inference runs in two phases.
+
+168
+00:10:32,167 --> 00:10:34,736
+Prefill processes the whole prompt,
+
+169
+00:10:34,916 --> 00:10:39,513
+and decode then generates the output one token at a time,
+
+170
+00:10:39,693 --> 00:10:44,082
+so a long answer adds more latency than an equally long prompt.
+
+171
+00:10:44,432 --> 00:10:48,252
+Take a usage record with seventy-five input tokens
+
+172
+00:10:48,312 --> 00:10:52,603
+and one thousand one hundred and eighty-six output tokens,
+
+173
+00:10:52,783 --> 00:10:55,839
+of which one thousand and twenty-four are reasoning.
+
+174
+00:10:56,189 --> 00:10:59,925
+Apply those counts to one run of the claims question,
+
+175
+00:11:00,105 --> 00:11:04,869
+at illustrative rates of two dollars per million input tokens
+
+176
+00:11:04,929 --> 00:11:08,151
+and ten dollars per million output tokens.
+
+177
+00:11:08,501 --> 00:11:11,959
+Each count multiplied by its rate, then summed,
+
+178
+00:11:12,139 --> 00:11:14,778
+comes to about one point two cents.
+
+179
+00:11:15,128 --> 00:11:18,114
+Input accounts for about one percent,
+
+180
+00:11:18,294 --> 00:11:21,572
+and reasoning alone for about eighty-five percent.
+
+181
+00:11:21,922 --> 00:11:24,617
+Adding reasoning as a separate line item
+
+182
+00:11:24,677 --> 00:11:27,079
+would nearly double the estimate,
+
+183
+00:11:27,259 --> 00:11:31,287
+which is wrong, since the output count already includes it.
+
+184
+00:11:31,637 --> 00:11:36,512
+Cost, latency and quality therefore trade against one another,
+
+185
+00:11:36,692 --> 00:11:40,387
+and extra reasoning or longer context earns its place
+
+186
+00:11:40,447 --> 00:11:43,168
+when evaluation shows a better answer.
+
+187
+00:11:44,668 --> 00:11:47,664
+A language model generates probable text,
+
+188
+00:11:47,844 --> 00:11:51,052
+so a confident answer remains unverified
+
+189
+00:11:51,112 --> 00:11:53,779
+until we check it against a source of record.
+
+190
+00:11:54,129 --> 00:11:59,573
+The model operates on tokens, and the context window bounds each call,
+
+191
+00:11:59,753 --> 00:12:01,961
+with no state carried between calls
+
+192
+00:12:02,021 --> 00:12:06,369
+and no guarantee that the model uses everything inside.
+
+193
+00:12:06,719 --> 00:12:10,121
+Reasoning adds tokens and latency,
+
+194
+00:12:10,301 --> 00:12:13,940
+and improves accuracy only on some tasks.
+
+195
+00:12:14,290 --> 00:12:17,360
+Identical prompts can produce different outputs,
+
+196
+00:12:17,540 --> 00:12:19,192
+even at temperature zero,
+
+197
+00:12:19,372 --> 00:12:23,386
+and the provider bills every input and output token.
+
+198
+00:12:23,736 --> 00:12:28,570
+One practice follows: run the claims question at least three times
+
+199
+00:12:28,630 --> 00:12:30,935
+before relying on any answer.
+
+200
+00:12:31,285 --> 00:12:34,563
+So far the model has only produced text,
+
+201
+00:12:34,743 --> 00:12:37,187
+and the next video examines what changes
+
+202
+00:12:37,247 --> 00:12:39,218
+when it can act on what it reads.
+
+203
+00:12:40,718 --> 00:12:43,950
+A language model generates probable text,
+
+204
+00:12:44,130 --> 00:12:48,810
+so confidence in an answer is never evidence that it is correct.
+
+205
+00:12:49,160 --> 00:12:53,285
+Tokens determine what one call can hold and what it costs.
+
+206
+00:12:53,635 --> 00:12:59,746
+Reasoning adds tokens and latency, and only sometimes accuracy.
+
+207
+00:13:00,096 --> 00:13:04,707
+Outputs can vary between runs, even at temperature zero.
+
+208
+00:13:05,057 --> 00:13:08,696
+We applied these principles to the insurer’s claims question,
+
+209
+00:13:08,876 --> 00:13:12,043
+and they hold for any model call in production.
+
+210
+00:13:12,393 --> 00:13:17,580
+So we sample more than once, and price each call before relying on it.

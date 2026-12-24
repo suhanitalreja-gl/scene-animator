@@ -1,0 +1,1387 @@
+{
+  "title": "Prompting, Discovery and Evaluations: How Models Behave",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 1,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "A language model can return two different answers",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "to one identical request, each stated with the same confidence.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "When a client is about to act on that output,",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "the inconsistency becomes an operational risk.",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "The behaviour follows from how models generate and process text.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "We cover prediction, tokens, context, reasoning,",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "output variation and cost, applied to an illustrative case:",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "an insurer whose claims take too long.",
+          "dur": 3.3,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "How Models Behave",
+      "tagline": "What determines a model’s behaviour?",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A team builds a feature on a large language model,",
+          "dur": 4.5,
+          "beat": "A team and a model appear"
+        },
+        {
+          "id": "s01c2",
+          "text": "and one identical request returns two different answers.",
+          "dur": 3.7,
+          "beat": "The request reaches the model twice and two different responses appear"
+        },
+        {
+          "id": "s01c3",
+          "text": "Both read as equally confident,",
+          "dur": 2.4,
+          "beat": "Each response gets a High confidence tag"
+        },
+        {
+          "id": "s01c4",
+          "text": "and neither cites anything a reviewer could verify.",
+          "dur": 3.7,
+          "beat": "A dotted No evidence mark appears under each response"
+        },
+        {
+          "id": "s01c5",
+          "text": "For a system that a business will act on,",
+          "dur": 4.1,
+          "beat": "The two responses are outlined together"
+        },
+        {
+          "id": "s01c6",
+          "text": "this is a reliability problem,",
+          "dur": 2.4,
+          "beat": "The outline holds and the arrow between them lights"
+        },
+        {
+          "id": "s01c7",
+          "text": "and it originates in how the model performs inference,",
+          "dur": 4.1,
+          "beat": "A ring circles the model"
+        },
+        {
+          "id": "s01c8",
+          "text": "from next-token prediction through to sampling.",
+          "dur": 2.8,
+          "beat": "Next-token prediction and Sampling pills appear under the model"
+        },
+        {
+          "id": "s01c9",
+          "text": "So which properties of a model determine what it returns,",
+          "dur": 4.5,
+          "beat": "Two question tiles appear: what it returns, how far to trust"
+        },
+        {
+          "id": "s01c10",
+          "text": "how far we can trust it, and what each call costs?",
+          "dur": 4.9,
+          "beat": "The third tile appears: what it costs"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "In this video we will",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Answering that requires the core mechanism first,",
+          "dur": 3.3,
+          "beat": "Chip one and its number appear"
+        },
+        {
+          "id": "s02c2",
+          "text": "since every later behaviour depends on it.",
+          "dur": 3.3,
+          "beat": "Empty numbers two to four wait below"
+        },
+        {
+          "id": "s02c3",
+          "text": "We define next-token prediction, the token and the context window,",
+          "dur": 4.5,
+          "beat": "Item one appears with its three term pills"
+        },
+        {
+          "id": "s02c4",
+          "text": "which cover how a model generates,",
+          "dur": 2.8,
+          "beat": "The next-token pill lights"
+        },
+        {
+          "id": "s02c5",
+          "text": "what it processes and how much it can hold.",
+          "dur": 4.1,
+          "beat": "The token and context window pills light"
+        },
+        {
+          "id": "s02c6",
+          "text": "We then compare direct, reasoning and hybrid models.",
+          "dur": 3.7,
+          "beat": "Item two appears"
+        },
+        {
+          "id": "s02c7",
+          "text": "Next, we explain why an identical prompt produces different outputs.",
+          "dur": 4.5,
+          "beat": "Item three appears"
+        },
+        {
+          "id": "s02c8",
+          "text": "Finally, we estimate the cost and latency of a single call.",
+          "dur": 4.9,
+          "beat": "Item four appears"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Module objectives",
+      "tagline": "By the end of this module, we will be able to",
+      "bg": "bg.png",
+      "layout": "list",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "These behaviours underpin the whole module,",
+          "dur": 2.8,
+          "beat": "Six empty numbered rows appear"
+        },
+        {
+          "id": "s03c2",
+          "text": "and its objectives build directly on them.",
+          "dur": 3.3,
+          "beat": "The numbers light in order"
+        },
+        {
+          "id": "s03c3",
+          "text": "By the end, you will be able to explain how language models behave,",
+          "dur": 5.8,
+          "beat": "Objective one appears"
+        },
+        {
+          "id": "s03c4",
+          "text": "and describe what an agent adds:",
+          "dur": 2.8,
+          "beat": "Objective two appears"
+        },
+        {
+          "id": "s03c5",
+          "text": "an agent is a system in which a model plans",
+          "dur": 4.5,
+          "beat": "A note on what an agent is appears"
+        },
+        {
+          "id": "s03c6",
+          "text": "and acts through tools across several steps.",
+          "dur": 3.3,
+          "beat": "The note gains tools and several steps"
+        },
+        {
+          "id": "s03c7",
+          "text": "You will trace the agent loop, and write prompts",
+          "dur": 4.1,
+          "beat": "Objective three appears"
+        },
+        {
+          "id": "s03c8",
+          "text": "that specify an outcome using the Goal, Context, Success pattern.",
+          "dur": 4.5,
+          "beat": "Objective four and the GCS note appear"
+        },
+        {
+          "id": "s03c9",
+          "text": "You will judge when a single prompt is sufficient, and run discovery,",
+          "dur": 5.3,
+          "beat": "Objective five appears"
+        },
+        {
+          "id": "s03c10",
+          "text": "the work of establishing a client’s actual problem",
+          "dur": 3.7,
+          "beat": "A note on discovery appears"
+        },
+        {
+          "id": "s03c11",
+          "text": "before the team builds anything.",
+          "dur": 2.4,
+          "beat": "The discovery note lights"
+        },
+        {
+          "id": "s03c12",
+          "text": "Finally, you will evaluate model outputs and detect hallucinations.",
+          "dur": 4.1,
+          "beat": "Objective six appears"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Next-token prediction",
+      "tagline": "The model predicts the next token",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Model behaviour traces back to one core operation.",
+          "dur": 3.7,
+          "beat": "The model appears"
+        },
+        {
+          "id": "s04c2",
+          "text": "A large language model predicts the text that should come next,",
+          "dur": 4.9,
+          "beat": "The sequence feeds the model and the definition label appears"
+        },
+        {
+          "id": "s04c3",
+          "text": "which we call next-token prediction.",
+          "dur": 2.4,
+          "beat": "The term appears as a large label"
+        },
+        {
+          "id": "s04c4",
+          "text": "At every step it assigns a probability to each candidate token,",
+          "dur": 4.9,
+          "beat": "Probability bars grow for candidate tokens"
+        },
+        {
+          "id": "s04c5",
+          "text": "selects one, appends it to the sequence and repeats.",
+          "dur": 4.1,
+          "beat": "One candidate is chosen and joins the sequence"
+        },
+        {
+          "id": "s04c6",
+          "text": "Pretraining optimises next-token likelihood, not factual accuracy,",
+          "dur": 3.3,
+          "beat": "A training note: likelihood is optimised"
+        },
+        {
+          "id": "s04c7",
+          "text": "and later tuning does not guarantee it.",
+          "dur": 3.3,
+          "beat": "A second note: accuracy is not guaranteed"
+        },
+        {
+          "id": "s04c8",
+          "text": "This accounts for both the fluency and the failure mode.",
+          "dur": 4.5,
+          "beat": "Fluency and failure tags appear on the loop"
+        },
+        {
+          "id": "s04c9",
+          "text": "Probable continuations read well,",
+          "dur": 2.0,
+          "beat": "The fluent tag lights"
+        },
+        {
+          "id": "s04c10",
+          "text": "and no step in the loop verifies a claim against a system of record,",
+          "dur": 6.2,
+          "beat": "A system of record stands unconnected to the loop"
+        },
+        {
+          "id": "s04c11",
+          "text": "so a well-formed answer can be false.",
+          "dur": 3.3,
+          "beat": "A False claim possible warning appears"
+        },
+        {
+          "id": "s04c12",
+          "text": "Consider an illustrative case that we follow throughout.",
+          "dur": 3.7,
+          "beat": "An Illustrative case pill replaces the mechanism"
+        },
+        {
+          "id": "s04c13",
+          "text": "The chief operating officer of a mid-size general insurer reports",
+          "dur": 4.5,
+          "beat": "The chief operating officer and the insurer appear"
+        },
+        {
+          "id": "s04c14",
+          "text": "that claims are too slow.",
+          "dur": 2.4,
+          "beat": "The speech tile says claims are too slow"
+        },
+        {
+          "id": "s04c15",
+          "text": "Complaints are rising, the regulator is asking questions,",
+          "dur": 3.7,
+          "beat": "Complaints and regulator pills appear"
+        },
+        {
+          "id": "s04c16",
+          "text": "and the board wants an AI solution this quarter.",
+          "dur": 4.1,
+          "beat": "The board pill appears"
+        },
+        {
+          "id": "s04c17",
+          "text": "A Forward Deployed Engineer,",
+          "dur": 2.0,
+          "beat": "The Forward Deployed Engineer appears"
+        },
+        {
+          "id": "s04c18",
+          "text": "who builds such solutions alongside the client,",
+          "dur": 3.3,
+          "beat": "A path joins the engineer to the client"
+        },
+        {
+          "id": "s04c19",
+          "text": "asks an assistant why claims are slow.",
+          "dur": 3.3,
+          "beat": "The engineer’s question reaches the assistant"
+        },
+        {
+          "id": "s04c20",
+          "text": "Given the prefix claims are slow because, the model weighs staffing,",
+          "dur": 4.9,
+          "beat": "The stem appears with three candidate words"
+        },
+        {
+          "id": "s04c21",
+          "text": "volume and weather as candidates, and selects staffing.",
+          "dur": 3.7,
+          "beat": "An arrow picks staffing and it completes the sentence"
+        },
+        {
+          "id": "s04c22",
+          "text": "Nothing in the case links staffing to the delay.",
+          "dur": 4.1,
+          "beat": "A case evidence card shows no link"
+        },
+        {
+          "id": "s04c23",
+          "text": "The sentence sounds confident because of how the model generated it,",
+          "dur": 4.9,
+          "beat": "A Sounds confident tag lights the sentence"
+        },
+        {
+          "id": "s04c24",
+          "text": "and that confidence carries no evidence.",
+          "dur": 2.8,
+          "beat": "A yellow No supporting evidence badge appears"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Token",
+      "tagline": "Budgets count tokens",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The model predicts one token at a time,",
+          "dur": 3.7,
+          "beat": "The model and one token tile appear"
+        },
+        {
+          "id": "s05c2",
+          "text": "so the token is the unit that matters.",
+          "dur": 3.7,
+          "beat": "The large term Token and its definition appear"
+        },
+        {
+          "id": "s05c3",
+          "text": "A token can be a word, part of a word, punctuation,",
+          "dur": 4.9,
+          "beat": "Word, part of word and punctuation pills appear"
+        },
+        {
+          "id": "s05c4",
+          "text": "a space attached to a fragment, or a group of digits.",
+          "dur": 4.9,
+          "beat": "Space fragment and digit group pills appear"
+        },
+        {
+          "id": "s05c5",
+          "text": "An encoding is the fixed scheme that maps text to tokens,",
+          "dur": 4.9,
+          "beat": "An Encoding label links text to tokens"
+        },
+        {
+          "id": "s05c6",
+          "text": "and different model families use different encodings.",
+          "dur": 3.3,
+          "beat": "A second encoding appears"
+        },
+        {
+          "id": "s05c7",
+          "text": "The engineering consequence is that identical text",
+          "dur": 3.3,
+          "beat": "The sum appears as the same text"
+        },
+        {
+          "id": "s05c8",
+          "text": "can produce different token counts.",
+          "dur": 2.4,
+          "beat": "Two empty rows wait for the counts"
+        },
+        {
+          "id": "s05c9",
+          "text": "The sum two plus two equals four",
+          "dur": 3.3,
+          "beat": "The sum is highlighted"
+        },
+        {
+          "id": "s05c10",
+          "text": "can come to five tokens under one encoding and seven under another,",
+          "dur": 5.3,
+          "beat": "Five cells and seven cells build with their counts"
+        },
+        {
+          "id": "s05c11",
+          "text": "since they group the spaces differently.",
+          "dur": 2.8,
+          "beat": "The space cells light"
+        },
+        {
+          "id": "s05c12",
+          "text": "Identifiers and numbers split unevenly too.",
+          "dur": 2.8,
+          "beat": "The digit cells light"
+        },
+        {
+          "id": "s05c13",
+          "text": "As an illustration, the claim number one two three four five",
+          "dur": 4.9,
+          "beat": "The five-cell row lights"
+        },
+        {
+          "id": "s05c14",
+          "text": "in the insurer’s claims export might split",
+          "dur": 3.3,
+          "beat": "The two rows light in turn"
+        },
+        {
+          "id": "s05c15",
+          "text": "as one hundred and twenty-three followed by forty-five,",
+          "dur": 3.7,
+          "beat": "The first row lights"
+        },
+        {
+          "id": "s05c16",
+          "text": "while another encoding separates every digit.",
+          "dur": 2.8,
+          "beat": "The seven-cell row lights"
+        },
+        {
+          "id": "s05c17",
+          "text": "The split also affects behaviour: in tested models,",
+          "dur": 3.7,
+          "beat": "The digit cells light again"
+        },
+        {
+          "id": "s05c18",
+          "text": "changing the grouping of digits changed addition accuracy.",
+          "dur": 3.7,
+          "beat": "The digit cells stay lit"
+        },
+        {
+          "id": "s05c19",
+          "text": "Word counts therefore make an unreliable budget,",
+          "dur": 3.3,
+          "beat": "The takeaway tile appears under the rows"
+        },
+        {
+          "id": "s05c20",
+          "text": "so we count tokens with the encoding of the model we deploy.",
+          "dur": 5.3,
+          "beat": "The tile is underlined"
+        },
+        {
+          "id": "s05c21",
+          "text": "Those counts matter because every call has a fixed token capacity.",
+          "dur": 4.9,
+          "beat": "A capacity frame closes round the rows"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Context window",
+      "tagline": "The text one call can hold",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "That capacity is the context window,",
+          "dur": 2.8,
+          "beat": "An empty window frame appears"
+        },
+        {
+          "id": "s06c2",
+          "text": "the maximum number of tokens one call can hold.",
+          "dur": 4.1,
+          "beat": "The definition label appears"
+        },
+        {
+          "id": "s06c3",
+          "text": "System instructions, conversation history, retrieved documents,",
+          "dur": 2.8,
+          "beat": "Instructions, History and Claims export blocks drop in"
+        },
+        {
+          "id": "s06c4",
+          "text": "the query and the generated output all share it.",
+          "dur": 4.1,
+          "beat": "Question and Output blocks drop in"
+        },
+        {
+          "id": "s06c5",
+          "text": "When the material exceeds the window, the application has to truncate",
+          "dur": 4.9,
+          "beat": "The frame edge lights as material presses on it"
+        },
+        {
+          "id": "s06c6",
+          "text": "or summarise, and whatever it drops never reaches the model.",
+          "dur": 4.5,
+          "beat": "Older history falls outside, faint"
+        },
+        {
+          "id": "s06c7",
+          "text": "The model is also stateless between calls,",
+          "dur": 3.3,
+          "beat": "The history block dims as a new call starts"
+        },
+        {
+          "id": "s06c8",
+          "text": "since each request is independent.",
+          "dur": 2.4,
+          "beat": "The frame blinks empty of memory"
+        },
+        {
+          "id": "s06c9",
+          "text": "A chat that appears to remember",
+          "dur": 2.8,
+          "beat": "The history block returns"
+        },
+        {
+          "id": "s06c10",
+          "text": "is an application resending the prior turns.",
+          "dur": 3.3,
+          "beat": "An arrow carries prior turns back into the window"
+        },
+        {
+          "id": "s06c11",
+          "text": "Fitting inside the window also offers no guarantee of use.",
+          "dur": 4.5,
+          "beat": "All blocks light together"
+        },
+        {
+          "id": "s06c12",
+          "text": "Long inputs can show an effect known as lost in the middle.",
+          "dur": 5.3,
+          "beat": "The middle block is marked"
+        },
+        {
+          "id": "s06c13",
+          "text": "Liu and colleagues reported in twenty twenty-three",
+          "dur": 3.3,
+          "beat": "Start, middle and end markers appear"
+        },
+        {
+          "id": "s06c14",
+          "text": "that the models they tested often used evidence near the start",
+          "dur": 4.9,
+          "beat": "The top block lights"
+        },
+        {
+          "id": "s06c15",
+          "text": "or end more reliably than evidence in between.",
+          "dur": 3.7,
+          "beat": "The top and bottom blocks light over the middle"
+        },
+        {
+          "id": "s06c16",
+          "text": "Suppose the claims export contains one sentence stating",
+          "dur": 3.7,
+          "beat": "A thin sentence bar appears inside the claims export"
+        },
+        {
+          "id": "s06c17",
+          "text": "that nobody owns triage, the first sorting of new claims.",
+          "dur": 4.5,
+          "beat": "The sentence bar is highlighted"
+        },
+        {
+          "id": "s06c18",
+          "text": "Buried midway through, that sentence may escape the model.",
+          "dur": 4.1,
+          "beat": "The sentence bar fades into the middle"
+        },
+        {
+          "id": "s06c19",
+          "text": "Omitted from the input, it is unavailable altogether,",
+          "dur": 3.7,
+          "beat": "The sentence bar leaves an empty dashed slot"
+        },
+        {
+          "id": "s06c20",
+          "text": "which is a separate failure with a separate fix.",
+          "dur": 4.1,
+          "beat": "The dashed slot lights"
+        },
+        {
+          "id": "s06c21",
+          "text": "Context is therefore a finite budget,",
+          "dur": 2.8,
+          "beat": "The frame edge lights as a budget"
+        },
+        {
+          "id": "s06c22",
+          "text": "to be spent on what the task needs.",
+          "dur": 3.7,
+          "beat": "The blocks light one by one"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Direct and reasoning models",
+      "tagline": "Reasoning adds cost; accuracy gains depend on the task",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Models also differ",
+          "dur": 1.6,
+          "beat": "Two empty cards appear"
+        },
+        {
+          "id": "s07c2",
+          "text": "in how much computation they spend before answering.",
+          "dur": 3.7,
+          "beat": "Direct and Reasoning head the cards"
+        },
+        {
+          "id": "s07c3",
+          "text": "A direct model produces the answer from the input in a single pass.",
+          "dur": 5.8,
+          "beat": "The direct path runs input to answer in one pass"
+        },
+        {
+          "id": "s07c4",
+          "text": "A reasoning model first generates intermediate tokens,",
+          "dur": 3.3,
+          "beat": "The reasoning path passes through a hidden circle"
+        },
+        {
+          "id": "s07c5",
+          "text": "for planning and checking, and then answers.",
+          "dur": 3.3,
+          "beat": "Dots turn in the hidden circle and the answer appears"
+        },
+        {
+          "id": "s07c6",
+          "text": "The reply omits those reasoning tokens,",
+          "dur": 2.8,
+          "beat": "The reply hides the circle contents"
+        },
+        {
+          "id": "s07c7",
+          "text": "yet they occupy the context window",
+          "dur": 2.8,
+          "beat": "An In context window tag appears"
+        },
+        {
+          "id": "s07c8",
+          "text": "and the provider bills them as output.",
+          "dur": 3.3,
+          "beat": "A Billed as output tag appears"
+        },
+        {
+          "id": "s07c9",
+          "text": "A hybrid model supports both modes:",
+          "dur": 2.8,
+          "beat": "A Hybrid badge joins the two cards"
+        },
+        {
+          "id": "s07c10",
+          "text": "each request can enable or disable reasoning,",
+          "dur": 3.3,
+          "beat": "The mode switch flips"
+        },
+        {
+          "id": "s07c11",
+          "text": "or cap it with a token budget.",
+          "dur": 3.3,
+          "beat": "The budget bar fills"
+        },
+        {
+          "id": "s07c12",
+          "text": "Treat the three labels as shorthand",
+          "dur": 2.8,
+          "beat": "The two cards light"
+        },
+        {
+          "id": "s07c13",
+          "text": "for how much inference precedes the answer.",
+          "dur": 3.3,
+          "beat": "The two paths light in turn"
+        },
+        {
+          "id": "s07c14",
+          "text": "More reasoning adds tokens and latency,",
+          "dur": 2.8,
+          "beat": "A More tokens, more latency tag appears"
+        },
+        {
+          "id": "s07c15",
+          "text": "and its effect on accuracy depends on the task.",
+          "dur": 4.1,
+          "beat": "An accuracy depends on task tag appears"
+        },
+        {
+          "id": "s07c16",
+          "text": "Gema and colleagues reported in twenty twenty-five",
+          "dur": 3.3,
+          "beat": "The Gema tile appears"
+        },
+        {
+          "id": "s07c17",
+          "text": "that longer reasoning lowered accuracy on some task families,",
+          "dur": 4.1,
+          "beat": "It reads lower accuracy on some tasks"
+        },
+        {
+          "id": "s07c18",
+          "text": "including counting with distractors.",
+          "dur": 2.0,
+          "beat": "The tile lights for distractors"
+        },
+        {
+          "id": "s07c19",
+          "text": "Zhou and colleagues found in twenty twenty-six",
+          "dur": 3.3,
+          "beat": "The Zhou tile appears"
+        },
+        {
+          "id": "s07c20",
+          "text": "that returns diminished at higher budgets,",
+          "dur": 2.8,
+          "beat": "It reads diminishing returns"
+        },
+        {
+          "id": "s07c21",
+          "text": "and that models sometimes abandoned a correct answer.",
+          "dur": 3.7,
+          "beat": "It adds correct answers abandoned"
+        },
+        {
+          "id": "s07c22",
+          "text": "For the insurer,",
+          "dur": 1.6,
+          "beat": "The findings leave and the cards stand clear"
+        },
+        {
+          "id": "s07c23",
+          "text": "extracting the chief operating officer’s stated concern",
+          "dur": 3.3,
+          "beat": "The direct input becomes meeting notes"
+        },
+        {
+          "id": "s07c24",
+          "text": "from meeting notes is a direct task.",
+          "dur": 3.3,
+          "beat": "The direct caption reads find stated concern"
+        },
+        {
+          "id": "s07c25",
+          "text": "Reconciling the service standard",
+          "dur": 2.0,
+          "beat": "The reasoning input becomes two documents"
+        },
+        {
+          "id": "s07c26",
+          "text": "with the claims export on when the claims clock starts,",
+          "dur": 4.5,
+          "beat": "The reasoning caption reads reconcile two start points"
+        },
+        {
+          "id": "s07c27",
+          "text": "the point from which delay counts, may justify reasoning.",
+          "dur": 4.1,
+          "beat": "The reasoning card lights"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Same prompt, different outputs",
+      "tagline": "Temperature zero still varies",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Fixing the reasoning mode still leaves the output variable,",
+          "dur": 4.1,
+          "beat": "The claims question card appears"
+        },
+        {
+          "id": "s08c2",
+          "text": "and the cause lies in token selection.",
+          "dur": 3.3,
+          "beat": "The temperature slider appears"
+        },
+        {
+          "id": "s08c3",
+          "text": "Under sampling, the model draws each token",
+          "dur": 3.3,
+          "beat": "Probability bars grow"
+        },
+        {
+          "id": "s08c4",
+          "text": "from its probability distribution.",
+          "dur": 2.0,
+          "beat": "One bar is drawn as the chosen token"
+        },
+        {
+          "id": "s08c5",
+          "text": "Temperature rescales that distribution:",
+          "dur": 2.0,
+          "beat": "The slider knob moves and the bars respond"
+        },
+        {
+          "id": "s08c6",
+          "text": "a high value flattens it, so less probable tokens win more often,",
+          "dur": 5.3,
+          "beat": "The bars flatten as the knob goes high"
+        },
+        {
+          "id": "s08c7",
+          "text": "and a low value concentrates it on the leading candidate.",
+          "dur": 4.5,
+          "beat": "The bars concentrate as the knob goes low"
+        },
+        {
+          "id": "s08c8",
+          "text": "Each token conditions the next, so a single different choice",
+          "dur": 4.5,
+          "beat": "The knob returns high and one choice is picked"
+        },
+        {
+          "id": "s08c9",
+          "text": "can send two responses down separate paths.",
+          "dur": 3.3,
+          "beat": "Two paths fork from that choice"
+        },
+        {
+          "id": "s08c10",
+          "text": "Run the claims question repeatedly at a high temperature,",
+          "dur": 4.1,
+          "beat": "The claims question sends a run to the model"
+        },
+        {
+          "id": "s08c11",
+          "text": "and the answers might cite too few handlers,",
+          "dur": 3.7,
+          "beat": "The first answer appears: too few handlers"
+        },
+        {
+          "id": "s08c12",
+          "text": "then an old claims system, then rising volume.",
+          "dur": 3.7,
+          "beat": "Old claims system and rising volume appear"
+        },
+        {
+          "id": "s08c13",
+          "text": "A temperature of zero gives greedy decoding,",
+          "dur": 3.3,
+          "beat": "The knob slides to Zero"
+        },
+        {
+          "id": "s08c14",
+          "text": "which takes the top-scoring token every time",
+          "dur": 3.3,
+          "beat": "The top bar alone lights"
+        },
+        {
+          "id": "s08c15",
+          "text": "and in principle yields one output.",
+          "dur": 2.8,
+          "beat": "One output card appears"
+        },
+        {
+          "id": "s08c16",
+          "text": "Hosted inference can break that assumption.",
+          "dur": 2.8,
+          "beat": "A crack mark breaks the single output"
+        },
+        {
+          "id": "s08c17",
+          "text": "In September twenty twenty-five,",
+          "dur": 2.0,
+          "beat": "The experiment label and month appear"
+        },
+        {
+          "id": "s08c18",
+          "text": "Thinking Machines Lab sent one thousand identical requests",
+          "dur": 3.7,
+          "beat": "The figure 1,000 requests appears"
+        },
+        {
+          "id": "s08c19",
+          "text": "to a large open model at temperature zero",
+          "dur": 3.7,
+          "beat": "The temperature Zero label lights"
+        },
+        {
+          "id": "s08c20",
+          "text": "and received eighty distinct completions.",
+          "dur": 2.4,
+          "beat": "80 different completions counts up"
+        },
+        {
+          "id": "s08c21",
+          "text": "All agreed for the first one hundred and two tokens",
+          "dur": 4.5,
+          "beat": "First 102 tokens shown as a matching run"
+        },
+        {
+          "id": "s08c22",
+          "text": "and diverged at token one hundred and three.",
+          "dur": 3.7,
+          "beat": "First split at token 103 appears"
+        },
+        {
+          "id": "s08c23",
+          "text": "The inference kernels were not batch-invariant:",
+          "dur": 2.8,
+          "beat": "A Server load and batching badge appears"
+        },
+        {
+          "id": "s08c24",
+          "text": "server load set the batch size, and batch size shifted",
+          "dur": 4.5,
+          "beat": "The badge lights"
+        },
+        {
+          "id": "s08c25",
+          "text": "the floating-point results enough to change the top token.",
+          "dur": 4.1,
+          "beat": "The split label lights"
+        },
+        {
+          "id": "s08c26",
+          "text": "A single run therefore establishes little,",
+          "dur": 2.8,
+          "beat": "The figures dim for one run"
+        },
+        {
+          "id": "s08c27",
+          "text": "so we run each test case several times",
+          "dur": 3.7,
+          "beat": "A test-case tile appears"
+        },
+        {
+          "id": "s08c28",
+          "text": "and evaluate the spread of outcomes.",
+          "dur": 2.8,
+          "beat": "Three run marks spread under the tile"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Cost and latency of a call",
+      "tagline": "The provider bills every input and output token",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Repeated runs multiply spend,",
+          "dur": 2.0,
+          "beat": "The empty usage bar appears"
+        },
+        {
+          "id": "s09c2",
+          "text": "which makes the cost of one call worth estimating.",
+          "dur": 4.1,
+          "beat": "The bar is framed as one call"
+        },
+        {
+          "id": "s09c3",
+          "text": "Input tokens are everything we send,",
+          "dur": 2.8,
+          "beat": "The input segment fills at once"
+        },
+        {
+          "id": "s09c4",
+          "text": "and output tokens are everything the model generates,",
+          "dur": 3.7,
+          "beat": "The output segment outline appears"
+        },
+        {
+          "id": "s09c5",
+          "text": "including any reasoning tokens.",
+          "dur": 2.0,
+          "beat": "The reasoning share is shaded inside output"
+        },
+        {
+          "id": "s09c6",
+          "text": "Inference runs in two phases.",
+          "dur": 2.4,
+          "beat": "Prefill and decode markers appear"
+        },
+        {
+          "id": "s09c7",
+          "text": "Prefill processes the whole prompt,",
+          "dur": 2.4,
+          "beat": "The input segment pulses under prefill"
+        },
+        {
+          "id": "s09c8",
+          "text": "and decode then generates the output one token at a time,",
+          "dur": 4.9,
+          "beat": "The output grows token by token"
+        },
+        {
+          "id": "s09c9",
+          "text": "so a long answer adds more latency than an equally long prompt.",
+          "dur": 5.3,
+          "beat": "A latency clock bar follows the output"
+        },
+        {
+          "id": "s09c10",
+          "text": "Take a usage record with seventy-five input tokens",
+          "dur": 3.7,
+          "beat": "The input label shows 75"
+        },
+        {
+          "id": "s09c11",
+          "text": "and one thousand one hundred and eighty-six output tokens,",
+          "dur": 4.1,
+          "beat": "The output label shows 1,186"
+        },
+        {
+          "id": "s09c12",
+          "text": "of which one thousand and twenty-four are reasoning.",
+          "dur": 3.7,
+          "beat": "The reasoning label shows 1,024"
+        },
+        {
+          "id": "s09c13",
+          "text": "Apply those counts to one run of the claims question,",
+          "dur": 4.5,
+          "beat": "A claims question tag attaches to the bar"
+        },
+        {
+          "id": "s09c14",
+          "text": "at illustrative rates of two dollars per million input tokens",
+          "dur": 4.5,
+          "beat": "The input rate appears with an illustrative badge"
+        },
+        {
+          "id": "s09c15",
+          "text": "and ten dollars per million output tokens.",
+          "dur": 3.3,
+          "beat": "The output rate appears"
+        },
+        {
+          "id": "s09c16",
+          "text": "Each count multiplied by its rate, then summed,",
+          "dur": 3.7,
+          "beat": "The formula line builds"
+        },
+        {
+          "id": "s09c17",
+          "text": "comes to about one point two cents.",
+          "dur": 3.3,
+          "beat": "The result about 1.2 cents appears"
+        },
+        {
+          "id": "s09c18",
+          "text": "Input accounts for about one percent,",
+          "dur": 2.8,
+          "beat": "About 1% sits under input"
+        },
+        {
+          "id": "s09c19",
+          "text": "and reasoning alone for about eighty-five percent.",
+          "dur": 3.3,
+          "beat": "About 85% sits under reasoning"
+        },
+        {
+          "id": "s09c20",
+          "text": "Adding reasoning as a separate line item",
+          "dur": 3.3,
+          "beat": "A second reasoning block appears as an extra line"
+        },
+        {
+          "id": "s09c21",
+          "text": "would nearly double the estimate,",
+          "dur": 2.4,
+          "beat": "The doubled total appears"
+        },
+        {
+          "id": "s09c22",
+          "text": "which is wrong, since the output count already includes it.",
+          "dur": 4.5,
+          "beat": "A stop mark crosses the extra block"
+        },
+        {
+          "id": "s09c23",
+          "text": "Cost, latency and quality therefore trade against one another,",
+          "dur": 4.1,
+          "beat": "The bar lights whole"
+        },
+        {
+          "id": "s09c24",
+          "text": "and extra reasoning or longer context earns its place",
+          "dur": 4.1,
+          "beat": "The reasoning share pulses"
+        },
+        {
+          "id": "s09c25",
+          "text": "when evaluation shows a better answer.",
+          "dur": 2.8,
+          "beat": "The output segment holds lit"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we established",
+      "tagline": "Run the claims question three times",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A language model generates probable text,",
+          "dur": 2.8,
+          "beat": "Point one appears"
+        },
+        {
+          "id": "s10c2",
+          "text": "so a confident answer remains unverified",
+          "dur": 2.8,
+          "beat": "The two cover answer cards return"
+        },
+        {
+          "id": "s10c3",
+          "text": "until we check it against a source of record.",
+          "dur": 4.1,
+          "beat": "Point one lights as unverified"
+        },
+        {
+          "id": "s10c4",
+          "text": "The model operates on tokens, and the context window bounds each call,",
+          "dur": 5.3,
+          "beat": "Point two appears"
+        },
+        {
+          "id": "s10c5",
+          "text": "with no state carried between calls",
+          "dur": 2.8,
+          "beat": "Point two lights"
+        },
+        {
+          "id": "s10c6",
+          "text": "and no guarantee that the model uses everything inside.",
+          "dur": 4.1,
+          "beat": "The answer cards dim"
+        },
+        {
+          "id": "s10c7",
+          "text": "Reasoning adds tokens and latency,",
+          "dur": 2.4,
+          "beat": "Point three appears"
+        },
+        {
+          "id": "s10c8",
+          "text": "and improves accuracy only on some tasks.",
+          "dur": 3.3,
+          "beat": "Point three lights"
+        },
+        {
+          "id": "s10c9",
+          "text": "Identical prompts can produce different outputs,",
+          "dur": 2.8,
+          "beat": "Point four appears"
+        },
+        {
+          "id": "s10c10",
+          "text": "even at temperature zero,",
+          "dur": 2.0,
+          "beat": "Point four lights"
+        },
+        {
+          "id": "s10c11",
+          "text": "and the provider bills every input and output token.",
+          "dur": 4.1,
+          "beat": "Point five appears"
+        },
+        {
+          "id": "s10c12",
+          "text": "One practice follows: run the claims question at least three times",
+          "dur": 4.9,
+          "beat": "All five light and the tip appears"
+        },
+        {
+          "id": "s10c13",
+          "text": "before relying on any answer.",
+          "dur": 2.4,
+          "beat": "The tip is underlined"
+        },
+        {
+          "id": "s10c14",
+          "text": "So far the model has only produced text,",
+          "dur": 3.7,
+          "beat": "The points settle"
+        },
+        {
+          "id": "s10c15",
+          "text": "and the next video examines what changes",
+          "dur": 3.3,
+          "beat": "The tip stays lit"
+        },
+        {
+          "id": "s10c16",
+          "text": "when it can act on what it reads.",
+          "dur": 3.7,
+          "beat": "The tip holds"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "How Models Behave",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A language model generates probable text,",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "so confidence in an answer is never evidence that it is correct.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Tokens determine what one call can hold and what it costs.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "Reasoning adds tokens and latency, and only sometimes accuracy.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "Outputs can vary between runs, even at temperature zero.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We applied these principles to the insurer’s claims question,",
+          "dur": 4.1,
+          "beat": "The known card (The claims question) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and they hold for any model call in production.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any model call"
+        },
+        {
+          "id": "outroc8",
+          "text": "So we sample more than once, and price each call before relying on it.",
+          "dur": 6.2,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"next-token\" is read \"next token\". Liu and Gema are read as written; Zhou is read \"Joe\". \"Thinking Machines Lab\" is plain English words.",
+    "Numbers in words (\"one thousand one hundred and eighty-six\"), years as \"twenty twenty-five\", money as \"two dollars per million\", percentages in words."
+  ],
+  "pronounce": {
+    "next-token": "next token",
+    "Zhou": "Joe"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

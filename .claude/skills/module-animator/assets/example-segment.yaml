@@ -10,7 +10,7 @@ learning_outcomes:
   - "Explain how a regional edit is bounded in practice (supported by two briefs)"
   - "Judge a vendor demo by what it leaves out (partly supported)"
 voice_notes:
-  - Conversational pace, a host thinking aloud. Plain sentences, no rush.
+  - Measured pace, a practitioner briefing peers. Direct and formal.
   - Read "Flare" and "Sunburst" as plain English words. Read dates in full spoken form.
 slides:
   - layout: cover
@@ -18,7 +18,7 @@ slides:
     tagline: One word changed in an approved image
     idea: A designer, an approved image and a legal reviewer; a red outline lands on one word in the headline
     labels: [Designer, Approved image, Legal reviewer, One word]
-    narration: We have all sat in the meeting where the approved product image needs one word changed. The photography and layout are right, and legal wants a different word in the headline. For years that small request cost us a day, because the tools made a new picture and never left the old one alone. So what changed, and what did it cost the people who found out?
+    narration: Changing one word in an approved product image often regenerates the whole picture, which voids its sign-off. The photography and layout are correct, and legal requires a different word in the headline. The release in question addresses that failure with a bounded regional edit. So what changed, and what did it cost the people who found out?
   - layout: agenda
     title: What this segment covers
     tagline: Three decisions, each tested against the evidence

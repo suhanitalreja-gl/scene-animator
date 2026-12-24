@@ -1,0 +1,530 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 2
+title: From Model to Agent
+example: "IT service desk ticket triage"
+topic: "2. From LLM to Agent: what a plain LLM can't do; the agent definition, a model in a loop with tools and memory; tools and how the model chooses one; short-term and long-term memory; the autonomy spectrum"
+learning_outcomes:
+  - "Understand how Agentic LLMs (or Agents) extend the core capabilities of LLMs, and what agents really are, a model in a loop with tools and memory (partly supported in the ChatGPT and Gemini briefs; the Claude brief supports the extension and partly supports memory)"
+description: What a plain model cannot do, what an agent adds (a loop, tool calls and two layers of memory), and how four stages of design differ by who chooses the next action.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"GenAI" is read "gen A I". "API" is read as the letters "A P I". "IT" is read as the letters. "agentic" is read "ay-JEN-tik". "scratchpad" is an ordinary word.'
+  - No dates, percentages or figures are spoken.
+pronounce:
+  GenAI: "gen A I"
+  API: "A P I"
+  agentic: "ay-jentic"
+slides:
+  - layout: cover
+    title: From Model to Agent
+    tagline: Describing an action is not taking it
+    idea: A message goes to an assistant, which replies that it will check; a dotted path toward a closed file stops short and nothing returns
+    labels: [You, Assistant, "I'll check that", File, "What lets it act?"]
+    narration: >
+      A chat assistant with no tools can agree to check a record and then check nothing. It issues no query, opens no file
+      and returns no result. The response is only text that describes an action, and the action never executes. Describing
+      an action is not taking it. We call the design that closes this gap an agent: it surrounds a model with a loop,
+      tools and memory. What must we add before a model can act, and how much control should it then receive?
+    cues:
+      - text: "A chat assistant with no tools can agree to check a record"
+        beat: "A person asks the assistant to check a record; the reply “I’ll check that” appears"
+      - text: "and then check nothing."
+        beat: "A dotted path grows toward a closed file and stops short"
+      - text: "It issues no query, opens no file and returns no result."
+        beat: "Three tags arrive one by one: No query, No file, No result"
+      - text: "The response is only text that describes an action,"
+        beat: "The reply lights and is tagged Only text"
+      - text: "and the action never executes."
+        beat: "A stop badge lands where the path ends"
+      - text: "Describing an action is not taking it."
+        beat: "The reply and the gap light together"
+      - text: "We call the design that closes this gap an agent:"
+        beat: "The tags clear and an Agent tag appears"
+      - text: "it surrounds a model with a loop, tools and memory."
+        beat: "Loop, Tools and Memory tags join Agent one by one"
+      - text: "What must we add before a model can act,"
+        beat: "The question “What lets it act?” appears under the gap"
+      - text: "and how much control should it then receive?"
+        beat: "A second question, “How much control?”, joins it"
+
+  - layout: agenda
+    title: What this video covers
+    tagline: From what a model lacks to how much choice it gets
+    idea: Three numbered chips appear one per line; the second carries five term pills in the order they are defined
+    labels: [What a model cannot do, Define the parts, Compare four stages, Plain model, Agent, Tool call, Working state, Stored memory]
+    bullets:
+      - Explain what a plain model cannot do.
+      - Define plain model, agent and its parts.
+      - Compare four stages, assistant to autonomous agent.
+    narration: >
+      Closing that gap starts with its cause, since each component we add should answer a specific limitation. First, we
+      examine what a plain model cannot do on its own, and why each limit exists. Next, we define the terms the design
+      depends on: plain model, agent, tool call, working state and stored memory. Finally, we compare four stages of
+      design, from an agentic chat assistant to an autonomous agent, by how much control each gives the model.
+    cues:
+      - text: "Closing that gap starts with its cause,"
+        beat: "Three numbered chips fade in, empty"
+      - text: "since each component we add should answer a specific limitation."
+        beat: "The chips light in turn, each waiting for its limit"
+      - text: "First, we examine what a plain model cannot do on its own,"
+        beat: "Item one appears beside the first chip"
+      - text: "and why each limit exists."
+        beat: "A small tag, Why each limit exists, joins item one"
+      - text: "Next, we define the terms the design depends on:"
+        beat: "Item two appears beside the second chip"
+      - text: "plain model, agent, tool call, working state and stored memory."
+        beat: "Five term pills appear one by one in spoken order"
+      - text: "Finally, we compare four stages of design,"
+        beat: "Item three appears beside the third chip"
+      - text: "from an agentic chat assistant to an autonomous agent,"
+        beat: "Two end pills appear, joined by a flat dotted line"
+      - text: "by how much control each gives the model."
+        beat: "A tag, Control given to the model, sits under the line"
+
+  - layout: definition
+    title: What a plain model cannot do
+    tagline: Text in, text out, and nothing else happens
+    idea: A bot labelled Plain model sits at the centre of four broken dotted paths (live data, the ticketing system, a second request that starts empty, events past a cutoff line); a badge closes the scene
+    labels: [Plain model, "Text in, text out", "Open payroll tickets?", No data attached, Live data, Ticketing system, Request one, Request two, Training cutoff, Newer events, "Describes, cannot do"]
+    narration: >
+      Every limitation of a plain model follows from how an application invokes it. By a plain model we mean one that
+      receives a request with no tools and no memory attached: a context goes in, and inference returns tokens. Four
+      limits follow. First, it has no access to live data, because it sees only its context and what training encoded in
+      its weights. Consider an IT service desk that wants to automate ticket triage. A technician asks a plain model how
+      many tickets are open against the payroll application, and supplies no ticket data. The model cannot query the
+      ticketing system, so the only sound answer is that it has no data. Second, it takes no actions, since generating
+      text is its only operation. Third, inference is stateless: each request stands alone, and the application must
+      resend any history the model needs. Fourth, its parameters reflect data up to a training cutoff. The effective
+      cutoff can differ by topic from the published date, so coverage of recent events is uneven. A plain model can
+      therefore describe an action, and only a tool performs it.
+    cues:
+      - text: "Every limitation of a plain model follows"
+        beat: "A model robot appears at the centre"
+      - text: "from how an application invokes it."
+        beat: "An application server appears with a path to the model"
+      - text: "By a plain model we mean one that receives a request with no tools"
+        beat: "The term Plain model and the definition Text in, text out appear"
+      - text: "and no memory attached: a context goes in,"
+        beat: "A context document travels into the model"
+      - text: "and inference returns tokens."
+        beat: "A tokens document comes out of the model"
+      - text: "Four limits follow."
+        beat: "Four numbered circles appear under the model"
+      - text: "First, it has no access to live data, because it sees only its context"
+        beat: "A live data server appears behind a broken path"
+      - text: "and what training encoded in its weights."
+        beat: "Context and Weights tags appear under the model"
+      - text: "Consider an IT service desk that wants to automate ticket triage."
+        beat: "A ticketing system appears with an IT service desk tag"
+      - text: "A technician asks a plain model how many tickets are open"
+        beat: "A technician sends the question Open payroll tickets?"
+      - text: "against the payroll application, and supplies no ticket data."
+        beat: "The request is tagged No ticket data"
+      - text: "The model cannot query the ticketing system,"
+        beat: "A broken path toward the ticketing system gets a stop badge"
+      - text: "so the only sound answer is that it has no data."
+        beat: "The model replies No data attached"
+      - text: "Second, it takes no actions,"
+        beat: "A third broken path points to an action on a system"
+      - text: "since generating text is its only operation."
+        beat: "The model is tagged Only generates text"
+      - text: "Third, inference is stateless: each request stands alone,"
+        beat: "Two request cards appear; the second starts empty"
+      - text: "and the application must resend any history the model needs."
+        beat: "History travels from the application into the second request"
+      - text: "Fourth, its parameters reflect data up to a training cutoff."
+        beat: "A training cutoff line appears, with newer events beyond it"
+      - text: "The effective cutoff can differ by topic from the published date,"
+        beat: "Three topic bars end at different points before the published date"
+      - text: "so coverage of recent events is uneven."
+        beat: "The uneven gaps after each bar light"
+      - text: "A plain model can therefore describe an action,"
+        beat: "The model returns with the text of an action"
+      - text: "and only a tool performs it."
+        beat: "A tool server performs it; the badge Describes, cannot do closes"
+    sources:
+      - claim: Each text generation request is independent and stateless; the application resends earlier text
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/conversation-state
+        date: undated
+      - claim: Researchers tracing knowledge cutoffs (March 2024) found the effective date can differ by topic from the reported cutoff
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2403.12958
+        date: 2024-03-19
+        monitor: true
+      - claim: A model can describe an action, and only a tool performs it
+        refs: [research-brief-gemini, research-brief-claude, research-brief-chatgpt]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works
+        date: undated
+        side_taken: The IT service desk question with no ticket data is an illustrative case written for this video
+
+  - layout: definition
+    title: What makes an agent
+    tagline: A model in a loop that chooses its next step
+    idea: A ring labelled Loop holds a bot labelled Model and a marker circles once; Tools and Memory attach to the ring; the ring shrinks beside a straight arrow labelled Model call
+    labels: [Agent, Chooses its next step, Loop, Model, Tools, Memory, Model call]
+    narration: >
+      Overcoming those limits requires code around the model, and the standard arrangement is a loop with tools and
+      memory. An agent is a model in a loop with tools and memory that chooses its next step from what it observes. The
+      loop is essential, because each result enters the context and can change the next decision. Tools give the agent a
+      way to read and change external systems. Memory carries what one iteration learned into the next. Designs differ on
+      whether an agent requires a persistent store. The minimum is the state held across iterations, and saving anything
+      between sessions is a further design choice. At the service desk, a triage agent reads a ticket reporting payroll
+      timeouts and queries the configuration database for the affected service. It then inspects what came back and
+      decides whether it also needs the recent change records. A single request and response, with no loop, is a model
+      call.
+    cues:
+      - text: "Overcoming those limits requires code around the model,"
+        beat: "A model sits inside a dashed frame tagged Code"
+      - text: "and the standard arrangement is a loop with tools and memory."
+        beat: "Loop, Tools and Memory tags preview the arrangement"
+      - text: "An agent is a model in a loop with tools"
+        beat: "The term Agent appears and a ring draws around the model"
+      - text: "and memory that chooses its next step from what it observes."
+        beat: "The definition appears and a marker circles the ring once"
+      - text: "The loop is essential, because each result enters the context"
+        beat: "A result document travels from the ring into the model"
+      - text: "and can change the next decision."
+        beat: "The model is tagged Next decision"
+      - text: "Tools give the agent a way to read and change external systems."
+        beat: "A tools server attaches to the ring"
+      - text: "Memory carries what one iteration learned into the next."
+        beat: "A memory document attaches and the marker circles again"
+      - text: "Designs differ on whether an agent requires a persistent store."
+        beat: "The memory document lights"
+      - text: "The minimum is the state held across iterations,"
+        beat: "Memory is tagged State across iterations"
+      - text: "and saving anything between sessions is a further design choice."
+        beat: "A dashed store appears, tagged Optional between sessions"
+      - text: "At the service desk,"
+        beat: "The ring clears; a triage agent appears"
+      - text: "a triage agent reads a ticket reporting payroll timeouts"
+        beat: "A payroll timeouts ticket travels to the agent"
+      - text: "and queries the configuration database for the affected service."
+        beat: "A query travels to the configuration database"
+      - text: "It then inspects what came back"
+        beat: "A service record returns to the agent"
+      - text: "and decides whether it also needs the recent change records."
+        beat: "A dashed Change records card appears with a question"
+      - text: "A single request and response, with no loop, is a model call."
+        beat: "A small agent ring faces a straight path labelled Model call"
+    sources:
+      - claim: "Anthropic (December 2024): in agents, LLMs dynamically direct their own processes and tool usage"
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2024-12-19
+      - claim: "Simon Willison (September 2025): an LLM agent runs tools in a loop to achieve a goal"
+        refs: [research-brief-claude]
+        url: https://simonwillison.net/2025/Sep/18/agents/
+        date: 2025-09-18
+      - claim: OpenAI's guide to building agents names the components model, tools and instructions
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: undated
+        contradiction: "One brief dates the guide 15 January 2026; another says the PDF carries no publication date."
+        side_taken: No date is spoken for the guide
+      - claim: Descriptions differ on whether a store that outlasts the session is a required part of an agent
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/components-of-agent-memory
+        date: 2026-11-06
+      - claim: At least one agent service offers persistent memory as an optional built-in tool
+        refs: [research-brief-claude]
+        url: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
+        date: 2026-12-11
+        contradiction: "Memory is contested: the Gemini brief treats memory as one of four core components; the ChatGPT brief finds the definition defensible only if memory includes working state; the Claude brief shows Microsoft treating memory as an optional built-in tool."
+        side_taken: Keeps the unit's wording, a model in a loop with tools and memory, and says that designs differ on the persistent store. The triage agent reading a ticket and querying the configuration database is illustrative
+
+  - layout: process
+    title: How a tool call works
+    tagline: The model proposes, a controller runs it
+    idea: Four description cards face the model and one lights; a call card travels model to controller to the configuration database and a result returns along the same path; badges Proposed and Confirmed mark the path
+    labels: [Search, Run code, Call an API, Read a file, Model, Operation and arguments, Controller, Configuration database, Proposed, Confirmed, Read only]
+    narration: >
+      Of those additions, tools are what let the agent act, so the contract between model and tool matters. A tool call is
+      a structured request that names one operation and supplies its arguments. Common categories are search, code
+      execution, API calls and file access. How does the model choose? The application supplies each tool’s name,
+      description and parameter schema, and the model selects the tool that fits the task. The model emits the request and
+      executes nothing. A controller, the application code that runs the loop, validates the arguments, checks
+      authorisation, executes the call and returns the result. This separation matters because code enforces permissions,
+      outside the model’s discretion. For the payroll ticket, the model calls the configuration database lookup, a
+      read-only API, and receives the service record with its owning team. It may then propose reassigning the ticket to
+      that team through the ticketing API. A proposed call and a confirmed change are different facts, so the controller
+      reads the ticket back before the run reports success.
+    cues:
+      - text: "Of those additions, tools are what let the agent act,"
+        beat: "A model robot and a tools server appear"
+      - text: "so the contract between model and tool matters."
+        beat: "A contract document sits between them"
+      - text: "A tool call is a structured request that names one operation"
+        beat: "A call card appears with its Operation row"
+      - text: "and supplies its arguments."
+        beat: "The Arguments row joins the card"
+      - text: "Common categories are search,"
+        beat: "A Search description card appears"
+      - text: "code execution, API calls and file access."
+        beat: "Run code, Call an API and Read a file join it"
+      - text: "How does the model choose?"
+        beat: "A question mark rises over the model"
+      - text: "The application supplies each tool’s name,"
+        beat: "Each card lights and a Name tag appears"
+      - text: "description and parameter schema,"
+        beat: "Description and Parameter schema tags follow"
+      - text: "and the model selects the tool that fits the task."
+        beat: "Call an API lights as the chosen tool"
+      - text: "The model emits the request and executes nothing."
+        beat: "A request card leaves the model and stops at the controller"
+      - text: "A controller, the application code that runs the loop,"
+        beat: "The controller is named and tagged Runs the loop"
+      - text: "validates the arguments, checks authorisation,"
+        beat: "Two checks tick: Arguments, then Authorisation"
+      - text: "executes the call and returns the result."
+        beat: "The call reaches the tool and a result returns to the model"
+      - text: "This separation matters because code enforces permissions,"
+        beat: "A dashed boundary separates the model from the controller"
+      - text: "outside the model’s discretion."
+        beat: "A Permissions tag sits on the code side"
+      - text: "For the payroll ticket,"
+        beat: "The path resets for the payroll ticket"
+      - text: "the model calls the configuration database lookup, a read-only API,"
+        beat: "A lookup travels to the configuration database, tagged Read only"
+      - text: "and receives the service record with its owning team."
+        beat: "The service record with owning team returns"
+      - text: "It may then propose reassigning the ticket"
+        beat: "A reassignment request leaves the model, marked Proposed"
+      - text: "to that team through the ticketing API."
+        beat: "A ticketing API node appears with a path from the controller"
+      - text: "A proposed call and a confirmed change are different facts,"
+        beat: "Proposed and Confirmed tags stand apart, Confirmed still empty"
+      - text: "so the controller reads the ticket back"
+        beat: "The controller reads the ticket back from the ticketing API"
+      - text: "before the run reports success."
+        beat: "Confirmed turns green and the run reports success"
+    sources:
+      - claim: A tool call is a structured request naming an available operation and its arguments; a controller routes a permitted request and returns its result
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: undated
+      - claim: The model calls a tool when the request maps to that tool's described capability
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+        date: undated
+      - claim: Four kinds of tool, search, code execution, API and file access
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: undated
+      - claim: A proposed call and a confirmed change are different observations; check the returned evidence
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-01-09
+        side_taken: The configuration database lookup and ticket reassignment are illustrative
+
+  - layout: comparison
+    title: Two layers of memory
+    tagline: One ends with the run, the other outlasts it
+    idea: Working state builds through three lines and is tagged Ends with the run; Stored memory builds through three lines and is tagged Outlasts the run; a note moves from one into a file and a fresh run reads it back; a yellow badge warns it can go stale
+    labels: [Working state, Messages, Tool results, Scratchpad, Ends with the run, Stored memory, Files, Stores, Retrieval, Outlasts the run, Owning team unconfirmed, Can go stale, Keep source and date]
+    narration: >
+      The second addition is memory, which an agent holds in two layers with different lifetimes. Working state is
+      everything held within the current run: the messages, the tool results and a scratchpad of intermediate notes. The
+      model reads it through the context window, so its size has a limit, and it ends with the run. Stored memory persists
+      outside the run, in files, databases or other stores. Retrieval selects the relevant records and places them in a
+      later context. Does every agent need both? A task that finishes within one run needs only working state. Stored
+      memory earns its cost when a later run must resume from an earlier one. During triage, a run may find that the
+      configuration database lists no confirmed owner for the payroll service. It writes the note owning team unconfirmed,
+      and a file keeps it. A later run retrieves the note, checks the current service record, and keeps the question open
+      if no owner appears. A stored note can go stale or omit a condition, so we record its source and date.
+    cues:
+      - text: "The second addition is memory,"
+        beat: "A Memory heading appears"
+      - text: "which an agent holds in two layers with different lifetimes."
+        beat: "Two empty cards appear side by side"
+      - text: "Working state is everything held within the current run:"
+        beat: "The first card is headed Working state"
+      - text: "the messages, the tool results and a scratchpad of intermediate notes."
+        beat: "Messages, Tool results and Scratchpad build one by one"
+      - text: "The model reads it through the context window,"
+        beat: "A Context window tag joins the first card"
+      - text: "so its size has a limit, and it ends with the run."
+        beat: "The tag Ends with the run lands"
+      - text: "Stored memory persists outside the run,"
+        beat: "The second card is headed Stored memory"
+      - text: "in files, databases or other stores."
+        beat: "Files and Stores build in the second card"
+      - text: "Retrieval selects the relevant records"
+        beat: "Retrieval joins the second card"
+      - text: "and places them in a later context."
+        beat: "A record travels back to the first card; Outlasts the run lands"
+      - text: "Does every agent need both?"
+        beat: "The question Need both? appears between the cards"
+      - text: "A task that finishes within one run needs only working state."
+        beat: "The first card lights and the second dims"
+      - text: "Stored memory earns its cost"
+        beat: "The second card lights"
+      - text: "when a later run must resume from an earlier one."
+        beat: "A Resume a later run tag appears on the second card"
+      - text: "During triage, a run may find that the configuration database"
+        beat: "A first run queries the configuration database"
+      - text: "lists no confirmed owner for the payroll service."
+        beat: "The result shows No confirmed owner"
+      - text: "It writes the note owning team unconfirmed, and a file keeps it."
+        beat: "The note travels into a file"
+      - text: "A later run retrieves the note, checks the current service record,"
+        beat: "A second, later run reads the note and checks the record"
+      - text: "and keeps the question open if no owner appears."
+        beat: "The later run is tagged Question stays open"
+      - text: "A stored note can go stale or omit a condition,"
+        beat: "A yellow warning, Can go stale, lands on the file"
+      - text: "so we record its source and date."
+        beat: "Keep source and date appears under the file"
+    sources:
+      - claim: Working state (messages, tool results, scratchpad) against memory retained for later sessions in a file or store and brought back by retrieval
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/components-of-agent-memory
+        date: 2026-11-06
+        monitor: true
+      - claim: Long-term memory is an optional extra; conversation history is built-in short-term memory
+        refs: [research-brief-claude]
+        url: https://simonwillison.net/2025/Sep/18/agents/
+        date: 2025-09-18
+      - claim: A stored note can be stale and a summary can omit a condition; keep the source and its date
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/components-of-agent-memory
+        date: 2026-11-06
+        side_taken: The note "owning team unconfirmed" is an illustrative case written for this video
+
+  - layout: process
+    title: Who chooses the next action
+    tagline: Four designs, sorted by one question
+    idea: Four stages on a flat line, each with a one-line ticket triage task; the question card appears with a chooser badge under each stage; two illustrative bars show the chat assistant allowing more choices than the GenAI workflow
+    labels: [Agentic chat assistant, GenAI workflow, Agentic workflow, Autonomous agent, "Who chooses next?", Person leads, Code leads, Code and model, Model leads, Choices allowed]
+    narration: >
+      Tools and memory extend what a system can do, and the designer still decides how much control the model receives. We
+      compare four stages on ticket triage. An agentic chat assistant works turn by turn and may call a tool when asked,
+      so a technician asks it for similar past tickets. A GenAI workflow runs a fixed sequence written in code, with a
+      model performing some steps, so every new ticket passes through the same classification step. An agentic workflow
+      keeps the control flow in code and lets the model decide within bounded steps, such as which source to query. An
+      autonomous agent chooses its own sequence until it meets a goal or a review condition, so it gathers evidence until
+      triage is complete. What separates them? The deciding question is who chooses the next action. The person drives the
+      assistant, code drives the GenAI workflow, code and model share the agentic workflow, and the model drives the
+      autonomous agent. Other classifications sort by different properties, such as how much oversight the person retains.
+      These stages do not form a maturity ladder. A fixed workflow can give the model less latitude than a chat assistant,
+      so we match the design to the task.
+    cues:
+      - text: "Tools and memory extend what a system can do,"
+        beat: "Tools and Memory pills appear beside a model"
+      - text: "and the designer still decides how much control the model receives."
+        beat: "A designer sets a control slider"
+      - text: "We compare four stages on ticket triage."
+        beat: "Four flat stage cards appear on one line"
+      - text: "An agentic chat assistant works turn by turn"
+        beat: "The first card is named Agentic chat assistant"
+      - text: "and may call a tool when asked,"
+        beat: "It gains Turn by turn, tool on request"
+      - text: "so a technician asks it for similar past tickets."
+        beat: "Its triage task appears: asks for similar tickets"
+      - text: "A GenAI workflow runs a fixed sequence written in code,"
+        beat: "The second card is named GenAI workflow with Fixed sequence in code"
+      - text: "with a model performing some steps,"
+        beat: "A model tag joins its steps"
+      - text: "so every new ticket passes through the same classification step."
+        beat: "Its triage task appears: same classification step"
+      - text: "An agentic workflow keeps the control flow in code"
+        beat: "The third card is named Agentic workflow with Code keeps control"
+      - text: "and lets the model decide within bounded steps,"
+        beat: "A bounded model choice joins it"
+      - text: "such as which source to query."
+        beat: "Its triage task appears: model picks the source"
+      - text: "An autonomous agent chooses its own sequence until it meets a goal"
+        beat: "The fourth card is named Autonomous agent with Chooses its sequence"
+      - text: "or a review condition,"
+        beat: "A goal or review tag joins it"
+      - text: "so it gathers evidence until triage is complete."
+        beat: "Its triage task appears: gathers until done"
+      - text: "What separates them?"
+        beat: "All four cards light together"
+      - text: "The deciding question is who chooses the next action."
+        beat: "The question Who chooses the next action? appears"
+      - text: "The person drives the assistant, code drives the GenAI workflow,"
+        beat: "Chooser badges: Person leads, then Code leads"
+      - text: "code and model share the agentic workflow,"
+        beat: "Chooser badge: Code and model"
+      - text: "and the model drives the autonomous agent."
+        beat: "Chooser badge: Model leads"
+      - text: "Other classifications sort by different properties,"
+        beat: "The question dims; the stages hold"
+      - text: "such as how much oversight the person retains."
+        beat: "A small tag, Oversight retained, appears beside the question"
+      - text: "These stages do not form a maturity ladder."
+        beat: "The cards clear; the four stages sit level under No maturity ladder"
+      - text: "A fixed workflow can give the model less latitude"
+        beat: "Two bars labelled Choices allowed; the workflow bar is short"
+      - text: "than a chat assistant, so we match the design to the task."
+        beat: "The chat assistant bar grows longer; the takeaway lands"
+    sources:
+      - claim: The four stages (agentic chat assistant, GenAI workflow, agentic workflow, autonomous agent), in the unit's wording
+        refs: [module-inputs, research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        side_taken: Stated as practice with a plain meaning for each; not presented as an industry framework
+      - claim: "Anthropic (December 2024): workflows run through predefined code paths; agents let the model direct the process"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2024-12-19
+      - claim: "Feng, McDonald and Zhang (June 2025, Knight First Amendment Institute): five levels by the user's oversight role, operator to observer"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2506.12469
+        date: 2025-06-14
+      - claim: A fixed workflow may allow less discretion than a chat assistant, so the stages do not climb as a ladder. The four ticket triage versions are illustrative
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2024-12-19
+
+  - layout: summary
+    title: What we established
+    tagline: Five points, in the order we built them
+    idea: Five lines build one per voice line; the small assistant and file from the opening return with a path that now reaches the file
+    labels: [A model describes, An agent loops, A controller runs calls, Two layers of memory, Who chooses sorts stages]
+    bullets:
+      - A model describes, a tool acts.
+      - An agent loops with tools and memory.
+      - A controller runs each tool call.
+      - Working state ends, stored memory stays.
+      - Who chooses the next action sorts the stages.
+    narration: >
+      The whole design follows from the gap between describing an action and executing it. A model on its own generates
+      text, and any effect on an external system passes through a tool. A loop with tools and memory lets each step depend
+      on observed results, which turns the model into an agent. The model proposes each call and the controller executes
+      it, so we judge success on the returned evidence. Working state ends with the run, while stored memory persists,
+      with a source and date on every note. Asking who chooses the next action places all four stages. Before relying on
+      an assistant that promises a check, confirm which tool it holds and what that tool returned. Each iteration of the
+      loop has its own structure, which is where the next video starts.
+    cues:
+      - text: "The whole design follows from the gap between describing an action"
+        beat: "The assistant and file return with a path that stops short"
+      - text: "and executing it."
+        beat: "A stop badge marks the gap"
+      - text: "A model on its own generates text,"
+        beat: "The first point builds: A model describes, a tool acts"
+      - text: "and any effect on an external system passes through a tool."
+        beat: "A tool appears on the path"
+      - text: "A loop with tools and memory lets each step"
+        beat: "The second point builds: An agent loops with tools and memory"
+      - text: "depend on observed results, which turns the model into an agent."
+        beat: "A loop ring appears around the assistant"
+      - text: "The model proposes each call and the controller executes it,"
+        beat: "The third point builds: A controller runs each tool call"
+      - text: "so we judge success on the returned evidence."
+        beat: "The third point lights"
+      - text: "Working state ends with the run, while stored memory persists,"
+        beat: "The fourth point builds: Working state ends, stored memory stays"
+      - text: "with a source and date on every note."
+        beat: "The fourth point lights"
+      - text: "Asking who chooses the next action places all four stages."
+        beat: "The fifth point builds"
+      - text: "Before relying on an assistant that promises a check,"
+        beat: "All five points light"
+      - text: "confirm which tool it holds and what that tool returned."
+        beat: "The tool lights and returns a result"
+      - text: "Each iteration of the loop has its own structure,"
+        beat: "The loop ring lights and a marker circles"
+      - text: "which is where the next video starts."
+        beat: "The path reaches the file and a green badge lands"

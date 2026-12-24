@@ -11,7 +11,7 @@ PRODUCTION = [
     (r"\bbriefs?\b", "brief"),
     (r"\breconciliation\b", "reconciliation"),
     (r"\bprovenance\b", "provenance"),
-    (r"\bmonitor\b", "MONITOR"),
+    (r"\bmonitor (flag|caption|tag)s?\b", "MONITOR"),
     (r"(^|[.;:,] *)(so |and |then |please |do )?verify\b", "verify (as an instruction)"),
     (r"\bbefore (you )?(publish|publishing|recording|record)\b", "before publishing"),
     (r"\bpublish date\b", "publish date"),
@@ -19,8 +19,10 @@ PRODUCTION = [
     (r"\bthe flag on\b", "the flag"),
     (r"\bthe (production|current) build\b", "the build"),
 ]
+# "The source has a new schema" is ordinary engineering speech, so has and gives do not mark a generic source.
+SOURCE_VERB = SPEECH_VERB.replace("|has|have|had|gives|gave", "")
 GENERIC_SOURCE = [
-    (r"\b(one|two|three|a|another|the|all three|both|each|every|no|neither) (account|report|source|write-?up|record|document)s?\b(?! (page|number|details|settings|holder|takeover|manager|card|type))[^.;]{0,40}?\b" + SPEECH_VERB + r"\b", "one report says"),
+    (r"\b(one|two|three|another|all three|both|neither) (account|report|source|write-?up)s?\b(?! (page|number|details|settings|holder|takeover|manager|card|type))[^.;]{0,40}?\b" + SOURCE_VERB + r"\b", "one report says"),
     (r"\bthe primary sources?\b", "the primary sources"),
     (r"\bone of them (says|calls|dates|puts|reads|has)\b", "one of them says"),
     (r"\bthe record (says|shows|has)\b", "the record says"),
@@ -30,8 +32,8 @@ GENERIC_SOURCE = [
 ARC = [
     (r"\b(the|this|our|a) (click|landing|hook|beat|arc|reversal|hand-?off|module close) (for|of|in|on) (this|the) (segment|module|slide)\b", "the click for this segment"),
     (r"\bclick for this\b", "click for this"),
-    (r"\b(that|this|here) is (the|our) (click|landing|hook|reversal|hand-?off)\b", "that is the click"),
-    (r"\bthe (landing|hand-?off|module close)\b", "the landing"),
+    (r"\b(that|this|here) is (the|our) (click|landing|hook|reversal)\b", "that is the click"),
+    (r"\bthe (landing(?! (zone|page))|module close)\b", "the landing"),
 ]
 NUMBER_WORD = r"(one|two|three|four|five|six|seven|eight|nine|ten|\d+)"
 SEGMENT_NUMBER = [
@@ -49,7 +51,7 @@ COURSE_LABEL = [
     (r"\b(the|this|our) course'?s?\b(?! of (action|events|treatment|study|the))", "the course / the course's"),
     (r"\bcourse (framework|template|rule|convention|guidance|material)s?\b", "course framework"),
     (r"\b(the|our|this) framework'?s\b", "the framework's"),
-    (r"\bthe framework (says|calls|gives|treats|recommends|adds|lists|sets|puts|names|uses|defines|asks)\b", "the framework says"),
+    (r"\bthe framework (says|treats|recommends)\b", "the framework says"),
     (r"\brules? of thumb\b", "rule of thumb"),
     (r"\bno outside source\b", "no outside source"),
 ]
@@ -72,10 +74,26 @@ EVERGREEN = [
     (r"\btoday\b", "today"),
     (r"\bby (the year )?(twenty|20)\w*\b", "a forecast"),
 ]
+# Nothing internal reaches the learner (profiles/fde/writing.md): no talk of what was already covered, of a part being
+# short or deferred on purpose, of curriculum or case selection, of sources in generic terms, of internal documents,
+# or of production and review. Kept narrow, so taught words ("a reviewer checks the memo", "the scope") still pass.
+FDE_INTERNAL = [
+    (r"\b(we|you)('ve| have)? already (covered|discussed|seen|looked at|talked about)\b", "already covered"),
+    (r"\bwebinars?\b|\borientation (session|webinar|video)s?\b", "the webinar or orientation"),
+    (r"\b(intentionally|deliberately) (short|shorter|brief)\b|\b(short|shorter|brief) on purpose\b", "a part is short on purpose"),
+    (r"\bwe (will not|won't|do not have time to|don't have time to) (spend|go into|cover|dwell)\b", "we will not spend time on this"),
+    (r"\b(this|that) (section|topic|part|video) (is|was) (deferred|out of scope)\b", "deferred or out of scope"),
+    (r"\bcurricul(um|a|ar)\b", "curriculum"),
+    (r"\b(we|they) (chose|picked|selected) (this|the|that) (case|example|scenario)\b", "how an example was chosen"),
+    (r"\b(the|our) research (shows|says|suggests|finds|found|tells)\b|\b(a|one|some) study (shows|says|suggests|finds|found)\b|\b(one|some) (report|survey) (shows|says|suggests|finds|found)\b|\bstudies (show|suggest|find)\b", "a source in generic terms"),
+    (r"\bresearch briefs?\b|\bsegment plans?\b|\bdeep[- ]research\b", "an internal document"),
+    (r"\bour content team\b|\bvideo builder\b|\bstakeholder[- ]feedback\b", "production or review commentary"),
+]
 PACKS = {
     "course_label": (COURSE_LABEL, "labels a course convention"),
     "dev_format": (DEV_FORMAT, "developer file format"),
     "evergreen": (EVERGREEN, "dates the recording"),
+    "fde_internal": (FDE_INTERNAL, "internal commentary reaches the learner"),
 }
 
 
@@ -133,7 +151,7 @@ def snippet(body, m, pad=12):
 # ---------------------------------------------------------------------------
 QUOTED = re.compile(r"[\"\u201c][^\"\u201d]{0,300}[\"\u201d]")
 # The narration speaks as "we". A practitioner's own quoted words may say I.
-FIRST_SINGULAR = re.compile(r"\b(I|I'll|I'd|I've|I'm|me|my|mine|myself|let me)\b|\bLet me\b")
+FIRST_SINGULAR = re.compile(r"\b(I(?!/)|I'll|I'd|I've|I'm|me|my|mine|myself|let me)\b|\bLet me\b")
 # Words that read as machine-written or as marketing. "harness" and "unlock" are left out on purpose: a harness is a
 # subject this skill teaches. evaluative filler (impressive, seamless, ...) is in textrules.EVALUATIVE.
 BANNED_WORDS = ["leverage", "leveraging", "empower", "delve", "holistic", "synergy", "paradigm", "streamline", "elevate",
@@ -158,6 +176,33 @@ AI_SPEAK_SOFT = [
 # Dr. Sarkar's markers belong to the voice at about his rate; flagged when one segment overuses them.
 MARKER_CAPS = {r"\bin other words\b": ("in other words", 2), r"\bsimply\b": ("simply", 3),
                r"\bso far,? so good\b": ("so far, so good", 1), r"\btry (this|it|them) out\b": ("try this out", 1)}
+# The audience is experienced engineers: nothing coaxes or talks down (narration.md, section 9).
+CONDESCENDING = [r"something you('ve| have)? (probably|likely) (done|seen)", r"most of us have", r"let'?s start with something",
+                 r"\bin (plain|everyday|simple) (words|terms)\b", r"\bput simply\b", r"\bthink of it (like|as)\b",
+                 r"\ba fancy (word|name)\b", r"\bdon'?t worry\b", r"\bthe good news\b", r"\blet'?s break (it|this) down\b",
+                 r"\bthe loud (way|one|failure)\b", r"\bthe sneaky (way|one|failure)\b"]
+# Reported guidance (section 6, "Explain in our own voice"): one company's advice or definition used as support.
+VENDORS = r"\b(anthropic|openai|google|microsoft|amazon|aws|meta|ibm|salesforce|palantir)\b"
+REPORTS = (VENDORS + r"(['\u2019]s)?( own)?( engineering)?( team)? ((prompting|agent|agents|developer) )?(says|said|advises?|recommends?|finds|puts|calls|defines?|describes?|names|notes|"
+           r"writes|suggests?|treats|lists|guidance|guide|documentation|advice|definition)\b")
+# A figure, study or incident needs its owner, so such a sentence is not reported guidance.
+OWNED_FACT = r"\b(percent|dollars|survey|study|benchmark|incident|outage|system card|paper|times|hundred|thousand|million|billion|disrupt\w*|twenty (nineteen|twenty)([- ]\w+)?)\b"
+
+
+def reported_guidance(nar):
+    """The first sentence reporting a company's guidance in a scene that names only that company, or None.
+
+    Two companies named in one scene is the comparison the rule allows.
+    """
+    low = nar.lower()
+    if len(set(re.findall(VENDORS, low))) != 1:
+        return None
+    for sent in re.split(r"(?<=[.?!])\s+", nar):
+        if re.search(REPORTS, sent, re.I) and not re.search(OWNED_FACT, sent, re.I):
+            return sent.strip()
+    return None
+
+
 FILLER = re.compile(r"\b(um|uh|erm)\b|,\s*you know\s*,|(^|[.?!]\s+)you know,", re.I)
 PASSIVE = re.compile(r"\b(is|are|was|were|been|being|be|gets|got|get|getting)\s+(?:\w+ly\s+)?"
                      r"(\w+ed|written|read|seen|done|made|built|given|taken|shown|known|held|sent|paid|caught|"
@@ -183,6 +228,14 @@ def scan_craft(nar):
         m = re.search(pat, nar, re.I)
         if m:
             out.append(("error", f"sounds generated ({name}): \"{snippet(nar, m)}\"; state the point in a plain sentence"))
+    for pat in CONDESCENDING:
+        m = re.search(pat, low.replace("\u2019", "'"))
+        if m:
+            out.append(("error", f"talks down to the audience ('{m.group(0)}'); state it for an experienced engineer"))
+    sent = reported_guidance(nar)
+    if sent:
+        out.append(("error", f"reports one company's guidance: \"{sent[:90]}\"; explain the concept directly, or compare "
+                             "two companies that differ"))
     for pat, name in AI_SPEAK_SOFT:
         m = re.search(pat, nar, re.I)
         if m:
@@ -205,14 +258,10 @@ def scan_craft(nar):
 
 
 def segment_craft(nars, lays):
-    """Whole-segment craft findings (warnings): marker overuse, and a segment with almost no self-posed questions."""
+    """Whole-segment craft findings (warnings): marker overuse."""
     out, text = [], " ".join(nars).lower()
     for pat, (name, cap) in MARKER_CAPS.items():
         n = len(re.findall(pat, text))
         if n > cap:
             out.append(f"'{name}' appears {n} times in this segment; the voice keeps it to {cap} at most")
-    content = [n for n, lay in zip(nars, lays) if lay not in ("cover", "agenda", "list", "summary", "close", "three_column", "landing")]
-    asking = sum("?" in n for n in content)
-    if content and asking * 2 < len(content):
-        out.append(f"only {asking} of {len(content)} content scenes pose a question and answer it; the teaching voice asks one or two a scene")
     return out

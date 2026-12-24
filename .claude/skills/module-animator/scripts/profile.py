@@ -40,8 +40,9 @@ DEFAULTS = {
     "research_prompt": None,              # file in the profile folder: the program's research prompt template
     "seed_material": [],
     "intro_outro": False,
+    "intro_voice": False,                 # True: the built-in voice speaks the intro instead of a blank silent slot
 }
-KNOWN_PACKS = {"course_label", "dev_format", "evergreen"}
+KNOWN_PACKS = {"course_label", "dev_format", "evergreen", "fde_internal"}   # keep in step with narrationrules.PACKS
 
 
 class ProfileError(Exception):

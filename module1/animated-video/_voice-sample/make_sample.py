@@ -1,7 +1,7 @@
 """Voice sample: one scene in the new narration style, at the new pace (+0%) and the old one (-10%)."""
 import asyncio, subprocess, sys
 from pathlib import Path
-SK = Path(__file__).resolve().parents[3] / "module-animator"
+SK = Path(__file__).resolve().parents[3] / ".claude/skills/module-animator"
 sys.path.insert(0, str(SK / "scripts"))
 import edge_tts
 from narrationrules import scan_craft

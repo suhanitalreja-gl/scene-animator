@@ -189,7 +189,7 @@ See "Converting a segment already built as slides" in `SKILL.md`.
 ## Folder map
 
 ```
-module-animator/
+.claude/skills/module-animator/
   README.md          this file
   SKILL.md           the full workflow Claude follows
   profiles/          one folder per program (+ _template to copy)

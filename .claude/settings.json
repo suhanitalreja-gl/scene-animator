@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./_archive-scene-animator/**)",
+      "Read(./**/__pycache__/**)",
+      "Read(./**/*.pyc)",
+      "Read(./PIPELINE.pdf)",
+      "Read(./**/*.mp4)",
+      "Read(./**/*.mp3)",
+      "Read(./**/*.wav)",
+      "Read(./**/*.pptx)"
+    ],
+    "allow": [
+      "Bash(python .claude/skills/module-animator/scripts/*)",
+      "Bash(python .claude/skills/module-animator/pipelines/*)",
+      "Bash(python .claude/skills/content-page/scripts/*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}

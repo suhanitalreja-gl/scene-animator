@@ -1,37 +1,46 @@
-# Review sheet: videos 1 and 2
+# Review sheet: videos 1 to 9
 
-Built 24 December 2026. Videos 3 to 9 are not built. No MP4 has been rendered; that follows your approval.
+Built 24 December 2026. No MP4 has been rendered; that follows your approval.
 
-| | Video 1: How Models Behave | Video 2: From Model to Agent |
-|---|---|---|
-| Page | `FDE/animated-video/segment1/content/Segment1_video.html` | `FDE/animated-video/segment2/content/Segment2_video.html` |
-| Spec | `segment1/source/segment1.yaml` | `segment2/source/segment2.yaml` |
-| Script | `segment1/source/Segment1_video_script.md` | `segment2/source/Segment2_video_script.md` |
-| Provenance | `segment1/source/Segment1_video_provenance.md` | `segment2/source/Segment2_video_provenance.md` |
-| Sheets | `segment1/source/_build/sheets/` | `segment2/source/_build/sheets/` |
-| Scenes (without intro and outro) | 10 | 8 |
-| Subtitle lines (without intro and outro) | 193 | 143 |
-| Narration words | 1,509 | 1,182 |
-| Length with intro and outro | about 13.4 min | about 10.3 min |
-| Checker | 0 errors, words locked | 0 errors, words locked |
-| Verify | no overlaps, nothing out of bounds | no overlaps, nothing out of bounds |
+Each video's files are in `FDE/animated-video/segment{N}/`: page `content/Segment{N}_video.html`, spec `source/segment{N}.yaml`, script `source/Segment{N}_video_script.md`, provenance `source/Segment{N}_video_provenance.md`, frames `source/_build/sheets/`.
 
-## Defect notes
+| Video | Title | Length with intro and outro | Checker | Verify |
+|---|---|---|---|---|
+| 1 | How Models Behave | about 13.4 min | 0 errors, locked | clean |
+| 2 | From Model to Agent | about 10.3 min | 0 errors, locked | clean |
+| 3 | The Agent Loop | 10.2 min | 0 errors, locked | clean |
+| 4 | Goals Before Steps | 10.1 min | 0 errors, locked | clean |
+| 5 | Goal, Context, Success | 10.7 min | 0 errors, locked | clean |
+| 6 | When a Prompt Suffices | 10.0 min | 0 errors, locked | clean |
+| 7 | Discovery as Meta-Prompting | 11.7 min | 0 errors, locked | clean |
+| 8 | Building a Gold Set | 11.1 min | 0 errors, locked | clean |
+| 9 | Catching Hallucinations | 10.8 min | 0 errors, locked | clean |
 
-- **Video 1:** the teaching part is at about the 12-minute limit. The pictures only partly carry the claim-number split, digit grouping, statelessness and batch-invariance. Scene 10's tagline omits "at least". In scene 9 the source caption sits close under the cost figure.
-- **Video 2:** weak pictures at scene 4 lines 9 to 11 and scene 7 lines 21 and 22. Scene 1 does not show the quoted line "I'll check that for you" as the plan had it.
+Videos 3 to 9: a separate reviewer read the frame sheets (not the intro sheets), found clipped or covered text, blank stretches and pictures lagging the narration, and re-checked the fixes.
 
-## Remaining warnings
+## Wording to decide (approved words, left unchanged)
 
-- No motif (optional).
-- Scenes open without a connector (advisory).
-- Video 1, scene 4, line 6: "likelihood, not factual accuracy" breaks the contrast style rule. It is approved wording, so it was left.
+- **Video 5, scene 3:** "whom it writes for" sits oddly just after naming the compliance officer.
+- **Video 6, scene 5 tagline:** "Each signal points somewhere different", but the narration sends the signals mainly to a fixed workflow or code.
+- **Video 8:** "As with the IT service desk" relies on the viewer remembering video 2.
+- **Video 9:** the spec's `text` field still says "success line"; the screen and voice say "success criterion".
 
-## For the reviewer
+## Check before release
 
-- **Source captions.** The workers first drew "MONITOR: recheck before release" on screen. These now read as plain source and date lines. The claims still need rechecking before release: video 1 scene 9; video 2 scenes 3 and 6.
-- **Voice pace.** The profile sets the voice 10% slower (`edge_rate: "-10%"`), while the skill advises against slowing it. At normal pace both videos would be shorter.
-- **Plan deviations.** Video 1 adds visuals beyond the plan in scenes 1 and 3 to 9, and words the scene 5 takeaway differently. Video 2 adds a few tags and changes some phases in scenes 1 to 4 and 7.
-- **Audio.** Nobody has listened to the voice yet.
-- **Intro.** The built-in voice now speaks the intro over the video title, with subtitles (`intro_voice: true` in the FDE profile).
-- **Rebuilds.** ffmpeg is not installed on this machine; the builds used a temporary copy.
+- **Audio.** Nobody has listened to the voice. Check present-tense "read" (mapped to "reed") in particular.
+- **Voice pace.** The profile slows the voice by 10% (`edge_rate: "-10%"`), which the skill advises against. At normal pace every video would be shorter.
+- **Recent sources.** Claims captioned with a source and date need rechecking, including video 1 scene 9, video 2 scenes 3 and 6, and the undated Anthropic success-criteria page in video 5 scene 5.
+- **Source captions.** Video 6 scenes 3 to 5: the captions support only part of each scene; the lists are program practice.
+- **Sources entries.** Video 7: the cover line "It's too slow." has no entry (illustrative), and the IIBA caption's copyright year comes from the plan.
+- **On-screen wording added by animators.** Some pictures carry short labels or questions that are not in the narration (for example video 5 agenda, video 7 scene 8). Read them as you watch.
+- **Outro.** The gray box bottom right is the avatar placeholder. In videos 3 and 5 to 9 the first outro line shows only the title and that box.
+
+## Videos 1 and 2 (from the earlier review)
+
+- **Video 1:** near the 12-minute teaching limit; pictures only partly carry statelessness and batch-invariance (the claim-number example now has its own picture); scene 10's tagline omits "at least"; scene 4 line 6 breaks the contrast style rule (approved wording).
+- **Video 2:** weak pictures at scene 4 lines 9 to 11 and scene 7 lines 21 and 22; scene 1 does not show "I'll check that for you" as planned.
+
+## Notes
+
+- Warnings in all videos: no motif (optional); scenes open without a connector (advisory); a few passive-voice flags in locked wording.
+- ffmpeg is not installed on this machine; the builds used a temporary copy.

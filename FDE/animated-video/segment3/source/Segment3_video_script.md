@@ -10,13 +10,14 @@ Voice notes for TTS:
 Pronunciation map (applied to the spoken text only):
 - ReAct -> ree-act
 - ALFWorld -> A L F world
+- we read the trace -> we reed the trace
 
 ---
 
 ## Segment 3: The Agent Loop
 *Source: `Segment3_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. An agent run can stop for several reasons, and the final answer rarely states which one applied. It may have met its goal, exhausted a step limit, hit an error or paused for a person. Ship that answer unchecked, and a partial result reaches the client as finished work. Reading the agent loop addresses this. We trace how each observation drives the next action and when a run terminates, using a published household-simulator run.
 

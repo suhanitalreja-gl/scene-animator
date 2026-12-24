@@ -504,43 +504,43 @@
           "id": "s05c12",
           "text": "Identifiers and numbers split unevenly too.",
           "dur": 2.8,
-          "beat": "The digit cells light"
+          "beat": "The claim number 12345 appears on its own"
         },
         {
           "id": "s05c13",
           "text": "As an illustration, the claim number one two three four five",
           "dur": 4.9,
-          "beat": "The five-cell row lights"
+          "beat": "The claim number is highlighted"
         },
         {
           "id": "s05c14",
           "text": "in the insurer’s claims export might split",
           "dur": 3.3,
-          "beat": "The two rows light in turn"
+          "beat": "It is marked as coming from the claims export"
         },
         {
           "id": "s05c15",
           "text": "as one hundred and twenty-three followed by forty-five,",
           "dur": 3.7,
-          "beat": "The first row lights"
+          "beat": "It splits into 123 and 45"
         },
         {
           "id": "s05c16",
           "text": "while another encoding separates every digit.",
           "dur": 2.8,
-          "beat": "The seven-cell row lights"
+          "beat": "A second row splits it into single digits"
         },
         {
           "id": "s05c17",
           "text": "The split also affects behaviour: in tested models,",
           "dur": 3.7,
-          "beat": "The digit cells light again"
+          "beat": "A note on behaviour appears"
         },
         {
           "id": "s05c18",
           "text": "changing the grouping of digits changed addition accuracy.",
           "dur": 3.7,
-          "beat": "The digit cells stay lit"
+          "beat": "The addition accuracy finding and its source appear"
         },
         {
           "id": "s05c19",
@@ -1380,7 +1380,9 @@
   ],
   "pronounce": {
     "next-token": "next token",
-    "Zhou": "Joe"
+    "Zhou": "Joe",
+    "Both read as": "Both reed as",
+    "continuations read well": "continuations reed well"
   },
   "edge_voice": "en-US-AndrewMultilingualNeural",
   "edge_rate": "-10%"

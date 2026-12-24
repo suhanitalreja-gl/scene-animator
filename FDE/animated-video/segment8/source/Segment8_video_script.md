@@ -7,12 +7,17 @@ Voice notes for TTS:
 - No proper noun needs respelling; "Amherst" is read with a silent h. "Precision", "recall" and "ledger" are standard words.
 - Fractions are spoken as "three of five". Percentages in words, "sixty percent". Dates in spoken form, "April twenty twenty-six".
 
+Pronunciation map (applied to the spoken text only):
+- read fluently -> reed fluently
+- read precision and recall -> reed precision and recall
+- we read together -> we reed together
+
 ---
 
 ## Segment 8: Building a Gold Set
 *Source: `Segment8_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. A triage model can return well-formed, confident output that misreports what a customer ticket says, and nothing in the formatting marks the error. Routed downstream, it can send a billing dispute to the wrong queue. Fact-level evaluation addresses this. We build a gold set of vetted facts, score each statement against it, and read precision and recall together. This video applies the method to a support ticket from an online retailer.
 

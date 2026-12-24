@@ -1,0 +1,659 @@
+1
+00:00:00,500 --> 00:00:01,690
+Hi everyone.
+
+2
+00:00:02,040 --> 00:00:05,637
+A bank’s Know Your Customer review can turn on one gap between
+
+3
+00:00:05,697 --> 00:00:08,142
+declared and recorded activity.
+
+4
+00:00:08,492 --> 00:00:13,131
+An agent asked only to analyse the documents may return a fluent
+
+5
+00:00:13,191 --> 00:00:15,816
+summary that supports no decision,
+
+6
+00:00:15,996 --> 00:00:19,954
+leaving the reviewer with rework and compliance risk.
+
+7
+00:00:20,304 --> 00:00:24,179
+A goal-style prompt addresses this with three parts:
+
+8
+00:00:24,359 --> 00:00:28,095
+a Goal, a Context and a Success condition.
+
+9
+00:00:28,445 --> 00:00:31,556
+We apply them to a KYC review memo
+
+10
+00:00:31,616 --> 00:00:34,048
+and show how to diagnose a weak result.
+
+11
+00:00:35,548 --> 00:00:40,571
+A delegated task often comes back fluent and well structured,
+
+12
+00:00:40,751 --> 00:00:43,571
+and the person who asked for it still rejects it.
+
+13
+00:00:43,921 --> 00:00:48,476
+We re-read the request and struggle to locate the gap,
+
+14
+00:00:48,656 --> 00:00:51,726
+since it never stated its acceptance criteria.
+
+15
+00:00:52,076 --> 00:00:56,451
+An agent fills each unstated decision with an assumption:
+
+16
+00:00:56,631 --> 00:00:59,325
+the objective, the permitted sources,
+
+17
+00:00:59,505 --> 00:01:03,061
+the required evidence and the point at which to stop.
+
+18
+00:01:03,411 --> 00:01:06,689
+The output can satisfy the wording of the request
+
+19
+00:01:06,749 --> 00:01:08,901
+and still fail its purpose,
+
+20
+00:01:09,081 --> 00:01:13,026
+and the cost surfaces as rework or a poor decision.
+
+21
+00:01:13,376 --> 00:01:17,667
+A goal-style prompt makes those decisions explicit,
+
+22
+00:01:17,847 --> 00:01:22,236
+so a reviewer can verify the output like any other deliverable.
+
+23
+00:01:22,586 --> 00:01:24,725
+That leaves one design question.
+
+24
+00:01:25,075 --> 00:01:26,839
+What must a request hold
+
+25
+00:01:26,899 --> 00:01:29,824
+so a reviewer can check the result against it?
+
+26
+00:01:31,324 --> 00:01:34,083
+A request has to hold three parts,
+
+27
+00:01:34,263 --> 00:01:37,888
+and each one answers a question a reviewer will ask.
+
+28
+00:01:38,238 --> 00:01:42,905
+First, we define the Goal, the Context and the Success condition,
+
+29
+00:01:43,085 --> 00:01:46,877
+since a gap is easier to diagnose once it has a name.
+
+30
+00:01:47,227 --> 00:01:51,241
+Then we rewrite a weak request for a compliance review memo,
+
+31
+00:01:51,421 --> 00:01:54,837
+so all three parts appear on one piece of work.
+
+32
+00:01:55,187 --> 00:01:57,798
+Finally, we use the three parts
+
+33
+00:01:57,858 --> 00:02:01,606
+to trace a weak result back to its likely cause.
+
+34
+00:02:03,106 --> 00:02:07,213
+Every other choice in a request depends on what the work is for,
+
+35
+00:02:07,393 --> 00:02:09,184
+so we fix that first.
+
+36
+00:02:09,534 --> 00:02:11,520
+A Goal is a single outcome,
+
+37
+00:02:11,700 --> 00:02:14,631
+stated together with the decision it serves.
+
+38
+00:02:14,981 --> 00:02:19,273
+A single outcome matters because an agent given two objectives
+
+39
+00:02:19,333 --> 00:02:24,263
+may trade one against the other without reporting which it favoured.
+
+40
+00:02:24,613 --> 00:02:28,447
+The decision matters because it tells the agent what is relevant,
+
+41
+00:02:28,627 --> 00:02:32,571
+how much depth is enough and what the reader will act on.
+
+42
+00:02:32,921 --> 00:02:35,852
+Consider the periodic review that a bank runs
+
+43
+00:02:35,912 --> 00:02:41,509
+under its Know Your Customer obligations, usually shortened to KYC.
+
+44
+00:02:41,859 --> 00:02:45,928
+In an illustrative case, a business customer declared an expected
+
+45
+00:02:45,988 --> 00:02:50,308
+monthly turnover of two hundred thousand dollars at onboarding.
+
+46
+00:02:50,658 --> 00:02:52,408
+Over the last six months,
+
+47
+00:02:52,588 --> 00:02:56,324
+the account has averaged about five hundred thousand a month.
+
+48
+00:02:56,674 --> 00:02:59,729
+An analyst sends an agent one line:
+
+49
+00:02:59,909 --> 00:03:03,479
+“review this customer and fix our onboarding checks”.
+
+50
+00:03:03,829 --> 00:03:08,301
+That line holds two outcomes, a judgement about one customer
+
+51
+00:03:08,361 --> 00:03:12,514
+and a change to a process, with different evidence and owners.
+
+52
+00:03:12,864 --> 00:03:19,030
+We separate them and restate the first: prepare a one-page review memo
+
+53
+00:03:19,090 --> 00:03:23,257
+so the compliance officer can decide whether to escalate the customer.
+
+54
+00:03:23,607 --> 00:03:27,093
+That Goal still leaves open what the agent should read
+
+55
+00:03:27,153 --> 00:03:28,746
+and whom it writes for.
+
+56
+00:03:30,246 --> 00:03:32,061
+With the objective fixed,
+
+57
+00:03:32,241 --> 00:03:36,672
+the agent needs the information and the limits that govern the work.
+
+58
+00:03:37,022 --> 00:03:40,480
+Context is everything the agent should know,
+
+59
+00:03:40,660 --> 00:03:43,160
+use and trust to reach the Goal.
+
+60
+00:03:43,510 --> 00:03:49,010
+It covers the background, the reader, the scope, the format, the tone
+
+61
+00:03:49,070 --> 00:03:54,375
+and the exclusions, and anything left unstated invites an assumption.
+
+62
+00:03:54,725 --> 00:03:57,989
+Where a constraint matters, we state its reason,
+
+63
+00:03:58,169 --> 00:04:02,280
+so the model can apply it to cases the wording never listed.
+
+64
+00:04:02,630 --> 00:04:06,367
+Context also assigns each source a role,
+
+65
+00:04:06,547 --> 00:04:11,033
+since a document can only establish the kind of fact it records.
+
+66
+00:04:11,383 --> 00:04:13,522
+In the KYC review,
+
+67
+00:04:13,702 --> 00:04:16,952
+the onboarding file records what the customer declared.
+
+68
+00:04:17,302 --> 00:04:21,815
+The transaction export records what moved through the account.
+
+69
+00:04:22,165 --> 00:04:26,554
+The bank’s policy sets the checks a review requires,
+
+70
+00:04:26,734 --> 00:04:30,651
+and it is no evidence that anyone performed them for this customer.
+
+71
+00:04:31,001 --> 00:04:35,793
+Order matters as well: long documents go above the instruction,
+
+72
+00:04:35,973 --> 00:04:39,445
+so the request follows the material it governs.
+
+73
+00:04:39,795 --> 00:04:44,281
+Context settles what to read and how far to trust it,
+
+74
+00:04:44,461 --> 00:04:47,208
+while completion remains undefined.
+
+75
+00:04:48,708 --> 00:04:50,592
+An agent works in a loop,
+
+76
+00:04:50,772 --> 00:04:54,259
+so it needs a testable condition for ending that loop,
+
+77
+00:04:54,439 --> 00:04:56,702
+and so does the reviewer.
+
+78
+00:04:57,052 --> 00:04:59,969
+A Success condition is a set of criteria
+
+79
+00:05:00,029 --> 00:05:03,307
+that a reviewer can verify on the finished result.
+
+80
+00:05:03,657 --> 00:05:08,824
+It specifies the required content, the evidence behind each claim,
+
+81
+00:05:09,004 --> 00:05:12,851
+the treatment of unknowns and the stopping point.
+
+82
+00:05:13,201 --> 00:05:17,506
+We write these criteria before testing the prompt, because criteria
+
+83
+00:05:17,566 --> 00:05:19,664
+written after reading an output
+
+84
+00:05:19,724 --> 00:05:21,265
+tend to accommodate it.
+
+85
+00:05:21,615 --> 00:05:24,657
+Automated checks cover part of the set,
+
+86
+00:05:24,837 --> 00:05:27,545
+and human judgement covers the rest.
+
+87
+00:05:27,895 --> 00:05:31,520
+A format check can confirm that a citation exists,
+
+88
+00:05:31,700 --> 00:05:35,895
+but it cannot establish that the cited passage supports the claim.
+
+89
+00:05:36,245 --> 00:05:40,022
+An instruction such as “make the memo accurate”
+
+90
+00:05:40,082 --> 00:05:42,707
+gives a reviewer nothing to test.
+
+91
+00:05:43,057 --> 00:05:45,238
+We replace it with four checks.
+
+92
+00:05:45,588 --> 00:05:49,380
+Each customer fact carries a document and a locator,
+
+93
+00:05:49,560 --> 00:05:51,726
+such as a page or a row.
+
+94
+00:05:52,076 --> 00:05:57,396
+The memo labels each explanation of the turnover gap as a hypothesis.
+
+95
+00:05:57,746 --> 00:06:01,704
+It lists the evidence against each one separately.
+
+96
+00:06:02,054 --> 00:06:06,221
+It marks as unknown anything the sources cannot resolve.
+
+97
+00:06:06,571 --> 00:06:10,793
+The stop rule is to finish after the supplied documents.
+
+98
+00:06:11,143 --> 00:06:15,314
+A reviewer can now answer yes or no on every line.
+
+99
+00:06:16,814 --> 00:06:19,976
+The three definitions combine into a template
+
+100
+00:06:20,036 --> 00:06:24,133
+that we can version and test like any other artefact.
+
+101
+00:06:24,483 --> 00:06:27,622
+The Goal reads: prepare this deliverable
+
+102
+00:06:27,682 --> 00:06:30,738
+so that this person can decide this question.
+
+103
+00:06:31,088 --> 00:06:33,935
+The Context reads: for this reader,
+
+104
+00:06:34,115 --> 00:06:38,462
+use these sources in these roles, within these limits.
+
+105
+00:06:38,812 --> 00:06:42,660
+The Success condition reads: include these elements,
+
+106
+00:06:42,840 --> 00:06:47,756
+check the locators, mark the unknowns and stop at this point.
+
+107
+00:06:48,106 --> 00:06:53,690
+We call the pattern GCS, for Goal, Context and Success,
+
+108
+00:06:53,870 --> 00:06:56,453
+and we can edit each part independently.
+
+109
+00:06:56,803 --> 00:06:59,636
+A second weak version of the request reads,
+
+110
+00:06:59,816 --> 00:07:03,052
+“Analyse these documents and tell me what’s wrong.”
+
+111
+00:07:03,402 --> 00:07:06,930
+It states no decision and no standard of proof.
+
+112
+00:07:07,280 --> 00:07:10,822
+In the rewrite, the three documents come first.
+
+113
+00:07:11,172 --> 00:07:14,450
+The Goal asks for a one-page review memo,
+
+114
+00:07:14,630 --> 00:07:18,185
+so the compliance officer can decide whether to escalate.
+
+115
+00:07:18,535 --> 00:07:23,313
+The Context names the officer as reader, assigns the three roles
+
+116
+00:07:23,373 --> 00:07:26,915
+and forbids inferring intent from missing data.
+
+117
+00:07:27,265 --> 00:07:30,528
+The Success condition asks for a likely explanation
+
+118
+00:07:30,588 --> 00:07:34,408
+and a credible alternative, each with what could disprove it,
+
+119
+00:07:34,588 --> 00:07:37,532
+plus a locator for every fact.
+
+120
+00:07:37,882 --> 00:07:40,882
+A tighter specification can still fail,
+
+121
+00:07:41,062 --> 00:07:44,160
+so we run both versions on the same evidence
+
+122
+00:07:44,220 --> 00:07:47,112
+and checks before claiming an improvement.
+
+123
+00:07:48,612 --> 00:07:52,038
+A complete request can still return a weak result,
+
+124
+00:07:52,218 --> 00:07:56,440
+and the tempting response is to rewrite the whole prompt.
+
+125
+00:07:56,790 --> 00:08:01,013
+We diagnose before editing, starting from the check that failed.
+
+126
+00:08:01,363 --> 00:08:04,432
+A wrong decision target points to the Goal.
+
+127
+00:08:04,782 --> 00:08:10,032
+An unapproved source, or the wrong audience, points to the Context.
+
+128
+00:08:10,382 --> 00:08:14,576
+An ending that nobody can test points to the Success condition.
+
+129
+00:08:14,926 --> 00:08:18,454
+The mapping is a heuristic for where to look first,
+
+130
+00:08:18,634 --> 00:08:21,829
+and a single failure can have several causes.
+
+131
+00:08:22,179 --> 00:08:26,859
+Suppose the draft memo proposes new onboarding controls
+
+132
+00:08:26,919 --> 00:08:29,322
+and never addresses escalation.
+
+133
+00:08:29,672 --> 00:08:32,783
+We restore the Goal, rerun the same cases
+
+134
+00:08:32,843 --> 00:08:35,760
+and inspect any new failures.
+
+135
+00:08:36,110 --> 00:08:40,235
+We make one change at a time, because nobody can attribute a gain
+
+136
+00:08:40,295 --> 00:08:43,295
+from several changes to any one of them.
+
+137
+00:08:43,645 --> 00:08:48,409
+In a November twenty twenty-six Anthropic simulation of agent memory,
+
+138
+00:08:48,589 --> 00:08:53,297
+the first version captured forty-one of fifty-seven graded facts,
+
+139
+00:08:53,477 --> 00:08:56,783
+and the revised version captured all fifty-seven.
+
+140
+00:08:57,133 --> 00:09:00,980
+The storage design and the instructions had changed together,
+
+141
+00:09:01,160 --> 00:09:03,521
+so neither change can claim the gain.
+
+142
+00:09:03,871 --> 00:09:07,065
+Inputs need checking too:
+
+143
+00:09:07,245 --> 00:09:11,995
+if the relevant passage was absent, truncated or overlooked,
+
+144
+00:09:12,175 --> 00:09:15,742
+rewriting the Goal is likely to achieve little.
+
+145
+00:09:17,242 --> 00:09:21,446
+A request that a reviewer can verify holds three parts,
+
+146
+00:09:21,626 --> 00:09:24,279
+and each prevents a different failure.
+
+147
+00:09:24,629 --> 00:09:28,670
+The Goal ties one outcome to the decision it serves.
+
+148
+00:09:29,020 --> 00:09:31,145
+The Context names the reader
+
+149
+00:09:31,205 --> 00:09:34,733
+and limits each source to what it can establish.
+
+150
+00:09:35,083 --> 00:09:39,597
+The Success condition converts “done” into criteria,
+
+151
+00:09:39,777 --> 00:09:43,721
+including the handling of unknowns and the stopping point.
+
+152
+00:09:44,071 --> 00:09:48,308
+When a result is weak, we trace the failed check to one part
+
+153
+00:09:48,368 --> 00:09:50,437
+and change one thing at a time.
+
+154
+00:09:50,787 --> 00:09:56,037
+After any rewrite, rerun the same cases before you credit the change.
+
+155
+00:09:56,387 --> 00:09:59,873
+That discipline takes a single prompt a long way,
+
+156
+00:10:00,053 --> 00:10:04,786
+which raises the question of when a problem needs anything more.
+
+157
+00:10:06,286 --> 00:10:10,643
+A request that a reviewer can verify starts with its Goal,
+
+158
+00:10:10,823 --> 00:10:14,684
+one outcome tied to the decision it serves.
+
+159
+00:10:15,034 --> 00:10:19,339
+Context names the reader and assigns each source a role,
+
+160
+00:10:19,519 --> 00:10:23,603
+and Success specifies unknowns and the stopping point.
+
+161
+00:10:23,953 --> 00:10:28,578
+When a result is weak, we trace the failed check to one part
+
+162
+00:10:28,638 --> 00:10:30,749
+and change one thing at a time.
+
+163
+00:10:31,099 --> 00:10:34,529
+We built this on a KYC review memo,
+
+164
+00:10:34,709 --> 00:10:37,376
+and it applies to any request we write.
+
+165
+00:10:37,726 --> 00:10:42,462
+Each output can then be checked, and each failure traced to a cause.

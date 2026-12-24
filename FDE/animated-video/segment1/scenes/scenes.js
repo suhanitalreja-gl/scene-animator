@@ -337,11 +337,35 @@
       s.take = tile(h, 960, 910, 1180, 90, 'Count tokens with the deployed model’s encoding.', { parent: B, fill: C.navy, color: C.white, size: 34, weight: 700 });
       s.under = h.el('rect', { x: 370, y: 968, width: 1180, height: 8, rx: 4, fill: C.blue }, B);
       s.cap = ring(h, 960, 610, 1730, 410, { parent: B, sw: 7 });
+
+      // the claim-number illustration (lines 12 to 18)
+      const K = h.group(); s.K = K;
+      s.kLab = h.label('Claim number (illustrative)', 960, 255, { size: 30, weight: 700, color: C.grey, parent: K });
+      s.kNum = tile(h, 960, 345, 420, 110, '12345', { parent: K, size: 56, weight: 700, color: C.navy });
+      s.kRing = ring(h, 960, 345, 436, 126, { parent: K });
+      s.kFrom = soft(h, 960, 455, 440, 66, 'From the claims export', { parent: K });
+      const cell = (cx, cy, w, t) => tile(h, cx, cy, w, 100, t, { parent: K, size: 46, weight: 700, color: C.navy, r: 16, stroke: C.tint3 });
+      s.ka = [cell(850, 590, 260, '123'), cell(1100, 590, 200, '45')];
+      s.kaL = h.label('One encoding', 390, 590, { size: 30, weight: 700, color: C.grey, parent: K });
+      s.kaR = h.label('Two tokens', 1520, 590, { size: 40, weight: 700, color: C.navy, parent: K });
+      s.kb = ['1', '2', '3', '4', '5'].map((t, i) => cell(700 + i * 130, 735, 116, t));
+      s.kbL = h.label('Another encoding', 390, 735, { size: 30, weight: 700, color: C.grey, parent: K });
+      s.kbR = h.label('Five tokens', 1520, 735, { size: 40, weight: 700, color: C.navy, parent: K });
+      s.kEff = tile(h, 960, 890, 1000, 90, 'Digit grouping changed addition accuracy', { parent: K, fill: C.navy, color: C.white, size: 34, weight: 700 });
+      s.kSrc = h.label('Singh and Strouse, 2024, in the models they tested', 960, 975, { size: 24, weight: 500, color: C.grey, parent: K });
       return s;
     },
     update(h, s) {
       out(h, s.A, 6);
-      phaseIn(h, s.B, 6);
+      // the sum gives way to the claim number, then returns for the takeaway
+      h.set(s.B, { o: h.seg(6, 0.45, 0.5) * (1 - h.seg(11, 0, 0.4)) + h.seg(18, 0.45, 0.5) });
+      h.set(s.K, { o: h.seg(11, 0.45, 0.5) * (1 - h.seg(18, 0, 0.4)) });
+      ap(h, s.kLab, 11, 0.5); ap(h, s.kNum, 11, 0.7);
+      h.set(s.kRing, { o: during(h, 12, 12) });
+      ap(h, s.kFrom, 13, 0);
+      ap(h, s.kaL, 14, 0); s.ka.forEach((c, i) => ap(h, c, 14, 0.3 + 0.3 * i)); ap(h, s.kaR, 14, 1.2);
+      ap(h, s.kbL, 15, 0); s.kb.forEach((c, i) => ap(h, c, 15, 0.3 + 0.2 * i)); ap(h, s.kbR, 15, 1.4);
+      ap(h, s.kEff, 17, 0); ap(h, s.kSrc, 17, 0.4);
       ap(h, s.bot, 0, 0); ap(h, s.one, 0, 0.5, 0.5, { dy: 0 }); ap(h, s.tok, 0, 0.9, 0.6, { dy: 0, dx: -60 });
       ap(h, s.term, 1, 0); ap(h, s.def, 1, 0.6);
       const at = [[2, 0], [2, 1.0], [2, 2.0], [3, 0], [3, 1.4]];
@@ -354,11 +378,11 @@
       s.r1.forEach((c, i) => ap(h, c.g, 9, 0.5 + 0.2 * i));
       s.r2.forEach((c, i) => ap(h, c.g, 9, 2.0 + 0.2 * i));
       ap(h, s.l1, 9, 1.5); ap(h, s.two, 9, 2.0); ap(h, s.l2, 9, 3.4);
-      const spaceHi = during(h, 10, 10), digitHi = Math.max(during(h, 11, 11), h.seg(16, 0, 0.5) * (1 - h.seg(18, 0, 0.5)));
+      const spaceHi = during(h, 10, 10), digitHi = 0;
       s.r1.forEach(c => h.set(c.hi, { o: Math.max(c.space ? spaceHi : 0, c.digit ? digitHi : 0) }));
       s.r2.forEach(c => h.set(c.hi, { o: Math.max(c.space ? spaceHi : 0, c.digit ? digitHi : 0) }));
-      h.set(s.g1, { o: Math.max(during(h, 12, 12), during(h, 14, 14)) });
-      h.set(s.g2, { o: Math.max(during(h, 13, 13), during(h, 15, 15)) });
+      h.set(s.g1, { o: 0 });
+      h.set(s.g2, { o: 0 });
       ap(h, s.take, 18, 0.4);
       h.set(s.under, { o: during(h, 19, 19) });
       show(h, s.cap, 20, 0.2);

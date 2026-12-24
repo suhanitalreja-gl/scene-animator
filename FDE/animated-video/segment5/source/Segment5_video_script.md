@@ -10,13 +10,14 @@ Voice notes for TTS:
 Pronunciation map (applied to the spoken text only):
 - KYC -> K Y C
 - GCS -> G C S
+- We re-read -> We re-reed
 
 ---
 
 ## Segment 5: Goal, Context, Success
 *Source: `Segment5_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. A bank's Know Your Customer review can turn on one gap between declared and recorded activity. An agent asked only to analyse the documents may return a fluent summary that supports no decision, leaving the reviewer with rework and compliance risk. A goal-style prompt addresses this with three parts: a Goal, a Context and a Success condition. We apply them to a KYC review memo and show how to diagnose a weak result.
 

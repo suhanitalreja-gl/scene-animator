@@ -10,6 +10,8 @@ Voice notes for TTS:
 Pronunciation map (applied to the spoken text only):
 - next-token -> next token
 - Zhou -> Joe
+- Both read as -> Both reed as
+- continuations read well -> continuations reed well
 
 ---
 

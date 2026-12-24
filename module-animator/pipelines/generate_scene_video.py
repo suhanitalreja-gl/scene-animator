@@ -28,7 +28,8 @@ Steps
   5. The scene audio is laid onto one track at each scene's start, normalised to -16 LUFS, and muxed (AAC 192k).
      The SRT is written from the same timings.
 
-Output, next to the spec: Segment{N}_video.mp4 and Segment{N}_video.srt. The working files are in _build/scenes/.
+Output: Segment{N}_video.mp4 and Segment{N}_video.srt, in the segment's content/ folder (next to the spec for a segment
+without a source/ folder; scripts/layout.py). The working files are in _build/scenes/, inside source/ when there is one.
 Rendering takes about 4 s of wall time per second of video: an 8-minute segment needs about half an hour.
 
 Dependencies: pip install edge-tts playwright && python -m playwright install chromium; ffmpeg on PATH.
@@ -51,6 +52,8 @@ REPO = Path(__file__).resolve().parents[1]  # module-animator/ (holds .env for -
 SKILL = REPO
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_video import TONE_INSTRUCTIONS, TTS_MODEL, VOICE, find_tool  # noqa: E402
+sys.path.insert(0, str(SKILL / "scripts"))
+import layout  # noqa: E402
 
 PAD_BEFORE, PAD_AFTER, GAP = 0.5, 1.0, 0.3       # keep in sync with player/player.js
 # Voiced pacing (keep in sync with player.js pauseAfter): a breath after each subtitle line, longer at a sentence end,
@@ -295,7 +298,7 @@ def main():
     if not a.segment:
         ap.error("the segment folder is required")
 
-    folder = Path(a.segment).resolve()
+    folder = layout.root(a.segment)
     proj = folder / "scenes"
     if not (proj / "script.json").is_file() or not (proj / "scenes.js").is_file():
         sys.exit(f"{proj} needs script.json and scenes.js: run build_scenes.py first")
@@ -305,7 +308,7 @@ def main():
     if not ffmpeg:
         sys.exit("ffmpeg not found on PATH")
 
-    build = folder / "_build" / "scenes"
+    build = layout.build_dir(folder) / "scenes"
     if a.clean and build.exists():
         shutil.rmtree(build)
     engine = "fake" if a.fake_voice else a.engine
@@ -393,7 +396,8 @@ def main():
     norm_track = build / "voice_track_norm.wav"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(raw_track), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", str(SR), "-ac", "1", str(norm_track)], check=True)
-    srt = folder / f"Segment{n}_video.srt"
+    layout.content(folder).mkdir(exist_ok=True)
+    srt = layout.content(folder) / f"Segment{n}_video.srt"
     k, L = 0, []
     for _, _, cues in timeline:
         for s, e, t, _ in cues:
@@ -426,7 +430,7 @@ def main():
         sys.exit("render produced no MP4; see the log above")
 
     # 5b: mux
-    final = folder / f"Segment{n}_video.mp4"
+    final = layout.content(folder) / f"Segment{n}_video.mp4"
     subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(silent), "-i", str(norm_track), "-map", "0:v:0",
                     "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)], check=True)
     log(f"wrote {final} ({final.stat().st_size / 1e6:.1f} MB). Watch it before it goes to the content team.")

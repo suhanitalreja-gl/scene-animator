@@ -1,11 +1,11 @@
-"""narrationrules.py: the narration rules every program shares (references/writing.md), plus the optional rule packs
+"""narrationrules.py: the narration rules every program shares (references/narration.md), plus the optional rule packs
 a profile switches on with `rule_packs` (PACKS below). Taken from ainp-module's check_segment.py and textrules.py.
 """
 import re
 
 from textrules import EYE_OPENER  # noqa: E402
 
-# The learner has the video and nothing else (writing.md, "Narration: what the listener has").
+# The learner has the video and nothing else (narration.md, "What the listener has").
 SPEECH_VERB = r"(says|said|say|has|have|had|gives|gave|dates|puts|put|reads|states|stated|reports|reported|found|finds|calls|called|could not|cannot|can't|couldn't|marks|notes|noted)"
 PRODUCTION = [
     (r"\bbriefs?\b", "brief"),
@@ -129,7 +129,7 @@ def snippet(body, m, pad=12):
 
 
 # ---------------------------------------------------------------------------
-# Narration craft (references/narration-style.md): shared by every program, from the natural-narration-script skill.
+# Narration craft (references/narration.md): shared by every program, from the natural-narration-script skill.
 # ---------------------------------------------------------------------------
 QUOTED = re.compile(r"[\"\u201c][^\"\u201d]{0,300}[\"\u201d]")
 # The narration speaks as "we". A practitioner's own quoted words may say I.

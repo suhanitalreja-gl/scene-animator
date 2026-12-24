@@ -1,0 +1,4 @@
+/module[0-9]*/
+drive-manifest.json
+__pycache__/
+*.pyc

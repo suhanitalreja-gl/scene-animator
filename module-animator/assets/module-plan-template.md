@@ -31,7 +31,7 @@ Illustrative scenarios: narration introduces a brief's illustrative example as a
 | Terms to define | {per topic} |
 | Chronology | |
 | Binaries | |
-| Worked example | |
+| Worked example | {one per segment; when the profile models it on the deferred work, the deferred items it mirrors} |
 | Tensions and costs | |
 | Reversal (click candidate) | |
 | Experience (opening) | |

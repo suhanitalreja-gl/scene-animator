@@ -1,6 +1,6 @@
 # The segment spec (animated)
 
-A worker writes one YAML file per segment, `segment{N}/segment{N}.yaml`, and never touches the generated files by hand. `scripts/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `assets/example-segment.yaml` shows every scene kind once (a gallery, so it breaks the frame's caps on purpose); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
+A worker writes one YAML file per segment, `segment{N}/source/segment{N}.yaml`, and never touches the generated files by hand. `scripts/build_scenes.py` turns the spec into `scenes/script.json` (one scene per slide, one subtitle line per cue), `Segment{N}_video_script.md`, `Segment{N}_video_provenance.md` and the player, `Segment{N}_video.html`, which bundles `scenes/scenes.js` (the animation, written by the worker). `assets/example-segment.yaml` shows every scene kind once (a gallery, so it breaks the frame's caps on purpose); a real segment follows the frame in `references/segment-planning.md`. `references/scene-design.md` says how each kind becomes a scene.
 
 ## Fields for the animation and the voice
 
@@ -29,7 +29,7 @@ topic: "Skill design: the specification, the examples, the implementation"   # t
 learning_outcomes:                    # the outcomes this segment serves, with status from reconciliation section 7
   - "Turn a piece of recurring work into a skill a colleague can run (supported by both briefs)"
 description: One line on the segment's scope, written into the narration header.
-voice_notes:                          # two lines or more; see references/writing.md, "Voice notes block"
+voice_notes:                          # two lines or more; see references/narration.md, "Spoken forms and pronunciation"
   - Conversational pace, a host thinking aloud. Plain sentences, no rush.
   - '"GPT-Image-2.5" is read "G P T Image two point five". "Flare" and "Sunburst" are plain English words.'
   - Dates in spoken form, "the eighth of September, twenty twenty-six". Percentages in words.
@@ -64,7 +64,7 @@ slides:
 
 ## On-screen text stands alone
 
-The rules for on-screen text are in `references/writing.md`, "On-screen text". The checker warns when a label in `labels` is longer than four words, and the on-screen text of every scene is scanned for the profile's rule packs (for example developer file formats).
+The rules for on-screen text are in `references/scene-kinds.md`, "On-screen text". The checker warns when a label in `labels` is longer than four words, and the on-screen text of every scene is scanned for the profile's rule packs (for example developer file formats).
 
 ## Scene kinds
 
@@ -89,7 +89,7 @@ The rules for on-screen text are in `references/writing.md`, "On-screen text". T
 - Quote any value that contains `: ` or ends with `:`, and any value that starts with a quote, bracket, asterisk or ampersand.
 - Use `>` for narration so a long paragraph can wrap in the file; the builder collapses the whitespace to one line.
 - Dates like `2026-09-08` parse as dates. That is fine in `sources`; put them in quotes when they appear in slide text so the exact form survives.
-- Keep the file in UTF-8. Curly quotes and apostrophes are fine; em and en dashes fail the check (`references/writing.md`, "Every deliverable").
+- Keep the file in UTF-8. Curly quotes and apostrophes are fine; em and en dashes fail the check (`references/narration.md`, "Every word, everywhere").
 
 ## Build and check
 
@@ -97,8 +97,8 @@ The rules for on-screen text are in `references/writing.md`, "On-screen text". T
 python <skill>/scripts/build_scenes.py  segment2 --suggest
 python <skill>/scripts/build_scenes.py  segment2
 python <skill>/scripts/check_animate.py segment2 --review
-python <skill>/scripts/verify.py check  segment2/Segment2_video.html segment2/scenes/script.json
-python <skill>/scripts/verify.py sheets segment2/Segment2_video.html segment2/scenes/script.json segment2/_build/sheets
+python <skill>/scripts/verify.py check  segment2/content/Segment2_video.html segment2/scenes/script.json
+python <skill>/scripts/verify.py sheets segment2/content/Segment2_video.html segment2/scenes/script.json segment2/source/_build/sheets
 ```
 
 `<skill>` is the skill folder (for example `.claude/skills/module-animator`) from the repository root. `check_animate.py` prints JSON and exits 1 on any error. Look at every sheet after every build.

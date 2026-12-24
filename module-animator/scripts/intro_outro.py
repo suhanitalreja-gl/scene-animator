@@ -320,7 +320,8 @@ def outro(folder, build=False):
         print("\n".join(tail))
         if not any("no overlaps" in ln for ln in tail): r.err("verify.py check found overlaps or out-of-area elements")
         if html.is_file():
-            dst = folder.parent / f"Segment{n}_outro_video.html"
+            dst = (folder.parent.parent / "content" if folder.parent.name == "source" else folder.parent) / f"Segment{n}_outro_video.html"
+            dst.parent.mkdir(exist_ok=True)
             shutil.copyfile(html, dst)
             print(f"copied the player to {dst}")
         print("Known, accepted warning for an outro: 'no top-level motif'.")

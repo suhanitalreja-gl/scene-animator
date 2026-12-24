@@ -1,6 +1,6 @@
 # Writing additions: AINP v2
 
-Read after `references/writing.md`. These rules hold for AINP only. The rule packs `course_label` and `dev_format` in `profile.yaml` make the checker enforce the last two.
+Read after `references/narration.md`. These rules hold for AINP only. The rule packs `course_label` and `dev_format` in `profile.yaml` make the checker enforce the last two.
 
 ## Agent, not assistant, for delegated work
 

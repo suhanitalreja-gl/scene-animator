@@ -1,5 +1,5 @@
-"""Self-check a project's script.json against the script design principles (references/script-design-principles.md)
-and the team writing style guide (references/subtitle-writing.md).
+"""Self-check a project's script.json against the narration guide (references/narration.md, sections 4, 5 and 12)
+and its style rules for every word (section 2).
 
     python check_script.py <project_dir | path/to/script.json> [--review]
 
@@ -46,7 +46,7 @@ OPENER = re.compile(r"^(yes:|yes,|no:|so\b|but\b|now\b|then\b|next\b|first\b|fin
 MAX_OPENER_REUSE = 2
 MAX_YES_OPENERS = 2
 
-# Writing style (references/subtitle-writing.md)
+# Writing style (references/narration.md, "Every word, everywhere")
 EM_DASH, EN_DASH = "\u2014", "\u2013"
 SPACED_HYPHEN = re.compile(r"(?<=\S) - (?=\S)")
 EVAL_BANNED = re.compile(r"\b(impressive|powerful|robust|seamless|cutting-edge|transformative|exciting|innovative)\b", re.I)

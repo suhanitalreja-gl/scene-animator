@@ -32,7 +32,7 @@ Two top-level spec fields feed the last section: `topic`, the conceptual topic i
 
 1. MONITOR rows first. Open the cited source and confirm the figure still holds on the publish date.
 2. Single-source rows next. Open the brief, find the passage, confirm the brief's own citation supports it.
-3. Contradiction rows. Confirm the narration states the side taken plainly and the MONITOR caption carries the other reading. The narration never mentions the dispute unless both parties are named public actors (`writing.md`, "Narration: what the listener has").
+3. Contradiction rows. Confirm the narration states the side taken plainly and the MONITOR caption carries the other reading. The narration never mentions the dispute unless both parties are named public actors (`narration.md`, "What the listener has").
 4. Spot-check two URLs per segment at random. AI-generated citations often look right and fail to support the claim beside them.
 5. Fill the "Human check" column: ok, fix, or cut. Return fixes as amendments at gate 2.
 

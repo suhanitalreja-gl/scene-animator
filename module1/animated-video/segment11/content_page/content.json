@@ -1,0 +1,85 @@
+{
+ "lead": "Three good tries felt like enough, and then an untried order failed. This page keeps the points from the video that you will use again: what an eval is made of, how to write criteria that end in a yes or a no, who should grade, and how to start a test set of 20 cases.",
+ "outcomes": "write a short, concrete success criteria list to check an output in a few minutes, and a test set of at least 20 cases before adding features.",
+ "reading_time": "about 10 minutes",
+ "skipped_note": "Scene 2 (the agenda) is not repeated here.",
+ "scenes": [
+  {
+   "scene": 1,
+   "title": "Criteria and Test Sets",
+   "sub": "It worked on the three things we tried",
+   "caption": "The opening scene introduces a shipment agent that passed three tries and then failed on an untried order.",
+   "html": "<ul>\n<li><b>Three good tries gave a feeling, not a measure.</b> A team tried their shipment agent on three orders, got three right notes, added a second-carrier lookup, tried the same three and shipped.</li>\n<li><b>An untried order failed.</b> A week later a customer wrote about an order with two stacked delays, and the note covered only one.</li>\n<li><b>Nobody can say why.</b> Did the new feature cause it? Perhaps. Was the old agent any better on that order? Perhaps not. Nobody wrote that case down before the change, and nobody can compare a feeling from one week to the next.</li>\n</ul><div class=\"panel\"><div class=\"t\">The question for this video</div><p>How would we have known? It starts with what we mean by right.</p></div>"
+  },
+  {
+   "scene": 3,
+   "title": "Four terms, one loop",
+   "sub": "Criteria, cases and sets make up an eval",
+   "caption": "The slide builds the loop from criteria to a test case, a test set and an eval.",
+   "html": "<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>\n<tr><td><b>Success criteria</b></td><td>Yes or no lines about the output, such as: names the carrier, gives the new delivery date, adds no promise the carrier has not made. The agent can pass or fail each one.</td></tr>\n<tr><td><b>Test case</b></td><td>One order paired with what a good note must contain</td></tr>\n<tr><td><b>Test set</b></td><td>Twenty or more cases kept together and fixed</td></tr>\n<tr><td><b>Eval</b></td><td>The whole loop: the cases, the run and the grading of each note, line by line</td></tr>\n</tbody></table><ul>\n<li><b>Anthropic’s description:</b> an eval is a test for an AI system. Give it an input, then apply grading logic to its output to measure success.</li>\n</ul><div class=\"panel\"><div class=\"t\">Why keep the set fixed</div><p>A set that changes between runs cannot tell us whether the agent changed.</p></div>",
+   "slide_width": "72%"
+  },
+  {
+   "scene": 4,
+   "title": "From a weak line to five",
+   "sub": "Every line ends in a yes or a no",
+   "caption": "The slide replaces one vague criteria line with five checkable lines for a quarterly report.",
+   "html": "<ul>\n<li><b>The weak line:</b> “The report is accurate, well-cited and professionally formatted.” It sounds like a standard, but it holds three requirements and each starts an argument. Accurate to whom, and checked how?</li>\n</ul><table><thead><tr><th>Rewritten line</th><th>How we check it</th></tr></thead><tbody>\n<tr><td><b>Every figure names its source file and cell</b></td><td>By looking</td></tr>\n<tr><td><b>Percentages carry two decimal places</b></td><td>By counting</td></tr>\n<tr><td><b>No figure outside Q3 changed</b></td><td>The second half of any edit is where agents slip</td></tr>\n<tr><td><b>Urgent items come before routine ones</b></td><td>By looking</td></tr>\n<tr><td><b>The finished file is one table in the review folder</b></td><td>By looking</td></tr>\n</tbody></table><div class=\"panel\"><div class=\"t\">The test</div><p>Someone else could grade the same report and reach the same answer. The first line never allowed that.</p></div>",
+   "slide_width": "66%"
+  },
+  {
+   "scene": 5,
+   "title": "Five gates for a line",
+   "sub": "A line stays only when it passes all five gates",
+   "caption": "The slide lists the five gates a criteria line must pass.",
+   "html": "<table><thead><tr><th>Gate</th><th>What it asks</th></tr></thead><tbody>\n<tr><td><b>1. One requirement</b></td><td>“Accurate and well organised” is two lines pretending to be one. If one part can pass while the other fails, split it.</td></tr>\n<tr><td><b>2. Yes or no</b></td><td>“Every figure names its source file and cell” has an answer. “Citations are good” starts a debate.</td></tr>\n<tr><td><b>3. Checkable by looking, counting or searching</b></td><td>For example under 400 words, or the file is in the review folder. Save judgment for the few qualities that need it.</td></tr>\n<tr><td><b>4. Quick to check</b></td><td>Nobody checks a line that takes ten minutes. Ask the agent to make checking easy, with a page number beside every quote.</td></tr>\n<tr><td><b>5. A short list</b></td><td>Five to seven lines. Compliance drops as instructions stack up, and the first lines get the most attention.</td></tr>\n</tbody></table><div class=\"panel\"><div class=\"t\">When the list keeps growing</div><p>The job needs two prompts.</p></div>",
+   "slide_width": "66%"
+  },
+  {
+   "scene": 6,
+   "title": "Rule out known mistakes",
+   "sub": "Each mistake we have met earns its own line",
+   "caption": "The slide turns past mistakes into criteria lines, including the edit lines and the step limit.",
+   "html": "<ul>\n<li><b>Start from mistakes already seen.</b> The gates say how to build a line, not which lines to write. If the agent once put a figure in a report that appears in no source file, the line is: no numbers appear that are absent from the source files.</li>\n<li><b>Edits earn two lines.</b> To update the Q3 figures, one line says they match the workbook and another says no figure outside Q3 changed.</li>\n<li><b>A stop becomes a line we verify.</b> A stop written once at the top of a prompt is a hope. Written again as a line, it joins the grade: the agent stopped within eight steps.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>Each mistake we have met earns its own line.</p></div>"
+  },
+  {
+   "scene": 7,
+   "title": "The self-check is a first pass",
+   "sub": "The audit needs a grader that did not write the answer",
+   "caption": "The slide contrasts the agent checking its own answer with a fresh grader and a person.",
+   "html": "<table><thead><tr><th>Who checks</th><th>Role</th></tr></thead><tbody>\n<tr><td><b>The agent itself</b></td><td>A first pass. A line at the end of the prompt asks it to check its answer against the criteria. It catches errors, especially in code and arithmetic.</td></tr>\n<tr><td><b>A fresh session, a different model or a colleague</b></td><td>The audit. They read the same output against the same lines, without the first session’s confidence.</td></tr>\n<tr><td><b>A person</b></td><td>Reviews before anyone acts when the output moves money, changes a policy or sends a message</td></tr>\n</tbody></table><ul>\n<li><b>Why not let it grade itself?</b> A model rates its own output too highly. The session that produced the work already believes it.</li>\n<li><b>Example:</b> an agent drafts a supplier payment and reports that every line passed. The finance lead still reads it, because the payment is real money.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>A pass from the author is only a pass from the author.</p></div>",
+   "slide_width": "56%"
+  },
+  {
+   "scene": 8,
+   "title": "Twenty cases first",
+   "sub": "Real failures make the first twenty",
+   "caption": "The slide shows the number of cases to start with and where they come from.",
+   "html": "<ul>\n<li><b>Twenty to fifty is enough to start.</b> Anthropic’s guidance on evaluating agents says 20 to 50 simple tasks drawn from real failures. Early changes have large effects, so a small set can see them. We take the floor of that range, 20 cases, written before the first feature.</li>\n<li><b>Real failures beat invented ones.</b> A failure that already happened is a case we know is hard.</li>\n<li><b>Write evals before the agent can pass them.</b> Anthropic calls this eval-driven development.</li>\n<li><b>The set grows.</b> Hamel Husain, in his guide from 1 September 2026, says repeatable suites often grow past a hundred cases. Each new failure becomes a new case.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>Start at 20 cases from real failures, small enough to finish and large enough to catch a change that breaks something.</p></div><p class=\"src\">Sources named in the video: Anthropic’s guidance on evaluating agents; Hamel Husain’s guide to evaluating AI systems, 1 September 2026.</p>"
+  },
+  {
+   "scene": 9,
+   "title": "One case, eight lines",
+   "sub": "An input, an expected result and a check",
+   "caption": "The slide shows one test case written as a few lines of JSON, with each field labelled.",
+   "html": "<pre>{\n  \"id\": \"late-order-8812\",\n  \"input\": \"Where is order 8812?\",\n  \"carrier_data\": \"customs hold, port closure\",\n  \"expected\": \"Note names both delay causes\",\n  \"check\": \"Note mentions customs and port\",\n  \"kind\": \"awkward\"\n}</pre><ul>\n<li><b>Input, expected result, check.</b> The input is the question about order 8812. The expected result is what a good note holds, both delay causes. The check says how we grade it: look for the customs hold and the port closure in the note.</li>\n<li><b>A last field marks the case normal or awkward,</b> since a set of easy cases proves very little.</li>\n<li><b>Each case is small and stands alone,</b> so we can add one the day a failure appears.</li>\n<li><b>Data teams work this way.</b> A team with 25 SQL questions, each with a known answer, grades by exact match. When one fails because a table was never described, the fix is the missing description.</li>\n</ul><div class=\"panel\"><div class=\"t\">What makes a good case</div><p>OpenAI’s guidance asks for 20 or more sample inputs covering normal and edge cases. Anthropic’s test: two domain experts would independently reach the same pass or fail verdict.</p></div><p class=\"src\">Sources named in the video: OpenAI’s guidance; Anthropic’s guidance.</p>",
+   "slide_width": "60%"
+  },
+  {
+   "scene": 10,
+   "title": "Build the set now",
+   "sub": "Twenty cases written early beat hundreds written late",
+   "caption": "The slide compares waiting for a big test set with writing a small one early.",
+   "html": "<table><thead><tr><th></th><th>Wait until after launch</th><th>Write 20 cases early</th></tr></thead><tbody>\n<tr><td><b>Belief</b></td><td>A test set needs hundreds of cases and a proper tool</td><td>Start with the failures we already remember</td></tr>\n<tr><td><b>Effect</b></td><td>Evals become much harder to reverse-engineer once nobody remembers what the agent was meant to do (Anthropic)</td><td>A fresh failure comes with its order, carrier data and what the customer expected, so the case stays clear for whoever runs it next</td></tr>\n</tbody></table><ul>\n<li><b>Start with error analysis, not infrastructure.</b> That is Hamel Husain’s advice: read the outputs, find what went wrong and write the case before choosing any tool.</li>\n<li><b>The smallest step:</b> before the next feature, write the first five cases from real failures.</li>\n</ul><div class=\"panel\"><div class=\"t\">The rule</div><p>The tools can wait for a later week. The cases can start now.</p></div><p class=\"src\">Sources named in the video: Anthropic; Hamel Husain.</p>",
+   "slide_width": "70%"
+  },
+  {
+   "scene": 11,
+   "title": "What we established",
+   "sub": "Criteria first, then cases, then features",
+   "caption": "The closing slide lists the points the video built up.",
+   "html": "<ol style=\"margin:0 0 2mm;padding-left:5mm\">\n<li>The criteria are lines with a yes or a no at the end, each checked in a minute, one requirement to a line, with known mistakes ruled out by name.</li>\n<li>The agent’s own check is a first pass, and a fresh grader or a person does the audit.</li>\n<li>Twenty cases drawn from real failures come before the first feature, and each case holds an input, an expected result and a check.</li>\n<li>The smallest step is to write the first five cases from real failures before the next feature.</li>\n<li>Every run then needs saving, so we can read a failed case afterwards.</li>\n</ol><div class=\"done\"><div class=\"t\">Done when</div>\n<div><i></i><span>I can turn a vague line into lines that each end in a yes or a no.</span></div>\n<div><i></i><span>I can say why the agent’s own check is only a first pass.</span></div>\n<div><i></i><span>I can name the three parts of a test case.</span></div>\n<div><i></i><span>I can write the first five cases from real failures before the next feature.</span></div></div>",
+   "slide_width": "80%"
+  }
+ ]
+}

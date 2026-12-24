@@ -7,6 +7,10 @@ build_scenes.py: turn one segment spec into an animated HTML video.
     python build_scenes.py module5/animated-video/segment2 --no-bundle  # write script.json etc., skip voice and HTML
     python build_scenes.py module5/animated-video/segment2 --no-voice   # DRAFT only: the HTML without the voice (fast, silent); never ship it
 
+Folders (scripts/layout.py): a new segment keeps its yaml in `segment{N}/source/`; the video script, the provenance
+file and the intro_outro/ folder sit beside it, and the page and its SRT go to `segment{N}/content/`. A segment without
+a `source/` folder keeps everything in `segment{N}/`, as the paths below show.
+
 From `segment{N}/segment{N}.yaml` it writes:
 
     segment{N}/scenes/script.json      one scene per slide, one cue (subtitle line) per <=70-character piece of narration
@@ -47,6 +51,7 @@ import yaml
 SKILL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SKILL / "scripts"))
 from profile import ProfileError, load as load_profile  # noqa: E402
+import layout as L_  # noqa: E402
 MAXCH = 70
 WPS = 2.4                       # keep in sync with player/player.js and check_script.py
 # Scene kinds (references/scene-kinds.md): each scene is one visual idea. The first five are the segment frame; the rest are
@@ -176,6 +181,7 @@ def ceil1(x):
 def load_spec(arg):
     p = Path(arg).resolve()
     if p.is_dir():
+        p = L_.source(p)
         ys = sorted(p.glob("segment*.yaml"))
         if len(ys) != 1:
             raise SpecError(f"{p}: expected exactly one segment*.yaml, found {len(ys)}")
@@ -373,6 +379,24 @@ def add_intro_outro(spec, folder, script, proj):
     return problems
 
 
+def voiced_srt(script, voice):
+    """The SRT of the voiced page: the timeline of player.js layout(), each line lasting as long as its voice."""
+    import math
+    import generate_scene_video as G
+    at, k, out = 0.0, 0, []
+    for sc in script["scenes"]:
+        v = voice["scenes"][sc["id"]]
+        c = last = G.PAD_BEFORE
+        for i, q in enumerate(sc["cues"]):
+            end = v["starts"][i + 1] if i + 1 < len(v["starts"]) else v["seconds"]
+            last = c + math.ceil((end - v["starts"][i]) * 1000 - 1e-6) / 1000
+            k += 1
+            out += [str(k), f"{G.srt_time(at + c)} --> {G.srt_time(at + last)}", q["text"], ""]
+            c = last + v["gaps"][i]
+        at += max(sc.get("minDuration") or 0, last + G.PAD_AFTER)
+    return "\n".join(out)
+
+
 def merge_player_edits(new, old_path):
     """Keep per-cue speed and per-scene speed set earlier (in script.json) when the text is unchanged."""
     if not old_path.is_file():
@@ -411,17 +435,47 @@ def write_stub(script, path):
     path.write_text(STUB.format(title=script["title"], scenes=body), encoding="utf-8")
 
 
+def spoken_words(spec, folder):
+    """Everything approved at gate 1.5: per scene the title, tagline and narration, plus the intro script and the outro.
+    Subtitle breaks and beats are not part of it, so the animator can add them without changing a word."""
+    import intro_outro as IO
+    d = folder / "intro_outro"
+    intro_f, outro_f = d / f"Segment{spec['segment']}_intro.txt", d / "outro.yaml"
+    intro, outro = "", None
+    if intro_f.is_file():
+        intro = norm(IO.intro_script(intro_f))
+    if outro_f.is_file():
+        c = yaml.safe_load(outro_f.read_text(encoding="utf-8")) or {}
+        outro = {k: c.get(k) for k in ("slide_title", "points", "known", "unknown")}
+        outro["narration"] = norm(" ".join(str(q.get("text", "")) for q in c.get("cues") or []))
+    scenes = [{"title": norm(str(s.get("title") or "")), "tagline": norm(tagline(s)), "narration": norm(s["narration"])}
+              for s in spec["slides"]]
+    return {"scenes": scenes, "intro": intro, "outro": outro}
+
+
 def write_narration(spec, out):
     n = spec["segment"]
-    L = [f"# Video script: Segment {n}", "",
+    words = spoken_words(spec, out.parent)
+    L =[f"# Video script: Segment {n}", "",
          spec.get("description") or f"Segment {n} of \"{spec['module']}\": {spec['title']}.",
          "", "Voice notes for TTS:"] + [f"- {v}" for v in spec["voice_notes"]]
     if spec.get("pronounce"):
         L += ["", "Pronunciation map (applied to the spoken text only):"]
         L += [f"- {k} -> {v}" for k, v in spec["pronounce"].items()]
     L += ["", "---", "", f"## Segment {n}: {spec['title']}", f"*Source: `Segment{n}_video.html`*", ""]
+    if words["intro"]:
+        L += ["### Intro (the speaker, on camera)", "", words["intro"], ""]
     for i, s in enumerate(spec["slides"], 1):
-        L += [f"### Scene {i}", "", s["narration"], ""]
+        L += [f"### Scene {i}: {s.get('title') or s['layout']}", ""]
+        if tagline(s):
+            L += [f"*{tagline(s)}*", ""]
+        L += [s["narration"], ""]
+    o = words["outro"]
+    if o:
+        L += [f"### Outro: {o['slide_title'] or 'Key principles'}", ""]
+        for p in o["points"] or []:
+            L.append(f"- {p['head']}: {p['body']}" if isinstance(p, dict) else f"- {p}")
+        L += ["", f"Known: {o['known']}. Unknown: {o['unknown']}.", "", o["narration"], ""]
     L += ["---", ""]
     out.write_text("\n".join(L), encoding="utf-8")
 
@@ -484,8 +538,9 @@ def main():
     if "--suggest" in flags:
         suggest(spec)
         return
-    folder, n = path.parent, spec["segment"]
-    proj = folder / "scenes"
+    folder, n = path.parent, spec["segment"]            # folder: where the yaml is
+    seg = L_.root(folder)
+    proj = seg / "scenes"
     proj.mkdir(exist_ok=True)
     script = to_script(spec)
     problems = add_intro_outro(spec, folder, script, proj)
@@ -515,13 +570,21 @@ def main():
         else:
             sys.path.insert(0, str(SKILL / "scripts"))
             from edge_voice import voice_project
-            voice_project(folder, script)
-        out = folder / f"Segment{n}_video.html"
+            voice_project(seg, script)
+        out = L_.content(seg) / f"Segment{n}_video.html"
+        out.parent.mkdir(exist_ok=True)
         r = subprocess.run([sys.executable, str(SKILL / "scripts" / "build_preview.py"), str(proj), "--out", str(out)],
                            capture_output=True, text=True)
         print((r.stdout + r.stderr).strip())
         if r.returncode:
             sys.exit(1)
+        if L_.is_split(seg):                             # a split segment ships the SRT beside the page
+            srt = out.with_suffix(".srt")
+            if "--no-voice" in flags:
+                srt.unlink(missing_ok=True)
+            else:
+                srt.write_text(voiced_srt(script, json.loads(vf.read_text(encoding="utf-8"))), encoding="utf-8")
+                print(f"wrote {srt.name}")
 
 
 if __name__ == "__main__":

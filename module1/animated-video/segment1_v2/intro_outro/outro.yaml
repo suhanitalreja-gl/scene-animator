@@ -1,0 +1,28 @@
+# Outro for Segment 1, The Agent Loop. Rules: module-animator/references/intro-outro.md
+points:
+- head: Chat, workflow, agent
+  body: An agent chooses its own next move inside the loop.
+- head: Fluent is still a guess
+  body: A fluent answer stays a guess until something checks it.
+- head: The model asks, code acts
+  body: Our code runs each tool, and the messages list carries the result.
+- head: Cap the loop
+  body: A loop needs a turn limit, since it can repeat or read nothing useful.
+known: One late order
+unknown: Any agent we build
+cues:
+- text: An agent earns its place when the next step depends on a result.
+  show: p1
+- text: A fluent answer is still a guess until something checks it.
+  show: p2
+- text: The model asks for a tool, our code runs it,
+  show: p3
+- text: and the messages list carries every result back.
+- text: Every loop also gets a cap on its turns.
+  show: p4
+- text: We learned this on one late order,
+  show: known
+- text: and it holds for any agent we build.
+  show: unknown
+- text: Before trusting an answer, we can open the run and count the turns.
+  show: output

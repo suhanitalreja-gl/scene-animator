@@ -1,0 +1,855 @@
+1
+00:00:28,000 --> 00:00:31,000
+Suppose a freight team gives its shipment agent
+
+2
+00:00:31,000 --> 00:00:34,000
+a single line of instruction, which says you are a helpful assistant.
+
+3
+00:00:35,000 --> 00:00:38,000
+A customer asks where a pallet is.
+
+4
+00:00:37,000 --> 00:00:40,000
+The first reply runs to four paragraphs and apologises twice.
+
+5
+00:00:42,000 --> 00:00:45,000
+The second says in transit and nothing more.
+
+6
+00:00:45,000 --> 00:00:48,000
+The third offers a long note on customs law that nobody asked for.
+
+7
+00:00:50,000 --> 00:00:53,000
+Each one is polite, and none is what the team wanted.
+
+8
+00:00:53,000 --> 00:00:56,000
+All three are fair readings, since the agent has to guess
+
+9
+00:00:57,000 --> 00:01:00,000
+everything the line leaves out,
+
+10
+00:00:59,000 --> 00:01:02,000
+and it guesses differently each time.
+
+11
+00:01:02,000 --> 00:01:05,000
+A short, vague prompt hands the guessing to the model.
+
+12
+00:01:06,000 --> 00:01:09,000
+Whatever we meant by helpful, the agent never saw it.
+
+13
+00:01:10,000 --> 00:01:13,000
+A real prompt also needs a stop line, the rule that says
+
+14
+00:01:13,000 --> 00:01:16,000
+when the work is finished and when a person takes over.
+
+15
+00:01:16,000 --> 00:01:19,000
+So what do we need to tell an agent,
+
+16
+00:01:18,000 --> 00:01:21,000
+and how do we say it so the reading comes out the same each time?
+
+17
+00:01:22,000 --> 00:01:25,000
+That is the question for this segment,
+
+18
+00:01:24,000 --> 00:01:27,000
+and the answer starts with a few plain definitions.
+
+19
+00:01:29,000 --> 00:01:32,000
+That one-line prompt raises five questions,
+
+20
+00:01:32,000 --> 00:01:35,000
+and we will take them in the order we would meet them while building.
+
+21
+00:01:36,000 --> 00:01:39,000
+We start with three terms we have used loosely until now:
+
+22
+00:01:40,000 --> 00:01:43,000
+system prompt, instructions and examples.
+
+23
+00:01:44,000 --> 00:01:47,000
+Then we open the shipment agent’s own system prompt
+
+24
+00:01:46,000 --> 00:01:49,000
+and see what a sound one holds.
+
+25
+00:01:49,000 --> 00:01:52,000
+After that we write instructions that carry their reasons,
+
+26
+00:01:52,000 --> 00:01:55,000
+and we pick a few examples that cover the awkward edges.
+
+27
+00:01:56,000 --> 00:01:59,000
+Last comes the case that saves the most time:
+
+28
+00:01:58,000 --> 00:02:01,000
+the failure that more prompt cannot fix.
+
+29
+00:02:02,000 --> 00:02:05,000
+Each question gets a worked case from the freight team,
+
+30
+00:02:04,000 --> 00:02:07,000
+so the answers come with something we can check.
+
+31
+00:02:08,000 --> 00:02:11,000
+Before the shipment agent reads a customer’s message,
+
+32
+00:02:11,000 --> 00:02:14,000
+it reads a document that the team wrote once
+
+33
+00:02:14,000 --> 00:02:17,000
+and that stays the same from one call to the next.
+
+34
+00:02:17,000 --> 00:02:20,000
+We call that document the system prompt:
+
+35
+00:02:20,000 --> 00:02:23,000
+the standing instructions an agent reads on every turn.
+
+36
+00:02:24,000 --> 00:02:27,000
+Two kinds of material sit inside it.
+
+37
+00:02:27,000 --> 00:02:30,000
+The first is instructions, which are lines of direction,
+
+38
+00:02:31,000 --> 00:02:34,000
+and the useful ones carry their reason:
+
+39
+00:02:33,000 --> 00:02:36,000
+reply in plain prose, because the reply lands in an email.
+
+40
+00:02:37,000 --> 00:02:40,000
+A wrong date costs a customer a day,
+
+41
+00:02:40,000 --> 00:02:43,000
+so another says to quote only dates the tracking system returns.
+
+42
+00:02:45,000 --> 00:02:48,000
+The second is examples, which are cases we have worked through:
+
+43
+00:02:49,000 --> 00:02:52,000
+a real customer question paired with the reply
+
+44
+00:02:51,000 --> 00:02:54,000
+a careful colleague would send.
+
+45
+00:02:53,000 --> 00:02:56,000
+So we have three terms.
+
+46
+00:02:56,000 --> 00:02:59,000
+The system prompt is the document.
+
+47
+00:02:58,000 --> 00:03:01,000
+The instructions tell the agent what to do and why,
+
+48
+00:03:02,000 --> 00:03:05,000
+and the examples show what good looks like.
+
+49
+00:03:04,000 --> 00:03:07,000
+Why keep them apart? Because they fail in different ways.
+
+50
+00:03:08,000 --> 00:03:11,000
+A missing reason produces one kind of mistake,
+
+51
+00:03:12,000 --> 00:03:15,000
+and a missing example produces another, so each needs its own fix.
+
+52
+00:03:17,000 --> 00:03:20,000
+We start with what the document holds.
+
+53
+00:03:20,000 --> 00:03:23,000
+Suppose we write the shipment agent’s system prompt from scratch.
+
+54
+00:03:25,000 --> 00:03:28,000
+It needs four groups of lines.
+
+55
+00:03:27,000 --> 00:03:30,000
+The role says who the agent works for, in one sentence.
+
+56
+00:03:31,000 --> 00:03:34,000
+The rules say what every reply must do.
+
+57
+00:03:34,000 --> 00:03:37,000
+Tool guidance names the lookup to call
+
+58
+00:03:36,000 --> 00:03:39,000
+before answering a status question, so the agent reads a date
+
+59
+00:03:40,000 --> 00:03:43,000
+from the tracking system and never invents one.
+
+60
+00:03:43,000 --> 00:03:46,000
+And the stop rules say when the work is finished,
+
+61
+00:03:46,000 --> 00:03:49,000
+and which cases go to a person, such as any claim for damaged goods.
+
+62
+00:03:51,000 --> 00:03:54,000
+Together the four groups run to about ten lines,
+
+63
+00:03:55,000 --> 00:03:58,000
+short enough to read in one sitting.
+
+64
+00:03:57,000 --> 00:04:00,000
+Wrapping each group in its own X M L tag keeps the groups apart,
+
+65
+00:04:02,000 --> 00:04:05,000
+so the model never mistakes a rule for an example.
+
+66
+00:04:06,000 --> 00:04:09,000
+Where does all of this go?
+
+67
+00:04:07,000 --> 00:04:10,000
+Anthropic’s API takes it in a system field,
+
+68
+00:04:11,000 --> 00:04:14,000
+and OpenAI’s takes it in an instructions field,
+
+69
+00:04:15,000 --> 00:04:18,000
+each separate from the customer’s message.
+
+70
+00:04:17,000 --> 00:04:20,000
+That split matters.
+
+71
+00:04:19,000 --> 00:04:22,000
+The customer’s message changes on every call,
+
+72
+00:04:22,000 --> 00:04:25,000
+the system prompt does not, and we write the standing part once.
+
+73
+00:04:28,000 --> 00:04:31,000
+The first draft of a rule is usually a ban.
+
+74
+00:04:31,000 --> 00:04:34,000
+The shipment agent’s replies go straight into customer emails,
+
+75
+00:04:35,000 --> 00:04:38,000
+where stray asterisks look like a mistake,
+
+76
+00:04:37,000 --> 00:04:40,000
+so someone writes: do not use mark down.
+
+77
+00:04:41,000 --> 00:04:44,000
+That works some of the time,
+
+78
+00:04:42,000 --> 00:04:45,000
+but it names the very thing we want gone,
+
+79
+00:04:45,000 --> 00:04:48,000
+and it gives the model nothing to reason from.
+
+80
+00:04:48,000 --> 00:04:51,000
+The second draft says what to do:
+
+81
+00:04:51,000 --> 00:04:54,000
+write in plain prose, because the reply goes into a customer email.
+
+82
+00:04:55,000 --> 00:04:58,000
+Two things changed.
+
+83
+00:04:57,000 --> 00:05:00,000
+The rule now describes the result we want, and it carries a reason.
+
+84
+00:05:02,000 --> 00:05:05,000
+Does the reason matter that much?
+
+85
+00:05:04,000 --> 00:05:07,000
+It does, because models generalize from reasons.
+
+86
+00:05:08,000 --> 00:05:11,000
+An agent that knows the reply lands in an email will also skip
+
+87
+00:05:12,000 --> 00:05:15,000
+headings and bullet lists, which nobody banned.
+
+88
+00:05:15,000 --> 00:05:18,000
+Phrasing a rule as an action,
+
+89
+00:05:18,000 --> 00:05:21,000
+with its reason attached, is the habit to build.
+
+90
+00:05:21,000 --> 00:05:24,000
+Anthropic’s guidance advises explaining the motivation behind
+
+91
+00:05:25,000 --> 00:05:28,000
+each rule so the model generalizes accurately.
+
+92
+00:05:29,000 --> 00:05:32,000
+A reason costs one clause,
+
+93
+00:05:32,000 --> 00:05:35,000
+and it covers the cases we forgot to write down.
+
+94
+00:05:36,000 --> 00:05:39,000
+A developer pastes a function into the agent and asks,
+
+95
+00:05:40,000 --> 00:05:43,000
+can you suggest changes?
+
+96
+00:05:42,000 --> 00:05:45,000
+The agent returns a tidy list of suggestions,
+
+97
+00:05:45,000 --> 00:05:48,000
+and the function stays exactly as it was.
+
+98
+00:05:49,000 --> 00:05:52,000
+The developer wanted the edit made.
+
+99
+00:05:51,000 --> 00:05:54,000
+Was the agent being difficult?
+
+100
+00:05:53,000 --> 00:05:56,000
+It answered the question we put to it,
+
+101
+00:05:55,000 --> 00:05:58,000
+and a question about suggestions earns suggestions.
+
+102
+00:05:59,000 --> 00:06:02,000
+Current models follow instructions literally,
+
+103
+00:06:02,000 --> 00:06:05,000
+so the verb we choose decides what we get.
+
+104
+00:06:05,000 --> 00:06:08,000
+The second request says change this function.
+
+105
+00:06:09,000 --> 00:06:12,000
+Now the agent returns the edited function,
+
+106
+00:06:12,000 --> 00:06:15,000
+ready to paste back into the file.
+
+107
+00:06:14,000 --> 00:06:17,000
+Both requests were polite and reasonable.
+
+108
+00:06:17,000 --> 00:06:20,000
+The function was the same,
+
+109
+00:06:19,000 --> 00:06:22,000
+the agent was the same, and one verb differed.
+
+110
+00:06:23,000 --> 00:06:26,000
+An agent acts on what it reads,
+
+111
+00:06:25,000 --> 00:06:28,000
+so this matters more for agents than for chat.
+
+112
+00:06:28,000 --> 00:06:31,000
+If we mean make the edit, we say so.
+
+113
+00:06:31,000 --> 00:06:34,000
+If we want a review before anything changes,
+
+114
+00:06:33,000 --> 00:06:36,000
+we say that, and we name who sees it.
+
+115
+00:06:37,000 --> 00:06:40,000
+Literal reading spares us surprises when we are precise,
+
+116
+00:06:40,000 --> 00:06:43,000
+and when we are not, it does what we typed.
+
+117
+00:06:45,000 --> 00:06:48,000
+Say a team’s code-review agent
+
+118
+00:06:47,000 --> 00:06:50,000
+keeps missing one kind of problem,
+
+119
+00:06:49,000 --> 00:06:52,000
+a function that works but ignores what happens when the call fails.
+
+120
+00:06:53,000 --> 00:06:56,000
+Instructions describe that habit, but a worked review shows it.
+
+121
+00:06:58,000 --> 00:07:01,000
+So the team adds three examples to the system prompt,
+
+122
+00:07:01,000 --> 00:07:04,000
+each a real change paired with the review a senior colleague wrote.
+
+123
+00:07:05,000 --> 00:07:08,000
+Anthropic recommends three to five examples for best results.
+
+124
+00:07:10,000 --> 00:07:13,000
+Which three?
+
+125
+00:07:11,000 --> 00:07:14,000
+The edge cases, because the easy ones already work:
+
+126
+00:07:15,000 --> 00:07:18,000
+a change with no error handling, a clean change that needs no comment,
+
+127
+00:07:19,000 --> 00:07:22,000
+and a change that looks wrong but is correct.
+
+128
+00:07:23,000 --> 00:07:26,000
+That last one matters,
+
+129
+00:07:24,000 --> 00:07:27,000
+since an agent shown only problems learns to find problems everywhere.
+
+130
+00:07:29,000 --> 00:07:32,000
+Then the change meets a gate.
+
+131
+00:07:31,000 --> 00:07:34,000
+The team runs the agent against its test set,
+
+132
+00:07:34,000 --> 00:07:37,000
+the fixed cases it faces every time,
+
+133
+00:07:37,000 --> 00:07:40,000
+and compares the pass rate before and after.
+
+134
+00:07:40,000 --> 00:07:43,000
+If the rate holds or rises, the change merges.
+
+135
+00:07:44,000 --> 00:07:47,000
+Examples also go stale.
+
+136
+00:07:46,000 --> 00:07:49,000
+When the codebase moves and the examples stay put,
+
+137
+00:07:50,000 --> 00:07:53,000
+they mislead the agent with full confidence,
+
+138
+00:07:53,000 --> 00:07:56,000
+so we review them whenever the standards change.
+
+139
+00:07:57,000 --> 00:08:00,000
+Many teams open a prompt with a role, and it is a sound habit.
+
+140
+00:08:02,000 --> 00:08:05,000
+Tell the shipment agent it is a veteran freight coordinator,
+
+141
+00:08:06,000 --> 00:08:09,000
+and the replies turn brisk and professional.
+
+142
+00:08:09,000 --> 00:08:12,000
+Anthropic’s guidance says that setting a role in the system prompt
+
+143
+00:08:13,000 --> 00:08:16,000
+focuses the model’s behavior and tone,
+
+144
+00:08:16,000 --> 00:08:19,000
+and that even a single sentence makes a difference.
+
+145
+00:08:19,000 --> 00:08:22,000
+So does the role also make the agent know more?
+
+146
+00:08:22,000 --> 00:08:25,000
+A role sets tone and framing, and it does not raise factual accuracy;
+
+147
+00:08:28,000 --> 00:08:31,000
+in some tests it lowered it.
+
+148
+00:08:30,000 --> 00:08:33,000
+A confident coordinator’s voice can sound certain
+
+149
+00:08:33,000 --> 00:08:36,000
+about a delivery date the agent invented.
+
+150
+00:08:36,000 --> 00:08:39,000
+So the date has to come from something checkable, the tracking tool,
+
+151
+00:08:40,000 --> 00:08:43,000
+with a separate check that the date in the reply
+
+152
+00:08:42,000 --> 00:08:45,000
+matches the date the tool returned.
+
+153
+00:08:45,000 --> 00:08:48,000
+How do we know the whole prompt reads clearly?
+
+154
+00:08:48,000 --> 00:08:51,000
+We show it to a colleague who knows little about the job
+
+155
+00:08:50,000 --> 00:08:53,000
+and ask them to follow it.
+
+156
+00:08:52,000 --> 00:08:55,000
+Anthropic calls this the colleague test,
+
+157
+00:08:55,000 --> 00:08:58,000
+and if that person would get lost, the model will too.
+
+158
+00:09:01,000 --> 00:09:04,000
+A system prompt that works well also travels with every single call.
+
+159
+00:09:06,000 --> 00:09:09,000
+Picture the shipment agent on a busy day of customer messages,
+
+160
+00:09:09,000 --> 00:09:12,000
+each one arriving behind the same role, rules,
+
+161
+00:09:13,000 --> 00:09:16,000
+tool descriptions and examples.
+
+162
+00:09:16,000 --> 00:09:19,000
+Paying full price to reread an identical front section,
+
+163
+00:09:20,000 --> 00:09:23,000
+again and again, adds up.
+
+164
+00:09:23,000 --> 00:09:26,000
+Providers answer this with prompt caching.
+
+165
+00:09:26,000 --> 00:09:29,000
+When the front of a request matches the last one,
+
+166
+00:09:29,000 --> 00:09:32,000
+the provider reads it from a cache,
+
+167
+00:09:31,000 --> 00:09:34,000
+and on Claude a cached read costs about
+
+168
+00:09:33,000 --> 00:09:36,000
+a tenth of fresh input, a saving of ninety percent.
+
+169
+00:09:38,000 --> 00:09:41,000
+Prices like these change every few months,
+
+170
+00:09:41,000 --> 00:09:44,000
+so the ratio is the part to remember.
+
+171
+00:09:44,000 --> 00:09:47,000
+The saving depends on the front staying stable.
+
+172
+00:09:46,000 --> 00:09:49,000
+Tool definitions, the system prompt and the examples go first
+
+173
+00:09:51,000 --> 00:09:54,000
+and stay the same, and the parts that change go last.
+
+174
+00:09:55,000 --> 00:09:58,000
+If someone edits the system prompt partway through a conversation,
+
+175
+00:09:58,000 --> 00:10:01,000
+or adds a tool at the front,
+
+176
+00:10:01,000 --> 00:10:04,000
+that invalidates the cache,
+
+177
+00:10:03,000 --> 00:10:06,000
+and the next call pays full price and runs slower.
+
+178
+00:10:06,000 --> 00:10:09,000
+A lead sets that habit, and the bill shows it.
+
+179
+00:10:11,000 --> 00:10:14,000
+The shipment agent fails a test when it promises a delivery date
+
+180
+00:10:15,000 --> 00:10:18,000
+for a pallet held in customs.
+
+181
+00:10:17,000 --> 00:10:20,000
+So someone adds a line about customs to the system prompt.
+
+182
+00:10:21,000 --> 00:10:24,000
+The agent now mentions customs in every reply,
+
+183
+00:10:24,000 --> 00:10:27,000
+so that test passes and a different one turns red.
+
+184
+00:10:28,000 --> 00:10:31,000
+A second line fixes that one, and a third case breaks.
+
+185
+00:10:32,000 --> 00:10:35,000
+After a dozen rounds the prompt is long,
+
+186
+00:10:35,000 --> 00:10:38,000
+and nobody remembers why the sixth line is there.
+
+187
+00:10:38,000 --> 00:10:41,000
+Engineers who work on tests call this whack-a-mole:
+
+188
+00:10:41,000 --> 00:10:44,000
+stuffing every edge case into a sprawling system prompt
+
+189
+00:10:45,000 --> 00:10:48,000
+causes regressions, where each fix breaks another case.
+
+190
+00:10:49,000 --> 00:10:52,000
+So when is more prompt the wrong fix?
+
+191
+00:10:52,000 --> 00:10:55,000
+Anthropic’s own documentation says that not every success criterion
+
+192
+00:10:56,000 --> 00:10:59,000
+or failing test is best solved by prompt engineering.
+
+193
+00:11:00,000 --> 00:11:03,000
+Choosing a different model may fix a problem of speed or cost
+
+194
+00:11:04,000 --> 00:11:07,000
+more easily,
+
+195
+00:11:05,000 --> 00:11:08,000
+and a stubborn edge case may belong in a check
+
+196
+00:11:08,000 --> 00:11:11,000
+that runs outside the prompt.
+
+197
+00:11:10,000 --> 00:11:13,000
+Before we write the next line,
+
+198
+00:11:12,000 --> 00:11:15,000
+we ask whether a different fix would hold.
+
+199
+00:11:16,000 --> 00:11:19,000
+The single line we started with
+
+200
+00:11:17,000 --> 00:11:20,000
+has grown into a fuller prompt with parts,
+
+201
+00:11:20,000 --> 00:11:23,000
+and each part has a job.
+
+202
+00:11:22,000 --> 00:11:25,000
+The system prompt carries the role, the rules,
+
+203
+00:11:25,000 --> 00:11:28,000
+the tool guidance and the stop rules.
+
+204
+00:11:28,000 --> 00:11:31,000
+Each instruction says what to do and gives its reason.
+
+205
+00:11:32,000 --> 00:11:35,000
+We name the action we want, because the agent reads it literally.
+
+206
+00:11:37,000 --> 00:11:40,000
+A few examples cover the edges,
+
+207
+00:11:39,000 --> 00:11:42,000
+and a role sets the voice without raising accuracy.
+
+208
+00:11:43,000 --> 00:11:46,000
+A stable front keeps calls cheaper,
+
+209
+00:11:46,000 --> 00:11:49,000
+and a prompt is one fix among several.
+
+210
+00:11:49,000 --> 00:11:52,000
+Before we ship any of it, we show the prompt to a colleague
+
+211
+00:11:52,000 --> 00:11:55,000
+who knows little about the job,
+
+212
+00:11:54,000 --> 00:11:57,000
+and we listen to where they get lost.
+
+213
+00:11:57,000 --> 00:12:00,000
+That prompt then needs a home where we can track every change,
+
+214
+00:12:01,000 --> 00:12:04,000
+which is where the template and the versioned file come in.

@@ -1,0 +1,871 @@
+1
+00:00:28,000 --> 00:00:31,000
+A contractor is starting at a logistics company next week,
+
+2
+00:00:32,000 --> 00:00:35,000
+and she is highly capable.
+
+3
+00:00:34,000 --> 00:00:37,000
+She has never worked there before,
+
+4
+00:00:36,000 --> 00:00:39,000
+and nobody has seen how she handles a deadline.
+
+5
+00:00:39,000 --> 00:00:42,000
+On her first morning she gets a building badge
+
+6
+00:00:42,000 --> 00:00:45,000
+that opens only the doors her job needs.
+
+7
+00:00:45,000 --> 00:00:48,000
+She gets a company spending card with a daily cap.
+
+8
+00:00:48,000 --> 00:00:51,000
+And she gets a list of approved vendors.
+
+9
+00:00:50,000 --> 00:00:53,000
+Nobody doubts her skill.
+
+10
+00:00:52,000 --> 00:00:55,000
+The company still sets up all three before she starts,
+
+11
+00:00:56,000 --> 00:00:59,000
+since a capable person with no limits
+
+12
+00:00:58,000 --> 00:01:01,000
+can run up a large bill in one afternoon.
+
+13
+00:01:01,000 --> 00:01:04,000
+Now put an agent in her place.
+
+14
+00:01:04,000 --> 00:01:07,000
+Say it handles shipment delays.
+
+15
+00:01:06,000 --> 00:01:09,000
+It reads the carrier system, works out which orders are late,
+
+16
+00:01:10,000 --> 00:01:13,000
+and drafts messages to customers.
+
+17
+00:01:13,000 --> 00:01:16,000
+It chooses each next step itself, it can call tools that cost money,
+
+18
+00:01:18,000 --> 00:01:21,000
+and some of its actions have no undo.
+
+19
+00:01:20,000 --> 00:01:23,000
+So what stops it, and who decides what it may touch?
+
+20
+00:01:24,000 --> 00:01:27,000
+The answer is code that sits around the model,
+
+21
+00:01:27,000 --> 00:01:30,000
+and building that code is the work of this segment.
+
+22
+00:01:32,000 --> 00:01:35,000
+So that question splits into five smaller ones,
+
+23
+00:01:35,000 --> 00:01:38,000
+and we take them in the order a careful manager would ask them.
+
+24
+00:01:39,000 --> 00:01:42,000
+First we give the code around the model a name and define its parts:
+
+25
+00:01:42,000 --> 00:01:45,000
+the harness, the allowed tools, a limit,
+
+26
+00:01:45,000 --> 00:01:48,000
+and the checks on what goes in and what comes out.
+
+27
+00:01:48,000 --> 00:01:51,000
+Then we choose which tools the agent may use.
+
+28
+00:01:51,000 --> 00:01:54,000
+After that we set the limits in code,
+
+29
+00:01:54,000 --> 00:01:57,000
+and each limit needs a unit that matches what it protects.
+
+30
+00:01:58,000 --> 00:02:01,000
+Next come the checks on the way in and the way out.
+
+31
+00:02:01,000 --> 00:02:04,000
+Last, we weigh tight limits against loose ones,
+
+32
+00:02:04,000 --> 00:02:07,000
+since both settings cost us something.
+
+33
+00:02:08,000 --> 00:02:11,000
+Now say the shipment-delay agent runs with nothing around it.
+
+34
+00:02:12,000 --> 00:02:15,000
+It reads the carrier system,
+
+35
+00:02:14,000 --> 00:02:17,000
+finds a pile of late orders and starts writing to customers.
+
+36
+00:02:19,000 --> 00:02:22,000
+One order sends it into the same lookup again and again,
+
+37
+00:02:22,000 --> 00:02:25,000
+and every pass costs money.
+
+38
+00:02:25,000 --> 00:02:28,000
+Nobody told it to stop, and nothing in the code can.
+
+39
+00:02:28,000 --> 00:02:31,000
+So we add code around the model.
+
+40
+00:02:31,000 --> 00:02:34,000
+A harness is the code around the model
+
+41
+00:02:33,000 --> 00:02:36,000
+that decides what the agent may touch and when it must stop.
+
+42
+00:02:37,000 --> 00:02:40,000
+It does four jobs.
+
+43
+00:02:38,000 --> 00:02:41,000
+The first is a list of allowed tools,
+
+44
+00:02:41,000 --> 00:02:44,000
+the only tools the agent may call.
+
+45
+00:02:44,000 --> 00:02:47,000
+The second is a limit on steps,
+
+46
+00:02:46,000 --> 00:02:49,000
+and the third is a limit on time and money.
+
+47
+00:02:49,000 --> 00:02:52,000
+A limit is a number the code enforces, whatever the model wants.
+
+48
+00:02:53,000 --> 00:02:56,000
+The fourth job is an input and output check,
+
+49
+00:02:57,000 --> 00:03:00,000
+a screen that looks at the request before the model sees it,
+
+50
+00:03:00,000 --> 00:03:03,000
+and at the answer before anything leaves the system.
+
+51
+00:03:04,000 --> 00:03:07,000
+So the contractor’s badge is the allowed tools,
+
+52
+00:03:07,000 --> 00:03:10,000
+the spending card is the limits, and the sign-off gate is the checks.
+
+53
+00:03:13,000 --> 00:03:16,000
+That gives the harness its first decision,
+
+54
+00:03:15,000 --> 00:03:18,000
+which tools the shipment agent may call.
+
+55
+00:03:18,000 --> 00:03:21,000
+It needs to read the carrier system
+
+56
+00:03:20,000 --> 00:03:23,000
+and draft customer emails.
+
+57
+00:03:22,000 --> 00:03:25,000
+Should it also send them, or issue a credit when a delivery is late?
+
+58
+00:03:27,000 --> 00:03:30,000
+It could, and both would save a person a click.
+
+59
+00:03:30,000 --> 00:03:33,000
+But a sent email cannot be unsent, and a credit moves money.
+
+60
+00:03:35,000 --> 00:03:38,000
+So we sort every tool by risk.
+
+61
+00:03:38,000 --> 00:03:41,000
+Risk follows from three things:
+
+62
+00:03:40,000 --> 00:03:43,000
+whether the tool only reads or also writes,
+
+63
+00:03:44,000 --> 00:03:47,000
+whether the action can be undone, and whether money moves.
+
+64
+00:03:48,000 --> 00:03:51,000
+Reading the carrier system is low risk, because nothing changes.
+
+65
+00:03:52,000 --> 00:03:55,000
+Drafting an email is medium,
+
+66
+00:03:55,000 --> 00:03:58,000
+since the draft waits for a person to approve it.
+
+67
+00:03:58,000 --> 00:04:01,000
+Sending and crediting are both high.
+
+68
+00:04:01,000 --> 00:04:04,000
+That gives us two lists,
+
+69
+00:04:03,000 --> 00:04:06,000
+and the harness builds the allowed list from them.
+
+70
+00:04:06,000 --> 00:04:09,000
+A tool off the list never reaches the model,
+
+71
+00:04:09,000 --> 00:04:12,000
+so the agent cannot call it, whatever it decides.
+
+72
+00:04:13,000 --> 00:04:16,000
+Forget to restrict tools, and the agent may use anything it finds,
+
+73
+00:04:17,000 --> 00:04:20,000
+web search and file access included.
+
+74
+00:04:21,000 --> 00:04:24,000
+Risk follows from access, reversibility and money,
+
+75
+00:04:25,000 --> 00:04:28,000
+so the allowed tools follow from risk.
+
+76
+00:04:28,000 --> 00:04:31,000
+And all of those decisions fit in a handful of lines,
+
+77
+00:04:32,000 --> 00:04:35,000
+with the first line setting the limits.
+
+78
+00:04:36,000 --> 00:04:39,000
+It holds three constants: eight steps,
+
+79
+00:04:39,000 --> 00:04:42,000
+fifty cents and one hundred twenty seconds.
+
+80
+00:04:42,000 --> 00:04:45,000
+Next comes the allowed list,
+
+81
+00:04:44,000 --> 00:04:47,000
+which names the two tools we approved and nothing else.
+
+82
+00:04:48,000 --> 00:04:51,000
+The loop asks the model for its next move,
+
+83
+00:04:51,000 --> 00:04:54,000
+and it passes along only the tools on that list.
+
+84
+00:04:54,000 --> 00:04:57,000
+Then comes the line people forget.
+
+85
+00:04:57,000 --> 00:05:00,000
+After every call, the code adds to a running total,
+
+86
+00:05:01,000 --> 00:05:04,000
+multiplying the tokens used by the price per token.
+
+87
+00:05:04,000 --> 00:05:07,000
+If that total passes the cost limit,
+
+88
+00:05:07,000 --> 00:05:10,000
+or the clock passes the time limit, the code stops the run.
+
+89
+00:05:10,000 --> 00:05:13,000
+A stopped run still has to end somewhere,
+
+90
+00:05:13,000 --> 00:05:16,000
+so the harness hands the case back to a person,
+
+91
+00:05:16,000 --> 00:05:19,000
+with the reason attached.
+
+92
+00:05:18,000 --> 00:05:21,000
+The same thing happens if the loop uses all eight steps.
+
+93
+00:05:21,000 --> 00:05:24,000
+So the shipment agent stops at eight steps or fifty cents a case,
+
+94
+00:05:26,000 --> 00:05:29,000
+whichever comes first.
+
+95
+00:05:28,000 --> 00:05:31,000
+Remember the contractor’s spending card?
+
+96
+00:05:31,000 --> 00:05:34,000
+This is the card, written as constants.
+
+97
+00:05:34,000 --> 00:05:37,000
+Changing a limit means changing one number,
+
+98
+00:05:37,000 --> 00:05:40,000
+and a colleague can review that change before it ships.
+
+99
+00:05:42,000 --> 00:05:45,000
+But why does cost need a line of its own, when we already count steps?
+
+100
+00:05:46,000 --> 00:05:49,000
+Picture the shipment agent on a case with a very long carrier history.
+
+101
+00:05:51,000 --> 00:05:54,000
+Every step re-reads it,
+
+102
+00:05:53,000 --> 00:05:56,000
+so one step carries sixty thousand tokens in and two thousand out.
+
+103
+00:05:58,000 --> 00:06:01,000
+At the list price for Claude Sonnet 5.5,
+
+104
+00:06:01,000 --> 00:06:04,000
+two dollars per million tokens in and ten dollars per million out,
+
+105
+00:06:06,000 --> 00:06:09,000
+that step costs fourteen cents.
+
+106
+00:06:08,000 --> 00:06:11,000
+Four steps cost fifty-six cents, and the budget is gone.
+
+107
+00:06:12,000 --> 00:06:15,000
+The turn limit does not notice,
+
+108
+00:06:14,000 --> 00:06:17,000
+since it counts steps and stops at eight whatever each one costs.
+
+109
+00:06:19,000 --> 00:06:22,000
+Eight of these steps would cost a dollar twelve.
+
+110
+00:06:22,000 --> 00:06:25,000
+A turn limit alone does not cap cost.
+
+111
+00:06:25,000 --> 00:06:28,000
+The cost limit does its own arithmetic, tokens times price,
+
+112
+00:06:29,000 --> 00:06:32,000
+after every step, and it stops the run after step four.
+
+113
+00:06:33,000 --> 00:06:36,000
+A limit is only as good as its unit,
+
+114
+00:06:36,000 --> 00:06:39,000
+since turns, tokens and dollars measure different things.
+
+115
+00:06:40,000 --> 00:06:43,000
+Prices like these change every few months,
+
+116
+00:06:43,000 --> 00:06:46,000
+so the habit to keep is the multiplication.
+
+117
+00:06:47,000 --> 00:06:50,000
+And the dollar limit, the one a finance lead will ask about,
+
+118
+00:06:50,000 --> 00:06:53,000
+belongs in code next to the step limit.
+
+119
+00:06:54,000 --> 00:06:57,000
+Now limits cap what the agent spends and how long it runs,
+
+120
+00:06:58,000 --> 00:07:01,000
+and the harness has one more job at each end of the run.
+
+121
+00:07:02,000 --> 00:07:05,000
+Consider a CI triage agent,
+
+122
+00:07:05,000 --> 00:07:08,000
+which reads a failed build and suggests the cause.
+
+123
+00:07:08,000 --> 00:07:11,000
+A developer pastes in a log that runs past twenty thousand characters.
+
+124
+00:07:13,000 --> 00:07:16,000
+The input check turns it away before any model call,
+
+125
+00:07:17,000 --> 00:07:20,000
+since a huge input costs money and can bury the one line that matters.
+
+126
+00:07:22,000 --> 00:07:25,000
+The same check screens for relevance and for injection,
+
+127
+00:07:26,000 --> 00:07:29,000
+which is text hidden in a log
+
+128
+00:07:27,000 --> 00:07:30,000
+or a web page that tells the agent to ignore its instructions.
+
+129
+00:07:31,000 --> 00:07:34,000
+Tool content can carry that text too.
+
+130
+00:07:34,000 --> 00:07:37,000
+A log that passes goes through the loop,
+
+131
+00:07:37,000 --> 00:07:40,000
+and the agent writes its answer.
+
+132
+00:07:39,000 --> 00:07:42,000
+Then comes the output check.
+
+133
+00:07:42,000 --> 00:07:45,000
+Say the answer quotes a log line that contains a secret key.
+
+134
+00:07:46,000 --> 00:07:49,000
+The output check looks for secrets, personal data
+
+135
+00:07:49,000 --> 00:07:52,000
+and the right format, and it blocks that answer before it leaves.
+
+136
+00:07:54,000 --> 00:07:57,000
+The log held a key and the model copied it,
+
+137
+00:07:57,000 --> 00:08:00,000
+which is the slip a check exists to catch.
+
+138
+00:07:59,000 --> 00:08:02,000
+Both checks are plain code, so they run every time.
+
+139
+00:08:04,000 --> 00:08:07,000
+But could we write these rules in the prompt instead,
+
+140
+00:08:07,000 --> 00:08:10,000
+and tell the agent never to issue a credit without approval?
+
+141
+00:08:11,000 --> 00:08:14,000
+For most runs it would obey.
+
+142
+00:08:13,000 --> 00:08:16,000
+Then a customer message arrives
+
+143
+00:08:15,000 --> 00:08:18,000
+that says a manager already approved the credit,
+
+144
+00:08:18,000 --> 00:08:21,000
+and the agent has to decide whom to believe.
+
+145
+00:08:21,000 --> 00:08:24,000
+A rule in a prompt is an instruction the model can read,
+
+146
+00:08:24,000 --> 00:08:27,000
+weigh and sidestep, especially when injected text steers it.
+
+147
+00:08:29,000 --> 00:08:32,000
+A rule in the harness is a locked gate.
+
+148
+00:08:32,000 --> 00:08:35,000
+The call to issue a credit never reaches the tool
+
+149
+00:08:35,000 --> 00:08:38,000
+unless an approval exists.
+
+150
+00:08:37,000 --> 00:08:40,000
+Anthropic’s own guidance for Claude Code says
+
+151
+00:08:40,000 --> 00:08:43,000
+that Claude Code enforces permission rules itself,
+
+152
+00:08:43,000 --> 00:08:46,000
+and that instructions in a prompt do not change them.
+
+153
+00:08:46,000 --> 00:08:49,000
+Kevin Welter, a practitioner who writes about Claude Code hooks,
+
+154
+00:08:51,000 --> 00:08:54,000
+says it in one line:
+
+155
+00:08:52,000 --> 00:08:55,000
+“Memory is context, not law. A hook is law.”
+
+156
+00:08:56,000 --> 00:08:59,000
+The same holds when one agent passes work to another.
+
+157
+00:09:00,000 --> 00:09:03,000
+OpenAI’s Agents SDK skips the receiving agent’s input checks
+
+158
+00:09:05,000 --> 00:09:08,000
+by default, unless we switch them on.
+
+159
+00:09:08,000 --> 00:09:11,000
+So every agent in a chain needs its own gate,
+
+160
+00:09:11,000 --> 00:09:14,000
+and the gate lives in code.
+
+161
+00:09:14,000 --> 00:09:17,000
+And checks come in two kinds, each with a price.
+
+162
+00:09:18,000 --> 00:09:21,000
+Rule-based checks are the ones we have used so far:
+
+163
+00:09:21,000 --> 00:09:24,000
+a length limit, a pattern for secret keys,
+
+164
+00:09:24,000 --> 00:09:27,000
+an allowed list, a cap on turns.
+
+165
+00:09:28,000 --> 00:09:31,000
+They add almost no delay, cost nothing to run,
+
+166
+00:09:31,000 --> 00:09:34,000
+and give the same answer every time.
+
+167
+00:09:34,000 --> 00:09:37,000
+They also catch only what we thought to write down.
+
+168
+00:09:37,000 --> 00:09:40,000
+Model-based checks fill that hole.
+
+169
+00:09:39,000 --> 00:09:42,000
+A second model reads the request and answers a question such as,
+
+170
+00:09:44,000 --> 00:09:47,000
+is this about shipments at all, or does this reply look safe to send.
+
+171
+00:09:49,000 --> 00:09:52,000
+That handles cases no pattern anticipated,
+
+172
+00:09:52,000 --> 00:09:55,000
+and it adds an extra model call,
+
+173
+00:09:54,000 --> 00:09:57,000
+in a separate step, with its own delay and cost.
+
+174
+00:09:58,000 --> 00:10:01,000
+Anthropic recommends running such a check
+
+175
+00:10:00,000 --> 00:10:03,000
+in a separate model instance,
+
+176
+00:10:02,000 --> 00:10:05,000
+so the model writing the answer does not also police it.
+
+177
+00:10:06,000 --> 00:10:09,000
+OpenAI’s guide to building agents makes the case for layers,
+
+178
+00:10:10,000 --> 00:10:13,000
+and warns that no single check is enough alone.
+
+179
+00:10:13,000 --> 00:10:16,000
+So the lead has a decision to make:
+
+180
+00:10:16,000 --> 00:10:19,000
+how much delay and cost can this workflow carry?
+
+181
+00:10:19,000 --> 00:10:22,000
+We put cheap rules at every gate,
+
+182
+00:10:22,000 --> 00:10:25,000
+and add a model check where the risk is highest.
+
+183
+00:10:26,000 --> 00:10:29,000
+Still, tight limits look like the safe choice,
+
+184
+00:10:30,000 --> 00:10:33,000
+so should we always set them as low as we can?
+
+185
+00:10:33,000 --> 00:10:36,000
+Anthropic’s own article on testing agents shows what that can cost.
+
+186
+00:10:37,000 --> 00:10:40,000
+On a benchmark called CORE-Bench,
+
+187
+00:10:40,000 --> 00:10:43,000
+Opus 4.5 scored forty-two percent inside the first scaffold,
+
+188
+00:10:45,000 --> 00:10:48,000
+which is the harness around the model.
+
+189
+00:10:47,000 --> 00:10:50,000
+After a less constrained scaffold and some fixes to the grading,
+
+190
+00:10:51,000 --> 00:10:54,000
+the same model scored ninety-five percent.
+
+191
+00:10:55,000 --> 00:10:58,000
+The model had not changed.
+
+192
+00:10:57,000 --> 00:11:00,000
+The limits and the grading had been hiding what it could do.
+
+193
+00:11:01,000 --> 00:11:04,000
+So a limit can fail in two directions.
+
+194
+00:11:04,000 --> 00:11:07,000
+Too loose, and a run loops, spends and acts with nobody watching.
+
+195
+00:11:08,000 --> 00:11:11,000
+Too tight, and valid multi-step work gets cut off
+
+196
+00:11:12,000 --> 00:11:15,000
+and handed back early, and we may decide the agent cannot do the job
+
+197
+00:11:16,000 --> 00:11:19,000
+when the harness never let it try.
+
+198
+00:11:18,000 --> 00:11:21,000
+Limits protect the budget,
+
+199
+00:11:20,000 --> 00:11:23,000
+and limits set too tight hide what the model can do.
+
+200
+00:11:24,000 --> 00:11:27,000
+So we set limits by testing.
+
+201
+00:11:26,000 --> 00:11:29,000
+We run the agent on real cases,
+
+202
+00:11:28,000 --> 00:11:31,000
+look at where the runs stop, and move the numbers.
+
+203
+00:11:32,000 --> 00:11:35,000
+The lead picks the numbers,
+
+204
+00:11:33,000 --> 00:11:36,000
+and a test set shows whether they were right.
+
+205
+00:11:37,000 --> 00:11:40,000
+Altogether, the harness is the code around the model,
+
+206
+00:11:41,000 --> 00:11:44,000
+and it sets the tools, the steps, the time and the money.
+
+207
+00:11:46,000 --> 00:11:49,000
+The allowed list follows from risk,
+
+208
+00:11:48,000 --> 00:11:51,000
+so reading sits low and sending sits high.
+
+209
+00:11:52,000 --> 00:11:55,000
+Cost gets its own limit in dollars,
+
+210
+00:11:54,000 --> 00:11:57,000
+since a turn limit alone does not cap it.
+
+211
+00:11:57,000 --> 00:12:00,000
+Checks live in code, because the model can sidestep a note in a prompt
+
+212
+00:12:01,000 --> 00:12:04,000
+and cannot open a locked gate.
+
+213
+00:12:03,000 --> 00:12:06,000
+And we set limits by testing,
+
+214
+00:12:05,000 --> 00:12:08,000
+since limits set too tight hide what the model can do.
+
+215
+00:12:09,000 --> 00:12:12,000
+If we keep one habit, it is writing the cost limit in dollars next
+
+216
+00:12:13,000 --> 00:12:16,000
+to the step limit, before the first run.
+
+217
+00:12:16,000 --> 00:12:19,000
+When a limit does fire, the run ends in one of three ways,
+
+218
+00:12:21,000 --> 00:12:24,000
+and that is where we pick up next.

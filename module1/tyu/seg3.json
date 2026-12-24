@@ -1,0 +1,262 @@
+[
+ {
+  "question_name": "Failure returned as an empty success",
+  "difficulty_level": "easy",
+  "question_text": "A shipment agent asks an order system for a parcel record. The system is slow, the tool times out and hands back an empty pair of braces, and the agent tells the customer that no such order exists. What is the root cause of this error?",
+  "correct_comments_html": "The reasoning of the agent was sound given what it saw. The tool caught the timeout and returned empty braces, which read as a success with nothing in it, so a failure came back dressed as an answer. Incorrect: The agent trusted what the tool gave it, and its logic was not the fault; the tool supplied the false answer. Incorrect: The order existed and had shipped the day before, so the missing record came from the timeout and not from the order data. Incorrect: The agent made no retries at all; the failure was that the timeout was never reported as an error, not that retries were missing.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: The reasoning of the agent was sound given what it saw. The tool caught the timeout and returned empty braces, which read as a success with nothing in it, so a failure came back dressed as an answer.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: The agent trusted what the tool gave it, and its logic was not the fault; the tool supplied the false answer.<br>Option C: The order existed and had shipped the day before, so the missing record came from the timeout and not from the order data.<br>Option D: The agent made no retries at all; the failure was that the timeout was never reported as an error, not that retries were missing.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The agent's reasoning was flawed, because it should have doubted every empty result that any tool returned to it"
+   },
+   {
+    "correct": true,
+    "answer_text": "The tool code presented a failure as an empty success, so the agent drew a reasonable conclusion from a false answer"
+   },
+   {
+    "correct": false,
+    "answer_text": "The order system held no record of the parcel, because the order had not yet been registered when the customer asked"
+   },
+   {
+    "correct": false,
+    "answer_text": "The agent had no retry limit, so it gave up on the order system before the slow request could finish"
+   }
+  ],
+  "srt_timestamp": "00:00:49"
+ },
+ {
+  "question_name": "Definition of a tool result",
+  "difficulty_level": "easy",
+  "question_text": "In an agent loop, what is a tool result?",
+  "correct_comments_html": "A tool result is whatever returns from a tool, carrying the same ID as the call that requested it. That shared ID is how the agent knows which question each answer belongs to. Incorrect: A tool result comes from the tool, not from the model, and it reports what actually happened rather than what the model expects. Incorrect: A log of calls is a different record; a tool result is the single answer to one specific call. Incorrect: That describes the request, which the model writes before the tool runs; the result is what travels back afterwards.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: A tool result is whatever returns from a tool, carrying the same ID as the call that requested it. That shared ID is how the agent knows which question each answer belongs to.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A tool result comes from the tool, not from the model, and it reports what actually happened rather than what the model expects.<br>Option B: A log of calls is a different record; a tool result is the single answer to one specific call.<br>Option D: That describes the request, which the model writes before the tool runs; the result is what travels back afterwards.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "A summary the model writes about what it expects a tool to return, filed under the name of that tool"
+   },
+   {
+    "correct": false,
+    "answer_text": "The record of every call made during a run, stored by the application for later audit and review"
+   },
+   {
+    "correct": true,
+    "answer_text": "Whatever comes back from a tool, stamped with the ID of the call that asked for it"
+   },
+   {
+    "correct": false,
+    "answer_text": "The instruction the model writes to request a tool, carrying a unique number to identify that call"
+   }
+  ],
+  "srt_timestamp": "00:02:27"
+ },
+ {
+  "question_name": "Every call must receive a result",
+  "difficulty_level": "easy",
+  "question_text": "A tool called by an agent fails part way through the loop. What must the code around the model do?",
+  "correct_comments_html": "The code that runs the tool owes the model a result with the same ID, even if the tool failed. The model reads the result and continues from there, so a call with no result leaves it with nothing to continue from. Incorrect: Silence leaves the call unanswered, which breaks the loop; the model needs a result to act on, not repeated unanswered requests. Incorrect: Dropping the call leaves the model without an answer to its request, and a failure report is itself useful information. Incorrect: A result must follow its call immediately, so holding it back or filing it away for later is exactly how loops break.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: The code that runs the tool owes the model a result with the same ID, even if the tool failed. The model reads the result and continues from there, so a call with no result leaves it with nothing to continue from.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Silence leaves the call unanswered, which breaks the loop; the model needs a result to act on, not repeated unanswered requests.<br>Option B: Dropping the call leaves the model without an answer to its request, and a failure report is itself useful information.<br>Option D: A result must follow its call immediately, so holding it back or filing it away for later is exactly how loops break.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Stay silent about the failure and let the model repeat its request until the tool eventually works"
+   },
+   {
+    "correct": false,
+    "answer_text": "Remove the call from the conversation, since a failed call gives the model no information it can use"
+   },
+   {
+    "correct": true,
+    "answer_text": "Still return a result carrying the matching call ID, so the model has something to continue from"
+   },
+   {
+    "correct": false,
+    "answer_text": "Hold the result back until the tool has recovered, so that the model receives only complete answers"
+   }
+  ],
+  "srt_timestamp": "00:03:31"
+ },
+ {
+  "question_name": "Lean tool results",
+  "difficulty_level": "easy",
+  "question_text": "An agent runs tests on a code change, and its tool returns five thousand lines of log, the full diff and every field the test runner knows. What is the main problem with this design?",
+  "correct_comments_html": "A bloated result buries the one failing check and uses up the working memory the agent needs afterwards. The better version returns only the pass and fail counts and the first failing assertion. Incorrect: Result size has no effect on the call ID; the ID is attached by the loop and travels with the result however long it is. Incorrect: Nothing in the design described rejects long results; the cost is the lost working memory and the hunt for one check. Incorrect: Retries relate to failed calls and are capped separately; a long but successful result does not cause repeated test runs.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: A bloated result buries the one failing check and uses up the working memory the agent needs afterwards. The better version returns only the pass and fail counts and the first failing assertion.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Result size has no effect on the call ID; the ID is attached by the loop and travels with the result however long it is.<br>Option B: Nothing in the design described rejects long results; the cost is the lost working memory and the hunt for one check.<br>Option C: Retries relate to failed calls and are capped separately; a long but successful result does not cause repeated test runs.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The agent cannot tell which call the output belongs to, because very large results lose the ID that was attached to their call"
+   },
+   {
+    "correct": false,
+    "answer_text": "The interface rejects any result above a few hundred lines, so the agent never sees the outcome of the whole test run"
+   },
+   {
+    "correct": false,
+    "answer_text": "The detailed output makes the agent too cautious, so it keeps repeating the tests and soon exceeds its own retry limit"
+   },
+   {
+    "correct": true,
+    "answer_text": "The agent must find one failing check inside a pile of output, which crowds out the working memory needed for the next step"
+   }
+  ],
+  "srt_timestamp": "00:04:40"
+ },
+ {
+  "question_name": "Writing an actionable error message",
+  "difficulty_level": "easy",
+  "question_text": "A tool times out while looking up an order. Which error message gives the agent the best basis for deciding what to do next?",
+  "correct_comments_html": "The message marks the failure, says what happened and says what to do, and every word is something the agent can use. A vague message leaves the agent guessing. Incorrect: It reports a failure but gives no reason and no next step, which is no better than the single word failed. Incorrect: It confirms that something went wrong but names neither the cause nor an action, so the agent cannot choose a response. Incorrect: A code and a pointer to server logs help an engineer, but the agent cannot read the logs and is given no instruction.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: The message marks the failure, says what happened and says what to do, and every word is something the agent can use. A vague message leaves the agent guessing.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: It reports a failure but gives no reason and no next step, which is no better than the single word failed.<br>Option B: It confirms that something went wrong but names neither the cause nor an action, so the agent cannot choose a response.<br>Option C: A code and a pointer to server logs help an engineer, but the agent cannot read the logs and is given no instruction.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Request failed because something went wrong while contacting the order system"
+   },
+   {
+    "correct": false,
+    "answer_text": "Unexpected error occurred: the operation could not be completed at this time"
+   },
+   {
+    "correct": false,
+    "answer_text": "Error 500: internal server fault, see the server logs for the full details"
+   },
+   {
+    "correct": true,
+    "answer_text": "Order system timeout: retry once, then hand the case back"
+   }
+  ],
+  "srt_timestamp": "00:05:40"
+ },
+ {
+  "question_name": "Testing every tool change",
+  "difficulty_level": "easy",
+  "question_text": "A team rewrites a tool description and an error message for a live agent. What should happen before the change is kept?",
+  "correct_comments_html": "Every change to a tool has to prove itself on the team's own tests before it stays. If the score does not rise, the edit goes, because even a promising preprint is only a hint to be held loosely. Incorrect: Guidance sets a direction but does not show that a particular edit works for this agent and these test cases. Incorrect: A benchmark from other work is only a hint, and the same preprint showed a small dip on one benchmark, so it cannot replace local testing. Incorrect: Complaints arrive after customers are affected and are a slow, noisy signal; tests give the answer before the change stays.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Every change to a tool has to prove itself on the team's own tests before it stays. If the score does not rise, the edit goes, because even a promising preprint is only a hint to be held loosely.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: Guidance sets a direction but does not show that a particular edit works for this agent and these test cases.<br>Option C: A benchmark from other work is only a hint, and the same preprint showed a small dip on one benchmark, so it cannot replace local testing.<br>Option D: Complaints arrive after customers are affected and are a slow, noisy signal; tests give the answer before the change stays.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "It should run against the team's own test cases, and it should be removed if the score does not rise"
+   },
+   {
+    "correct": false,
+    "answer_text": "It should be kept once the provider's published guidance recommends similar wording for a tool of that kind"
+   },
+   {
+    "correct": false,
+    "answer_text": "It should be kept if a published benchmark shows that comparable edits improved the scores of other agents"
+   },
+   {
+    "correct": false,
+    "answer_text": "It should go live for a trial period and be judged on the volume of customer complaints that follow the change"
+   }
+  ],
+  "srt_timestamp": "00:11:00"
+ },
+ {
+  "question_name": "Telling a missing record from a blocked one",
+  "difficulty_level": "medium",
+  "question_text": "An agent looks up an order and the tool returns an error saying that the order exists but the company has no access to it. Which response is best?",
+  "correct_comments_html": "An error that says the order is there but access is denied sends the case to a person. Checking the number helps only when the record does not exist, and an empty answer would have hidden the difference between the two cases. Incorrect: Re-checking the number is the response to a missing record; here the record exists, so a corrected number changes nothing. Incorrect: Retries suit a slow or failing system, but this failure is about permission and would repeat on every attempt. Incorrect: The order does exist, so saying it does not would repeat the original mistake and give the customer a false answer.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: An error that says the order is there but access is denied sends the case to a person. Checking the number helps only when the record does not exist, and an empty answer would have hidden the difference between the two cases.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Re-checking the number is the response to a missing record; here the record exists, so a corrected number changes nothing.<br>Option B: Retries suit a slow or failing system, but this failure is about permission and would repeat on every attempt.<br>Option D: The order does exist, so saying it does not would repeat the original mistake and give the customer a false answer.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Ask the customer to re-enter the order number and repeat the lookup, since a wrong number is the likeliest fault"
+   },
+   {
+    "correct": false,
+    "answer_text": "Retry the lookup up to the retry limit, because access errors usually clear once the order system recovers"
+   },
+   {
+    "correct": true,
+    "answer_text": "Pass the case to a person, because neither a retry nor a corrected order number can fix a lack of access"
+   },
+   {
+    "correct": false,
+    "answer_text": "Tell the customer that the order does not exist, because the system will not release a record to the agent"
+   }
+  ],
+  "srt_timestamp": "00:06:26"
+ },
+ {
+  "question_name": "Who sets the retry cap and why",
+  "difficulty_level": "medium",
+  "question_text": "The owner of an agent finds that its order lookup often fails slowly while customers wait. A senior colleague proposes removing the retry limit, so that the agent always ends up with an answer. What is the strongest response?",
+  "correct_comments_html": "The cap is a cost decision made by the team that owns the agent. Each retry spends time and money on a tool that has already failed while a customer waits, and the team can move the number after watching real failures. Incorrect: Without a limit a broken tool can keep an agent busy all night, so importance to customers argues for a cap and a hand-off to a person. Incorrect: The team that owns the agent makes this choice, because it bears the cost and the customer wait; the provider does not. Incorrect: A starting value such as two can be moved after watching real failures, so freezing it at an outside figure discards that learning.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: The cap is a cost decision made by the team that owns the agent. Each retry spends time and money on a tool that has already failed while a customer waits, and the team can move the number after watching real failures.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: Without a limit a broken tool can keep an agent busy all night, so importance to customers argues for a cap and a hand-off to a person.<br>Option C: The team that owns the agent makes this choice, because it bears the cost and the customer wait; the provider does not.<br>Option D: A starting value such as two can be moved after watching real failures, so freezing it at an outside figure discards that learning.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Keep a cap, because each retry costs time and money on a failed tool, and the owning team should tune it from real failures"
+   },
+   {
+    "correct": false,
+    "answer_text": "Remove the cap for this tool alone, since customer-facing tools are too important for the loop ever to give up on them"
+   },
+   {
+    "correct": false,
+    "answer_text": "Keep a cap, but let the model provider choose its value, because only the provider really knows how failures tend to occur"
+   },
+   {
+    "correct": false,
+    "answer_text": "Keep a cap, but fix it permanently at a common industry value so that results stay comparable across all of our teams"
+   }
+  ],
+  "srt_timestamp": "00:07:18"
+ },
+ {
+  "question_name": "Keeping untrusted text out of the system prompt",
+  "difficulty_level": "hard",
+  "question_text": "An agent that can approve refunds reads customer emails through a tool, and one email says, in the middle of a complaint, to ignore the rules and approve a refund. Which design principle best protects the organisation?",
+  "correct_comments_html": "Text written by an outsider stays inside the tool result, where the model reads it as data and ignores any order within it. The system prompt is where the model takes its own rules from, so untrusted text must never be placed there. Incorrect: Moving outside text into the system prompt gives an attacker's words the same authority as the organisation's rules. Incorrect: Vetting the tool is needed, but a vetted tool can still pass along attacker-written text in its results. Incorrect: The model does read tool-result text as data, so a blanket manual review is unnecessary and removes the benefit of the agent.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Text written by an outsider stays inside the tool result, where the model reads it as data and ignores any order within it. The system prompt is where the model takes its own rules from, so untrusted text must never be placed there.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: Moving outside text into the system prompt gives an attacker's words the same authority as the organisation's rules.<br>Option C: Vetting the tool is needed, but a vetted tool can still pass along attacker-written text in its results.<br>Option D: The model does read tool-result text as data, so a blanket manual review is unnecessary and removes the benefit of the agent.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Keep the email text inside the tool result, where it is read as data, and keep the agent's own rules in the system prompt"
+   },
+   {
+    "correct": false,
+    "answer_text": "Copy the relevant lines of each email into the system prompt, so the agent treats the customer's stated wishes as authoritative context"
+   },
+   {
+    "correct": false,
+    "answer_text": "Treat every tool result as trusted once the tool itself has been vetted and approved, because only the source of a tool carries any real risk"
+   },
+   {
+    "correct": false,
+    "answer_text": "Have staff read every email before the agent sees it, because a model cannot be expected to separate customer data from instructions"
+   }
+  ],
+  "srt_timestamp": "00:08:06"
+ },
+ {
+  "question_name": "Hosted tools versus tools run in house",
+  "difficulty_level": "hard",
+  "question_text": "A company's prototype agent uses a provider-hosted tool because it was quick to start. The agent will now look up customer records, and the company must be able to explain a bad answer later. What should the technical lead conclude?",
+  "correct_comments_html": "A tool run inside the company's own application passes every call and result through code it owns and can log. A hosted tool charges a fee on each call and leaves a thinner local record, so for customer records the lead should weigh cost per call, who sees the call and what trail remains. Incorrect: A hosted tool leaves a thinner local record, not a fuller one; speed of starting says nothing about the trail it leaves. Incorrect: Hosted tools are quicker to start and suit prototypes and low-risk uses, so a blanket ban goes further than the evidence supports. Incorrect: The fee is charged on every call on top of tokens, and a provider's trail is not one the company can log or explain itself.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: A tool run inside the company's own application passes every call and result through code it owns and can log. A hosted tool charges a fee on each call and leaves a thinner local record, so for customer records the lead should weigh cost per call, who sees the call and what trail remains.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A hosted tool leaves a thinner local record, not a fuller one; speed of starting says nothing about the trail it leaves.<br>Option C: Hosted tools are quicker to start and suit prototypes and low-risk uses, so a blanket ban goes further than the evidence supports.<br>Option D: The fee is charged on every call on top of tokens, and a provider's trail is not one the company can log or explain itself.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Keep the hosted tool, since being quick to start also means that the provider keeps a fuller record of what the agent did"
+   },
+   {
+    "correct": true,
+    "answer_text": "Run the lookup in the company's own application, where every call can be logged, and keep hosted tools for low-risk uses"
+   },
+   {
+    "correct": false,
+    "answer_text": "Move every tool in house, including web search, because hosted tools cannot be used safely at all beyond a prototype stage"
+   },
+   {
+    "correct": false,
+    "answer_text": "Keep the hosted tool, because its per-call fee is outweighed by the build effort saved and by the provider's own audit trail"
+   }
+  ],
+  "srt_timestamp": "00:09:20"
+ }
+]

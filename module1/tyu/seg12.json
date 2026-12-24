@@ -1,0 +1,262 @@
+[
+ {
+  "question_name": "Why a passing rerun does not confirm a fix",
+  "difficulty_level": "easy",
+  "question_text": "A team's shipment agent fails one test case on Friday. When the case is run again it passes, and the first run was never saved. What can the team safely conclude?",
+  "correct_comments_html": "An agent can vary from run to run, and the failed attempt was not saved, so a single later pass says very little about whether anything was fixed. The team cannot explain the failure, so it cannot know that it has been resolved. Incorrect: Option A fails because this treats one lucky pass as proof; with no record of the first run, the team cannot tell a glitch from an unfixed fault. Incorrect: Option C fails because differing results point to variation in the agent, not a broken case, and removing the case would discard the evidence of a real failure. Incorrect: Option D fails because nothing corrects a prompt automatically, and the first attempt was never logged, so this claim has no basis.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: An agent can vary from run to run, and the failed attempt was not saved, so a single later pass says very little about whether anything was fixed. The team cannot explain the failure, so it cannot know that it has been resolved.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This treats one lucky pass as proof; with no record of the first run, the team cannot tell a glitch from an unfixed fault.<br>Option C: Differing results point to variation in the agent, not a broken case, and removing the case would discard the evidence of a real failure.<br>Option D: Nothing corrects a prompt automatically, and the first attempt was never logged, so this claim has no basis.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The failure was most likely a one-off glitch, so the case can be closed as resolved because the second attempt passed."
+   },
+   {
+    "correct": true,
+    "answer_text": "Nothing yet, because the agent's results vary between runs and nobody saw what happened in the failed attempt."
+   },
+   {
+    "correct": false,
+    "answer_text": "The test case itself is probably faulty and should be removed, since it gave two different results under the same conditions."
+   },
+   {
+    "correct": false,
+    "answer_text": "The prompt has probably been corrected automatically, since the agent passed once its earlier attempt had been logged as failed."
+   }
+  ],
+  "srt_timestamp": "00:01:07"
+ },
+ {
+  "question_name": "Definition of a trace",
+  "difficulty_level": "easy",
+  "question_text": "Which description best fits a trace of an agent's run?",
+  "correct_comments_html": "A trace is a saved run, the full story of what the agent did, with every message, tool call and result kept in order. It lets a team follow the agent step by step and see where it went wrong. Incorrect: Option A fails because this describes a grader's mark, not the saved record of what the agent did. Incorrect: Option B fails because this describes a trial, which is one attempt, not the saved story of that attempt. Incorrect: Option D fails because a trace holds the whole sequence of messages, tool calls and results, not only the final output.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: A trace is a saved run, the full story of what the agent did, with every message, tool call and result kept in order. It lets a team follow the agent step by step and see where it went wrong.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This describes a grader's mark, not the saved record of what the agent did.<br>Option B: This describes a trial, which is one attempt, not the saved story of that attempt.<br>Option D: A trace holds the whole sequence of messages, tool calls and results, not only the final output.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "A pass or fail score that a person, a model or a few lines of code gives a run against agreed criteria."
+   },
+   {
+    "correct": false,
+    "answer_text": "A single attempt at one test case, which can be repeated to show how much the agent's results differ."
+   },
+   {
+    "correct": true,
+    "answer_text": "A saved record of the whole run, holding every message, tool call and result in the order they happened."
+   },
+   {
+    "correct": false,
+    "answer_text": "A short summary of the final email the agent drafted, kept so that reviewers can check the customer's reply."
+   }
+  ],
+  "srt_timestamp": "00:02:39"
+ },
+ {
+  "question_name": "Tracing defaults and sensitive customer data",
+  "difficulty_level": "easy",
+  "question_text": "A business unit enables an agent toolkit whose tracing is on by default, and the agent will handle customer data. What should leaders settle before tracing begins?",
+  "correct_comments_html": "Some tools save runs automatically, and OpenAI's Agents SDK turns tracing on by default. The setting that includes sensitive data defaults to on as well, so before tracing customer data the organisation must decide who may read the traces. Incorrect: Option B fails because the sensitive-data setting is on by default, not off, so the data is captured from the start. Incorrect: Option C fails because the toolkit records runs by default, including model calls, tool calls and guardrail checks, and not only failures. Incorrect: Option D fails because saved runs are what make failures explainable, so switching tracing off removes the evidence; the real decision is about access.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: Some tools save runs automatically, and OpenAI's Agents SDK turns tracing on by default. The setting that includes sensitive data defaults to on as well, so before tracing customer data the organisation must decide who may read the traces.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: The sensitive-data setting is on by default, not off, so the data is captured from the start.<br>Option C: The toolkit records runs by default, including model calls, tool calls and guardrail checks, and not only failures.<br>Option D: Saved runs are what make failures explainable, so switching tracing off removes the evidence; the real decision is about access.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Who is allowed to read the traces, because the setting that includes sensitive data is also on by default."
+   },
+   {
+    "correct": false,
+    "answer_text": "How to anonymise customer records once the traces are stored, because sensitive data is left out of traces unless it is switched on."
+   },
+   {
+    "correct": false,
+    "answer_text": "Whether tracing may be restricted to failed runs, because the toolkit records only runs that end in an error by default."
+   },
+   {
+    "correct": false,
+    "answer_text": "Whether tracing should stay off for customer data, because saved runs are not needed to explain a failure after it occurs."
+   }
+  ],
+  "srt_timestamp": "00:04:23"
+ },
+ {
+  "question_name": "Allocating code, model and human graders",
+  "difficulty_level": "easy",
+  "question_text": "A team will grade thousands of agent runs each month using code, a model and people. Which allocation is the most sensible?",
+  "correct_comments_html": "Code costs almost nothing, so it can mark every run. A model can handle judgement calls such as tone, but only once a person has checked its marks. People are the gold standard but the scarcest resource, so they check a sample. Incorrect: Option A fails because this ignores cost: people are the slowest and costliest marker, so they cannot mark every run at scale. Incorrect: Option B fails because a model varies from run to run and must be compared with a person's marks before it is trusted, so it cannot be left unchecked. Incorrect: Option C fails because code is brittle and only knows the exact thing it was told to check, so it cannot judge tone.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: Code costs almost nothing, so it can mark every run. A model can handle judgement calls such as tone, but only once a person has checked its marks. People are the gold standard but the scarcest resource, so they check a sample.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This ignores cost: people are the slowest and costliest marker, so they cannot mark every run at scale.<br>Option B: A model varies from run to run and must be compared with a person's marks before it is trusted, so it cannot be left unchecked.<br>Option C: Code is brittle and only knows the exact thing it was told to check, so it cannot judge tone.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "People mark every run, since they are the gold standard, and code and models are used only to prepare the results for them."
+   },
+   {
+    "correct": false,
+    "answer_text": "A model marks every run, since it is flexible, and people are called in only when a customer complains about a result."
+   },
+   {
+    "correct": false,
+    "answer_text": "Code marks every run, including judgement calls such as the tone of an email, because it is the cheapest and most objective option."
+   },
+   {
+    "correct": true,
+    "answer_text": "Code marks every run, a model marks judgement calls once a person has checked it, and people review a sample."
+   }
+  ],
+  "srt_timestamp": "00:05:19"
+ },
+ {
+  "question_name": "Grading the output rather than the path",
+  "difficulty_level": "easy",
+  "question_text": "A team debates whether its graders should check the exact sequence of steps an agent took or the result it produced. Which default is better supported?",
+  "correct_comments_html": "Grading the output, not the path, gives the agent more than one way to be right. A grader fixed to one sequence of steps would mark valid alternatives as failures, which is the kind of rigid grading that can mislead a team. Incorrect: Option A fails because a fixed route would reject valid alternatives, so it is a weaker default than grading the result. Incorrect: Option B fails because code graders can check outputs, such as a delivery date or a refund total, so the premise is false. Incorrect: Option D fails because the choice matters: grading the path narrows what counts as right, while grading the result widens it.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option C: Grading the output, not the path, gives the agent more than one way to be right. A grader fixed to one sequence of steps would mark valid alternatives as failures, which is the kind of rigid grading that can mislead a team.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: A fixed route would reject valid alternatives, so it is a weaker default than grading the result.<br>Option B: Code graders can check outputs, such as a delivery date or a refund total, so the premise is false.<br>Option D: The choice matters: grading the path narrows what counts as right, while grading the result widens it.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Grade the exact sequence of steps, because a fixed route is the only dependable evidence that the agent is behaving correctly."
+   },
+   {
+    "correct": false,
+    "answer_text": "Grade the result only when people do the marking, because code graders are unable to read an agent's output at all."
+   },
+   {
+    "correct": true,
+    "answer_text": "Grade the result the agent produced, because this lets the agent be right by more than one route."
+   },
+   {
+    "correct": false,
+    "answer_text": "Grade whichever is cheaper to check, because the choice has no effect on how many valid answers the agent is credited for."
+   }
+  ],
+  "srt_timestamp": "00:10:14"
+ },
+ {
+  "question_name": "Rerunning the saved test set before each new feature",
+  "difficulty_level": "easy",
+  "question_text": "A team lead wants to add a new feature to an agent that already has twenty saved and graded test cases. What should the team do before the next feature?",
+  "correct_comments_html": "The closing habit is small: before the next feature, run the twenty cases again. Saved and graded cases show what moved, and the check costs far less than explaining later why nobody ran it. Incorrect: Option B fails because waiting for a complaint means customers find the failure instead of the saved cases that were built to catch it. Incorrect: Option C fails because the same cases are the baseline for seeing what changed, and replacing them removes that comparison. Incorrect: Option D fails because an agent varies from run to run and a change can affect other cases, so a full rerun is needed to see what moved.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: The closing habit is small: before the next feature, run the twenty cases again. Saved and graded cases show what moved, and the check costs far less than explaining later why nobody ran it.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: Waiting for a complaint means customers find the failure instead of the saved cases that were built to catch it.<br>Option C: The same cases are the baseline for seeing what changed, and replacing them removes that comparison.<br>Option D: An agent varies from run to run and a change can affect other cases, so a full rerun is needed to see what moved.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Run the twenty cases again, since that takes less time than explaining afterwards why nobody did."
+   },
+   {
+    "correct": false,
+    "answer_text": "Add the feature first and run the cases only after the first customer complaint, since complaints show which cases matter most."
+   },
+   {
+    "correct": false,
+    "answer_text": "Replace the twenty cases with a fresh set, since cases that have already been run cannot reveal any new problems."
+   },
+   {
+    "correct": false,
+    "answer_text": "Run only the cases linked to the new feature, since the others passed last time and an agent cannot change on them."
+   }
+  ],
+  "srt_timestamp": "00:11:31"
+ },
+ {
+  "question_name": "Matching a failure to the right fix",
+  "difficulty_level": "medium",
+  "question_text": "A trace shows that an agent called a carrier lookup and received a status code that no instruction explains. It then guessed the delay. The agent otherwise followed its steps carefully and its instructions were clear. Which fix does the trace point to?",
+  "correct_comments_html": "The question behind every fix is whether the model did not know enough or did not try hard enough. Here nobody had described the code, so the agent lacked facts. Missing facts call for added context, and the trace is what makes that diagnosis possible. Incorrect: Option A fails because effort and tier address skipped steps or thin checking, but this agent was careful and simply lacked the facts. Incorrect: Option B fails because stricter wording addresses vague instructions or missing limits, which were not the problem here, and a rule against guessing still leaves the code unexplained. Incorrect: Option C fails because a fresh start suits a thread that went wrong early, and nothing in this trace shows an early wrong turn.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option D: The question behind every fix is whether the model did not know enough or did not try hard enough. Here nobody had described the code, so the agent lacked facts. Missing facts call for added context, and the trace is what makes that diagnosis possible.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: Effort and tier address skipped steps or thin checking, but this agent was careful and simply lacked the facts.<br>Option B: Stricter wording addresses vague instructions or missing limits, which were not the problem here, and a rule against guessing still leaves the code unexplained.<br>Option C: A fresh start suits a thread that went wrong early, and nothing in this trace shows an early wrong turn.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Raise the effort setting or move to a stronger model tier, so that the agent checks its work more thoroughly before it answers."
+   },
+   {
+    "correct": false,
+    "answer_text": "Tighten the prompt with stricter wording and firm limits, so that the agent is told never to guess when it is unsure."
+   },
+   {
+    "correct": false,
+    "answer_text": "Clear the conversation and begin again, so that no earlier wrong turn can influence how the agent reads the carrier's data."
+   },
+   {
+    "correct": true,
+    "answer_text": "Add context that explains what the status code means, because the agent lacked the facts."
+   }
+  ],
+  "srt_timestamp": "00:07:15"
+ },
+ {
+  "question_name": "Suspecting the grader when a case fails",
+  "difficulty_level": "medium",
+  "question_text": "A finance team's code grader fails an agent's answer of 96.12 because it expects exactly 96.124991. The saved run shows the agent's working was sound. What should the team do first?",
+  "correct_comments_html": "A failed case has two suspects, the agent and the grader. The saved run shows the answer was correct to two decimal places and that the grader left no room for it. The same pattern cost a model many points on a published benchmark until the grading was fixed. Incorrect: Option A fails because this changes the agent to suit a rigid grader and leaves the real fault in place, so other valid answers will still be rejected. Incorrect: Option C fails because the agent was not wrong, so more capability does not address a grader that rejected a valid answer. Incorrect: Option D fails because rerunning does not reveal why the grader rejected a correct answer, and the saved run already shows the cause.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: A failed case has two suspects, the agent and the grader. The saved run shows the answer was correct to two decimal places and that the grader left no room for it. The same pattern cost a model many points on a published benchmark until the grading was fixed.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This changes the agent to suit a rigid grader and leaves the real fault in place, so other valid answers will still be rejected.<br>Option C: The agent was not wrong, so more capability does not address a grader that rejected a valid answer.<br>Option D: Rerunning does not reveal why the grader rejected a correct answer, and the saved run already shows the cause.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "Rewrite the prompt so that the agent always returns every decimal place, because the grader's expectation should stay fixed."
+   },
+   {
+    "correct": true,
+    "answer_text": "Treat the grader as the faulty part and loosen it, so that answers correct to the precision needed are accepted."
+   },
+   {
+    "correct": false,
+    "answer_text": "Move the agent to a stronger model tier, because a more capable model should reproduce the expected figure exactly."
+   },
+   {
+    "correct": false,
+    "answer_text": "Clear the conversation and run the case again, to see whether the failure repeats before changing anything about the grading."
+   }
+  ],
+  "srt_timestamp": "00:09:16"
+ },
+ {
+  "question_name": "Why a three-in-a-row pass gate is demanding",
+  "difficulty_level": "hard",
+  "question_text": "An agent passes a given test case in three of every four trials. A director proposes releasing only agents that pass three trials in a row and expects any good agent to clear this easily. Which conclusion is best supported?",
+  "correct_comments_html": "Each trial is a fresh attempt, so the chances multiply: three quarters three times comes to about 42 percent. An agent that passes three attempts in four therefore fails to pass three in a row more often than it succeeds. A leader should read a failed gate as weak evidence of a faulty agent. Incorrect: Option A fails because this ignores that chances multiply; the likelihood of three straight passes falls to about 42 percent. Incorrect: Option C fails because independence is exactly why the probabilities multiply, so three in a row is far less likely than one pass. Incorrect: Option D fails because variation is why repeated trials are needed; they give an estimate, whereas a single run is only a sample.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option B: Each trial is a fresh attempt, so the chances multiply: three quarters three times comes to about 42 percent. An agent that passes three attempts in four therefore fails to pass three in a row more often than it succeeds. A leader should read a failed gate as weak evidence of a faulty agent.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option A: This ignores that chances multiply; the likelihood of three straight passes falls to about 42 percent.<br>Option C: Independence is exactly why the probabilities multiply, so three in a row is far less likely than one pass.<br>Option D: Variation is why repeated trials are needed; they give an estimate, whereas a single run is only a sample.</p>",
+  "answers": [
+   {
+    "correct": false,
+    "answer_text": "The gate is lenient, because an agent that passes three trials in four will almost always pass three trials in a row."
+   },
+   {
+    "correct": true,
+    "answer_text": "The gate is stricter than it looks, because chances multiply and this agent would clear it only about 42 percent of the time."
+   },
+   {
+    "correct": false,
+    "answer_text": "The gate is no tougher than a single trial, because each trial is independent, so the success rate stays at 75 percent."
+   },
+   {
+    "correct": false,
+    "answer_text": "The gate is pointless, because agents vary so much that no number of trials can say anything useful about their quality."
+   }
+  ],
+  "srt_timestamp": "00:06:08"
+ },
+ {
+  "question_name": "Restarting a conversation after repeated failed corrections",
+  "difficulty_level": "hard",
+  "question_text": "A business unit head's team has corrected an agent twice in a long thread, and it still repeats the same wrong assumption. Which approach is best supported?",
+  "correct_comments_html": "A long thread feels like context but keeps every wrong turn, and models lose much of their performance when requirements arrive piece by piece. After two failed corrections the practical limit is to clear the conversation and rewrite the prompt with everything in it, which is a cheap test. Incorrect: Option B fails because this is the common habit of patching a thread, but the history carries the wrong turns that the model keeps trusting. Incorrect: Option C fails because the cause here is the thread's accumulated wrong assumptions, and a stronger model would still inherit them. Incorrect: Option D fails because two corrections have already failed, and the cheaper test is a clean prompt, not a third patch to the same thread.",
+  "general_comments_html": "<p><strong>Correct Answer Explanation:</strong><br>Option A: A long thread feels like context but keeps every wrong turn, and models lose much of their performance when requirements arrive piece by piece. After two failed corrections the practical limit is to clear the conversation and rewrite the prompt with everything in it, which is a cheap test.</p><p><strong>Incorrect Answer Explanation:</strong><br>Option B: This is the common habit of patching a thread, but the history carries the wrong turns that the model keeps trusting.<br>Option C: The cause here is the thread's accumulated wrong assumptions, and a stronger model would still inherit them.<br>Option D: Two corrections have already failed, and the cheaper test is a clean prompt, not a third patch to the same thread.</p>",
+  "answers": [
+   {
+    "correct": true,
+    "answer_text": "Clear the conversation and restate every requirement in one prompt, because a long thread keeps early wrong assumptions."
+   },
+   {
+    "correct": false,
+    "answer_text": "Keep correcting in the same thread, because the accumulated history gives the agent context that a fresh start would lose."
+   },
+   {
+    "correct": false,
+    "answer_text": "Move to a stronger model tier before any further correction, because repeated errors show that the model lacks capability."
+   },
+   {
+    "correct": false,
+    "answer_text": "Send one more correction with firmer wording, because models recover well when told clearly that an assumption is wrong."
+   }
+  ],
+  "srt_timestamp": "00:08:02"
+ }
+]

@@ -1,6 +1,8 @@
 # Visual QA checklist (animated)
 
-`scripts/check_animate.py` catches narration, subtitle and build defects; `scripts/verify.py check` catches overlaps, anything outside `GL.AREA` and scene errors by sampling the whole video every 0.1 s. This list covers what only eyes catch. Run it on every contact sheet (`verify.py sheets`, one sheet per scene, the middle and end of every line) after every build, and fix at the source (the yaml or `scenes.js`), never in the HTML.
+`scripts/check_animate.py` catches narration, subtitle and build defects; `scripts/verify.py check` catches overlaps, anything outside `GL.AREA` and scene errors by sampling the whole video every 0.1 s. This list covers what only eyes catch. Run it on every contact sheet (`verify.py sheets`, one sheet per scene, the middle and end of every line) after every build, and fix at the source (the yaml or `scenes.js`), never in the HTML. The words were locked at gate 1.5: after that, a wording problem is reported, not fixed.
+
+The "Picture off" pass below runs on the transcripts before gate 1.5; the sheets and "Sound off" run after the build.
 
 For each scene sheet:
 
@@ -21,16 +23,16 @@ For anything that slides, swaps, counts up or cross-fades, grab mid-motion frame
 
 Then two reading passes.
 
-**Sound off.** Watch the sheets with the subtitles in view and the voice off. Each scene's title, tagline and on-screen labels must make sense to someone who never hears the voice; a sentence on screen, besides the subtitle, is a complete sentence and there is at most one (`writing.md`, "On-screen text").
+**Sound off.** Watch the sheets with the subtitles in view and the voice off. Each scene's title, tagline and on-screen labels must make sense to someone who never hears the voice; a sentence on screen, besides the subtitle, is a complete sentence and there is at most one (`scene-kinds.md`, "On-screen text").
 
-**Picture off.** Read `Segment{N}_video_script.md` scene by scene without the sheets, and ask of each paragraph:
+**Picture off.** Read `Segment{N}_video_script.md` scene by scene without the sheets, and ask of each paragraph (section numbers are in `narration.md`):
 
-- Does it open with a full spoken sentence that continues the previous one, never a label or a topic announcement? ("Narration: openers")
-- Does it carry the substance without pointing at anything on screen? ("Narration: substance")
-- Does it speak as we, in business terms, with no self-correction, restart or filler? ("Narration: voice")
-- Does it tell each example in full, with its cost and number, and build each framework part by part?
-- Does every person it names come with an affiliation in the same sentence?
-- Does its last sentence hand off to the next scene? ("Hand-offs")
+- Does it open with a full spoken sentence that continues the previous one, never a label or a topic announcement? (5)
+- Does it carry the substance without pointing at anything on screen? (6)
+- Does it speak as we, in business terms, with no self-correction, restart or filler? (3)
+- Does it tell each example in full, with its cost and number, and build each framework part by part? (6)
+- Does every person it names come with an affiliation in the same sentence? (6)
+- Does its last sentence hand off to the next scene? (5, 8)
 - Does any sentence only make sense to the person auditing the video, a source, a flag, a check? Delete it.
 
 Then read the subtitle flow sheet (`check_animate.py --review`) line by line: every line reads on its own as a subtitle, no line splits a name, a number and its unit, or an article from its noun.

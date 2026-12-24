@@ -1,0 +1,1264 @@
+{
+  "title": "Foundations and Prompting for Agents: The Agent Loop",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 1,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 28
+    },
+    {
+      "id": "s01",
+      "title": "The Agent Loop",
+      "tagline": "A confident answer about a rule nobody wrote",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A model can give a wrong answer",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "that sounds every bit as sure as a correct one.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "It writes fluently whether or not it has anything to go on,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "so the wording alone tells us very little.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "That matters to anyone who plans to hand real work to a model.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "A chat assistant asked about a travel policy, for instance,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "may quote a clause that does not exist.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "So what changes if the model can go and look the rule up?",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "It gets something real to answer from,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "and it also picks up new ways to cost us time and money.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "We’ll see both by following a model through a loop of asking,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "reading and deciding.",
+          "dur": 1.6,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this segment covers",
+      "tagline": "Five parts, in the order the questions arise",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "That invented clause raises questions, and we’ll take them",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "in the order a careful buyer of this technology would ask them.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First we define a chat, a fixed workflow, an agent and its memory,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "since everything else leans on those words.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we ask why a fluent answer can be wrong,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "and when a model that looks things up is worth paying for.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Next come three working terms:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "the tool call, the tool result and the messages list.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "With those we follow one run from first thought to stop,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "read it as code, and see how it can fail.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Where the module is heading",
+      "tagline": "Six outcomes, and this segment opens the first two",
+      "bg": "bg.png",
+      "layout": "list",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Those questions sit inside a longer path, and it helps to see",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "where the module is going, because each step leans on the one before.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "We start with what an agent is and why a fluent answer can mislead,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "then we trace one run of its loop.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "After that we specify tools, and outputs that a script can check.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "Then we wrap the agent in limits on steps and cost,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "which we call a harness.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "Prompts that state a goal and a stopping point come next,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "along with model settings.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "We finish by testing on twenty saved cases,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "so that when something breaks we know which part to change.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Chat, workflow, agent",
+      "tagline": "Three ways to use a model, and the memory an agent carries",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "The first of those steps needs three names,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "since a model can be put to work in three quite different ways.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "In a chat, we send one prompt, get one reply and judge it ourselves.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "In a fixed workflow, our code decides every step in advance,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "and the model fills in one of them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "An agent gets a goal and tools,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "meaning lookups or actions it can ask for,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "and chooses its own next move until it finishes.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "It also needs memory,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "the notes of what it has asked and learned so far.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "Now take order eight eight one two,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "which missed its delivery deadline.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "Paste in the order notes, ask for an apology email, and that’s a chat.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "A script that sorts each delivery complaint",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "into a queue is a fixed workflow.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "Asking why the order is late is work for an agent,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "since nobody knows the steps yet.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Simon Willison, a software developer, puts it compactly:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "an LLM agent, built on a large language model,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "runs tools in a loop to achieve a goal.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Why fluent answers go wrong",
+      "tagline": "Likeliest words, or an answer read from a system",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The made-up clause has a cause, and it starts with how a model writes.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "It learns to produce the likeliest next words,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "which for common facts are usually true.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "A fact that appeared only once in training leaves no pattern to learn,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "so the model fills the space with something plausible.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "Researchers at OpenAI",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "and Georgia Tech set this out in September twenty twenty-five.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Adam Kalai, one of the OpenAI researchers,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "gives the arithmetic with birthdays:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "if twenty percent appear once in training,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "expect at least twenty percent of birthday answers to be wrong.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "Testing adds a second push.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "When only accuracy counts,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "an honest “I don’t know” scores the same zero as a wrong answer,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "so guessing pays.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "Will a sterner prompt fix it?",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "Very probably not for a fact the model never had.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "Ask where order eight eight one two is,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "with nothing to read, and it can only guess a date.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "So we give it a system to ask,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "since an agent needs ground truth, a real result, at each step.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "When an agent is worth it",
+      "tagline": "Each rung adds cost and latency",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Looking things up helps with invented facts and adds a bill,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "so we need to know when it earns its keep.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Anthropic says agentic systems trade latency and cost",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "for better task performance, and warns that errors can compound.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "So the sensible order is to start with the simplest design.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "A single call is cheap and quick, though it cannot read anything live.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "A fixed workflow follows steps we wrote,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "so cost and delay stay predictable, but new cases mean upkeep.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "An agent copes with open work",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "where the next step depends on what turns up.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "For order eight eight one two,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "one call can draft the apology and a workflow can route the complaint.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "Only the question of why it is late needs an agent.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "Is there a common mistake?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Yes: wrapping a plain workflow in an agent loop adds delay",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "and token spend with no gain in accuracy.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "So we move up a step only when the simpler design fails a test.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Who does what in the loop",
+      "tagline": "The model asks, our code acts, the messages list remembers",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Once an agent earns its place, somebody has to do the looking up,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and that somebody is ordinary code.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "The model never runs anything itself.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "It writes a request naming a tool and the details to use,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "which we call a tool call.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Our code reads the request,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "runs the tool and sends back what it found as a tool result.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Where does all this live?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "In the messages list, a plain list of the question,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "every request and every result, in order.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "The model keeps nothing between calls,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "so the whole list travels with each one.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "That list is the agent’s memory.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "With order eight eight one two, the model asks for an order lookup,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "our code queries the order system, and the answer joins the list.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "Think of a remote analyst and a clerk with the keys",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "to the filing room: one decides what to pull, the other fetches it.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "So the model chooses, our code acts,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "and every result goes into the messages.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "One run, traced",
+      "tagline": "Order 8812, three turns, one answer",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "With those parts in place, we can watch them work through five steps,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "which are to reason, call a tool, read the result, decide and stop.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "Picture an operations manager asking why a warehouse missed",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "the delivery deadline on order eight eight one two.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "First the model reasons that it needs the order itself,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "so it calls the order lookup.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "It reads back that the item,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "stock keeping unit or SKU forty-two, is on backorder.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Is that the answer?",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "Only half of it, because a backorder has a cause.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "So the model decides to go round again.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "Next it asks the supplier lookup about that item,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "and reads a forty-eight hour customs delay.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "Then it has both facts and needs nothing else,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "so it writes a short note on the root cause.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "It asks for no tool, and that is how the run stops.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "Two tool calls took three turns of the model,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "and each request followed from the result before it.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "The loop in code",
+      "tagline": "Fifteen lines carry the whole run",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "The run we just traced fits in about fifteen lines of Python.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "A for loop sets a step limit,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "so a run that never settles still ends, here after ten turns.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "Inside it, one call sends the model the messages list",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "and the list of tools, and the reply joins the messages straight away.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "Then comes the stop check:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "if the model asked for no tool, it has answered and we leave.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "Otherwise our code runs each tool it asked for.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "What if a tool fails?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "Say the supplier lookup cannot find that item:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "we send the error back as the result,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "so the model can read it and try another way.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "Last, the results go into the messages, and round we go.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "A software development kit, or SDK, can run this for us,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "with turn limits and tracing built in, meaning it saves each run.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "Still, Anthropic suggests starting with direct calls to the model,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "since frameworks can hide the text they send.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "How loops fail",
+      "tagline": "Grounding trades invented facts for repeated steps",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Code that runs can still go wrong, because a loop",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "that looks things up trades one kind of failure for others.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "It can repeat a step, or read an empty result and carry on.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "Researchers at Princeton and Google Research measured this with ReAct,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "a method that mixes reasoning with searches,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "published at the ICLR conference in twenty twenty-three.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "They used HotpotQA, a set of questions needing several lookups,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "and compared it with reasoning alone.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "Made-up facts caused fifty-six percent of failures",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "for reasoning alone, and none for ReAct.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "So did searching solve the problem?",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "Only that part of it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "Reasoning errors, including repeated steps,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "rose from sixteen percent of failures to forty-seven percent.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "Searches that returned nothing useful caused another twenty-three",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "percent, a kind reasoning alone never had.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c17",
+          "text": "Picture the supplier lookup",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c18",
+          "text": "for order eight eight one two coming back empty,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c19",
+          "text": "and the model asking again and again.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c20",
+          "text": "This is one benchmark, so treat it as a strong hint.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c21",
+          "text": "A cap on turns is the cheap protection.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What we established",
+      "tagline": "Five points, in the order we met them",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "So where have we got to with order eight eight one two?",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "A chat answers once, a fixed workflow follows our steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "and an agent chooses its own.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "A fluent answer is a guess until something checks it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "The simplest design that passes a test is the one to use,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "since each step up costs time and money.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "Inside the loop, the model asks, our code acts,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "and the messages list carries the results forward.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "Looking things up cuts invented facts, and the turns still need a cap.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "One small habit helps:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "open a saved run and count its turns before trusting the answer.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "How well the model asks depends on what it is told about each tool,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "which is where the next segment begins.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "The Agent Loop",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent earns its place when the next step depends on a result.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "A fluent answer is still a guess until something checks it.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "The model asks for a tool, our code runs it,",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and the messages list carries every result back.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "Every loop also gets a cap on its turns.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We learned this on one late order,",
+          "dur": 3.3,
+          "beat": "The known card (One late order) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and it holds for any agent we build.",
+          "dur": 3.7,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent we build"
+        },
+        {
+          "id": "outroc8",
+          "text": "Before trusting an answer, we can open the run and count the turns.",
+          "dur": 5.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, a host thinking aloud. Plain sentences, no rush.",
+    "\"Kalai\" is read \"kah lie\", \"ReAct\" is read \"ree act\", \"HotpotQA\" is read \"hot pot Q A\", \"SKU\" is read \"skew\", \"LLM\" is read \"L L M\", \"SDK\" is read \"S D K\". \"Anthropic\" and \"Willison\" are plain English.",
+    "Order numbers are read digit by digit (\"order eight eight one two\"). Percentages in words (\"fifty-six percent\"). Dates as \"September twenty twenty-five\"."
+  ],
+  "pronounce": {
+    "Kalai": "kah lie",
+    "ReAct": "ree act",
+    "HotpotQA": "hot pot Q A",
+    "SKU": "skew",
+    "LLM": "L L M",
+    "OpenAI": "Open A I",
+    "SDK": "S D K"
+  },
+  "motif": "loop",
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

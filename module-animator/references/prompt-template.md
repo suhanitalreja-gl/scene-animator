@@ -28,4 +28,4 @@ Last line: the delivery criterion (format, length, and where the result lands).
 - **References are exact paths.** Absolute paths to the inputs file, the plan, reconciliation, the briefs, the profile's `writing.md` and the skill's references, and the instruction to rely on nothing else.
 - **Phrase constraints positively** where a positive form exists: "write numbers as spoken" works better than "no digits".
 - **The delivery line is last** and names the report's length and contents.
-- **Never let a worker grade its own output as the final check.** The main agent re-runs every check at step 8 and reads every sheet; the human audits at gate 2.
+- **Never let a worker grade its own output as the final check.** The main agent re-runs every check (SKILL.md steps 8 and 11) and reads every transcript and sheet; the human audits at gates 1.5 and 2.

@@ -36,7 +36,7 @@ DEFAULTS = {
     },
     "voice": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+0%"},
     "rule_packs": [],
-    "writing_additions": None,            # file in the profile folder, read after references/writing.md
+    "writing_additions": None,            # file in the profile folder, read after references/narration.md
     "research_prompt": None,              # file in the profile folder: the program's research prompt template
     "seed_material": [],
     "intro_outro": False,

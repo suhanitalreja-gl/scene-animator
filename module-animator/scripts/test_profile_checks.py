@@ -113,7 +113,7 @@ check("course_label pack fires in narration", any("scene 3 narration: labels a c
 check("dev_format pack fires on screen", any("scene 4 on-screen text: developer file format" in x for x in e))
 
 
-# Narration craft (narration-style.md): rules every program shares
+# Narration craft (narration.md): rules every program shares
 def narr_errs(extra, profile_packs=None):
     sp = spec(good)
     sp["slides"][2]["narration"] = NAR + " " + extra
@@ -162,6 +162,25 @@ with tempfile.TemporaryDirectory() as d:
     check("provenance has no hook section", "Hook" not in t)
 check("script.json carries profile voice", B.to_script(sp)["edge_voice"] == load("ainp_sample")["voice"]["edge_voice"])
 
+# Gate 1.5: words-only check, then the lock
+with tempfile.TemporaryDirectory() as d:
+    seg = Path(d)
+    sp = spec(good)
+    e = []
+    check("no approval file is not an error", C.approved_checks(sp, seg, e) == "not approved" and not e)
+    e = []
+    C.transcript_checks(sp, seg, seg / "scenes", e)
+    check("transcript check needs script.json", any("--no-bundle" in x for x in e))
+    (seg / C.APPROVED).write_text(json.dumps(B.spoken_words(sp, seg)), encoding="utf-8")
+    e = []
+    check("unchanged words pass the lock", C.approved_checks(sp, seg, e) == "locked" and not e)
+    sp["slides"][2]["narration"] += " One more sentence."
+    e = []
+    C.approved_checks(sp, seg, e)
+    check("changed narration fails the lock", any("scene 3 narration" in x for x in e))
+    B.write_narration(sp, seg / "script.md")
+    check("transcript carries scene titles", "### Scene 3: A two_card scene" in (seg / "script.md").read_text(encoding="utf-8"))
+
 # intake.py check on a hand-written file
 with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "module-inputs.md"
@@ -177,6 +196,17 @@ with tempfile.TemporaryDirectory() as d:
     r = subprocess.run([sys.executable, str(HERE / "intake.py"), "check", "--profile", "ainp_sample", str(f)],
                        capture_output=True, text=True, encoding="utf-8")
     check("intake check fails a file missing sections", r.returncode == 1)
+
+# folder layout: a segment with source/ is split, one without keeps every file in the segment folder
+with tempfile.TemporaryDirectory() as tmp:
+    import layout
+    old, new = Path(tmp) / "segment1", Path(tmp) / "segment2"
+    old.mkdir()
+    (new / "source").mkdir(parents=True)
+    check("a segment without source/ keeps its paths", layout.source(old) == layout.content(old) == old.resolve())
+    check("a split segment sends files to source/ and content/",
+          (layout.source(new), layout.content(new)) == (new.resolve() / "source", new.resolve() / "content"))
+    check("the source/ folder resolves to its segment", layout.root(new / "source") == new.resolve())
 
 print(f"\n{'all passed' if not FAILS else str(len(FAILS)) + ' failed'}")
 sys.exit(1 if FAILS else 0)

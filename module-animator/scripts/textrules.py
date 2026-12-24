@@ -126,7 +126,7 @@ def voice_counts(nar):
 
 
 # ---------------------------------------------------------------------------
-# Voice: no self-corrections, restarts or fillers (writing.md, "Register")
+# Voice: no self-corrections, restarts or fillers (narration.md, "The voice")
 # ---------------------------------------------------------------------------
 SELF_CORRECTION = [
     (re.compile(r",\s*sorry\b", re.I), "sorry"),
@@ -148,8 +148,8 @@ def scan_self_correction(nar):
 
 
 # ---------------------------------------------------------------------------
-# Every deliverable: dashes, contrastive constructions, evaluative filler
-# (writing.md, "Every deliverable"). Other skills keep their own copy of these lists, for example
+# Every word, everywhere: dashes, contrastive constructions, evaluative filler
+# (narration.md, "Every word, everywhere"). Other skills keep their own copy of these lists, for example
 # scripts/guiderules.py; a change here is made there too.
 # ---------------------------------------------------------------------------
 CONTRASTIVE = [
@@ -168,7 +168,7 @@ EVALUATIVE = [
 
 
 def scan_prose(text):
-    """Every "Every deliverable" violation in a block of prose: list of (name, matched text).
+    """Every "Every word, everywhere" violation in a block of prose: list of (name, matched text).
 
     Dashes, contrastive constructions and evaluative filler. The caller decides whether a hit
     is an error or a warning, and is responsible for stripping anything exempt (a pasted prompt,

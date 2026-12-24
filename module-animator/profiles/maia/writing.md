@@ -1,6 +1,6 @@
 # Writing additions: MAIA
 
-Read after `references/writing.md`. These rules hold for MAIA only. The rule pack `course_label` in `profile.yaml` makes the checker enforce the last one.
+Read after `references/narration.md`. These rules hold for MAIA only. The rule pack `course_label` in `profile.yaml` makes the checker enforce the last one.
 
 ## Three readers in every scene
 
@@ -20,7 +20,15 @@ The cohort mixes functional professionals, hands-on builders (developers, analys
 
 ## Examples
 
-Worked examples rotate across the three audiences and never stay with one for a whole segment: an operations or finance workflow (invoice triage, ticket routing, reconciliation), a data or engineering task (a script that checks structured output, a data-cleaning agent), and a delivery decision (choosing a model tier for a team rollout, setting a step and cost budget). The course framework's own examples come before any illustrative scenario a brief wrote. Narration introduces illustrative cases as a case to picture ("Picture a support lead who..."), never as a reported event. Named studies and vendor figures are told as fact, with their date.
+**One example per segment, modelled on the module's deferred work.** Each segment has one worked example (`references/narration.md`, section 4), chosen in the plan. It is similar to the module's hands-on exercise, take-home and MLS case study, so what the video teaches carries straight into them, but never identical:
+
+- **Same shape.** The same kind of agent, inputs and decisions as the deferred items: a policy or rule set, a data file the agent looks up, a set of requests with expected outcomes, tools, a stop condition that escalates what the policy does not settle, structured output, a saved run, a test set, a model or cost choice. Pick the parts of that shape the segment's concept needs.
+- **Different case.** A different business function, organisation, policy, file and names from every deferred item, so the video never solves or previews an exercise. If the hands-on is refund decisions in customer operations, the take-home leave requests in HR and the MLS invoice queries in accounts payable, the video might use expense-claim approval in finance or purchase-order checks in procurement.
+- **Works for all three readers.** The case is told so a functional professional follows the decision, a builder sees the mechanism, and a lead sees the cost.
+- **Stays consistent.** Where the module's segments share an example, it keeps its names and numbers across them.
+- **Never named as practice.** The shared rule still holds: the narration never mentions, describes or points to the hands-on, the take-home or the MLS, and the plan records under "Worked example" which deferred items the example mirrors.
+
+The course framework's own examples come before any illustrative scenario a brief wrote. Narration introduces illustrative cases as a case to picture ("Picture a support lead who..."), never as a reported event. Named studies and vendor figures are told as fact, with their date.
 
 ## Course conventions are stated, never labelled
 

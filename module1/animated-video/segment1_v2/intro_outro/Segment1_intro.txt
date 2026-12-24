@@ -1,0 +1,11 @@
+INTRO: The Agent Loop
+Format: speaker full screen, talking to camera. About 30 seconds (73 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A model with nothing to read can only guess, and the guess sounds as sure as a fact. That gets awkward when it lands in a customer email about a late order.
+3. The easy way through: An agent looks things up before it answers. We trace one order, see what the model does and what our code does, and find where the run stops.
+
+SCRIPT (as spoken)
+Hi everyone. A model with nothing to read can only guess, and the guess sounds as sure as a fact. That gets awkward when it lands in a customer email about a late order. An agent looks things up before it answers, and the idea is smaller than it sounds. We'll follow order eight eight one two, see what the model does and what our code does, and find where the run stops.

@@ -1,6 +1,6 @@
-# Writing additions: MAIA (Master AI Agents)
+# Writing additions: {PROGRAMME NAME}
 
-Read after `references/writing.md`. That guide holds the narration style every program shares; this file adds only what is true for MAIA: words the audience uses or avoids, and the kind of example that fits them. No rule pack applies, because MAIA has no `profile.yaml`, so there is no rule section.
+Read after `references/narration.md`. That guide holds the narration style every program shares; this file adds only what is true for this programme: words the audience uses or avoids, and the kind of example that fits them. The sections below are a filled-in sample for a non-coding business audience; replace them with this programme's own. If the programme switches on rule packs in `profile.yaml`, add a section for each, saying what it bans and why.
 
 ## Audience vocabulary
 
@@ -24,7 +24,7 @@ A programming term is spoken only when the segment teaches it. At first use, giv
 | Latency | How long we wait for the answer |
 | Edge case | An unusual input the script was not written for |
 
-Terms the audience already uses, and which stay as written: report, spreadsheet, invoice, vendor, deadline, sign-off, audit, approval, handover, owner, risk, cost. Use them to frame every technical point (see "Business framing is constant" in `writing.md`).
+Terms the audience already uses, and which stay as written: report, spreadsheet, invoice, vendor, deadline, sign-off, audit, approval, handover, owner, risk, cost. Use them to frame every technical point.
 
 Two rules specific to this audience:
 
@@ -39,6 +39,6 @@ Worked examples come from ordinary office work, and each one carries a real stak
 - **Scenarios.** A manager handed a script an agent wrote and asked whether it is safe to run on live data. A team lead whose report script fails the night before it is due. A report that ran cleanly and turned out a week later to carry wrong totals. An analyst who accepted an agent's fix without reading it.
 - **Scale.** Small enough to hold in the head: a few dozen rows, three or four vendors, one folder. The learner should be able to check the result by eye.
 - **Shape.** Name the person by role, say what they asked for, what came back, and what it cost them. Use the real figure when one exists ("forty-two invoices", "a quarter-end report").
-- **One running example per module.** Reuse the same file and the same people across a module's segments, so the learner builds on something already familiar.
+- **One example per segment, modelled on the module's deferred work.** Each segment has one worked example, chosen in the plan and brought in after the concept it shows (`references/narration.md`, section 4). It has the same shape as the module's deferred items (hands-on exercises, take-home, case studies): the same kind of task, files, decisions and checks, so what the video teaches carries straight into them. It uses a different business function, organisation, file and names from every one of them, so the video never solves or previews an exercise. Where segments share the example, it keeps its names and numbers. The narration never mentions the deferred work, and the plan's "Worked example" field records which items the example mirrors and how it differs from each. A programme without deferred work deletes the modelling part of this rule and keeps one example per segment.
 
 Keep out toy examples (Fibonacci, to-do lists, foo and bar, a pet-name class), examples drawn from game development or web front ends, and any example whose stakes the audience cannot picture.

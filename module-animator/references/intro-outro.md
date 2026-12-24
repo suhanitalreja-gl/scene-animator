@@ -8,7 +8,7 @@ slide with a voice-over, the speaker in a picture-in-picture). **They are part o
 
 The intro slot is as long as the intro text takes to say at the profile's pace, plus two seconds; the editor lays the
 speaker's on-camera recording over it. The outro's gray box (bottom right) is where the editor lays the speaker's
-avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds the two input files below.
+avatar PIP. `build_scenes.py` adds both whenever `segment{N}/source/intro_outro/` holds the two input files below.
 
 | | Intro | Outro |
 |---|---|---|
@@ -16,7 +16,7 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
 | We produce | A text file the speaker reads, and a blank slot of that length at the start of the video | The last scene of the video, voiced, with the gray PIP box |
 | Length | About 30 s, 65 to 88 words | About 30 s, 65 to 88 words |
 | Structure | Hello, Why it matters, The easy way through | Principles written down, Known to unknown, Output |
-| Input | `segment{N}/intro_outro/Segment{N}_intro.txt` | `segment{N}/intro_outro/outro.yaml` |
+| Input | `segment{N}/source/intro_outro/Segment{N}_intro.txt` | `segment{N}/source/intro_outro/outro.yaml` |
 
 ## Design principles
 
@@ -26,19 +26,19 @@ avatar PIP. `build_scenes.py` adds both whenever `segment{N}/intro_outro/` holds
    follow-up. Each video can sit anywhere in any course. *(checker: ERROR)*
 2. **Thirty seconds.** 65 to 88 spoken words at the pipeline's pace (Edge voice at its natural pace, about 170 words a minute with pauses).
    *(checker: WARN outside the range)*
-3. **`references/writing.md` applies in full.** We-voice, with "you" at most twice and never as an instruction; no dashes;
-   no digits (numbers spelled as spoken); no contrastive constructions ("not X but Y"); no evaluative filler; active
-   voice; short declarative sentences; stakes told as a cost or a risk. *(checker: ERROR or WARN for each)*
+3. **`references/narration.md` applies in full**, including its banned list and spoken forms; tell the stakes as a
+   cost or a risk. *(checker: ERROR or WARN for each)*
 4. **Sound like a person.** The first drafts were rejected as "very AI-ish". The tells we removed, and that the
    checker warns on where it can:
    - the same opener on every video ("Hi, and welcome."): keep the greeting short and go straight into a situation;
    - lists of three everywhere ("fix it, explain it or trust it");
-   - stock set-phrases ("The way through is", "let's dive in", "here's the thing", "unlock", "journey");
+   - stock set-phrases beyond the banned list ("The way through is", "unlock", "journey");
    - every outro built on one template and ending on the same line;
    - tidy, writerly closers. Prefer what someone would say aloud: "That somebody is us." "Annoying, but at least we know."
    Give each video its own shape. Read every script aloud once before it is approved.
 5. **One worked example, named once.** The video's running example (Emma's expense report) appears in the intro to
-   anchor the topic and in the outro as the "known" half of known to unknown. Nowhere else.
+   anchor the topic and in the outro as the "known" half of known to unknown, once in each. (Inside the segment itself
+   it runs through every scene: `narration.md`, section 4.)
 6. **Approve the words before building anything.** Draft all intros and outro scripts as text, show them together,
    revise, and build the slides only after approval.
 
@@ -70,7 +70,7 @@ Voice-over rules:
 - Do not repeat the main video's closing line ("If you remember one thing...") word for word.
 - Avoid phrases the subtitle checker reads as commentary ("we can see"): say what happens ("Git shows it").
 
-On-screen rules (`writing.md`, "On-screen text"):
+On-screen rules (`scene-kinds.md`, "On-screen text"):
 - Title "Key principles"; grey tagline = the video's title.
 - Card **head**: a label of 2 to 5 words, no full stop, 30 characters at most.
 - Card **body**: one complete sentence, capital first, full stop last, 75 characters at most. A sentence cannot start
@@ -98,12 +98,12 @@ records the outro in their own voice, use the outro script text and mute this tr
 The segment's worker writes both, next to the segment, as part of the segment (the profile's `intro_outro: true` makes
 them required: `check_animate.py` fails a segment without them).
 
-1. **Write** `segment{N}/intro_outro/Segment{N}_intro.txt` (from `assets/intro-template.txt`) and
-   `segment{N}/intro_outro/outro.yaml` (from `assets/outro-example.yaml`; `module`, `segment` and `video_title` come
+1. **Write** `segment{N}/source/intro_outro/Segment{N}_intro.txt` (from `assets/intro-template.txt`) and
+   `segment{N}/source/intro_outro/outro.yaml` (from `assets/outro-example.yaml`; `module`, `segment` and `video_title` come
    from the segment spec and can be left out). Check the intro on its own:
 
    ```
-   python <skill>/scripts/intro_outro.py check-intro <segment>/intro_outro/Segment{N}_intro.txt
+   python <skill>/scripts/intro_outro.py check-intro <segment>/source/intro_outro/Segment{N}_intro.txt
    ```
 
 2. **Build** the segment as usual. The build checks both files (an error in either stops it), puts the blank intro
@@ -113,7 +113,7 @@ them required: `check_animate.py` fails a segment without them).
    ```
    python <skill>/scripts/build_scenes.py   <segment>
    python <skill>/scripts/check_animate.py  <segment> --review
-   python <skill>/scripts/verify.py check   <segment>/Segment{N}_video.html <segment>/scenes/script.json
+   python <skill>/scripts/verify.py check   <segment>/content/Segment{N}_video.html <segment>/scenes/script.json
    python module-animator/pipelines/generate_scene_video.py <segment>          # narrated MP4 + SRT, intro and outro included
    ```
 
@@ -122,7 +122,7 @@ them required: `check_animate.py` fails a segment without them).
    The intro is plain white (no logo, title or footer); the outro shows every card, the check mark on the stack, and the
    gray PIP box in the bottom-right corner with nothing over it.
 4. **Approve** at gate 2 with the segment: the user reads the intro text and watches the outro inside the video.
-5. **Hand over** with the segment: `Segment{N}_video.html`, `.mp4`, `.srt`, and `intro_outro/Segment{N}_intro.txt` for
+5. **Hand over** with the segment: `Segment{N}_video.html`, `.mp4`, `.srt`, and `source/intro_outro/Segment{N}_intro.txt` for
    the speaker. The subtitles start after the intro slot, because the intro is spoken on camera.
 
 A stand-alone outro video is still possible (`python <skill>/scripts/intro_outro.py outro <folder> --build`, with a
@@ -134,10 +134,10 @@ Accepted warning on an outro: "no top-level motif". Anything else gets fixed.
 
 ```
 segment{N}/
-  segment{N}.yaml, scenes/scenes.js      the segment (worker's files)
-  intro_outro/
-    Segment{N}_intro.txt                 the speaker reads this on camera; sets the blank slot's length
-    outro.yaml                           the outro: cards, known/unknown labels, voice-over cues
-  scenes/intro_outro.js                  generated by build_scenes.py: the blank intro and the outro animation
-  Segment{N}_video.html / .mp4 / .srt    ONE video: blank intro, the segment, the outro
+  content/Segment{N}_video.html / .mp4 / .srt    ONE video: blank intro, the segment, the outro
+  scenes/scenes.js                                the animation (worker's file)
+  scenes/intro_outro.js                           generated by build_scenes.py: the blank intro and the outro animation
+  source/segment{N}.yaml                          the spec (worker's file)
+  source/intro_outro/Segment{N}_intro.txt         the speaker reads this on camera; sets the blank slot's length
+  source/intro_outro/outro.yaml                   the outro: cards, known/unknown labels, voice-over cues
 ```

@@ -12,9 +12,10 @@ For each module, Module Animator:
 
 1. Reads what the module must teach (its learning outcomes and topics) and the research notes.
 2. Plans the module: one video per topic. **You approve the plan (gate 1).**
-3. Writes and builds every video in parallel.
-4. Checks each video: timing, subtitles, wording and the scene order.
-5. Hands the videos to you to watch. **You approve or send back notes (gate 2).**
+3. Writes the transcript of every video. **You approve the words (gate 1.5).**
+4. Builds every video in parallel, without changing an approved word.
+5. Checks each video: timing, subtitles, wording and the scene order.
+6. Hands the videos to you to watch. **You approve or send back notes (gate 2).**
 
 Each video is one file, `Segment{N}_video.html`. Open it in a browser to watch it, then export it as an MP4 and an SRT file.
 
@@ -71,10 +72,9 @@ You don't change these per program:
 | Part                                                                            | Where it lives                                                    |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Brand (GL template, colours, fonts)                                             | `player/`, `assets/`                                          |
-| Narration style (how the voice-over is written and how it teaches)              | `references/writing.md`, `references/narration-style.md`      |
-| Story structure: the six-beat arc                                               | `references/narrative-arc.md`                                   |
+| Narration style, how it teaches, and the six-beat segment arc                   | `references/narration.md`                                      |
 | Scene order: cover, agenda, teaching scenes, summary; one visual idea per scene | `references/segment-planning.md`, `references/scene-kinds.md` |
-| Two approval gates                                                              | `SKILL.md`                                                      |
+| Three approval gates (plan, transcripts, videos)                                | `SKILL.md`                                                      |
 | Prompt format: GOAL / CONTEXT / SUCCESS CRITERIA                                | `references/prompt-template.md`                                 |
 | Voice, MP4 export and checks                                                    | `scripts/`, `pipelines/`                                      |
 
@@ -119,7 +119,7 @@ Only the rules that apply to this one program. For example:
 - what kind of examples suit them (everyday office files, not code)
 - anything to keep out of the narration
 
-The shared style in `references/writing.md` still applies on top.
+The shared guide in `references/narration.md` still applies on top.
 
 ---
 

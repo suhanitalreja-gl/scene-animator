@@ -2,7 +2,7 @@
 
 Written for: team members who run or maintain the skill and need the whole flow in one place.
 
-Module-animator turns one unit of a programme (a week or a module) into a set of narrated, animated videos on the Great Learning (GL) template. It takes one video per conceptual topic. Claude runs the pipeline. Two human approvals (gates) control it.
+Module-animator turns one unit of a programme (a week or a module) into a set of narrated, animated videos on the Great Learning (GL) template. It takes one video per conceptual topic. Claude runs the pipeline. Three human approvals (gates) control it: the plan, the transcripts and the videos.
 
 Sources: `module-animator/SKILL.md` (the workflow), `README.md`, `GENERALIZATION-PLAN.md`, and the scripts in `module-animator/scripts/` and `module-animator/pipelines/`.
 
@@ -11,16 +11,17 @@ Sources: `module-animator/SKILL.md` (the workflow), `README.md`, `GENERALIZATION
 ## 1. The big picture
 
 ```
- INPUTS                PLAN                    BUILD (parallel)              CHECK                HAND OVER
- ------                ----                    ----------------              -----                ---------
- master sheet   ->  reconciliation.md  ->  one worker per segment  ->  check_animate.py  ->  Segment{N}_video.html
- or module-         segment-plan.md        writes yaml + scenes.js      verify.py check         (preview, voice,
- inputs.md          segment_plans/         build_scenes.py builds       verify.py sheets         MP4 + SRT export)
- + research         segment{M}.md          script, voice, HTML          monologue.py
- briefs                    |                                           review-sheet.md
-                        GATE 1                                              |
-                    (approve the plan)                                   GATE 2
-                                                                  (watch, approve or amend)
+ INPUTS -> PLAN -> GATE 1 -> TRANSCRIPTS -> GATE 1.5 -> BUILD -> CHECK -> GATE 2 -> HAND OVER
+
+ INPUTS       master sheet or module-inputs.md, plus research briefs
+ PLAN         reconciliation.md, segment-plan.md, segment_plans/
+ GATE 1       approve the plan
+ TRANSCRIPTS  one writer per segment: words, intro, outro, provenance
+ GATE 1.5     approve the words; they are then locked
+ BUILD        one animator per segment: subtitle beats, scenes.js, voice, HTML
+ CHECK        check_animate.py, verify.py, review-sheet.md
+ GATE 2       watch, approve or amend
+ HAND OVER    Segment{N}_video.html (preview, voice, MP4 + SRT export)
 ```
 
 Everything runs from the repository root. In the docs below, `{SKILL}` is `module-animator/`, `{UNIT}` is the unit folder (for example `module1/`), and `{OUT}` is `{UNIT}/{output_folder}` from the profile (`animated-video` by default).
@@ -34,11 +35,11 @@ Invocation: `/module-animator <profile> <unit folder>`, for example `/module-ani
 | Shared by every programme (never edited per programme) | Set by the profile (`profiles/<name>/profile.yaml`) |
 |---|---|
 | GL brand: template, palette, Montserrat, content area | Master-sheet mapping onto `module-inputs.md` |
-| Narration style (`references/writing.md`, `narration-style.md`) | What a unit is called (Week, Module) |
+| Narration style (`references/narration.md`) | What a unit is called (Week, Module) |
 | Six-beat arc and segment frame | Audience and the three module-close readers |
 | Scene kinds and scene design | Which inputs sections are deferred (get no scene) |
 | Voice engine, player, MP4 export | Limits: words per minute, runtime, scene length |
-| Checker core rules and the two gates | Voice, narration rule packs, `writing.md` additions |
+| Checker core rules and the three gates | Voice, narration rule packs, `writing.md` additions |
 | Prompt format: GOAL / CONTEXT / SUCCESS CRITERIA | Research glob, seed material, `intro_outro` on or off |
 
 Profiles in the repo: `ainp_sample`, `maia`, `excel_for_beginners`, plus `_template` to copy for a new programme. A new programme needs no code changes.
@@ -55,7 +56,7 @@ Profiles in the repo: `ainp_sample`, `maia`, `excel_for_beginners`, plus `_templ
    - If it is missing and there is no sheet, the run stops. Copy `assets/module-inputs-template.md` and fill it in.
    - `intake.py check` always runs next. It stops on any error and returns the outcomes, topics, tools and deferred titles. Planning works from that output. A section is never rebuilt from the briefs.
 3. The research briefs (the profile's `research_glob`, plus any `seed_material`) are read in full. At least one must exist.
-4. The writing guides are read: `references/writing.md`, `references/narration-style.md`, then `profiles/<name>/writing.md`. They govern every word, including the plan and Claude's replies.
+4. The writing guides are read: `references/narration.md`, then `profiles/<name>/writing.md`. They govern every word, including the plan and Claude's replies.
 
 ### Stage 1: Plan (no segment folder exists yet)
 
@@ -82,27 +83,41 @@ The narrative arc is six beats: experience then a gap, agenda, define before use
 
 Claude asks the user with AskUserQuestion. The question names the module plan path, the `segment_plans/` folder, the inputs file (and says when intake wrote it from the sheet), the segment and scene counts, and the estimated runtime. It loops until the plan is approved. No segment folder is created before this gate closes.
 
-### Stage 2: Dispatch workers (parallel)
+### Stage 2: Transcripts (parallel)
 
-For every segment, Claude fills `assets/worker-brief-template.md` (GOAL / CONTEXT / SUCCESS CRITERIA) with absolute paths, the profile's values and the path of that segment's own plan. It then launches one general-purpose subagent per segment, all in one message, so they run in parallel.
+For every segment, Claude fills `assets/transcript-brief-template.md` and launches one subagent per segment. Each writes only words: the yaml without `cues`, the intro and outro, the transcript (`Segment{M}_video_script.md`) and the provenance file. Claude then runs `check_animate.py --transcript` on each, reads every transcript, runs the read-aloud pass across segments and writes `{OUT}/plan/transcript-review.md`.
+
+### Gate 1.5: Approve the transcripts
+
+Claude asks with AskUserQuestion, all segments together. You approve, or send notes per segment and the writers revise. No voice, animation or HTML exists yet. After approval, `check_animate.py --approve` saves each segment's words to `approved_transcript.json`, and the later checks fail on any change to them.
+
+### Stage 3: Animation (parallel)
+
+For every segment, Claude fills `assets/worker-brief-template.md` and launches a fresh subagent. It adds subtitle lines and beats, writes `scenes.js` and builds the HTML. It reports, and never fixes, a wording problem.
 
 - A worker reads only its own segment plan. It carries no context from other segments.
-- Workers cannot ask questions. Both gates stay with the main session.
+- Workers cannot ask questions. All three gates stay with the main session.
 
-### Stage 3: What each worker builds
+### What each segment folder holds
 
 ```
 {OUT}/segment{M}/
-  segment{M}.yaml                    the spec: narration, cues (subtitle lines + visual beats), pronounce map, tagline
+  content/                           what is handed over
+    Segment{M}_video.html            generated: the self-contained player
+    Segment{M}_video.srt             generated by every voiced build
+    Segment{M}_video.mp4             rendered after gate 2
+    <video title>.html, .pdf         the reading page, built after gate 2
   scenes/scenes.js                   the animation (hand-written SVG per scene)
   scenes/script.json                 generated
   scenes/voice.json                  generated (voice audio + line start times)
-  Segment{M}_video.html              generated: the self-contained player
-  Segment{M}_video_script.md         generated: narration scene by scene, with voice notes
-  Segment{M}_video_provenance.md     generated: which brief passage each scene draws on
-  intro_outro/                       Segment{M}_intro.txt and outro.yaml (when the profile sets intro_outro: true)
-  _build/sheets/                     contact sheets from verify.py
+  source/segment{M}.yaml             the spec: narration, cues (subtitle lines + visual beats), pronounce map, tagline
+  source/intro_outro/                Segment{M}_intro.txt and outro.yaml (when the profile sets intro_outro: true)
+  source/Segment{M}_video_script.md      generated: narration scene by scene, with voice notes
+  source/Segment{M}_video_provenance.md  generated: which brief passage each scene draws on
+  source/_build/sheets/              contact sheets from verify.py
 ```
+
+A segment built before this layout has no `source/` folder and keeps every file in `segment{M}/`.
 
 Only two files are edited by hand: the yaml (words) and `scenes.js` (motion). Everything else is generated by `build_scenes.py`, and a rebuild overwrites it.
 
@@ -167,16 +182,16 @@ The result is `{OUT}/plan/review-sheet.md`: per segment, the paths, scene count,
 One AskUserQuestion after the review sheet exists. The user opens each `Segment{N}_video.html`, watches it, reads its provenance, and either confirms the module or returns notes per segment.
 
 - Amendments go back to each segment's worker via SendMessage (or a fresh worker with the original brief, the notes and the existing paths).
-- Wording changes are never made on the page, because its subtitles are read-only. Change the yaml (narration and cue together) and rebuild.
+- Wording changes are never made on the page, because its subtitles are read-only. The main session changes the yaml (narration and cue together), locks the new words with `check_animate.py --approve`, and rebuilds.
 - Stage 4 re-runs for amended segments and Gate 2 repeats.
 - A change to segment count or order returns to Gate 1.
 
 ### Stage 5: Hand over
 
-Only after Gate 2 closes with no amendments. For each segment, Claude prints the options below and reminds the user to watch every MP4 before it goes to the content team. The video build is not run unless asked.
+Only after Gate 2 closes with no amendments. For each segment, Claude prints the options below and reminds the user to watch every MP4 before it goes to the content team. For a segment with a `source/` folder, Claude then renders the MP4 and builds the reading page, so `content/` is complete.
 
-1. **In the browser.** Open `Segment{N}_video.html` in Chrome or Edge. Press Play. The voice is built in and always on. *Download MP4 with voice-over* renders 1080p at 60 fps (about 2 s per second of video; keep the tab in the foreground). *Download SRT* gives the subtitles. Subtitles are never burned in.
-2. **Headless.** `python {SKILL}/pipelines/generate_scene_video.py {OUT}/segment{M}` writes the MP4 and SRT next to the spec (about 4 s per second of video). It uses the same Edge voice and cache. `--voice` picks another voice, and `--list-voices en-` lists them.
+1. **In the browser.** Open `content/Segment{N}_video.html` in Chrome or Edge. Press Play. The voice is built in and always on. *Download MP4 with voice-over* renders 1080p at 60 fps (about 2 s per second of video; keep the tab in the foreground). *Download SRT* gives the subtitles. Subtitles are never burned in.
+2. **Headless.** `python {SKILL}/pipelines/generate_scene_video.py {OUT}/segment{M}` writes the MP4 and SRT into `content/` (about 4 s per second of video). It uses the same Edge voice and cache. `--voice` picks another voice, and `--list-voices en-` lists them.
 
 ---
 
@@ -186,7 +201,7 @@ Only after Gate 2 closes with no amendments. For each segment, Claude prints the
 
 **Key-takeaways content page** (`scripts/build_content_page.py`). This is the newest stage and is not yet described in `SKILL.md`. For one segment, it reads `{segment}/content_page/content.json` (written by hand from the narration), captures a slide screenshot per listed scene from the segment's HTML, and writes a styled HTML and PDF titled by the video's own title (never by segment number). It is run per segment: `python module-animator/scripts/build_content_page.py module1/animated-video/segment1 [--recapture]`. It needs `pymupdf` as well as the main dependencies.
 
-**Converting slide-built segments.** A unit already built by the slide pipeline (`ainp-module`) skips planning. Its plan and specs are copied into `{OUT}`, one `profile: <name>` line is added to each spec, and workers get a modified GOAL: keep every approved word, add the tagline, cues with beats and the `pronounce` map, and write `scenes.js`. Gates and checks are the same.
+**Converting slide-built segments.** A unit already built by the slide pipeline (`ainp-module`) skips planning and gate 1.5, since its narration is already approved. Its plan and specs are copied into `{OUT}`, one `profile: <name>` line is added to each spec, and workers get a modified GOAL: keep every approved word, add the tagline, cues with beats and the `pronounce` map, and write `scenes.js`. Gate 2 and the checks are the same.
 
 ---
 
@@ -195,7 +210,7 @@ Only after Gate 2 closes with no amendments. For each segment, Claude prints the
 | Question | Where it is decided |
 |---|---|
 | What is taught | `module-inputs.md` |
-| The words | the segment yaml |
+| The words | the segment yaml, locked after gate 1.5 by `approved_transcript.json` |
 | The motion | `scenes.js` |
 | Programme settings | `profiles/<name>/profile.yaml` |
 | Never hand-edit | `script.json`, the HTML, the video script, the provenance file (rebuild instead) |
@@ -208,7 +223,7 @@ Python with PyYAML, openpyxl, edge-tts, playwright (plus `python -m playwright i
 
 - Quote any yaml value that contains `: ` or ends with a colon, and cue texts that start with a quote mark.
 - Dashes in narration fail the checker (straight quotes are fixed automatically).
-- On Windows the file system ignores case. `writing.md` and `subtitle-writing.md` are distinct on purpose.
+- On Windows the file system ignores case, so never keep two files whose names differ only in case.
 - After touching `scripts/` or `player/`, run `scripts/test_profile_checks.py` and the `scripts/test_*.py` files.
 - Known drift to fix: `README.md` still lists the AINP voice rate as `-10%`, but the profile and `SKILL.md` now use `+0%` (changed 15 December 2026). It also says `intro_outro` is `false` for AINP, which is still true for `ainp_sample` but not for `maia`.
 - Known drift to fix: `GENERALIZATION-PLAN.md` names the profile folder `ainp/`, but the repo has `ainp_sample/`.

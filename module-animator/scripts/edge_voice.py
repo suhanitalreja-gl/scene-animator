@@ -25,6 +25,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]  # module-animator/
 sys.path.insert(0, str(SKILL_ROOT / "pipelines"))
 import generate_scene_video as G  # noqa: E402
+import layout  # noqa: E402
 
 EDGE_VOICE = G.EDGE_VOICE
 LEAD = G.LEAD
@@ -39,7 +40,7 @@ def voice_project(folder, script, voice=None, rate=None, log=print):
         raise SystemExit("ffmpeg not found on PATH (needed to make the voice)")
     voice = voice or script.get("edge_voice") or EDGE_VOICE
     rate = rate or script.get("edge_rate") or G.EDGE_RATE
-    cache = folder / "_build" / "scenes" / "voice-edge"
+    cache = layout.build_dir(folder) / "scenes" / "voice-edge"
     cache.mkdir(parents=True, exist_ok=True)
     spoken = G.make_spoken(script.get("pronounce") or {})
     out = {"voice": voice, "rate": rate, "pad": [G.PAD_BEFORE, G.PAD_AFTER], "scenes": {}}

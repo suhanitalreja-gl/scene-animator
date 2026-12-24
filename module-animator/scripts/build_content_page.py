@@ -21,6 +21,8 @@ import argparse, asyncio, base64, json, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 from PIL import Image
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "module-animator/assets/fonts"
@@ -84,14 +86,18 @@ pre{margin:2mm 0 3mm;background:#F1F2F6;border:1px solid #DADFE7;border-left:1.2
 
 
 def build(seg: Path, recapture: bool):
-    out = seg / "content_page"
+    seg = layout.root(seg)
+    split = layout.is_split(seg)
+    out = layout.source(seg) / "content_page"           # working files: content.json, logo, slide screenshots
+    dest = layout.content(seg) if split else out        # where the finished .html and .pdf go
+    dest.mkdir(parents=True, exist_ok=True)
     cj = json.loads((out / "content.json").read_text(encoding="utf-8"))
     sj = json.loads((seg / "scenes/script.json").read_text(encoding="utf-8"))
     module = sj["module"]
     title = sj["title"].split(": ", 1)[-1]
     n_scenes = len([s for s in sj["scenes"] if s["id"] not in ("intro", "outro")])
     num = re.search(r"(\d+)$", seg.name).group(1)
-    html_in = seg / f"Segment{num}_video.html"
+    html_in = layout.content(seg) / f"Segment{num}_video.html"
     (out / "slides").mkdir(parents=True, exist_ok=True)
     logo_p = out / "gl-logo.png"
     if not logo_p.exists():
@@ -124,7 +130,10 @@ def build(seg: Path, recapture: bool):
 
     def scene_html(s):
         n = s["scene"]; w = s.get("slide_width"); st = f' style="width:{w}"' if w else ""
-        fig = (f'<figure{st}><img src="slides/s{n:02d}.png" alt="Slide for scene {n}: {s["title"]}"><figcaption>'
+        src = f"slides/s{n:02d}.png"
+        if split:                                       # embedded, so the page works on its own in content/
+            src = "data:image/png;base64," + base64.b64encode((out / src).read_bytes()).decode()
+        fig = (f'<figure{st}><img src="{src}" alt="Slide for scene {n}: {s["title"]}"><figcaption>'
                f'<b>Slide from the video:</b> Scene {n} of {n_scenes}, \u201c{s["title"]}\u201d. {s["caption"]}</figcaption></figure>')
         return (f'<div class="scenetag">Scene {n} \u00b7 from the video</div><h2>{s["title"]}</h2>'
                 f'<p class="sub">{s["sub"]}</p>{fig}{s["html"]}')
@@ -148,18 +157,18 @@ def build(seg: Path, recapture: bool):
     fname = re.sub(r'[<>:"/\\|?*]', "", title).strip()          # file name = the video's title, e.g. "The Agent Loop.pdf"
     for old in (out / f"Segment{num}_content.html", out / f"Segment{num}_content.pdf"):
         old.unlink(missing_ok=True)                                # earlier naming
-    hp = out / f"{fname}.html"; hp.write_text(html, encoding="utf-8")
+    hp = dest / f"{fname}.html"; hp.write_text(html, encoding="utf-8")
 
     async def pdf():
         async with async_playwright() as p:
             b = await p.chromium.launch(); pg = await b.new_page()
             await pg.goto(hp.resolve().as_uri()); await pg.wait_for_timeout(1200)
             bad = await pg.evaluate("""()=>[...document.querySelectorAll('.page')].map((p,i)=>{const b=p.querySelector('.body');return b.scrollHeight>b.clientHeight+1?[i+1,b.scrollHeight-b.clientHeight]:null}).filter(Boolean)""")
-            await pg.pdf(path=str(out / f"{fname}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
+            await pg.pdf(path=str(dest / f"{fname}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
             await b.close()
             return bad
     bad = asyncio.run(pdf())
-    print(f"{seg.name}: wrote {out / (fname + '.pdf')} ({total} pages); overflow (page, px): {bad or 'none'}")
+    print(f"{seg.name}: wrote {dest / (fname + '.pdf')} ({total} pages); overflow (page, px): {bad or 'none'}")
     return 1 if bad else 0
 
 if __name__ == "__main__":

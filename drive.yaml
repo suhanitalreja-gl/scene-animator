@@ -1,0 +1,8 @@
+# Google Drive is the home for module output. Content is not committed to git.
+# Layout in Drive:  <root>/<Week N - Week name>/<same relative path as locally>, e.g. <root>/Week 1 - Foundations and Prompting for Agents/animated-video/segment1/...
+# The Drive subfolder is "<unit> <number> - <name>" from module-inputs.md (its Week and Week name sections). The local folder stays module1.
+root_folder_id: 10sRAozoSQeNQ5cO4qN_8egq4HKXCqB1z
+root_url: https://drive.google.com/drive/folders/10sRAozoSQeNQ5cO4qN_8egq4HKXCqB1z
+
+# Never synced: regenerable build output. Matched against any path segment or filename (fnmatch).
+ignore: ["_build", "_work", "__pycache__", "voice-edge", "voice.json", "*.pyc", "drive-manifest.json", ".DS_Store"]

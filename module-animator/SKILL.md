@@ -13,6 +13,8 @@ Turn one unit of a programme (a week, a module) into a planned, built and checke
 
 Invocation: `/module-animator ainp_sample module5` (`$1` is the profile, `$2` the unit folder). Everything runs from the repository root. `{SKILL}` is this skill's folder, `{UNIT}` the unit folder, `{OUT}` is `{UNIT}/{output_folder}` from the profile (AINP: `animated-video`, so the slide pipeline's `video-content` is never touched).
 
+**Output lives in Google Drive, not git.** After each stage, push `{UNIT}` to its Drive subfolder and edit changes in Drive first (pull, edit, push), using `scripts/drive_sync.py` and the root in `drive.yaml`. Full rules: PIPELINE.md section 1b.
+
 ## What is shared and what the profile sets
 
 Shared by every programme, never changed per programme: the narration style (`references/narration.md`: the style rules, the voice and how it teaches, and the six-beat segment arc), the segment frame (`references/segment-planning.md`), the scene kinds and scene design, the GL brand, the voice engine, the checkers' core rules, the three gates, and the prompt template every brief follows (`references/prompt-template.md`).

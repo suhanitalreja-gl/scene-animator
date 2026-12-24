@@ -26,9 +26,22 @@ Sources: `module-animator/SKILL.md` (the workflow), `README.md`, `GENERALIZATION
 
 Everything runs from the repository root. In the docs below, `{SKILL}` is `module-animator/`, `{UNIT}` is the unit folder (for example `module1/`), and `{OUT}` is `{UNIT}/{output_folder}` from the profile (`animated-video` by default).
 
+Output goes to Google Drive, not git: see section 1b.
+
 Invocation: `/module-animator <profile> <unit folder>`, for example `/module-animator ainp_sample module5`.
 
 ---
+
+## 1b. Where output lives: Google Drive
+
+Module output is not committed to git. Google Drive is the source of truth; the local `module*/` folders are a gitignored working copy that the scripts build in (ffmpeg, the HTML render and the voice all need real files).
+
+- **Root:** the Drive folder named in `drive.yaml` (`root_folder_id`). Each module gets one subfolder named after its week, e.g. `Week 5 - <week name>/` (the " the same relative layout as locally (`animated-video/plan/`, `animated-video/segment3/`, `module-inputs.md`, `research/`).
+- **Synced:** the deliverables and the sources needed to rebuild them: MP4, SRT, `Segment{N}_video.html`, script, provenance, segment YAML, scenes source, content page, plan files, module inputs and research. **Not synced** (regenerable build output): `_build/`, `_work/`, `voice-edge/`, `voice.json`, `__pycache__/`. The list is `ignore:` in `drive.yaml`.
+- **Bookkeeping:** `module-animator/scripts/drive_sync.py` works out what changed against `drive-manifest.json` (local, gitignored, maps each path to its Drive file ID and last-synced hash). The Drive connector can only be called by Claude, so Claude does the transfers it lists.
+- **After a stage:** `drive_sync.py push {UNIT}` lists the new and changed files. Claude creates the missing Drive folders, uploads or updates each file, then records it with `drive_sync.py record`.
+- **Edits happen in Drive:** to change anything that already exists, first re-download the Drive copy (`drive_sync.py pull {UNIT}` lists the IDs) so the working copy is current, edit, then push the change back to the same Drive file. Never push over a Drive file you have not just pulled; if the Drive copy differs from the manifest hash, stop and ask.
+- **Limit:** the connector can usually only change files it created. Files someone adds by hand in Drive may be read-only to the pipeline.
 
 ## 2. What is shared and what is per programme
 

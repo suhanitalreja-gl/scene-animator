@@ -1,0 +1,401 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 1
+title: The Agent Loop
+motif: loop
+topic: 'The agent loop in code: reason; call a tool; read the result; decide the next step; stop'
+description: 'Why a fluent answer can be invented, what a chat, a fixed workflow and an agent are, when an agent pays for itself, and one run of the loop traced and read in code.'
+learning_outcomes:
+- 'Explain to a colleague why a fluent AI answer can still be wrong (supported by all three briefs)'
+- 'Explain what an agent is, tell a one-off prompt from a fixed workflow and from delegated work, and label each a task or a goal (supported; memory treated as an augmentation of the model in the Claude brief)'
+- 'Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop (supported by all three briefs)'
+voice_notes:
+- Conversational pace, a host thinking aloud. Plain sentences, no rush.
+- '"Kalai" is read "kah lie", "ReAct" is read "ree act", "HotpotQA" is read "hot pot Q A", "SKU" is read "skew", "LLM" is read "L L M", "SDK" is read "S D K". "Anthropic" and "Willison" are plain English.'
+- 'Order numbers are read digit by digit ("order eight eight one two"). Percentages in words ("fifty-six percent"). Dates as "September twenty twenty-five".'
+pronounce:
+  Kalai: kah lie
+  ReAct: ree act
+  HotpotQA: hot pot Q A
+  SKU: skew
+  LLM: L L M
+  OpenAI: Open A I
+  SDK: S D K
+slides:
+- layout: cover
+  title: The Agent Loop
+  tagline: A confident answer about a rule nobody wrote
+  idea: 'A chat bubble asks the travel policy limit for a client dinner; a fluent reply arrives with a clause number; the clause number gets a red outline because the policy has no such clause; then the question about looking things up'
+  labels:
+  - Travel policy
+  - Clause number
+  - No such clause
+  narration: >
+    A model can give a wrong answer that sounds every bit as sure as a correct one. It writes
+    fluently whether or not it has anything to go on, so the wording alone tells us very little.
+    That matters to anyone who plans to hand real work to a model. A chat assistant asked about a
+    travel policy, for instance, may quote a clause that does not exist. So what changes if the
+    model can go and look the rule up? It gets something real to answer from, and it also picks up
+    new ways to cost us time and money. We'll see both by following a model through a loop of
+    asking, reading and deciding.
+  sources:
+  - claim: 'Illustrative case of a fluent answer with an invented clause (the clause is made up for the case)'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://openai.com/index/why-language-models-hallucinate/
+    date: 2026-12-15
+
+- layout: agenda
+  title: What this segment covers
+  tagline: Five parts, in the order the questions arise
+  idea: 'Five numbered chips appear one per voice line; the definitions chip carries the segment''s terms as small pills'
+  labels:
+  - Definitions
+  - Fluent answers
+  - Tool vocabulary
+  - One run
+  - Code and failures
+  bullets:
+  - Define chat, fixed workflow, agent, memory
+  - Why fluent answers fail, and when agents pay
+  - Define tool call, tool result, messages list
+  - Follow one run from reason to stop
+  - Read the loop in code, see failures
+  narration: >
+    That invented clause raises questions, and we'll take them in the order a careful buyer of this
+    technology would ask them. First we define a chat, a fixed workflow, an agent and its memory,
+    since everything else leans on those words. Then we ask why a fluent answer can be wrong, and
+    when a model that looks things up is worth paying for. Next come three working terms: the tool
+    call, the tool result and the messages list. With those we follow one run from first thought to
+    stop, read it as code, and see how it can fail.
+
+- layout: list
+  title: Where the module is heading
+  tagline: Six outcomes, and this segment opens the first two
+  idea: 'The module''s six outcomes appear as short lines, one per voice line, with a small bot anchor beside the list'
+  labels:
+  - Explain agents
+  - Trace one run
+  - Specify tools
+  - Wrap in limits
+  - Write prompts
+  - Test on cases
+  bullets:
+  - Explain agents and why fluent answers fail
+  - Trace one run of the agent loop
+  - Specify tools and outputs a script can check
+  - Wrap an agent in a harness with limits
+  - Write prompts, choose model settings
+  - Test on twenty saved cases, fix failures
+  narration: >
+    Those questions sit inside a longer path, and it helps to see where the module is going, because
+    each step leans on the one before. We start with what an agent is and why a fluent answer can
+    mislead, then we trace one run of its loop. After that we specify tools, and outputs that a
+    script can check. Then we wrap the agent in limits on steps and cost, which we call a harness.
+    Prompts that state a goal and a stopping point come next, along with model settings. We finish by
+    testing on twenty saved cases, so that when something breaks we know which part to change.
+  sources:
+  - claim: 'The module has six outcomes, the last being a test set of at least twenty cases run before adding features'
+    refs:
+    - module-inputs
+
+- layout: definition
+  title: Chat, workflow, agent
+  tagline: Three ways to use a model, and the memory an agent carries
+  idea: 'Three pills build in turn, each with its own example object (a person and one reply for chat; three boxes on a track for a fixed workflow; a bot closing a loop arrow around a doc for an agent and its memory); a tile shows Simon Willison''s line, attributed'
+  labels:
+  - Chat
+  - Fixed workflow
+  - Agent
+  - Memory
+  narration: >
+    The first of those steps needs three names, since a model can be put to work in three quite
+    different ways. In a chat, we send one prompt, get one reply and judge it ourselves. In a fixed
+    workflow, our code decides every step in advance, and the model fills in one of them. An agent
+    gets a goal and tools, meaning lookups or actions it can ask for, and chooses its own next move until it finishes. It also needs memory, the notes of what it has asked and learned so far.
+    Now take order eight eight one two, which missed its delivery deadline. Paste in the order notes,
+    ask for an apology email, and that's a chat. A script that sorts each delivery complaint into
+    a queue is a fixed workflow. Asking why the order is late is work for an agent, since nobody
+    knows the steps yet. Simon Willison, a software developer, puts it compactly: an LLM agent, built
+    on a large language model, runs tools in a loop to achieve a goal.
+  sources:
+  - claim: 'Anthropic separates workflows (predefined code paths) from agents (the model directs its own tool use); chat is one prompt and one answer'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Illustrative variants of the order 8812 case: an apology email as chat, sorting delivery complaints as a fixed workflow, finding why the order is late as agent work (patterned on the support example in the brief)'
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Software developer Simon Willison wrote in September 2025 "An LLM agent runs tools in a loop to achieve a goal."'
+    refs:
+    - research-brief-gemini
+    url: https://simonwillison.net/2025/Sep/18/agents/
+    date: 2026-12-15
+  - claim: 'Memory is part of the definition of an agent in the course outcomes; the Claude brief lists memory as an augmentation of the model, not a strict part of the definition'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai
+    contradiction: 'Claude brief, scope note, "Present memory as an augmentation of the model, not a strict part of the definition of an agent."'
+    side_taken: 'narration says an agent needs memory, the record so far, matching the course outcome and the other two briefs'
+
+- layout: comparison
+  title: Why fluent answers go wrong
+  tagline: Likeliest words, or an answer read from a system
+  idea: 'Two cards face each other; a bot writes the likeliest words and a fact seen once has no pattern to learn; a bot asks a server, reads what comes back and answers from it'
+  labels:
+  - Likeliest words
+  - Seen once
+  - Ask a tool
+  - Ground truth
+  narration: >
+    The made-up clause has a cause, and it starts with how a model writes. It learns to produce the
+    likeliest next words, which for common facts are usually true. A fact that appeared only once in
+    training leaves no pattern to learn, so the model fills the space with something plausible.
+    Researchers at OpenAI and Georgia Tech set this out in September twenty twenty-five. Adam Kalai,
+    one of the OpenAI researchers, gives the arithmetic with birthdays: if twenty percent appear once
+    in training, expect at least twenty percent of birthday answers to be wrong. Testing adds a second
+    push. When only accuracy counts, an honest "I don't know" scores the same zero as a wrong answer,
+    so guessing pays. Will a sterner prompt fix it? Very probably not for a fact the model never had.
+    Ask where order eight eight one two is, with nothing to read, and it can only guess a date. So we give it a system to ask, since an agent needs ground truth, a real result, at each step.
+  sources:
+  - claim: 'Kalai, Nachum and co-authors (OpenAI and Georgia Tech), "Why Language Models Hallucinate", 4 September 2025'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://arxiv.org/pdf/2509.04664v1
+    date: 2025-09-04
+  - claim: 'If 20% of birthday facts appear exactly once in pretraining data, base models are expected to hallucinate on at least 20% of birthday facts'
+    refs:
+    - research-brief-claude
+    url: https://arxiv.org/pdf/2509.04664v1
+    date: 2025-09-04
+  - claim: 'Accuracy-only evaluations score "I don''t know" the same as a wrong answer, rewarding confident guessing'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://openai.com/index/why-language-models-hallucinate/
+    date: 2026-12-15
+  - claim: 'During execution the agent needs "ground truth" from the environment at each step, such as tool results or code output'
+    refs:
+    - research-brief-claude
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+
+- layout: process
+  title: When an agent is worth it
+  tagline: Each rung adds cost and latency
+  idea: 'Three rungs of a ladder light in turn, single call then fixed workflow then agent, with a cost bar growing at each rung; the footer reads the climb rule'
+  labels:
+  - Single call
+  - Fixed workflow
+  - Agent
+  - Cost and latency
+  narration: >
+    Looking things up helps with invented facts and adds a bill, so we need to know when it earns
+    its keep. Anthropic says agentic systems trade latency and cost for better task performance, and
+    warns that errors can compound. So the sensible order is to start with the simplest design. A single
+    call is cheap and quick, though it cannot read anything live. A fixed workflow follows steps we
+    wrote, so cost and delay stay predictable, but new cases mean upkeep. An agent copes with open
+    work where the next step depends on what turns up. For order eight eight one two, one call can
+    draft the apology and a workflow can route the complaint. Only the question of why it is late
+    needs an agent. Is there a common mistake? Yes: wrapping a plain workflow in an agent loop adds
+    delay and token spend with no gain in accuracy. So we move up a step only when the simpler design
+    fails a test.
+  sources:
+  - claim: 'Agentic systems trade latency and cost for better task performance; agents add higher costs and the potential for compounding errors; optimising single calls with retrieval and in-context examples is usually enough'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Single-turn prompts are cheap and fast; fixed workflows give predictability, bounded latency and controlled token spend at the cost of upkeep'
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Wrapping a plain workflow in an agent loop adds latency, unpredictability and token burn without improving accuracy'
+    refs:
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+
+- layout: process
+  title: Who does what in the loop
+  tagline: The model asks, our code acts, the messages list remembers
+  idea: 'A bot, a server and a doc sit in a triangle; a marker carries a tool call from the bot to the code that runs the tool, the tool result returns along the dotted path, and the doc (the messages list) gains a line on each trip'
+  labels:
+  - Model
+  - Our code
+  - Messages list
+  - Tool call
+  - Tool result
+  narration: >
+    Once an agent earns its place, somebody has to do the looking up, and that somebody is ordinary
+    code. The model never runs anything itself. It writes a request naming a tool and the details
+    to use, which we call a tool call. Our code reads the request, runs the tool and sends back what
+    it found as a tool result. Where does all this live? In the messages list, a plain list of the
+    question, every request and every result, in order. The model keeps nothing between calls, so the
+    whole list travels with each one. That list is the agent's memory. With order eight eight one
+    two, the model asks for an order lookup, our code queries the order system, and the answer joins
+    the list. Think of a remote analyst and a clerk with the keys to the filing room: one decides
+    what to pull, the other fetches it. So the model chooses, our code acts, and every result goes into
+    the messages.
+  sources:
+  - claim: 'The model proposes an action, surrounding code carries it out, and the result goes back into the model''s context; the model never runs code itself'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+  - claim: 'Surrounding code maintains a messages list, sends it with the tool catalogue on each call, runs the requested tool and appends the result; the underlying model APIs are stateless'
+    refs:
+    - research-brief-gemini
+    - research-brief-openai
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: Remote analyst and office clerk picture for the loop
+    refs:
+    - research-brief-gemini
+
+- layout: process
+  title: One run, traced
+  tagline: Order 8812, three turns, one answer
+  idea: 'A marker travels a loop of five stops for order 8812; turn one reads SKU-42 backordered, turn two reads a 48-hour customs delay, turn three holds both facts and the loop stops with a root-cause note'
+  labels:
+  - Reason
+  - Call a tool
+  - Read the result
+  - Decide
+  - Stop
+  narration: >
+    With those parts in place, we can watch them work through five steps, which are to reason, call a tool, read the result, decide and stop. Picture an operations manager asking why a warehouse missed the
+    delivery deadline on order eight eight one two. First the model reasons that it needs the order
+    itself, so it calls the order lookup. It reads back that the item, stock keeping unit or SKU
+    forty-two, is on backorder. Is that the answer? Only half of it, because a backorder has a cause.
+    So the model decides to go round again. Next it asks the supplier lookup about that item, and
+    reads a forty-eight hour customs delay. Then it has both facts and needs nothing else, so it
+    writes a short note on the root cause. It asks for no tool, and that is how the run stops. Two
+    tool calls took three turns of the model, and each request followed from the result before it.
+  sources:
+  - claim: 'Order 8812 inventory triage example (get_order, SKU-42 backordered, get_supplier_eta, 48-hour customs delay, root-cause note); the brief frames it as an example to picture'
+    refs:
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+    date: 2026-12-15
+  - claim: 'The tool-calling flow is request with tools, tool call from the model, run the tool, send the output back, final response or more calls; the loop ends when the model replies without a tool call'
+    refs:
+    - research-brief-openai
+    - research-brief-claude
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+
+- layout: excerpt
+  title: The loop in code
+  tagline: Fifteen lines carry the whole run
+  idea: 'About fifteen lines of the loop in a code panel, with one callout per line group; a MONITOR caption on the model ID'
+  labels:
+  - Step limit
+  - Model's turn
+  - Stop decision
+  - Our code runs it
+  - Result goes back
+  narration: >
+    The run we just traced fits in about fifteen lines of Python. A for loop sets a step limit, so a
+    run that never settles still ends, here after ten turns. Inside it, one call sends the model the
+    messages list and the list of tools, and the reply joins the messages straight away. Then comes
+    the stop check: if the model asked for no tool, it has answered and we leave. Otherwise our code
+    runs each tool it asked for. What if a tool fails? Say the supplier lookup cannot find that item:
+    we send the error back as the result, so the model can read it and try another way. Last, the
+    results go into the messages, and round we go. A software development kit, or SDK, can run this
+    for us, with turn limits and tracing built in, meaning it saves each run. Still, Anthropic suggests starting with direct calls to the model, since frameworks can hide the text they send.
+  sources:
+  - claim: 'Loop pattern follows Anthropic''s tool-call handling (stop_reason of tool_use, tool_result blocks with is_error, repeat while the model asks for tools)'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
+    date: 2026-12-15
+  - claim: Code excerpt uses the model ID claude-sonnet-5-5, a step limit of 10 and max_tokens 2048
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://platform.claude.com/docs/en/models/overview
+    date: 2026-12-15
+    monitor: true
+  - claim: 'Anthropic suggests starting with LLM APIs directly because frameworks "can obscure the underlying prompts and responses"; SDK loops such as OpenAI''s Runner give turn limits, tracing and guardrails'
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://www.anthropic.com/research/building-effective-agents
+    date: 2026-12-15
+
+- layout: comparison
+  title: How loops fail
+  tagline: Grounding trades invented facts for repeated steps
+  idea: 'Two columns, reasoning alone against ReAct, build row by row with bars showing the share of failures of each kind; a takeaway tile closes'
+  labels:
+  - Reasoning alone
+  - ReAct
+  - Hallucination
+  - Reasoning errors
+  - Empty results
+  narration: >
+    Code that runs can still go wrong, because a loop that looks things up trades one kind of
+    failure for others. It can repeat a step, or read an empty result and carry on. Researchers at
+    Princeton and Google Research measured this with ReAct, a method that mixes reasoning with
+    searches, published at the ICLR conference in twenty twenty-three. They used HotpotQA, a set of
+    questions needing several lookups, and compared it with reasoning alone. Made-up facts caused
+    fifty-six percent of failures for reasoning alone, and none for ReAct. So did searching solve
+    the problem? Only that part of it. Reasoning errors, including repeated steps, rose from sixteen
+    percent of failures to forty-seven percent. Searches that returned nothing useful caused another
+    twenty-three percent, a kind reasoning alone never had. Picture the supplier lookup for order
+    eight eight one two coming back empty, and the model asking again and again. This is one
+    benchmark, so treat it as a strong hint. A cap on turns is the cheap protection.
+  sources:
+  - claim: ReAct, Yao et al., Princeton and Google Research, ICLR 2023
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    url: https://arxiv.org/html/2210.03629v3
+    date: 2026-12-15
+  - claim: 'On HotpotQA, hallucination was 56% of failures for reasoning alone and 0% for ReAct; reasoning errors including repeated steps 16% against 47%; empty or unhelpful search results none against 23%'
+    refs:
+    - research-brief-gemini
+    url: https://arxiv.org/pdf/2210.03629
+    date: 2026-12-15
+
+- layout: summary
+  title: What we established
+  tagline: Five points, in the order we met them
+  idea: 'Five points build one per line in the order taught, with the order 8812 doc as a small anchor, then all light for the hand-off'
+  labels:
+  - Order 8812
+  - Three turns
+  - Tool definition
+  bullets:
+  - Chat answers once, workflows follow steps, agents choose
+  - A fluent answer is a guess until checked
+  - Use the simplest design that passes tests
+  - Model asks, our code acts, messages carry on
+  - Grounded loops invent less but need a cap
+  narration: >
+    So where have we got to with order eight eight one two? A chat answers once, a fixed workflow
+    follows our steps, and an agent chooses its own. A fluent answer is a guess until something
+    checks it. The simplest design that passes a test is the one to use, since each step up costs
+    time and money. Inside the loop, the model asks, our code acts, and the messages list carries
+    the results forward. Looking things up cuts invented facts, and the turns still need a cap. One
+    small habit helps: open a saved run and count its turns before trusting the answer. How well the
+    model asks depends on what it is told about each tool, which is where the next segment begins.
+  sources:
+  - claim: Recap of the claims made in the earlier scenes of this segment
+    refs:
+    - research-brief-claude
+    - research-brief-gemini
+    - research-brief-openai

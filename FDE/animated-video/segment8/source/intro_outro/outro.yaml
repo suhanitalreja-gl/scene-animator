@@ -1,0 +1,33 @@
+# outro.yaml: the outro of segment 8, "Building a Gold Set". Rules: references/intro-outro.md.
+# Key principles follow the segment plan's section 13 (its five principles merged into four cards: the short-answer
+# principle carries the precision and recall card).
+points:
+  - head: Check every statement
+    body: A fluent output is a set of statements, and each needs its own support.
+  - head: Keep a vetted key
+    body: A gold set holds vetted atomic facts, withheld from the model.
+  - head: Read both scores
+    body: A short output can reach full precision and still miss half the facts.
+  - head: A set is a sample
+    body: A high score leaves the cases outside the set unchecked.
+
+known: One support ticket
+unknown: Any model output
+
+cues:
+  - text: Fact-level evaluation treats an output as separate statements,
+  - text: and each one needs its own support.
+    show: p1
+  - text: A gold set stores vetted atomic facts, withheld from the model.
+    show: p2
+  - text: We read precision and recall together,
+  - text: because a terse output can score well on one and poorly on the other.
+    show: p3
+  - text: A high score covers the sampled cases only.
+    show: p4
+  - text: We scored a single support ticket,
+    show: known
+  - text: and the same ledger applies to any output with checkable claims.
+    show: unknown
+  - text: Each statement gets a verdict, and each omission gets counted.
+    show: output

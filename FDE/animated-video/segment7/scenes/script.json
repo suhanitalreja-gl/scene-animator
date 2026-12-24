@@ -1,0 +1,1154 @@
+{
+  "title": "Prompting, Discovery and Evaluations: Discovery as Meta-Prompting",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 7,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "A client reports slow claims and asks for an AI solution this quarter.",
+          "dur": 5.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "Building immediately carries a specific risk:",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "the delay may originate in a part of the process nobody examined,",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "so the release succeeds technically while complaints continue.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "Discovery addresses this by testing causes before any code is written.",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "In this video we apply it to an insurer’s claims delay,",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "separating symptom from root cause",
+          "dur": 2.4,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "and turning interview findings into a prompt.",
+          "dur": 3.3,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Discovery as Meta-Prompting",
+      "tagline": "Finding the cause before building anything",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A client reports that a process is too slow,",
+          "dur": 4.1,
+          "beat": "A speech card with the complaint appears"
+        },
+        {
+          "id": "s01c2",
+          "text": "and within minutes the discussion turns to models,",
+          "dur": 3.7,
+          "beat": "A Models card fans out from the complaint"
+        },
+        {
+          "id": "s01c3",
+          "text": "platforms and vendors.",
+          "dur": 1.6,
+          "beat": "Platforms and Vendors cards fan out"
+        },
+        {
+          "id": "s01c4",
+          "text": "The complaint is a symptom,",
+          "dur": 2.4,
+          "beat": "A Symptom tag settles under the complaint"
+        },
+        {
+          "id": "s01c5",
+          "text": "and the discussion treats it as though it named the cause.",
+          "dur": 4.9,
+          "beat": "The tag turns into Treated as the cause and links to the tools"
+        },
+        {
+          "id": "s01c6",
+          "text": "A solution aimed at the wrong cause leaves the delay in place,",
+          "dur": 5.3,
+          "beat": "A Solution arrow hits a Wrong cause box; a full Delay bar sits below"
+        },
+        {
+          "id": "s01c7",
+          "text": "however well we engineer it.",
+          "dur": 2.4,
+          "beat": "The solution gains a Well engineered tick; the delay bar stays full"
+        },
+        {
+          "id": "s01c8",
+          "text": "The discipline that guards against this is discovery,",
+          "dur": 3.7,
+          "beat": "A large Discovery pill appears"
+        },
+        {
+          "id": "s01c9",
+          "text": "and a language model can assist with it.",
+          "dur": 3.7,
+          "beat": "A model bot joins the pill on a dotted link"
+        },
+        {
+          "id": "s01c10",
+          "text": "How do we establish what is causing the problem",
+          "dur": 4.1,
+          "beat": "The complaint returns with a dotted path to a Cause document with a question mark"
+        },
+        {
+          "id": "s01c11",
+          "text": "before anyone builds anything, and turn those findings into a prompt?",
+          "dur": 4.9,
+          "beat": "An arrow runs from Cause to a Prompt document"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Five pieces of work, in the order the work runs",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Answering that question takes five pieces of work,",
+          "dur": 3.7,
+          "beat": "Five numbered circles appear"
+        },
+        {
+          "id": "s02c2",
+          "text": "ordered so that each one supplies the input to the next.",
+          "dur": 4.9,
+          "beat": "A dotted path links the circles top to bottom"
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define discovery, symptom, root cause, the Five Whys,",
+          "dur": 4.5,
+          "beat": "Item one appears with four term pills"
+        },
+        {
+          "id": "s02c4",
+          "text": "the key performance indicator or KPI, and meta-prompting.",
+          "dur": 3.7,
+          "beat": "The KPI and Meta-prompting pills join"
+        },
+        {
+          "id": "s02c5",
+          "text": "Second, we separate a client’s symptom",
+          "dur": 2.8,
+          "beat": "Item two appears"
+        },
+        {
+          "id": "s02c6",
+          "text": "from the competing causes that could explain it.",
+          "dur": 3.7,
+          "beat": "Circle two lights"
+        },
+        {
+          "id": "s02c7",
+          "text": "Third, we structure the interview by deciding whom to ask",
+          "dur": 4.5,
+          "beat": "Item three appears"
+        },
+        {
+          "id": "s02c8",
+          "text": "and what evidence to request.",
+          "dur": 2.4,
+          "beat": "Circle three lights"
+        },
+        {
+          "id": "s02c9",
+          "text": "Fourth, we map the answers onto Goal, Context and Success.",
+          "dur": 4.5,
+          "beat": "Item four appears"
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we use a model to draft questions and identify gaps.",
+          "dur": 4.9,
+          "beat": "Item five appears"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The discovery mindset",
+      "tagline": "Find what is true before building",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "All five depend on an accurate problem definition,",
+          "dur": 3.7,
+          "beat": "A problem definition document appears"
+        },
+        {
+          "id": "s03c2",
+          "text": "and establishing one is our first responsibility in an engagement,",
+          "dur": 4.5,
+          "beat": "A first responsibility tag and an Engagement bar appear"
+        },
+        {
+          "id": "s03c3",
+          "text": "the period of work with one client.",
+          "dur": 3.3,
+          "beat": "A client joins the engagement bar"
+        },
+        {
+          "id": "s03c4",
+          "text": "A Forward Deployed Engineer, or FDE,",
+          "dur": 2.8,
+          "beat": "An engineer appears with the full title"
+        },
+        {
+          "id": "s03c5",
+          "text": "works alongside the client’s teams and specialists",
+          "dur": 3.3,
+          "beat": "The client team and a specialist step in beside the engineer"
+        },
+        {
+          "id": "s03c6",
+          "text": "to solve the underlying problem, which may differ from the stated one.",
+          "dur": 5.3,
+          "beat": "Stated problem and Underlying problem cards; the engineer reaches the underlying one"
+        },
+        {
+          "id": "s03c7",
+          "text": "Discovery is the work of establishing what is true before building:",
+          "dur": 4.9,
+          "beat": "The term Discovery with its definition"
+        },
+        {
+          "id": "s03c8",
+          "text": "questioning assumptions,",
+          "dur": 1.2,
+          "beat": "A Question assumptions chip appears"
+        },
+        {
+          "id": "s03c9",
+          "text": "observing the process and testing explanations.",
+          "dur": 2.8,
+          "beat": "Observe the process and Test explanations chips appear"
+        },
+        {
+          "id": "s03c10",
+          "text": "The FDE investigates and builds, while the process owner,",
+          "dur": 4.1,
+          "beat": "The engineer and the process owner appear"
+        },
+        {
+          "id": "s03c11",
+          "text": "who is accountable for how the work runs,",
+          "dur": 3.7,
+          "beat": "A label marks the owner as accountable for the work"
+        },
+        {
+          "id": "s03c12",
+          "text": "retains the business decision.",
+          "dur": 2.0,
+          "beat": "A Business decision badge attaches to the owner"
+        },
+        {
+          "id": "s03c13",
+          "text": "That division holds because the owner remains accountable",
+          "dur": 3.7,
+          "beat": "A process box joins the owner"
+        },
+        {
+          "id": "s03c14",
+          "text": "for the process after the engineer leaves.",
+          "dur": 3.3,
+          "beat": "The engineer leaves; the owner and process stay linked"
+        },
+        {
+          "id": "s03c15",
+          "text": "The scope of the FDE role also varies considerably between employers.",
+          "dur": 4.9,
+          "beat": "Three employers show FDE roles of different widths"
+        },
+        {
+          "id": "s03c16",
+          "text": "Three questions establish which version applies:",
+          "dur": 2.8,
+          "beat": "Three numbered question slots appear"
+        },
+        {
+          "id": "s03c17",
+          "text": "who owns the client relationship, whether the engineer builds",
+          "dur": 4.1,
+          "beat": "Who owns the client appears, then Build or advise"
+        },
+        {
+          "id": "s03c18",
+          "text": "or mainly advises, and whether the work is on site, remote or both.",
+          "dur": 5.8,
+          "beat": "On site, remote or both appears"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Symptom and cause",
+      "tagline": "Every answer is a lead to test",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Discovery begins by separating two things",
+          "dur": 2.8,
+          "beat": "Two empty cards appear"
+        },
+        {
+          "id": "s04c2",
+          "text": "that a problem statement often merges.",
+          "dur": 2.8,
+          "beat": "A problem statement document splits into the two cards"
+        },
+        {
+          "id": "s04c3",
+          "text": "A symptom is the observable effect that people report.",
+          "dur": 4.1,
+          "beat": "The Symptom card fills"
+        },
+        {
+          "id": "s04c4",
+          "text": "A root cause is a condition that produces it,",
+          "dur": 4.1,
+          "beat": "The Root cause card fills and points at the symptom"
+        },
+        {
+          "id": "s04c5",
+          "text": "and one symptom can have several,",
+          "dur": 2.8,
+          "beat": "Three candidate causes feed one symptom"
+        },
+        {
+          "id": "s04c6",
+          "text": "so each candidate is a hypothesis until tested.",
+          "dur": 3.7,
+          "beat": "Each candidate gets a Hypothesis tag"
+        },
+        {
+          "id": "s04c7",
+          "text": "Return to the mid-size general insurer whose chief operating officer,",
+          "dur": 4.5,
+          "beat": "The insurer and its COO appear"
+        },
+        {
+          "id": "s04c8",
+          "text": "or COO, says claims are “too slow”.",
+          "dur": 3.3,
+          "beat": "A speech card too slow appears by the COO"
+        },
+        {
+          "id": "s04c9",
+          "text": "Complaints are rising, the regulator has started asking questions,",
+          "dur": 4.1,
+          "beat": "Complaints and regulator cards appear"
+        },
+        {
+          "id": "s04c10",
+          "text": "and the board wants an AI solution within the quarter.",
+          "dur": 4.5,
+          "beat": "The board card appears"
+        },
+        {
+          "id": "s04c11",
+          "text": "Long waits for documents could explain the complaints,",
+          "dur": 3.7,
+          "beat": "The Symptom card faces a Waiting for documents hypothesis"
+        },
+        {
+          "id": "s04c12",
+          "text": "and so could poor status updates.",
+          "dur": 2.8,
+          "beat": "A Poor status updates hypothesis joins"
+        },
+        {
+          "id": "s04c13",
+          "text": "The Five Whys, a root-cause analysis technique from manufacturing,",
+          "dur": 4.1,
+          "beat": "A Five Whys pill and the starting symptom appear"
+        },
+        {
+          "id": "s04c14",
+          "text": "asks why repeatedly, putting each question to the previous answer.",
+          "dur": 4.5,
+          "beat": "A chain of Why steps grows, each asking the last answer"
+        },
+        {
+          "id": "s04c15",
+          "text": "Each answer remains a hypothesis, five is never a required count,",
+          "dur": 4.9,
+          "beat": "Hypothesis tags settle on the answers"
+        },
+        {
+          "id": "s04c16",
+          "text": "and a single causal chain can miss contributing causes.",
+          "dur": 4.1,
+          "beat": "A missed contributing cause appears off the chain"
+        },
+        {
+          "id": "s04c17",
+          "text": "A walkthrough tests the answers by tracing one claim",
+          "dur": 4.1,
+          "beat": "A claim document starts along an empty path"
+        },
+        {
+          "id": "s04c18",
+          "text": "from first notice to decision.",
+          "dur": 2.4,
+          "beat": "The claim travels from first notice to decision"
+        },
+        {
+          "id": "s04c19",
+          "text": "In an illustrative delayed file, documents were complete on day three,",
+          "dur": 4.9,
+          "beat": "A day scale for the delayed file; documents complete at day three"
+        },
+        {
+          "id": "s04c20",
+          "text": "the decision came on day twenty-one,",
+          "dur": 2.8,
+          "beat": "Decision marker at day twenty-one"
+        },
+        {
+          "id": "s04c21",
+          "text": "and no update went out between days four and eighteen.",
+          "dur": 4.5,
+          "beat": "The gap with no update is shaded"
+        },
+        {
+          "id": "s04c22",
+          "text": "A comparable ordinary file closed in seven days",
+          "dur": 3.7,
+          "beat": "A shorter ordinary file bar on the same scale"
+        },
+        {
+          "id": "s04c23",
+          "text": "with three status messages.",
+          "dur": 2.0,
+          "beat": "Three status message dots on the ordinary file"
+        },
+        {
+          "id": "s04c24",
+          "text": "Document collection does not explain this delay:",
+          "dur": 3.3,
+          "beat": "The documents part is marked complete early"
+        },
+        {
+          "id": "s04c25",
+          "text": "the wait follows day three,",
+          "dur": 2.4,
+          "beat": "A bracket spans day three to day twenty-one"
+        },
+        {
+          "id": "s04c26",
+          "text": "and the missing updates may account for the complaint.",
+          "dur": 4.1,
+          "beat": "Pins Wait and Silence drop onto the delayed file"
+        },
+        {
+          "id": "s04c27",
+          "text": "Pain-point mapping, which locates where staff or claimants struggle,",
+          "dur": 4.1,
+          "beat": "A claim path with points where staff and claimants struggle"
+        },
+        {
+          "id": "s04c28",
+          "text": "adds leads.",
+          "dur": 1.2,
+          "beat": "Each point becomes a lead"
+        },
+        {
+          "id": "s04c29",
+          "text": "Establishing the cause across all claims",
+          "dur": 2.8,
+          "beat": "Many claim files appear"
+        },
+        {
+          "id": "s04c30",
+          "text": "still requires comparable cases and a baseline,",
+          "dur": 3.3,
+          "beat": "Comparable pairs light up and a baseline bar appears"
+        },
+        {
+          "id": "s04c31",
+          "text": "meaning the measured performance before any change.",
+          "dur": 3.3,
+          "beat": "The baseline bar is labelled as measured before any change"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Structuring the interview",
+      "tagline": "Neutral questions, concrete examples",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "An interview tests these hypotheses only when we plan its questions,",
+          "dur": 4.9,
+          "beat": "Two hypotheses point into an interview plan"
+        },
+        {
+          "id": "s05c2",
+          "text": "so we structure it in three stages.",
+          "dur": 3.3,
+          "beat": "Three stages appear along a path"
+        },
+        {
+          "id": "s05c3",
+          "text": "First, we prepare by setting the objective,",
+          "dur": 3.3,
+          "beat": "Prepare lights with Objective"
+        },
+        {
+          "id": "s05c4",
+          "text": "choosing participants and reading the existing process documents.",
+          "dur": 3.7,
+          "beat": "Participants and Process documents join Prepare"
+        },
+        {
+          "id": "s05c5",
+          "text": "Second, we conduct it with neutral,",
+          "dur": 2.8,
+          "beat": "Conduct lights with Neutral"
+        },
+        {
+          "id": "s05c6",
+          "text": "open questions that ask for specific cases,",
+          "dur": 3.3,
+          "beat": "Open and Specific cases join"
+        },
+        {
+          "id": "s05c7",
+          "text": "and follow up with “Where is that recorded?”",
+          "dur": 3.7,
+          "beat": "The follow-up question appears"
+        },
+        {
+          "id": "s05c8",
+          "text": "Third, we confirm our understanding with the people who provided it.",
+          "dur": 4.9,
+          "beat": "Confirm lights and our notes go back to the people"
+        },
+        {
+          "id": "s05c9",
+          "text": "Each stakeholder receives a different opening question.",
+          "dur": 3.3,
+          "beat": "The stages shrink to a strip and six role slots appear"
+        },
+        {
+          "id": "s05c10",
+          "text": "We ask the COO, as the sponsor, which decision is due this quarter.",
+          "dur": 5.8,
+          "beat": "COO or sponsor card"
+        },
+        {
+          "id": "s05c11",
+          "text": "We ask the claims handler to walk through the most recent slow claim,",
+          "dur": 5.8,
+          "beat": "Claims handler card"
+        },
+        {
+          "id": "s05c12",
+          "text": "and the operations lead which events start and stop the clock.",
+          "dur": 4.9,
+          "beat": "Operations lead card"
+        },
+        {
+          "id": "s05c13",
+          "text": "The complaints team separates late payments from missing updates,",
+          "dur": 4.1,
+          "beat": "Complaints team card"
+        },
+        {
+          "id": "s05c14",
+          "text": "the data owner names the systems holding those events,",
+          "dur": 4.1,
+          "beat": "Data owner card"
+        },
+        {
+          "id": "s05c15",
+          "text": "and compliance states what the regulator asked.",
+          "dur": 3.3,
+          "beat": "Compliance card"
+        },
+        {
+          "id": "s05c16",
+          "text": "A leading question such as “How much time would AI save?”",
+          "dur": 4.9,
+          "beat": "A yellow tagged leading question appears alone"
+        },
+        {
+          "id": "s05c17",
+          "text": "presupposes both the solution and the benefit.",
+          "dur": 3.3,
+          "beat": "Two tags show what it assumes"
+        },
+        {
+          "id": "s05c18",
+          "text": "The neutral form asks what would change a decision,",
+          "dur": 4.1,
+          "beat": "The neutral rewrite appears beside it"
+        },
+        {
+          "id": "s05c19",
+          "text": "and how we would measure that change.",
+          "dur": 3.3,
+          "beat": "The measure question joins the rewrite"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "From answers to a prompt",
+      "tagline": "A suspected cause stays a hypothesis",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The interview answers now need to become a specification",
+          "dur": 4.1,
+          "beat": "Answer notes flow into one specification document"
+        },
+        {
+          "id": "s06c2",
+          "text": "the model can act on, and each has a defined destination.",
+          "dur": 4.9,
+          "beat": "Goal, Context and Success cards appear"
+        },
+        {
+          "id": "s06c3",
+          "text": "The suspected root cause informs the Goal,",
+          "dur": 3.3,
+          "beat": "Root cause feeds Goal"
+        },
+        {
+          "id": "s06c4",
+          "text": "stated as something to test.",
+          "dur": 2.4,
+          "beat": "A to test tag joins the Goal"
+        },
+        {
+          "id": "s06c5",
+          "text": "The environment and constraints, including systems, rules,",
+          "dur": 3.3,
+          "beat": "Environment and constraints feed Context, with systems and rules"
+        },
+        {
+          "id": "s06c6",
+          "text": "people and limits, form the Context.",
+          "dur": 2.8,
+          "beat": "People and limits join"
+        },
+        {
+          "id": "s06c7",
+          "text": "The client’s KPIs define Success.",
+          "dur": 2.4,
+          "beat": "Client KPIs feed Success, labelled a business measure"
+        },
+        {
+          "id": "s06c8",
+          "text": "Consider four hypothetical replies from the insurer.",
+          "dur": 3.3,
+          "beat": "An empty four-row mapping appears"
+        },
+        {
+          "id": "s06c9",
+          "text": "“We suspect a queue after documents arrive” yields a Goal:",
+          "dur": 4.5,
+          "beat": "Row one reply and arrow to Goal"
+        },
+        {
+          "id": "s06c10",
+          "text": "test whether waiting after receipt coincides",
+          "dur": 2.8,
+          "beat": "Goal fragment starts"
+        },
+        {
+          "id": "s06c11",
+          "text": "with delayed status updates.",
+          "dur": 2.0,
+          "beat": "Goal fragment completes"
+        },
+        {
+          "id": "s06c12",
+          "text": "“The service standard defines the intended route,",
+          "dur": 3.3,
+          "beat": "Row two reply"
+        },
+        {
+          "id": "s06c13",
+          "text": "and complaints come from escalated cases” yields Context",
+          "dur": 3.7,
+          "beat": "Arrow to Context"
+        },
+        {
+          "id": "s06c14",
+          "text": "that separates designed steps from reported experience.",
+          "dur": 3.3,
+          "beat": "Context fragment appears"
+        },
+        {
+          "id": "s06c15",
+          "text": "That Context also prevents projecting",
+          "dur": 2.4,
+          "beat": "A second Context line appears"
+        },
+        {
+          "id": "s06c16",
+          "text": "the escalated complaint rate onto all claims.",
+          "dur": 3.3,
+          "beat": "The line completes"
+        },
+        {
+          "id": "s06c17",
+          "text": "“We care about time from complete file to decision” yields Success",
+          "dur": 4.9,
+          "beat": "Row three reply and arrow to Success"
+        },
+        {
+          "id": "s06c18",
+          "text": "that names both events, the claim cohort and the data source.",
+          "dur": 4.9,
+          "beat": "Success fragment names events, cohort, source"
+        },
+        {
+          "id": "s06c19",
+          "text": "Where a timestamp is missing, the elapsed time stays unknown.",
+          "dur": 4.5,
+          "beat": "The unknown rule is added"
+        },
+        {
+          "id": "s06c20",
+          "text": "“We have not agreed who signs off” becomes",
+          "dur": 3.7,
+          "beat": "Row four reply"
+        },
+        {
+          "id": "s06c21",
+          "text": "an open Success question about review ownership.",
+          "dur": 3.3,
+          "beat": "The open question appears"
+        },
+        {
+          "id": "s06c22",
+          "text": "The suspected queue remains a hypothesis,",
+          "dur": 2.8,
+          "beat": "A Hypothesis badge settles on the Goal row"
+        },
+        {
+          "id": "s06c23",
+          "text": "and the prompt must label it as one.",
+          "dur": 3.7,
+          "beat": "The Goal row lights with the badge"
+        },
+        {
+          "id": "s06c24",
+          "text": "A KPI also differs from a quality test",
+          "dur": 3.7,
+          "beat": "A KPI card and a quality test card appear"
+        },
+        {
+          "id": "s06c25",
+          "text": "on the written memo we ask the model to produce.",
+          "dur": 4.5,
+          "beat": "A memo document sits with the quality test"
+        },
+        {
+          "id": "s06c26",
+          "text": "The memo can pass review before any claim moves faster,",
+          "dur": 4.5,
+          "beat": "The memo passes review while the claim time bar does not move"
+        },
+        {
+          "id": "s06c27",
+          "text": "so Success must state which of the two it checks.",
+          "dur": 4.5,
+          "beat": "A Success card asks which of the two it checks"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Meta-prompting in discovery",
+      "tagline": "The client confirms the measure",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "We can also use a model to help build that specification,",
+          "dur": 4.9,
+          "beat": "A model bot works on a specification document"
+        },
+        {
+          "id": "s07c2",
+          "text": "a practice known as meta-prompting.",
+          "dur": 2.4,
+          "beat": "The term Meta-prompting appears"
+        },
+        {
+          "id": "s07c3",
+          "text": "The term means using a model to draft or improve a prompt.",
+          "dur": 5.3,
+          "beat": "Its definition appears with draft and improve arrows"
+        },
+        {
+          "id": "s07c4",
+          "text": "In discovery, it extends to the interview questions",
+          "dur": 3.7,
+          "beat": "A loop starts with Draft questions"
+        },
+        {
+          "id": "s07c5",
+          "text": "whose answers feed the prompt, and it runs as a loop.",
+          "dur": 4.9,
+          "beat": "The loop track appears"
+        },
+        {
+          "id": "s07c6",
+          "text": "The model drafts questions, we review and edit them,",
+          "dur": 4.1,
+          "beat": "Check and edit node joins"
+        },
+        {
+          "id": "s07c7",
+          "text": "and then we put them to the client.",
+          "dur": 3.7,
+          "beat": "Ask the client node joins"
+        },
+        {
+          "id": "s07c8",
+          "text": "The model then reads our notes,",
+          "dur": 2.8,
+          "beat": "Find gaps node joins"
+        },
+        {
+          "id": "s07c9",
+          "text": "identifies gaps and uses the answers to refine the prompt.",
+          "dur": 4.5,
+          "beat": "Refine prompt closes the loop and a marker circles"
+        },
+        {
+          "id": "s07c10",
+          "text": "Its coverage has limits.",
+          "dur": 2.0,
+          "beat": "A coverage gauge appears"
+        },
+        {
+          "id": "s07c11",
+          "text": "In ReqElicitGym, a February twenty twenty-six benchmark,",
+          "dur": 3.3,
+          "beat": "The benchmark name and date appear"
+        },
+        {
+          "id": "s07c12",
+          "text": "seven models interviewing simulated website clients",
+          "dur": 2.8,
+          "beat": "Seven models question a simulated client"
+        },
+        {
+          "id": "s07c13",
+          "text": "elicited fewer than half of the unstated requirements.",
+          "dur": 3.7,
+          "beat": "The coverage bar stops short of the half mark"
+        },
+        {
+          "id": "s07c14",
+          "text": "A simulation across one hundred and one scenarios",
+          "dur": 3.7,
+          "beat": "A 101 scenarios card appears"
+        },
+        {
+          "id": "s07c15",
+          "text": "cannot predict a particular interview with a COO,",
+          "dur": 3.7,
+          "beat": "A real COO interview stands apart with a question mark"
+        },
+        {
+          "id": "s07c16",
+          "text": "but it justifies treating generated questions as drafts.",
+          "dur": 3.7,
+          "beat": "Generated questions get a Draft stamp"
+        },
+        {
+          "id": "s07c17",
+          "text": "A practical instruction reads: “Read these de-identified notes.",
+          "dur": 3.7,
+          "beat": "A prompt card types its first sentence"
+        },
+        {
+          "id": "s07c18",
+          "text": "List unresolved terms, and propose a neutral probe for each.”",
+          "dur": 4.5,
+          "beat": "The instruction completes"
+        },
+        {
+          "id": "s07c19",
+          "text": "If the model proposes “Why is the team late?”,",
+          "dur": 4.1,
+          "beat": "The model's proposed question appears"
+        },
+        {
+          "id": "s07c20",
+          "text": "we rewrite it as “When did this file first wait, if at all?”,",
+          "dur": 5.8,
+          "beat": "The rewrite appears under it"
+        },
+        {
+          "id": "s07c21",
+          "text": "which presumes neither fault nor delay.",
+          "dur": 2.8,
+          "beat": "No fault and no delay assumed tags"
+        },
+        {
+          "id": "s07c22",
+          "text": "We then check for leading questions and missing stakeholders.",
+          "dur": 4.1,
+          "beat": "A yellow check tag and an empty stakeholder seat"
+        },
+        {
+          "id": "s07c23",
+          "text": "The model can propose a measure,",
+          "dur": 2.8,
+          "beat": "The model offers a proposed measure"
+        },
+        {
+          "id": "s07c24",
+          "text": "but only the client can confirm that it is the intended one.",
+          "dur": 5.3,
+          "beat": "The client confirms the measure"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What we established",
+      "tagline": "Five ideas, in the order we built them",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Discovery establishes what is true before anyone builds anything,",
+          "dur": 4.1,
+          "beat": "Point one appears beside the Symptom card"
+        },
+        {
+          "id": "s08c2",
+          "text": "while the business decision stays with the process owner.",
+          "dur": 4.1,
+          "beat": "Point one lights"
+        },
+        {
+          "id": "s08c3",
+          "text": "A symptom such as slow claims can have several causes,",
+          "dur": 4.5,
+          "beat": "Point two appears"
+        },
+        {
+          "id": "s08c4",
+          "text": "and each answer remains a hypothesis until evidence supports it.",
+          "dur": 4.5,
+          "beat": "Point two lights"
+        },
+        {
+          "id": "s08c5",
+          "text": "Neutral questions about specific cases",
+          "dur": 2.4,
+          "beat": "Point three appears"
+        },
+        {
+          "id": "s08c6",
+          "text": "avoid presupposing the solution.",
+          "dur": 2.0,
+          "beat": "Point three lights"
+        },
+        {
+          "id": "s08c7",
+          "text": "The suspected cause then shapes the Goal,",
+          "dur": 3.3,
+          "beat": "Point four appears"
+        },
+        {
+          "id": "s08c8",
+          "text": "constraints form the Context, and the client’s KPIs define Success.",
+          "dur": 4.5,
+          "beat": "Point four lights"
+        },
+        {
+          "id": "s08c9",
+          "text": "A model drafts questions and identifies gaps,",
+          "dur": 3.3,
+          "beat": "Point five appears"
+        },
+        {
+          "id": "s08c10",
+          "text": "and the client confirms the measure.",
+          "dur": 2.8,
+          "beat": "Point five lights"
+        },
+        {
+          "id": "s08c11",
+          "text": "After each interview, mark which answers came with evidence",
+          "dur": 4.1,
+          "beat": "An answer gets an Evidence tag"
+        },
+        {
+          "id": "s08c12",
+          "text": "and which came only with confidence.",
+          "dur": 2.8,
+          "beat": "Another answer gets a Confidence only tag"
+        },
+        {
+          "id": "s08c13",
+          "text": "A model writes with equal fluency from either,",
+          "dur": 3.7,
+          "beat": "The model writes two equal replies"
+        },
+        {
+          "id": "s08c14",
+          "text": "so the next step is checking its output against known facts.",
+          "dur": 4.9,
+          "beat": "The output moves to a Known facts check, all points lit"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Discovery as Meta-Prompting",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Discovery establishes what is true about a problem",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "before anyone commits to building a solution.",
+          "dur": 3.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "One symptom can have several causes, so every answer is a hypothesis",
+          "dur": 5.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "that neutral questions about specific cases help test.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "The suspected cause informs the Goal, constraints form the Context,",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "and the client’s KPIs define Success.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "A model drafts questions and finds gaps; the client confirms.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc8",
+          "text": "We applied this to an insurer’s claims delay,",
+          "dur": 3.7,
+          "beat": "The known card (Insurer claims delay) appears top right"
+        },
+        {
+          "id": "outroc9",
+          "text": "and the same method transfers to other client problems.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any client problem"
+        },
+        {
+          "id": "outroc10",
+          "text": "The build then starts from an agreed problem and measure.",
+          "dur": 4.5,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"FDE\" is read \"F D E\", only after \"Forward Deployed Engineer\" has been said in full. \"COO\" is read \"C O O\", after \"chief operating officer\". \"KPI\" is read \"K P I\" and \"KPIs\" \"K P Is\".",
+    "\"meta-prompting\" is read \"meta prompting\". \"ReqElicitGym\" is read \"Rek Elicit Gym\". \"Five Whys\" is two plain words.",
+    "Years and dates are spoken in full (\"twenty sixteen\", \"March twenty twenty-five\"). Numbers in words. GCS is never spoken; say Goal, Context and Success."
+  ],
+  "pronounce": {
+    "KPIs": "K P Is",
+    "FDE": "F D E",
+    "COO": "C O O",
+    "KPI": "K P I",
+    "meta-prompting": "meta prompting",
+    "Meta-prompting": "Meta prompting",
+    "ReqElicitGym": "Rek Elicit Gym",
+    "Read these": "Reed these"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

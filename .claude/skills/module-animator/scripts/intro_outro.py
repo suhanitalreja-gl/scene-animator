@@ -84,7 +84,9 @@ def check_intro(path):
         r.err("no 'SCRIPT (as spoken)' block; use assets/intro-template.txt")
         return r.done("intro")
     script = " ".join(m.group(1).split())
-    for part in ("Hello", "Why it matters", "The easy way through"):
+    if "The easy way through" in t:                       # the part's earlier name, in files already built
+        t = t.replace("The easy way through", "The approach")
+    for part in ("Hello", "Why it matters", "The approach"):
         if not re.search(rf"^\s*\d\.\s*{part}:", t, re.M):
             r.err(f"STRUCTURE is missing the part '{part}'")
     first = re.split(r"(?<=[.!?])\s+", script)

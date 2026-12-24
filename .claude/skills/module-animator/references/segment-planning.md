@@ -75,7 +75,7 @@ Every segment uses the same frame (`check_animate.py` fails a spec that breaks i
 | 1 | `cover` | a situation the learner recognises, and the question it raises (the intro) | up to about 190 words |
 | 2 | `agenda` | three to five things this segment will do, as sentences that name their objects; the definitions item lists every term scene 3 defines | up to about 110 words, at most 60 seconds |
 | 3 to 9 | teaching kinds (`definition`, `comparison`, `process`, `number`, `excerpt`) | teaching (the explanation), mechanism, worked examples, click | up to about 190 words each, as long as the idea needs |
-| last | `summary` | three to five one-sentence points the segment established (the follow-up) | up to about 140 words, closing on the landing beat and the hand-off |
+| last | `summary` | the points the segment established, spoken as connected thought (the follow-up) | up to about 140 words, closing on the landing beat and the hand-off |
 
 Segment 1 adds the module objectives (`list`) as scene 3, up to about 100 words. The final segment places the summary before two more scenes: the module close (`close`, one column per reader, the big idea in the tagline), up to about 150 words, and the module's one `landing` scene, under 60 words. A content scene over 90 seconds is split.
 
@@ -84,7 +84,7 @@ Segment 1 adds the module objectives (`list`) as scene 3, up to about 100 words.
 **Inside the teaching scenes:**
 
 - Segment 1 carries a module objectives scene (`list`, "By the end of this module we will be able to:") right after its agenda, restating the learning outcomes in six lines or fewer.
-- The first teaching scene after the agenda in every segment defines the topic's terms: one `definition` scene per term (up to three small terms in one scene, each with its own example object), unless the cover and agenda already carry them.
+- The first teaching scene after the agenda in every segment defines the topic's terms: one `definition` scene per term (up to three small terms in one scene, each shown on the segment's worked example), unless the cover and agenda already carry them.
 - Then the mechanism, one link per scene (a `process` scene or a sequence of them), with at least one worked example told in full as objects that act. The program's own examples come before any illustrative scenario a brief wrote.
 - A click only where reconciliation lists a genuine reversal for the topic. Without one, the mechanism runs into the summary.
 
@@ -105,10 +105,10 @@ Use `assets/module-plan-template.md` for the module-level plan (`plan/segment-pl
 - Every segment has a cover, an agenda as scene 2, at most the profile's content scenes including the cover, and a summary.
 - Every agenda's definitions item names the terms its definition scenes define.
 - No slide plan breaks a rule in the profile's `writing.md` (for AINP: a labelled course convention, a developer file format).
-- Segment 1 scene 1 names an experience, not a product; segment 1 carries the module objectives scene.
+- Segment 1 scene 1 states an engineering problem, not a product; segment 1 carries the module objectives scene.
 - Every scene names a brief passage, not a heading, and one visual idea (agenda, list and summary excepted).
 - Exactly one `landing` scene, on the module's last scene.
 - Every MONITOR claim placed on a scene is marked MONITOR in the plan.
 - Every deferred item from the inputs is under "Deferred"; no scene and no narration carries one.
 - Runtime per segment under the profile's `segment_minutes` cap; no minimum, and no scene or narration added only to reach a time.
-- Every segment still teaches as a teacher does: the cover introduces the topic, the teaching scenes explain it (terms, then mechanism) with at least one worked example told in full, and the summary follows up and hands off.
+- Every segment still explains before it illustrates: the cover states the problem, the teaching scenes explain it (terms, then mechanism) with at least one worked example of the segment's own told in full, and the summary follows up and hands off.

@@ -1,0 +1,11 @@
+INTRO: The Agent Loop
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent run can stop for several reasons that the answer rarely states, so partial work can reach the client as finished.
+3. The approach: Read the agent loop, using a published household-simulator run.
+
+SCRIPT (as spoken)
+Hi everyone. An agent run can stop for several reasons, and the final answer rarely states which one applied. It may have met its goal, exhausted a step limit, hit an error or paused for a person. Ship that answer unchecked, and a partial result reaches the client as finished work. Reading the agent loop addresses this. We trace how each observation drives the next action and when a run terminates, using a published household-simulator run.

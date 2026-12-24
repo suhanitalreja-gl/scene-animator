@@ -1,0 +1,37 @@
+# outro.yaml: the "Key principles" outro of Catching Hallucinations, the last scene of the segment's own video.
+# module, segment and video_title come from the segment spec. Rules: references/intro-outro.md.
+
+points:
+  - head: Classify the failure
+    body: A hallucination is a claim stated as fact without adequate support.
+  - head: Verify the exact passage
+    body: A claim stays only when a passage matches it on all five attributes.
+  - head: Every check has blind spots
+    body: Self-consistency, model judges and spot checks each miss some errors.
+  - head: Remediate, then rescore
+    body: We ground the answer, permit abstention and score the edited version.
+
+known: HR policy assistant
+unknown: Any grounded system
+
+pronounce:
+  HR: "H R"
+
+cues:
+  - text: Hallucinations are claims stated as fact without adequate support,
+  - text: and their type determines the check.
+    show: p1
+  - text: A claim stays only when a source passage matches it.
+    show: p2
+  - text: Self-consistency, model judges and spot checks have blind spots,
+    show: p3
+  - text: so we combine them.
+  - text: We then ground the answer, permit abstention,
+    show: p4
+  - text: and score the edit again.
+  - text: We applied this to an HR policy assistant,
+    show: known
+  - text: and the same checks apply to any grounded system.
+    show: unknown
+  - text: That catches unsupported claims before release.
+    show: output

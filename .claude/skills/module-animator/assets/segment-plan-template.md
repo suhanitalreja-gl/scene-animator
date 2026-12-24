@@ -30,7 +30,7 @@ Refer to other segments by content or title, never by number.
 
 ## The segment
 
-LOs: {numbers}. Topic {n}, {all subtopics, or which}. Job: {one sentence}. Opens on: {the experience, or the hand-off from the previous segment}. Closes on: {the small closing tip and the hand-off}. Folded in: {material moved into a neighbour's narration, or "nothing"}. Worked example (one per segment): {who or what, its names and numbers; when the profile models it on the deferred work, which items it mirrors and how it differs from each}.
+LOs: {numbers}. Topic {n}, {all subtopics, or which}. Job: {one sentence}. Opens on: {the experience, or the hand-off from the previous segment}. Closes on: {the small closing tip and the hand-off}. Folded in: {material moved into a neighbour's narration, or "nothing"}. Worked example (one per segment, `example` in the spec): {who or what, its names and numbers; when the profile models it on the deferred work, which items it mirrors and how it differs from each}. Examples other segments use, not to be reused here: {industry, system and data of each}. Reason for reusing one (`example_reuse`): {reason, or "none"}.
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels (one to four words; the items for agenda, list, summary and close) | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|

@@ -1,0 +1,627 @@
+1
+00:00:00,500 --> 00:00:01,732
+Hi everyone.
+
+2
+00:00:02,082 --> 00:00:06,359
+A short request to an agent can trigger a long chain of tool calls
+
+3
+00:00:06,419 --> 00:00:10,267
+built on a reading of the task nobody intended.
+
+4
+00:00:10,617 --> 00:00:12,672
+The cost surfaces late,
+
+5
+00:00:12,852 --> 00:00:17,672
+as rework or as a decision resting on the wrong evidence.
+
+6
+00:00:18,022 --> 00:00:22,674
+Goal-style prompting addresses this by specifying the end state
+
+7
+00:00:22,734 --> 00:00:26,457
+and the constraints, and leaving the route to the agent.
+
+8
+00:00:26,807 --> 00:00:30,251
+We apply it to an illustrative healthcare case,
+
+9
+00:00:30,431 --> 00:00:35,020
+summarising prior authorisation requests for a clinical reviewer.
+
+10
+00:00:36,520 --> 00:00:41,404
+An underspecified request to an agent rarely announces itself.
+
+11
+00:00:41,754 --> 00:00:45,699
+The agent plans, calls its tools and returns a fluent,
+
+12
+00:00:45,879 --> 00:00:49,573
+well-structured result for a task we did not intend.
+
+13
+00:00:49,923 --> 00:00:53,757
+One ambiguous term admitted two readings,
+
+14
+00:00:53,937 --> 00:00:56,728
+and the model resolved it without asking.
+
+15
+00:00:57,078 --> 00:01:02,689
+The fault lies upstream of execution, in how we specified the task.
+
+16
+00:01:03,039 --> 00:01:06,970
+A prompt can give instructions, the steps to execute,
+
+17
+00:01:07,150 --> 00:01:10,428
+or it can give a goal, the end state to reach.
+
+18
+00:01:10,778 --> 00:01:13,472
+That choice, steps against goals,
+
+19
+00:01:13,652 --> 00:01:17,083
+determines how much of the route the model decides.
+
+20
+00:01:17,433 --> 00:01:19,572
+So how should we specify a task
+
+21
+00:01:19,632 --> 00:01:22,432
+for an agent that plans its own actions?
+
+22
+00:01:23,932 --> 00:01:29,066
+We answer that in five parts, ordered as they arise in delivery work.
+
+23
+00:01:29,416 --> 00:01:33,736
+First, we define the terms: milestone, baseline,
+
+24
+00:01:33,916 --> 00:01:37,874
+instruction-style and goal-style prompts, and delegation.
+
+25
+00:01:38,224 --> 00:01:42,669
+Second, we establish what a first useful answer proves
+
+26
+00:01:42,729 --> 00:01:44,340
+and what it leaves open.
+
+27
+00:01:44,690 --> 00:01:49,884
+Third, we compare the two prompt styles and decide where each fits.
+
+28
+00:01:50,234 --> 00:01:54,609
+Fourth, we specify delegation with explicit limits.
+
+29
+00:01:54,959 --> 00:02:00,084
+Finally, we identify what a vague request leaves undecided
+
+30
+00:02:00,144 --> 00:02:02,678
+and how an agent resolves the gap.
+
+31
+00:02:04,178 --> 00:02:06,340
+Before improving any prompt,
+
+32
+00:02:06,520 --> 00:02:11,562
+we need one useful result and a precise view of what it establishes.
+
+33
+00:02:11,912 --> 00:02:14,440
+The first milestone is a useful,
+
+34
+00:02:14,620 --> 00:02:18,564
+checkable output obtained by prompting the agent directly,
+
+35
+00:02:18,744 --> 00:02:22,911
+before we build any custom tooling or orchestration.
+
+36
+00:02:23,261 --> 00:02:25,775
+That output becomes the baseline:
+
+37
+00:02:25,955 --> 00:02:29,760
+the reference against which we measure every later change.
+
+38
+00:02:30,110 --> 00:02:33,819
+We start simple so that any added complexity
+
+39
+00:02:33,879 --> 00:02:36,017
+has a measured gain to show.
+
+40
+00:02:36,367 --> 00:02:41,270
+Consider a client, a health insurer, that handles prior authorisation,
+
+41
+00:02:41,450 --> 00:02:45,617
+the approval it requires before paying for certain treatments.
+
+42
+00:02:45,967 --> 00:02:50,786
+A clinical reviewer receives an illustrative forty-page request
+
+43
+00:02:50,846 --> 00:02:54,096
+and judges it against five coverage criteria.
+
+44
+00:02:54,446 --> 00:02:56,974
+We ask the agent to summarise it.
+
+45
+00:02:57,324 --> 00:03:00,796
+The resulting one-page summary separates what the file states
+
+46
+00:03:00,856 --> 00:03:02,467
+from what remains open,
+
+47
+00:03:02,647 --> 00:03:06,995
+such as criteria without evidence and records that are missing.
+
+48
+00:03:07,345 --> 00:03:11,122
+The reviewer can verify it against the source pages.
+
+49
+00:03:11,472 --> 00:03:16,292
+It establishes neither accuracy on other requests nor readiness
+
+50
+00:03:16,352 --> 00:03:20,907
+for production, meaning reliable use in the client’s daily work.
+
+51
+00:03:21,257 --> 00:03:23,063
+With a baseline recorded,
+
+52
+00:03:23,243 --> 00:03:27,490
+how do we specify the task so the next result improves on it?
+
+53
+00:03:28,990 --> 00:03:31,236
+Improving on the baseline starts
+
+54
+00:03:31,296 --> 00:03:34,268
+with a choice between two prompt styles.
+
+55
+00:03:34,618 --> 00:03:38,034
+An instruction-style prompt specifies the procedure:
+
+56
+00:03:38,214 --> 00:03:40,242
+the steps and their order.
+
+57
+00:03:40,592 --> 00:03:45,023
+A goal-style prompt specifies the end state and its constraints,
+
+58
+00:03:45,203 --> 00:03:47,481
+and leaves the route to the agent.
+
+59
+00:03:47,831 --> 00:03:51,094
+An agent’s advantage is choosing its next action
+
+60
+00:03:51,154 --> 00:03:53,752
+from what each tool call returns.
+
+61
+00:03:54,102 --> 00:03:58,824
+A fixed script discards that advantage where many routes are valid,
+
+62
+00:03:59,004 --> 00:04:03,115
+and it breaks when an input arrives in an unexpected format.
+
+63
+00:04:03,465 --> 00:04:07,173
+Goal-style is therefore the default for open-ended work.
+
+64
+00:04:07,523 --> 00:04:12,759
+Explicit steps remain correct where order or policy is mandatory,
+
+65
+00:04:12,939 --> 00:04:18,287
+so specificity should track how fragile and variable the task is.
+
+66
+00:04:18,637 --> 00:04:21,012
+For the prior authorisation summary,
+
+67
+00:04:21,192 --> 00:04:25,622
+an instruction-style prompt says extract the diagnosis,
+
+68
+00:04:25,802 --> 00:04:29,497
+list prior treatments, then fill a template.
+
+69
+00:04:29,847 --> 00:04:33,888
+A goal-style prompt asks for the evidence for and against
+
+70
+00:04:33,948 --> 00:04:37,393
+each of the five criteria, cited by page.
+
+71
+00:04:37,743 --> 00:04:40,646
+It still keeps one mandatory step,
+
+72
+00:04:40,826 --> 00:04:44,437
+verifying every citation before release.
+
+73
+00:04:44,787 --> 00:04:48,439
+No controlled study has ranked the two styles,
+
+74
+00:04:48,619 --> 00:04:51,925
+and more detail is no safer by default.
+
+75
+00:04:52,275 --> 00:04:56,317
+Over-specific guidance can degrade results on some models.
+
+76
+00:04:56,667 --> 00:05:00,500
+The twenty twenty-five paper What Prompts Don’t Say also found
+
+77
+00:05:00,560 --> 00:05:03,560
+performance falling on some software tasks
+
+78
+00:05:03,620 --> 00:05:05,606
+as requirements accumulated.
+
+79
+00:05:05,956 --> 00:05:09,864
+If the route stays open, what must the prompt still fix?
+
+80
+00:05:11,364 --> 00:05:13,943
+Fixing the outcome and the limits,
+
+81
+00:05:14,123 --> 00:05:17,331
+while leaving the execution path to the agent,
+
+82
+00:05:17,511 --> 00:05:19,400
+is what we call delegation.
+
+83
+00:05:19,750 --> 00:05:23,986
+A practical test applies: if a competent colleague without our context
+
+84
+00:05:24,046 --> 00:05:28,935
+could not act on the request, the model is unlikely to.
+
+85
+00:05:29,285 --> 00:05:33,605
+A complete delegation settles five things.
+
+86
+00:05:33,955 --> 00:05:36,955
+First, the decision the work will inform,
+
+87
+00:05:37,135 --> 00:05:39,732
+which determines what counts as relevant.
+
+88
+00:05:40,082 --> 00:05:45,290
+Second, the reader, who sets the terminology and depth.
+
+89
+00:05:45,640 --> 00:05:50,654
+Third, the permitted sources, so that every claim stays traceable.
+
+90
+00:05:51,004 --> 00:05:53,365
+Fourth, the forbidden actions.
+
+91
+00:05:53,715 --> 00:05:56,035
+Fifth, the return condition,
+
+92
+00:05:56,215 --> 00:05:59,242
+which says when to stop and come back to us.
+
+93
+00:05:59,592 --> 00:06:01,342
+Search order stays open.
+
+94
+00:06:01,692 --> 00:06:05,803
+Delegation therefore demands more precision on outcome
+
+95
+00:06:05,863 --> 00:06:10,016
+and constraints than a script does, and less on the path.
+
+96
+00:06:10,366 --> 00:06:11,783
+For the insurer,
+
+97
+00:06:11,963 --> 00:06:15,616
+the work informs the reviewer’s authorisation decision,
+
+98
+00:06:15,796 --> 00:06:18,129
+and that reviewer is the reader.
+
+99
+00:06:18,479 --> 00:06:21,076
+The agent uses only the request,
+
+100
+00:06:21,256 --> 00:06:25,617
+clinical notes and coverage policy, marks missing evidence,
+
+101
+00:06:25,797 --> 00:06:30,172
+asks before querying patient records, and drafts only.
+
+102
+00:06:30,522 --> 00:06:34,467
+A written limit enforces nothing by itself.
+
+103
+00:06:34,817 --> 00:06:37,567
+The application enforces permissions,
+
+104
+00:06:37,747 --> 00:06:40,094
+and the client keeps the decision.
+
+105
+00:06:40,444 --> 00:06:44,092
+What does an agent do when the prompt omits these?
+
+106
+00:06:45,592 --> 00:06:50,476
+The model resolves every requirement we leave unstated,
+
+107
+00:06:50,656 --> 00:06:53,281
+and the output rarely shows where.
+
+108
+00:06:53,631 --> 00:06:57,659
+A vague request leaves three things undecided:
+
+109
+00:06:57,839 --> 00:07:01,048
+the target, the measure and the stopping rule.
+
+110
+00:07:01,398 --> 00:07:05,898
+Take the request to summarise a prior authorisation file.
+
+111
+00:07:06,248 --> 00:07:08,609
+The target could be the clinical history,
+
+112
+00:07:08,789 --> 00:07:11,580
+the evidence against coverage criteria,
+
+113
+00:07:11,760 --> 00:07:14,441
+or the list of missing documents.
+
+114
+00:07:14,791 --> 00:07:18,485
+Each reading produces a different, plausible page.
+
+115
+00:07:18,835 --> 00:07:20,558
+The measure could be brevity,
+
+116
+00:07:20,738 --> 00:07:24,710
+completeness or traceability to source pages.
+
+117
+00:07:25,060 --> 00:07:28,338
+The stopping rule could end at the attached documents
+
+118
+00:07:28,398 --> 00:07:31,384
+or continue into the patient record system.
+
+119
+00:07:31,734 --> 00:07:34,289
+An agent often selects one reading
+
+120
+00:07:34,349 --> 00:07:37,738
+and proceeds without flagging the choice.
+
+121
+00:07:38,088 --> 00:07:41,588
+A May twenty twenty-six benchmark of data-science agents found
+
+122
+00:07:41,648 --> 00:07:43,815
+that obscuring the prediction target
+
+123
+00:07:43,875 --> 00:07:47,180
+or the evaluation objective lowered performance,
+
+124
+00:07:47,360 --> 00:07:49,749
+across fifty-one target tasks,
+
+125
+00:07:49,929 --> 00:07:53,457
+sixty-one objective tasks and five agents.
+
+126
+00:07:53,807 --> 00:07:57,835
+A benchmark of underspecified software tasks,
+
+127
+00:07:58,015 --> 00:08:01,056
+revised in February twenty twenty-six, found
+
+128
+00:08:01,116 --> 00:08:06,297
+that models almost never ask clarifying questions unless prompted.
+
+129
+00:08:06,647 --> 00:08:10,328
+Prompting for questions is no complete remedy,
+
+130
+00:08:10,508 --> 00:08:14,091
+since the data-science agents also mistimed theirs.
+
+131
+00:08:14,441 --> 00:08:18,524
+A missing stopping rule can end a run early or let it overrun,
+
+132
+00:08:18,704 --> 00:08:21,315
+although both have other causes too.
+
+133
+00:08:21,665 --> 00:08:25,756
+The prompt has to settle all three before the agent does.
+
+134
+00:08:27,256 --> 00:08:31,974
+A first useful answer is both a milestone and a baseline,
+
+135
+00:08:32,154 --> 00:08:35,126
+something to verify and measure against,
+
+136
+00:08:35,306 --> 00:08:38,931
+with reliability and production readiness still unproven.
+
+137
+00:08:39,281 --> 00:08:41,225
+Beyond that baseline,
+
+138
+00:08:41,405 --> 00:08:45,739
+a goal-style prompt states the end state and constraints,
+
+139
+00:08:45,919 --> 00:08:51,058
+while mandatory order or policy stays written as explicit steps.
+
+140
+00:08:51,408 --> 00:08:55,797
+Delegation puts the precision on the outcome and the limits,
+
+141
+00:08:55,977 --> 00:08:58,921
+with permissions enforced by the application
+
+142
+00:08:58,981 --> 00:09:01,578
+and the decision held by the client.
+
+143
+00:09:01,928 --> 00:09:04,359
+A vague request hands the target,
+
+144
+00:09:04,539 --> 00:09:07,928
+the measure and the stopping rule to the agent.
+
+145
+00:09:08,278 --> 00:09:13,014
+Before sending a request, write one line for each of those three,
+
+146
+00:09:13,194 --> 00:09:16,027
+and check that a colleague would read them the same way.
+
+147
+00:09:16,377 --> 00:09:21,488
+Those lines feed the three parts of a well-formed goal-style prompt,
+
+148
+00:09:21,668 --> 00:09:23,426
+which is where we go next.
+
+149
+00:09:24,926 --> 00:09:29,033
+A first useful answer from an agent gives us a baseline,
+
+150
+00:09:29,213 --> 00:09:33,032
+with reliability on other inputs still to be shown.
+
+151
+00:09:33,382 --> 00:09:37,757
+A goal-style prompt fixes the end state and the constraints,
+
+152
+00:09:37,937 --> 00:09:40,257
+and leaves the route to the agent.
+
+153
+00:09:40,607 --> 00:09:45,690
+Explicit steps stay where order or policy is mandatory.
+
+154
+00:09:46,040 --> 00:09:50,512
+We state the target, the measure and the stopping rule ourselves.
+
+155
+00:09:50,862 --> 00:09:55,182
+These rules came from summarising prior authorisation requests,
+
+156
+00:09:55,362 --> 00:09:59,389
+and they apply to any task we delegate to an agent.
+
+157
+00:09:59,739 --> 00:10:03,984
+The agent then works against a definition of done we can test.

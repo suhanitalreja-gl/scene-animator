@@ -1,0 +1,1064 @@
+{
+  "title": "Prompting, Discovery and Evaluations: The Agent Loop",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 3,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "An agent run can stop for several reasons,",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "and the final answer rarely states which one applied.",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "It may have met its goal, exhausted a step limit,",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "hit an error or paused for a person.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "Ship that answer unchecked,",
+          "dur": 2.0,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "and a partial result reaches the client as finished work.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "Reading the agent loop addresses this.",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "We trace how each observation drives the next action",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc10",
+          "text": "and when a run terminates, using a published household-simulator run.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "The Agent Loop",
+      "tagline": "What drives each step, and what terminates the run",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent can issue a series of tool calls and then terminate,",
+          "dur": 5.3,
+          "beat": "The agent appears with an empty dotted path"
+        },
+        {
+          "id": "s01c2",
+          "text": "leaving no clear account of why.",
+          "dur": 2.8,
+          "beat": "The path ends in a gap with a question mark"
+        },
+        {
+          "id": "s01c3",
+          "text": "It reads a file, runs a search,",
+          "dur": 3.3,
+          "beat": "The steps Read and Search fill in"
+        },
+        {
+          "id": "s01c4",
+          "text": "reads another file, searches again and returns.",
+          "dur": 3.3,
+          "beat": "Read and Search fill in again; the answer card returns"
+        },
+        {
+          "id": "s01c5",
+          "text": "The output alone does not show whether it met its goal,",
+          "dur": 4.9,
+          "beat": "A faint tag asks Goal met"
+        },
+        {
+          "id": "s01c6",
+          "text": "exhausted a limit or failed.",
+          "dur": 2.4,
+          "beat": "Tags Limit reached and Failed appear"
+        },
+        {
+          "id": "s01c7",
+          "text": "The control structure behind this behaviour is the agent loop,",
+          "dur": 4.5,
+          "beat": "The chain leaves; the Agent loop title appears"
+        },
+        {
+          "id": "s01c8",
+          "text": "in which model inference and tool execution alternate",
+          "dur": 3.7,
+          "beat": "Model inference and Tool execution alternate on a loop"
+        },
+        {
+          "id": "s01c9",
+          "text": "until a termination condition holds.",
+          "dur": 2.4,
+          "beat": "An exit leads to Termination condition"
+        },
+        {
+          "id": "s01c10",
+          "text": "Each pass determines the next action,",
+          "dur": 2.8,
+          "beat": "The next action card lights"
+        },
+        {
+          "id": "s01c11",
+          "text": "and separate logic determines when the passes end.",
+          "dur": 3.7,
+          "beat": "The exit logic lights separately"
+        },
+        {
+          "id": "s01c12",
+          "text": "We can specify both and inspect both afterwards.",
+          "dur": 3.7,
+          "beat": "Both get an inspection outline"
+        },
+        {
+          "id": "s01c13",
+          "text": "So what drives each step, and what terminates the run?",
+          "dur": 4.5,
+          "beat": "The chain returns small between two questions"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Three terms, one run, then exits and failures",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Answering that requires a precise vocabulary",
+          "dur": 2.8,
+          "beat": "A Precise vocabulary card appears"
+        },
+        {
+          "id": "s02c2",
+          "text": "for what happens inside a run,",
+          "dur": 2.8,
+          "beat": "Inside a run shows action, result, next action"
+        },
+        {
+          "id": "s02c3",
+          "text": "so we build it in the order the loop uses it.",
+          "dur": 4.9,
+          "beat": "An arrow runs the loop order and the steps light in turn"
+        },
+        {
+          "id": "s02c4",
+          "text": "We define three terms, observation, stopping condition and trace,",
+          "dur": 4.1,
+          "beat": "The run picture leaves; item one and its three term pills appear"
+        },
+        {
+          "id": "s02c5",
+          "text": "each at the point where the argument first needs it.",
+          "dur": 4.5,
+          "beat": "The pills light in turn"
+        },
+        {
+          "id": "s02c6",
+          "text": "We then follow a single run",
+          "dur": 2.8,
+          "beat": "Item two appears"
+        },
+        {
+          "id": "s02c7",
+          "text": "and examine how each result shapes the next action.",
+          "dur": 4.1,
+          "beat": "A short chain of results and actions draws"
+        },
+        {
+          "id": "s02c8",
+          "text": "Finally, we compare the four ways a run can terminate",
+          "dur": 4.5,
+          "beat": "Item three appears with four exit dots"
+        },
+        {
+          "id": "s02c9",
+          "text": "with the four ways it can fail, because their outputs can look alike.",
+          "dur": 5.8,
+          "beat": "Four failure dots and two identical outputs appear"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Four moves on every pass",
+      "tagline": "Reason, act, observe, decide, then repeat or stop",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Each pass through the loop performs four operations,",
+          "dur": 3.7,
+          "beat": "Four numbered places on a ring; a marker tours one pass"
+        },
+        {
+          "id": "s03c2",
+          "text": "and the fourth ends in a branch.",
+          "dur": 3.3,
+          "beat": "The fourth place branches to Stop and Repeat"
+        },
+        {
+          "id": "s03c3",
+          "text": "The model first reasons about what it needs next.",
+          "dur": 4.1,
+          "beat": "Reason appears"
+        },
+        {
+          "id": "s03c4",
+          "text": "It then acts by emitting a tool call.",
+          "dur": 3.7,
+          "beat": "Act appears; a tool call card shows"
+        },
+        {
+          "id": "s03c5",
+          "text": "Next, it receives an observation, the result that the action returns,",
+          "dur": 4.9,
+          "beat": "Observe appears with the Observation label"
+        },
+        {
+          "id": "s03c6",
+          "text": "such as file contents, search hits or an error.",
+          "dur": 4.1,
+          "beat": "Three result cards show in the ring"
+        },
+        {
+          "id": "s03c7",
+          "text": "Finally, it decides whether to continue or stop.",
+          "dur": 3.7,
+          "beat": "Decide appears with Repeat and Stop branches"
+        },
+        {
+          "id": "s03c8",
+          "text": "ReAct, a method published in October twenty twenty-two,",
+          "dur": 3.7,
+          "beat": "ReAct and its date appear in the ring"
+        },
+        {
+          "id": "s03c9",
+          "text": "interleaves reasoning and action in this pattern.",
+          "dur": 3.3,
+          "beat": "Reason and Act light in turn"
+        },
+        {
+          "id": "s03c10",
+          "text": "The model only requests a call.",
+          "dur": 2.8,
+          "beat": "The model sits in the ring and sends a call request"
+        },
+        {
+          "id": "s03c11",
+          "text": "A controller, the surrounding application code, executes it,",
+          "dur": 3.7,
+          "beat": "The Controller frame closes round the ring; Runs the tool"
+        },
+        {
+          "id": "s03c12",
+          "text": "returns the result and enforces the conditions that end the run.",
+          "dur": 4.9,
+          "beat": "The result returns; Sets the exits"
+        },
+        {
+          "id": "s03c13",
+          "text": "The four operations are an explanatory model,",
+          "dur": 3.3,
+          "beat": "The ring is marked as an explanatory model"
+        },
+        {
+          "id": "s03c14",
+          "text": "and some runs complete without any tool call.",
+          "dur": 3.7,
+          "beat": "A shortcut skips Act and Observe"
+        },
+        {
+          "id": "s03c15",
+          "text": "Consider one published ReAct run in the ALFWorld household simulator,",
+          "dur": 4.5,
+          "beat": "The frame leaves; the simulator run is named"
+        },
+        {
+          "id": "s03c16",
+          "text": "where the task is to put a clean knife on a countertop.",
+          "dur": 5.3,
+          "beat": "The task card appears"
+        },
+        {
+          "id": "s03c17",
+          "text": "Partway through the search, the agent reasons",
+          "dur": 3.3,
+          "beat": "Reason is captioned Find a knife"
+        },
+        {
+          "id": "s03c18",
+          "text": "that a knife may be on a countertop and moves to the first one.",
+          "dur": 6.2,
+          "beat": "Act is captioned Check countertop 1"
+        },
+        {
+          "id": "s03c19",
+          "text": "It observes no knife there, so it decides to try the second.",
+          "dur": 5.3,
+          "beat": "No knife there, then Try countertop 2"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "What comes back steers the next step",
+      "tagline": "Each observation re-enters the context",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "The decision to try another location illustrates the property",
+          "dur": 4.1,
+          "beat": "The model sends Go to countertop 2"
+        },
+        {
+          "id": "s04c2",
+          "text": "that makes iteration useful.",
+          "dur": 2.0,
+          "beat": "The action travels to the simulator"
+        },
+        {
+          "id": "s04c3",
+          "text": "The controller appends each observation to the context,",
+          "dur": 3.7,
+          "beat": "An observation lands on the context stack"
+        },
+        {
+          "id": "s04c4",
+          "text": "the input the model reads on its next pass.",
+          "dur": 4.1,
+          "beat": "A path carries the context back to the model"
+        },
+        {
+          "id": "s04c5",
+          "text": "The next decision therefore rests on information",
+          "dur": 3.3,
+          "beat": "The next decision card appears by the model"
+        },
+        {
+          "id": "s04c6",
+          "text": "that was unavailable when the run began.",
+          "dur": 3.3,
+          "beat": "The new observation is outlined as new"
+        },
+        {
+          "id": "s04c7",
+          "text": "How much weight an observation can bear",
+          "dur": 3.3,
+          "beat": "A single observation appears alone"
+        },
+        {
+          "id": "s04c8",
+          "text": "depends on what it establishes.",
+          "dur": 2.4,
+          "beat": "Two branches open below it"
+        },
+        {
+          "id": "s04c9",
+          "text": "A retrieval hit is a candidate,",
+          "dur": 2.8,
+          "beat": "A search hit card: a lead"
+        },
+        {
+          "id": "s04c10",
+          "text": "and the passage needs reading before anything rests on it.",
+          "dur": 4.5,
+          "beat": "A lens passes over the passage"
+        },
+        {
+          "id": "s04c11",
+          "text": "An empty result shows only that this particular query",
+          "dur": 4.1,
+          "beat": "An empty result card appears"
+        },
+        {
+          "id": "s04c12",
+          "text": "or location returned nothing.",
+          "dur": 2.0,
+          "beat": "One place is empty; others are unsearched"
+        },
+        {
+          "id": "s04c13",
+          "text": "In the knife run, an early observation reports a closed cabinet.",
+          "dur": 4.9,
+          "beat": "A closed cabinet appears"
+        },
+        {
+          "id": "s04c14",
+          "text": "That leaves its contents unknown, because the agent never opens it.",
+          "dur": 4.9,
+          "beat": "A question mark marks the cabinet"
+        },
+        {
+          "id": "s04c15",
+          "text": "Later, the second countertop returns a knife.",
+          "dur": 3.3,
+          "beat": "Countertop 2 appears with a knife"
+        },
+        {
+          "id": "s04c16",
+          "text": "That observation enters the context,",
+          "dur": 2.4,
+          "beat": "The knife observation joins the context"
+        },
+        {
+          "id": "s04c17",
+          "text": "and the open question shifts from where a knife is to how to clean it.",
+          "dur": 6.6,
+          "beat": "The first question fades and the second appears"
+        },
+        {
+          "id": "s04c18",
+          "text": "A reliable agent updates its plan on what the observation establishes,",
+          "dur": 4.9,
+          "beat": "The plan step Go to the sink appears"
+        },
+        {
+          "id": "s04c19",
+          "text": "and no further.",
+          "dur": 1.6,
+          "beat": "The cabinet stays marked unknown"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Four ways a run ends",
+      "tagline": "A limit says why a run stopped, and nothing more",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Explicit rules govern whether a run continues or ends.",
+          "dur": 4.1,
+          "beat": "A small loop with a continue and an end branch"
+        },
+        {
+          "id": "s05c2",
+          "text": "A stopping condition is a predicate that terminates the run.",
+          "dur": 4.5,
+          "beat": "The term Stopping condition appears"
+        },
+        {
+          "id": "s05c3",
+          "text": "We distinguish four.",
+          "dur": 1.6,
+          "beat": "Four empty exits appear"
+        },
+        {
+          "id": "s05c4",
+          "text": "The goal is met.",
+          "dur": 2.0,
+          "beat": "Goal met fills, green"
+        },
+        {
+          "id": "s05c5",
+          "text": "The run exhausts a step limit or budget.",
+          "dur": 3.7,
+          "beat": "Limit reached fills, yellow"
+        },
+        {
+          "id": "s05c6",
+          "text": "An unrecoverable error occurs.",
+          "dur": 2.0,
+          "beat": "Error fills, red"
+        },
+        {
+          "id": "s05c7",
+          "text": "Or a decision requires a person.",
+          "dur": 2.8,
+          "beat": "Needs a person fills, navy"
+        },
+        {
+          "id": "s05c8",
+          "text": "Limits belong in the controller code, outside the model’s judgement.",
+          "dur": 4.5,
+          "beat": "Controller frame with two counters; the model sits outside"
+        },
+        {
+          "id": "s05c9",
+          "text": "A stuck model cannot be relied on to terminate itself.",
+          "dur": 4.5,
+          "beat": "The model circles; the step counter runs on"
+        },
+        {
+          "id": "s05c10",
+          "text": "A budget checked only between steps",
+          "dur": 2.8,
+          "beat": "Steps with a check between each"
+        },
+        {
+          "id": "s05c11",
+          "text": "can still be overshot within a step.",
+          "dur": 3.3,
+          "beat": "The spend bar passes the budget line inside a step"
+        },
+        {
+          "id": "s05c12",
+          "text": "In the knife run, placing the cleaned knife meets the goal.",
+          "dur": 4.9,
+          "beat": "The knife on the countertop: goal met"
+        },
+        {
+          "id": "s05c13",
+          "text": "A simulator that stops responding is an error.",
+          "dur": 3.7,
+          "beat": "A silent simulator: error"
+        },
+        {
+          "id": "s05c14",
+          "text": "A request with an ambiguous target would call for a person.",
+          "dur": 4.9,
+          "beat": "Two knives and a person asked which one"
+        },
+        {
+          "id": "s05c15",
+          "text": "Now suppose we cap the run at ten actions, an illustrative figure.",
+          "dur": 5.3,
+          "beat": "Ten empty action slots"
+        },
+        {
+          "id": "s05c16",
+          "text": "Six cabinets, three drawers and one countertop consume all ten,",
+          "dur": 4.5,
+          "beat": "Six, three and one slots fill"
+        },
+        {
+          "id": "s05c17",
+          "text": "and the run halts before it sees a knife.",
+          "dur": 4.1,
+          "beat": "A limit bar drops; the knife lies beyond it"
+        },
+        {
+          "id": "s05c18",
+          "text": "The exit reason records that the limit fired,",
+          "dur": 3.7,
+          "beat": "A result card gets an Exit reason tag"
+        },
+        {
+          "id": "s05c19",
+          "text": "and leaves task success undetermined.",
+          "dur": 2.4,
+          "beat": "A separate Task passed badge shows a question mark"
+        },
+        {
+          "id": "s05c20",
+          "text": "We therefore persist the exit reason with the result.",
+          "dur": 4.1,
+          "beat": "A frame binds result and reason as one record"
+        },
+        {
+          "id": "s05c21",
+          "text": "For a Forward Deployed Engineer, that field keeps a partial result",
+          "dur": 4.9,
+          "beat": "The engineer checks the record before the client"
+        },
+        {
+          "id": "s05c22",
+          "text": "from reaching the client as a finished one.",
+          "dur": 3.7,
+          "beat": "The partial result is held back from the client"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Failures that look like progress",
+      "tagline": "Four failure modes on one run toward its goal",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "A run can also fail while every step appears productive,",
+          "dur": 4.5,
+          "beat": "A row of ticked steps heads for a Goal flag"
+        },
+        {
+          "id": "s06c2",
+          "text": "and four failure modes recur.",
+          "dur": 2.4,
+          "beat": "Four numbered markers appear"
+        },
+        {
+          "id": "s06c3",
+          "text": "The first is the repeated call: the agent reissues an action,",
+          "dur": 4.9,
+          "beat": "A loop arrow circles one step"
+        },
+        {
+          "id": "s06c4",
+          "text": "gains no new information and makes no progress.",
+          "dur": 3.7,
+          "beat": "Later steps fade; no progress"
+        },
+        {
+          "id": "s06c5",
+          "text": "Returning again and again to the same closed cabinet would be one.",
+          "dur": 5.3,
+          "beat": "A closed cabinet is visited again and again"
+        },
+        {
+          "id": "s06c6",
+          "text": "The second is goal drift,",
+          "dur": 2.4,
+          "beat": "The row veers away from the flag"
+        },
+        {
+          "id": "s06c7",
+          "text": "a gradual departure from the original objective,",
+          "dur": 3.3,
+          "beat": "The original objective line stays, dotted"
+        },
+        {
+          "id": "s06c8",
+          "text": "whose extent varies with model and prompt.",
+          "dur": 3.3,
+          "beat": "Two further drift paths of different size"
+        },
+        {
+          "id": "s06c9",
+          "text": "Here, the agent might start rearranging the mug it found",
+          "dur": 4.5,
+          "beat": "A mug appears at the end of the drift"
+        },
+        {
+          "id": "s06c10",
+          "text": "while searching.",
+          "dur": 1.2,
+          "beat": "The mug is moved about"
+        },
+        {
+          "id": "s06c11",
+          "text": "The third is an early wrong inference that propagates,",
+          "dur": 4.1,
+          "beat": "The row straightens; one early step turns yellow"
+        },
+        {
+          "id": "s06c12",
+          "text": "so errors compound.",
+          "dur": 1.6,
+          "beat": "The tint spreads to the next step"
+        },
+        {
+          "id": "s06c13",
+          "text": "Suppose the agent records a closed cabinet as empty.",
+          "dur": 4.1,
+          "beat": "A closed cabinet is noted as empty"
+        },
+        {
+          "id": "s06c14",
+          "text": "Later passes treat that as fact,",
+          "dur": 2.8,
+          "beat": "Every later step takes the tint"
+        },
+        {
+          "id": "s06c15",
+          "text": "exclude the location and may report that no knife exists.",
+          "dur": 4.5,
+          "beat": "A report card says no knife exists"
+        },
+        {
+          "id": "s06c16",
+          "text": "The remedy is to return to the original observation",
+          "dur": 4.1,
+          "beat": "An arrow goes back to the closed observation"
+        },
+        {
+          "id": "s06c17",
+          "text": "before acting on the summary.",
+          "dur": 2.4,
+          "beat": "The tint clears from the later steps"
+        },
+        {
+          "id": "s06c18",
+          "text": "The fourth is context exhaustion from accumulated tool output.",
+          "dur": 4.1,
+          "beat": "Output cards drop from the steps into a context bar"
+        },
+        {
+          "id": "s06c19",
+          "text": "The context window is finite,",
+          "dur": 2.4,
+          "beat": "The end of the window is marked"
+        },
+        {
+          "id": "s06c20",
+          "text": "so verbose results displace details the model still needs.",
+          "dur": 4.1,
+          "beat": "The task and a key detail are pushed out"
+        },
+        {
+          "id": "s06c21",
+          "text": "An agent may also declare a task complete",
+          "dur": 3.7,
+          "beat": "The agent claims the task is complete"
+        },
+        {
+          "id": "s06c22",
+          "text": "without verifying it end to end.",
+          "dur": 2.8,
+          "beat": "The check box stays empty"
+        },
+        {
+          "id": "s06c23",
+          "text": "Activity alone is therefore no evidence of progress.",
+          "dur": 3.7,
+          "beat": "The row stops short of the flag above the takeaway"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Reading a published trace",
+      "tagline": "One observation at a time, asking what would change",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "We can diagnose any of these failures after the fact,",
+          "dur": 4.5,
+          "beat": "The four failures are listed"
+        },
+        {
+          "id": "s07c2",
+          "text": "provided the run leaves a trace.",
+          "dur": 2.8,
+          "beat": "A trace log appears"
+        },
+        {
+          "id": "s07c3",
+          "text": "A trace is the ordered log of a run,",
+          "dur": 4.1,
+          "beat": "Numbered entries stack in order"
+        },
+        {
+          "id": "s07c4",
+          "text": "recording each action and the observation it returned.",
+          "dur": 3.7,
+          "beat": "Each entry splits into action and observation"
+        },
+        {
+          "id": "s07c5",
+          "text": "Here is the whole knife run,",
+          "dur": 2.8,
+          "beat": "The panel opens and all six actions list"
+        },
+        {
+          "id": "s07c6",
+          "text": "replayed from the trace published with ReAct.",
+          "dur": 3.3,
+          "beat": "The task heading and replay caption appear"
+        },
+        {
+          "id": "s07c7",
+          "text": "Between actions, the agent writes short reasoning notes,",
+          "dur": 3.7,
+          "beat": "Reasoning note tags appear between the actions"
+        },
+        {
+          "id": "s07c8",
+          "text": "which expose the reasoning step.",
+          "dur": 2.4,
+          "beat": "The tags pulse; one is labelled Shows the reasoning step"
+        },
+        {
+          "id": "s07c9",
+          "text": "It visits six cabinets and three drawers.",
+          "dur": 3.3,
+          "beat": "The first action line appears"
+        },
+        {
+          "id": "s07c10",
+          "text": "One cabinet holds a bowl, another a glass bottle and another a mug.",
+          "dur": 5.8,
+          "beat": "Its observation lists the objects"
+        },
+        {
+          "id": "s07c11",
+          "text": "It finds the remaining three cabinets and all three drawers closed,",
+          "dur": 4.9,
+          "beat": "The observation adds the closed ones"
+        },
+        {
+          "id": "s07c12",
+          "text": "and leaves them unopened.",
+          "dur": 2.0,
+          "beat": "Callout: closed, no evidence"
+        },
+        {
+          "id": "s07c13",
+          "text": "The first countertop has no knife.",
+          "dur": 2.8,
+          "beat": "The countertop 1 pair appears"
+        },
+        {
+          "id": "s07c14",
+          "text": "The second has one, so the agent takes it,",
+          "dur": 4.1,
+          "beat": "The countertop 2 pair and the take action"
+        },
+        {
+          "id": "s07c15",
+          "text": "and the simulator confirms the pickup.",
+          "dur": 2.8,
+          "beat": "Pickup confirmed"
+        },
+        {
+          "id": "s07c16",
+          "text": "It cleans the knife at the sink, and the simulator confirms that too.",
+          "dur": 5.8,
+          "beat": "The cleaning pair appears"
+        },
+        {
+          "id": "s07c17",
+          "text": "Finally, it places the knife on the first countertop,",
+          "dur": 4.1,
+          "beat": "The last action appears"
+        },
+        {
+          "id": "s07c18",
+          "text": "which satisfies the task.",
+          "dur": 2.0,
+          "beat": "The run ends"
+        },
+        {
+          "id": "s07c19",
+          "text": "At each observation, we ask",
+          "dur": 2.4,
+          "beat": "The observation lines light one at a time"
+        },
+        {
+          "id": "s07c20",
+          "text": "which subsequent decision would change if the action had failed.",
+          "dur": 4.5,
+          "beat": "The callouts give way to one question"
+        },
+        {
+          "id": "s07c21",
+          "text": "The same question applies to every step of any agent run.",
+          "dur": 4.9,
+          "beat": "The panel leaves; a general run carries the question on every step"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What governs a run",
+      "tagline": "Every step is explainable, and the exit reason persists",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "An agent run is a controlled iteration,",
+          "dur": 3.3,
+          "beat": "The stalled run chain returns"
+        },
+        {
+          "id": "s08c2",
+          "text": "and we can account for its behaviour step by step.",
+          "dur": 4.5,
+          "beat": "Its steps light one at a time"
+        },
+        {
+          "id": "s08c3",
+          "text": "Every pass reasons, acts, observes and decides,",
+          "dur": 3.3,
+          "beat": "Line one builds"
+        },
+        {
+          "id": "s08c4",
+          "text": "while the controller executes tools and enforces the exits.",
+          "dur": 4.1,
+          "beat": "A controller outline closes round the chain"
+        },
+        {
+          "id": "s08c5",
+          "text": "Each observation joins the context,",
+          "dur": 2.4,
+          "beat": "Line two builds"
+        },
+        {
+          "id": "s08c6",
+          "text": "which is how finding a knife redirected the search toward cleaning it.",
+          "dur": 5.3,
+          "beat": "A knife card turns the chain toward cleaning"
+        },
+        {
+          "id": "s08c7",
+          "text": "A run terminates for one of four reasons, and we persist that reason,",
+          "dur": 5.8,
+          "beat": "Line three builds"
+        },
+        {
+          "id": "s08c8",
+          "text": "since a limit leaves success undetermined.",
+          "dur": 2.8,
+          "beat": "Four exit dots, the limit one marked"
+        },
+        {
+          "id": "s08c9",
+          "text": "Failures can resemble progress,",
+          "dur": 2.0,
+          "beat": "Line four builds"
+        },
+        {
+          "id": "s08c10",
+          "text": "and a trace lets us isolate them one observation at a time.",
+          "dur": 5.3,
+          "beat": "Line five builds"
+        },
+        {
+          "id": "s08c11",
+          "text": "In practice,",
+          "dur": 1.2,
+          "beat": "All five lines light"
+        },
+        {
+          "id": "s08c12",
+          "text": "check the exit reason of a stopped run before reading its answer.",
+          "dur": 5.3,
+          "beat": "The chain's last step is labelled Exit reason"
+        },
+        {
+          "id": "s08c13",
+          "text": "Every pass also works from the instruction the loop receives,",
+          "dur": 4.5,
+          "beat": "An instruction card feeds the chain"
+        },
+        {
+          "id": "s08c14",
+          "text": "which is where writing that instruction well comes in.",
+          "dur": 4.1,
+          "beat": "The instruction card stays lit"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "The Agent Loop",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "The agent loop performs four operations on every pass,",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "reasoning, acting, observing and deciding.",
+          "dur": 2.4,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Each observation enters the context and informs the next decision.",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "When a run terminates, we persist the exit reason with its result,",
+          "dur": 5.3,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "because a limit leaves task success undetermined.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "And we read the trace one observation at a time.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We developed these principles on a simulated knife task,",
+          "dur": 4.1,
+          "beat": "The known card (The knife run) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and they apply to any agent run.",
+          "dur": 3.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent run"
+        },
+        {
+          "id": "outroc9",
+          "text": "For any stopped run, we can now establish why it ended.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal; slow slightly through the trace.",
+    "\"ReAct\" is read \"ree-act\", one word with the stress on \"act\". \"ALFWorld\" is read \"A L F world\". \"Forward Deployed Engineer\" is said in full; \"FDE\" is not used.",
+    "Dates in spoken form (\"October twenty twenty-two\", \"March twenty twenty-six\"). Numbers in words."
+  ],
+  "pronounce": {
+    "ReAct": "ree-act",
+    "ALFWorld": "A L F world",
+    "we read the trace": "we reed the trace"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

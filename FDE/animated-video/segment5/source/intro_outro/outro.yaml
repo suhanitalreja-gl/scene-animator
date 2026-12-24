@@ -1,0 +1,33 @@
+points:
+  - head: Goal names the decision
+    body: A Goal states one outcome and the decision it serves.
+  - head: Context gives roles
+    body: Context names the reader and gives each document the role it can play.
+  - head: Success can be inspected
+    body: A Success condition says how unknowns are marked and when to stop.
+  - head: Change one thing
+    body: We diagnose a weak result first and rerun the same cases after one edit.
+
+known: A KYC review memo
+unknown: Any request we write
+
+pronounce:
+  KYC: K Y C
+
+cues:
+  - text: A request that a reviewer can verify starts with its Goal,
+  - text: one outcome tied to the decision it serves.
+    show: p1
+  - text: Context names the reader and assigns each source a role,
+    show: p2
+  - text: and Success specifies unknowns and the stopping point.
+    show: p3
+  - text: When a result is weak, we trace the failed check to one part
+    show: p4
+  - text: and change one thing at a time.
+  - text: We built this on a KYC review memo,
+    show: known
+  - text: and it applies to any request we write.
+    show: unknown
+  - text: Each output can then be checked, and each failure traced to a cause.
+    show: output

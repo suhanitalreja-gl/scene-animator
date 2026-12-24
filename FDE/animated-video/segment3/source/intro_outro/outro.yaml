@@ -1,0 +1,33 @@
+# The outro for The Agent Loop. Rules: references/intro-outro.md.
+points:
+  - head: Four moves each pass
+    body: Each pass reasons, acts, observes and decides; the controller runs tools.
+  - head: Observations inform
+    body: Each result enters the context and informs the next decision.
+  - head: Persist the exit reason
+    body: A limit explains the stop and leaves task success undetermined.
+  - head: Read the trace
+    body: Ask which decision would change if an action had failed.
+
+known: The knife run
+unknown: Any agent run
+
+pronounce: {}
+
+cues:
+  - text: The agent loop performs four operations on every pass,
+  - text: reasoning, acting, observing and deciding.
+    show: p1
+  - text: Each observation enters the context and informs the next decision.
+    show: p2
+  - text: When a run terminates, we persist the exit reason with its result,
+    show: p3
+  - text: because a limit leaves task success undetermined.
+  - text: And we read the trace one observation at a time.
+    show: p4
+  - text: We developed these principles on a simulated knife task,
+    show: known
+  - text: and they apply to any agent run.
+    show: unknown
+  - text: For any stopped run, we can now establish why it ended.
+    show: output

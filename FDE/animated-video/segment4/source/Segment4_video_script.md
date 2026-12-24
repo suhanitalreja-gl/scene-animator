@@ -7,12 +7,15 @@ Voice notes for TTS:
 - "What Prompts Don’t Say" is a paper title, read as plain English words.
 - Dates in spoken form, "February twenty twenty-six". Counts in words, "fifty-one target tasks", "forty-page", "five coverage criteria".
 
+Pronunciation map (applied to the spoken text only):
+- would read them -> would reed them
+
 ---
 
 ## Segment 4: Goals Before Steps
 *Source: `Segment4_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. A short request to an agent can trigger a long chain of tool calls built on a reading of the task nobody intended. The cost surfaces late, as rework or as a decision resting on the wrong evidence. Goal-style prompting addresses this by specifying the end state and the constraints, and leaving the route to the agent. We apply it to an illustrative healthcare case, summarising prior authorisation requests for a clinical reviewer.
 

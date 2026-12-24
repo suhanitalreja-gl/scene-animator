@@ -10,7 +10,6 @@ Voice notes for TTS:
 Pronunciation map (applied to the spoken text only):
 - GenAI -> gen A I
 - API -> A P I
-- agentic -> ay-jentic
 
 ---
 

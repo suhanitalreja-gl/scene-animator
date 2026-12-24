@@ -1,0 +1,691 @@
+1
+00:00:00,500 --> 00:00:01,759
+Hi everyone.
+
+2
+00:00:02,109 --> 00:00:07,943
+A client reports slow claims and asks for an AI solution this quarter.
+
+3
+00:00:08,293 --> 00:00:12,154
+Building immediately carries a specific risk:
+
+4
+00:00:12,334 --> 00:00:16,709
+the delay may originate in a part of the process nobody examined,
+
+5
+00:00:16,889 --> 00:00:21,181
+so the release succeeds technically while complaints continue.
+
+6
+00:00:21,531 --> 00:00:26,947
+Discovery addresses this by testing causes before any code is written.
+
+7
+00:00:27,297 --> 00:00:31,325
+In this video we apply it to an insurer’s claims delay,
+
+8
+00:00:31,505 --> 00:00:34,144
+separating symptom from root cause
+
+9
+00:00:34,204 --> 00:00:37,420
+and turning interview findings into a prompt.
+
+10
+00:00:38,920 --> 00:00:42,902
+A client reports that a process is too slow,
+
+11
+00:00:43,082 --> 00:00:46,082
+and within minutes the discussion turns to models,
+
+12
+00:00:46,262 --> 00:00:48,276
+platforms and vendors.
+
+13
+00:00:48,626 --> 00:00:50,862
+The complaint is a symptom,
+
+14
+00:00:51,042 --> 00:00:54,653
+and the discussion treats it as though it named the cause.
+
+15
+00:00:55,003 --> 00:00:59,489
+A solution aimed at the wrong cause leaves the delay in place,
+
+16
+00:00:59,669 --> 00:01:01,822
+however well we engineer it.
+
+17
+00:01:02,172 --> 00:01:06,199
+The discipline that guards against this is discovery,
+
+18
+00:01:06,379 --> 00:01:09,338
+and a language model can assist with it.
+
+19
+00:01:09,688 --> 00:01:12,632
+How do we establish what is causing the problem
+
+20
+00:01:12,692 --> 00:01:17,424
+before anyone builds anything, and turn those findings into a prompt?
+
+21
+00:01:18,924 --> 00:01:22,433
+Answering that question takes five pieces of work,
+
+22
+00:01:22,613 --> 00:01:26,947
+ordered so that each one supplies the input to the next.
+
+23
+00:01:27,297 --> 00:01:32,797
+First, we define discovery, symptom, root cause, the Five Whys,
+
+24
+00:01:32,977 --> 00:01:37,616
+the key performance indicator or KPI, and meta-prompting.
+
+25
+00:01:37,966 --> 00:01:41,021
+Second, we separate a client’s symptom
+
+26
+00:01:41,081 --> 00:01:44,178
+from the competing causes that could explain it.
+
+27
+00:01:44,528 --> 00:01:48,667
+Third, we structure the interview by deciding whom to ask
+
+28
+00:01:48,727 --> 00:01:50,811
+and what evidence to request.
+
+29
+00:01:51,161 --> 00:01:56,244
+Fourth, we map the answers onto Goal, Context and Success.
+
+30
+00:01:56,594 --> 00:02:01,858
+Finally, we use a model to draft questions and identify gaps.
+
+31
+00:02:03,358 --> 00:02:07,159
+All five depend on an accurate problem definition,
+
+32
+00:02:07,339 --> 00:02:12,367
+and establishing one is our first responsibility in an engagement,
+
+33
+00:02:12,547 --> 00:02:15,227
+the period of work with one client.
+
+34
+00:02:15,577 --> 00:02:19,508
+A Forward Deployed Engineer, or FDE,
+
+35
+00:02:19,688 --> 00:02:22,632
+works alongside the client’s teams and specialists
+
+36
+00:02:22,692 --> 00:02:27,109
+to solve the underlying problem, which may differ from the stated one.
+
+37
+00:02:27,459 --> 00:02:32,917
+Discovery is the work of establishing what is true before building:
+
+38
+00:02:33,097 --> 00:02:34,931
+questioning assumptions,
+
+39
+00:02:35,111 --> 00:02:38,639
+observing the process and testing explanations.
+
+40
+00:02:38,989 --> 00:02:44,405
+The FDE investigates and builds, while the process owner,
+
+41
+00:02:44,585 --> 00:02:47,127
+who is accountable for how the work runs,
+
+42
+00:02:47,307 --> 00:02:49,432
+retains the business decision.
+
+43
+00:02:49,782 --> 00:02:53,226
+That division holds because the owner remains accountable
+
+44
+00:02:53,286 --> 00:02:56,328
+for the process after the engineer leaves.
+
+45
+00:02:56,678 --> 00:03:01,831
+The scope of the FDE role also varies considerably between employers.
+
+46
+00:03:02,181 --> 00:03:05,792
+Three questions establish which version applies:
+
+47
+00:03:05,972 --> 00:03:09,736
+who owns the client relationship, whether the engineer builds
+
+48
+00:03:09,796 --> 00:03:15,526
+or mainly advises, and whether the work is on site, remote or both.
+
+49
+00:03:17,026 --> 00:03:20,855
+Discovery begins by separating two things
+
+50
+00:03:20,915 --> 00:03:23,762
+that a problem statement often merges.
+
+51
+00:03:24,112 --> 00:03:28,529
+A symptom is the observable effect that people report.
+
+52
+00:03:28,879 --> 00:03:32,351
+A root cause is a condition that produces it,
+
+53
+00:03:32,531 --> 00:03:35,448
+and one symptom can have several,
+
+54
+00:03:35,628 --> 00:03:39,614
+so each candidate is a hypothesis until tested.
+
+55
+00:03:39,964 --> 00:03:44,839
+Return to the mid-size general insurer whose chief operating officer,
+
+56
+00:03:45,019 --> 00:03:48,852
+or COO, says claims are “too slow”.
+
+57
+00:03:49,202 --> 00:03:53,966
+Complaints are rising, the regulator has started asking questions,
+
+58
+00:03:54,146 --> 00:03:57,674
+and the board wants an AI solution within the quarter.
+
+59
+00:03:58,024 --> 00:04:01,288
+Long waits for documents could explain the complaints,
+
+60
+00:04:01,468 --> 00:04:04,134
+and so could poor status updates.
+
+61
+00:04:04,484 --> 00:04:09,637
+The Five Whys, a root-cause analysis technique from manufacturing,
+
+62
+00:04:09,817 --> 00:04:14,678
+asks why repeatedly, putting each question to the previous answer.
+
+63
+00:04:15,028 --> 00:04:20,278
+Each answer remains a hypothesis, five is never a required count,
+
+64
+00:04:20,458 --> 00:04:24,389
+and a single causal chain can miss contributing causes.
+
+65
+00:04:24,739 --> 00:04:28,114
+A walkthrough tests the answers by tracing one claim
+
+66
+00:04:28,174 --> 00:04:30,327
+from first notice to decision.
+
+67
+00:04:30,677 --> 00:04:35,565
+In an illustrative delayed file, documents were complete on day three,
+
+68
+00:04:35,745 --> 00:04:38,232
+the decision came on day twenty-one,
+
+69
+00:04:38,412 --> 00:04:41,912
+and no update went out between days four and eighteen.
+
+70
+00:04:42,262 --> 00:04:46,025
+A comparable ordinary file closed in seven days
+
+71
+00:04:46,085 --> 00:04:48,627
+with three status messages.
+
+72
+00:04:48,977 --> 00:04:52,755
+Document collection does not explain this delay:
+
+73
+00:04:52,935 --> 00:04:55,699
+the wait follows day three,
+
+74
+00:04:55,879 --> 00:04:58,795
+and the missing updates may account for the complaint.
+
+75
+00:04:59,145 --> 00:05:03,909
+Pain-point mapping, which locates where staff or claimants struggle,
+
+76
+00:05:04,089 --> 00:05:05,575
+adds leads.
+
+77
+00:05:05,925 --> 00:05:08,898
+Establishing the cause across all claims
+
+78
+00:05:08,958 --> 00:05:13,097
+still requires comparable cases and a baseline,
+
+79
+00:05:13,277 --> 00:05:16,644
+meaning the measured performance before any change.
+
+80
+00:05:18,144 --> 00:05:22,959
+An interview tests these hypotheses only when we plan its questions,
+
+81
+00:05:23,139 --> 00:05:25,972
+so we structure it in three stages.
+
+82
+00:05:26,322 --> 00:05:29,628
+First, we prepare by setting the objective,
+
+83
+00:05:29,808 --> 00:05:34,711
+choosing participants and reading the existing process documents.
+
+84
+00:05:35,061 --> 00:05:38,311
+Second, we conduct it with neutral,
+
+85
+00:05:38,491 --> 00:05:41,352
+open questions that ask for specific cases,
+
+86
+00:05:41,532 --> 00:05:44,462
+and follow up with “Where is that recorded?”
+
+87
+00:05:44,812 --> 00:05:49,854
+Third, we confirm our understanding with the people who provided it.
+
+88
+00:05:50,204 --> 00:05:53,954
+Each stakeholder receives a different opening question.
+
+89
+00:05:54,304 --> 00:06:00,012
+We ask the COO, as the sponsor, which decision is due this quarter.
+
+90
+00:06:00,362 --> 00:06:04,890
+We ask the claims handler to walk through the most recent slow claim,
+
+91
+00:06:05,070 --> 00:06:09,403
+and the operations lead which events start and stop the clock.
+
+92
+00:06:09,753 --> 00:06:13,628
+The complaints team separates late payments from missing updates,
+
+93
+00:06:13,808 --> 00:06:17,920
+the data owner names the systems holding those events,
+
+94
+00:06:18,100 --> 00:06:21,405
+and compliance states what the regulator asked.
+
+95
+00:06:21,755 --> 00:06:27,075
+A leading question such as “How much time would AI save?”
+
+96
+00:06:27,425 --> 00:06:30,883
+presupposes both the solution and the benefit.
+
+97
+00:06:31,233 --> 00:06:34,219
+The neutral form asks what would change a decision,
+
+98
+00:06:34,399 --> 00:06:36,692
+and how we would measure that change.
+
+99
+00:06:38,192 --> 00:06:41,938
+The interview answers now need to become a specification
+
+100
+00:06:41,998 --> 00:06:46,136
+the model can act on, and each has a defined destination.
+
+101
+00:06:46,486 --> 00:06:49,445
+The suspected root cause informs the Goal,
+
+102
+00:06:49,625 --> 00:06:52,291
+stated as something to test.
+
+103
+00:06:52,641 --> 00:06:57,753
+The environment and constraints, including systems, rules,
+
+104
+00:06:57,933 --> 00:07:01,085
+people and limits, form the Context.
+
+105
+00:07:01,435 --> 00:07:04,852
+The client’s KPIs define Success.
+
+106
+00:07:05,202 --> 00:07:08,883
+Consider four hypothetical replies from the insurer.
+
+107
+00:07:09,233 --> 00:07:13,635
+“We suspect a queue after documents arrive” yields a Goal:
+
+108
+00:07:13,815 --> 00:07:16,746
+test whether waiting after receipt coincides
+
+109
+00:07:16,806 --> 00:07:19,320
+with delayed status updates.
+
+110
+00:07:19,670 --> 00:07:22,836
+“The service standard defines the intended route,
+
+111
+00:07:23,016 --> 00:07:27,169
+and complaints come from escalated cases” yields Context
+
+112
+00:07:27,229 --> 00:07:31,090
+that separates designed steps from reported experience.
+
+113
+00:07:31,440 --> 00:07:34,163
+That Context also prevents projecting
+
+114
+00:07:34,223 --> 00:07:38,195
+the escalated complaint rate onto all claims.
+
+115
+00:07:38,545 --> 00:07:43,378
+“We care about time from complete file to decision” yields Success
+
+116
+00:07:43,438 --> 00:07:48,202
+that names both events, the claim cohort and the data source.
+
+117
+00:07:48,552 --> 00:07:53,677
+Where a timestamp is missing, the elapsed time stays unknown.
+
+118
+00:07:54,027 --> 00:07:56,888
+“We have not agreed who signs off” becomes
+
+119
+00:07:56,948 --> 00:08:00,448
+an open Success question about review ownership.
+
+120
+00:08:00,798 --> 00:08:04,354
+The suspected queue remains a hypothesis,
+
+121
+00:08:04,534 --> 00:08:07,034
+and the prompt must label it as one.
+
+122
+00:08:07,384 --> 00:08:10,870
+A KPI also differs from a quality test
+
+123
+00:08:10,930 --> 00:08:14,860
+on the written memo we ask the model to produce.
+
+124
+00:08:15,210 --> 00:08:18,905
+The memo can pass review before any claim moves faster,
+
+125
+00:08:19,085 --> 00:08:22,426
+so Success must state which of the two it checks.
+
+126
+00:08:23,926 --> 00:08:27,588
+We can also use a model to help build that specification,
+
+127
+00:08:27,768 --> 00:08:30,518
+a practice known as meta-prompting.
+
+128
+00:08:30,868 --> 00:08:34,743
+The term means using a model to draft or improve a prompt.
+
+129
+00:08:35,093 --> 00:08:38,413
+In discovery, it extends to the interview questions
+
+130
+00:08:38,473 --> 00:08:42,542
+whose answers feed the prompt, and it runs as a loop.
+
+131
+00:08:42,892 --> 00:08:47,295
+The model drafts questions, we review and edit them,
+
+132
+00:08:47,475 --> 00:08:49,308
+and then we put them to the client.
+
+133
+00:08:49,658 --> 00:08:51,783
+The model then reads our notes,
+
+134
+00:08:51,963 --> 00:08:56,713
+identifies gaps and uses the answers to refine the prompt.
+
+135
+00:08:57,063 --> 00:08:59,035
+Its coverage has limits.
+
+136
+00:08:59,385 --> 00:09:04,080
+In ReqElicitGym, a February twenty twenty-six benchmark,
+
+137
+00:09:04,260 --> 00:09:07,996
+seven models interviewing simulated website clients
+
+138
+00:09:08,056 --> 00:09:12,417
+elicited fewer than half of the unstated requirements.
+
+139
+00:09:12,767 --> 00:09:16,114
+A simulation across one hundred and one scenarios
+
+140
+00:09:16,174 --> 00:09:20,619
+cannot predict a particular interview with a COO,
+
+141
+00:09:20,799 --> 00:09:25,285
+but it justifies treating generated questions as drafts.
+
+142
+00:09:25,635 --> 00:09:30,635
+A practical instruction reads: “Read these de-identified notes.
+
+143
+00:09:30,985 --> 00:09:36,665
+List unresolved terms, and propose a neutral probe for each.”
+
+144
+00:09:37,015 --> 00:09:40,974
+If the model proposes “Why is the team late?”,
+
+145
+00:09:41,154 --> 00:09:45,432
+we rewrite it as “When did this file first wait, if at all?”,
+
+146
+00:09:45,612 --> 00:09:48,292
+which presumes neither fault nor delay.
+
+147
+00:09:48,642 --> 00:09:52,698
+We then check for leading questions and missing stakeholders.
+
+148
+00:09:53,048 --> 00:09:55,145
+The model can propose a measure,
+
+149
+00:09:55,325 --> 00:09:58,906
+but only the client can confirm that it is the intended one.
+
+150
+00:10:00,406 --> 00:10:05,624
+Discovery establishes what is true before anyone builds anything,
+
+151
+00:10:05,804 --> 00:10:09,151
+while the business decision stays with the process owner.
+
+152
+00:10:09,501 --> 00:10:13,668
+A symptom such as slow claims can have several causes,
+
+153
+00:10:13,848 --> 00:10:18,542
+and each answer remains a hypothesis until evidence supports it.
+
+154
+00:10:18,892 --> 00:10:21,281
+Neutral questions about specific cases
+
+155
+00:10:21,341 --> 00:10:24,105
+avoid presupposing the solution.
+
+156
+00:10:24,455 --> 00:10:27,358
+The suspected cause then shapes the Goal,
+
+157
+00:10:27,538 --> 00:10:33,399
+constraints form the Context, and the client’s KPIs define Success.
+
+158
+00:10:33,749 --> 00:10:37,679
+A model drafts questions and identifies gaps,
+
+159
+00:10:37,859 --> 00:10:40,262
+and the client confirms the measure.
+
+160
+00:10:40,612 --> 00:10:44,723
+After each interview, mark which answers came with evidence
+
+161
+00:10:44,783 --> 00:10:47,158
+and which came only with confidence.
+
+162
+00:10:47,508 --> 00:10:50,925
+A model writes with equal fluency from either,
+
+163
+00:10:51,105 --> 00:10:55,102
+so the next step is checking its output against known facts.
+
+164
+00:10:56,602 --> 00:10:59,820
+Discovery establishes what is true about a problem
+
+165
+00:10:59,880 --> 00:11:03,171
+before anyone commits to building a solution.
+
+166
+00:11:03,521 --> 00:11:09,021
+One symptom can have several causes, so every answer is a hypothesis
+
+167
+00:11:09,081 --> 00:11:13,109
+that neutral questions about specific cases help test.
+
+168
+00:11:13,459 --> 00:11:18,376
+The suspected cause informs the Goal, constraints form the Context,
+
+169
+00:11:18,556 --> 00:11:22,084
+and the client’s KPIs define Success.
+
+170
+00:11:22,434 --> 00:11:27,586
+A model drafts questions and finds gaps; the client confirms.
+
+171
+00:11:27,936 --> 00:11:31,200
+We applied this to an insurer’s claims delay,
+
+172
+00:11:31,380 --> 00:11:35,089
+and the same method transfers to other client problems.
+
+173
+00:11:35,439 --> 00:11:39,296
+The build then starts from an agreed problem and measure.

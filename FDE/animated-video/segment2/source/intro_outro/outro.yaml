@@ -15,7 +15,6 @@ known: Ticket triage
 unknown: Any tool-using system
 
 pronounce:
-  agentic: "ay-jentic"
 
 cues:
   - text: An agent is a model in a loop with tools and memory,

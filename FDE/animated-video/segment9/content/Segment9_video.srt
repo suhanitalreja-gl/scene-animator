@@ -1,0 +1,667 @@
+1
+00:00:00,500 --> 00:00:01,746
+Hi everyone.
+
+2
+00:00:02,096 --> 00:00:06,054
+An assistant grounded in policy documents can still state a rule
+
+3
+00:00:06,114 --> 00:00:08,531
+that none of them contains.
+
+4
+00:00:08,881 --> 00:00:14,089
+An employee who acts on it may lose leave or pay for a trip,
+
+5
+00:00:14,269 --> 00:00:17,172
+and the organisation inherits the dispute.
+
+6
+00:00:17,522 --> 00:00:20,911
+Here we classify these hallucinations,
+
+7
+00:00:21,091 --> 00:00:24,924
+verify claims against their sources, compare automated
+
+8
+00:00:24,984 --> 00:00:28,803
+and human checks, and repair an answer before release.
+
+9
+00:00:29,153 --> 00:00:33,652
+The worked case is an HR leave-and-travel policy assistant.
+
+10
+00:00:35,152 --> 00:00:38,995
+A generated answer can pass every case in the gold set
+
+11
+00:00:39,055 --> 00:00:44,221
+and still state, in production, something that no source supports.
+
+12
+00:00:44,571 --> 00:00:48,169
+The gold set samples the inputs we anticipated,
+
+13
+00:00:48,349 --> 00:00:51,043
+and users will ask questions outside it.
+
+14
+00:00:51,393 --> 00:00:54,976
+The model writes the unsupported claim as fluently
+
+15
+00:00:55,036 --> 00:00:59,398
+as the supported ones, so style offers no signal.
+
+16
+00:00:59,748 --> 00:01:02,414
+This failure is called a hallucination.
+
+17
+00:01:02,764 --> 00:01:07,098
+It takes several forms, and each calls for a different check.
+
+18
+00:01:07,448 --> 00:01:10,586
+So the question for this video is practical.
+
+19
+00:01:10,936 --> 00:01:14,700
+How do we detect and remediate unsupported claims
+
+20
+00:01:14,760 --> 00:01:20,020
+that our evaluation never covered, before anyone relies on the answer?
+
+21
+00:01:21,520 --> 00:01:25,627
+Detection depends on knowing which failure we are looking for,
+
+22
+00:01:25,807 --> 00:01:28,473
+so the taxonomy comes first.
+
+23
+00:01:28,823 --> 00:01:33,684
+First, we define hallucination and four working types:
+
+24
+00:01:33,864 --> 00:01:37,059
+fabricated fact, wrong attribution,
+
+25
+00:01:37,239 --> 00:01:40,850
+unsupported inference and outdated information.
+
+26
+00:01:41,200 --> 00:01:45,617
+Then we verify a single claim against its source passage,
+
+27
+00:01:45,797 --> 00:01:48,283
+which is the most direct check available.
+
+28
+00:01:48,633 --> 00:01:54,188
+Next, we compare repeated runs, a model judge and a human spot check,
+
+29
+00:01:54,368 --> 00:01:57,549
+including the failures each one misses.
+
+30
+00:01:57,899 --> 00:02:02,172
+Finally, we remediate a draft answer before we release it.
+
+31
+00:02:03,672 --> 00:02:07,779
+A hallucination is a generated statement presented as fact
+
+32
+00:02:07,839 --> 00:02:12,797
+without adequate support, or in conflict with the available evidence.
+
+33
+00:02:13,147 --> 00:02:17,522
+We use four working types, because the type determines the check.
+
+34
+00:02:17,872 --> 00:02:20,705
+The first is the fabricated fact,
+
+35
+00:02:20,885 --> 00:02:24,205
+an event or entity that does not exist,
+
+36
+00:02:24,385 --> 00:02:26,996
+and we check it by searching for the original.
+
+37
+00:02:27,346 --> 00:02:31,068
+Second, wrong attribution credits a claim to a source
+
+38
+00:02:31,128 --> 00:02:35,003
+that does not contain it, so we open the named source.
+
+39
+00:02:35,353 --> 00:02:38,992
+Third, an unsupported inference draws a conclusion
+
+40
+00:02:39,052 --> 00:02:43,580
+without the premise it needs, so we ask for that premise.
+
+41
+00:02:43,930 --> 00:02:47,666
+Finally, outdated information was once correct
+
+42
+00:02:47,726 --> 00:02:52,004
+and now appears as current, so we compare effective dates.
+
+43
+00:02:52,354 --> 00:02:55,131
+Consider an assistant that answers leave
+
+44
+00:02:55,191 --> 00:02:59,830
+and travel questions from a company’s HR policy documents.
+
+45
+00:03:00,180 --> 00:03:05,361
+Its draft says, “Unused leave carries over until the end of March.”
+
+46
+00:03:05,711 --> 00:03:10,641
+A fabricated version would cite a circular that HR never issued.
+
+47
+00:03:10,991 --> 00:03:13,394
+A misattributed one would credit the date
+
+48
+00:03:13,454 --> 00:03:17,107
+to a travel policy that never mentions leave.
+
+49
+00:03:17,457 --> 00:03:21,124
+An unsupported inference would treat frequent late approvals
+
+50
+00:03:21,184 --> 00:03:22,489
+as a rule,
+
+51
+00:03:22,669 --> 00:03:26,711
+and an outdated answer would quote a superseded leave policy.
+
+52
+00:03:27,061 --> 00:03:30,783
+A statement can carry more than one label,
+
+53
+00:03:30,963 --> 00:03:34,918
+and these categories imply nothing about frequency.
+
+54
+00:03:36,418 --> 00:03:39,608
+All four types send us back to evidence,
+
+55
+00:03:39,788 --> 00:03:43,302
+so verification against the source comes first.
+
+56
+00:03:43,652 --> 00:03:47,527
+We locate the passage that supposedly supports the claim,
+
+57
+00:03:47,707 --> 00:03:51,290
+and accept it only when five attributes agree.
+
+58
+00:03:51,640 --> 00:03:56,196
+The entity identifies who or what the claim concerns.
+
+59
+00:03:56,546 --> 00:04:00,657
+The date and the quantity must match exactly.
+
+60
+00:04:01,007 --> 00:04:04,701
+The scope defines the population and period covered.
+
+61
+00:04:05,051 --> 00:04:09,121
+The speaker is the party with authority to make the statement.
+
+62
+00:04:09,471 --> 00:04:13,568
+A passage that fails on any one of these can look like support
+
+63
+00:04:13,628 --> 00:04:15,197
+while supporting nothing.
+
+64
+00:04:15,547 --> 00:04:18,686
+The same standard applies to citations.
+
+65
+00:04:19,036 --> 00:04:22,481
+We require a locator for every claim,
+
+66
+00:04:22,661 --> 00:04:27,536
+meaning the document and the position within it, and we open each one,
+
+67
+00:04:27,716 --> 00:04:30,507
+since a citation can resolve to a real passage
+
+68
+00:04:30,567 --> 00:04:32,942
+that does not entail the sentence.
+
+69
+00:04:33,292 --> 00:04:36,904
+For the carry-over claim, we search the leave policy,
+
+70
+00:04:37,084 --> 00:04:40,570
+the travel policy and the HR circulars.
+
+71
+00:04:40,920 --> 00:04:43,822
+None of them states a carry-over deadline.
+
+72
+00:04:44,172 --> 00:04:46,603
+We therefore remove the date from the answer
+
+73
+00:04:46,663 --> 00:04:49,663
+and ask the policy owner for the governing rule.
+
+74
+00:04:50,013 --> 00:04:53,638
+This procedure verifies one claim at a time,
+
+75
+00:04:53,818 --> 00:04:56,686
+and production traffic generates thousands.
+
+76
+00:04:58,186 --> 00:05:02,126
+Verifying every claim by hand does not scale,
+
+77
+00:05:02,306 --> 00:05:05,278
+so we add checks that sample and automate,
+
+78
+00:05:05,458 --> 00:05:07,639
+and three are in common use.
+
+79
+00:05:07,989 --> 00:05:10,655
+The first is self-consistency.
+
+80
+00:05:11,005 --> 00:05:13,714
+We run the same prompt several times
+
+81
+00:05:13,774 --> 00:05:17,065
+and flag claims that differ between responses,
+
+82
+00:05:17,245 --> 00:05:21,079
+since a guessed detail tends to vary across samples.
+
+83
+00:05:21,429 --> 00:05:26,609
+It misses systematic errors, which the model reproduces on every run.
+
+84
+00:05:26,959 --> 00:05:33,459
+The second is LLM as judge, where another model grades each statement
+
+85
+00:05:33,519 --> 00:05:37,783
+against a rubric at a volume no review team could cover.
+
+86
+00:05:38,133 --> 00:05:44,092
+Judges show position bias, verbosity bias and self-enhancement bias,
+
+87
+00:05:44,272 --> 00:05:46,522
+a preference for their own outputs.
+
+88
+00:05:46,872 --> 00:05:50,649
+We therefore calibrate the judge against expert labels
+
+89
+00:05:50,709 --> 00:05:53,126
+before relying on its grades.
+
+90
+00:05:53,476 --> 00:05:56,184
+The third is a human spot check,
+
+91
+00:05:56,364 --> 00:06:00,781
+in which a reviewer reads every high-impact statement in full
+
+92
+00:06:00,841 --> 00:06:02,619
+and samples the remainder.
+
+93
+00:06:02,969 --> 00:06:05,483
+It applies the most judgment,
+
+94
+00:06:05,663 --> 00:06:10,496
+and it establishes nothing about the claims outside the sample.
+
+95
+00:06:10,846 --> 00:06:12,721
+In the policy assistant,
+
+96
+00:06:12,901 --> 00:06:16,248
+every run might repeat the same carry-over date,
+
+97
+00:06:16,428 --> 00:06:18,595
+while no document supports it.
+
+98
+00:06:18,945 --> 00:06:23,718
+We combine the three and report what remains unverified.
+
+99
+00:06:25,218 --> 00:06:27,769
+Once detection has located the gaps,
+
+100
+00:06:27,949 --> 00:06:31,324
+remediation follows in four steps.
+
+101
+00:06:31,674 --> 00:06:34,119
+First, we ground the response.
+
+102
+00:06:34,469 --> 00:06:37,844
+The model answers only from the documents we supply
+
+103
+00:06:37,904 --> 00:06:41,542
+and quotes the supporting passage for each claim,
+
+104
+00:06:41,722 --> 00:06:43,889
+which makes verification direct.
+
+105
+00:06:44,239 --> 00:06:48,239
+Second, we tighten Goal, Context and Success,
+
+106
+00:06:48,419 --> 00:06:51,322
+so that Context lists the permitted documents
+
+107
+00:06:51,382 --> 00:06:54,451
+and Success states what a reviewer will check.
+
+108
+00:06:54,801 --> 00:06:58,037
+Third, we explicitly permit abstention,
+
+109
+00:06:58,217 --> 00:07:01,690
+allowing the model to answer “I do not know.”
+
+110
+00:07:02,040 --> 00:07:06,054
+Scoring on accuracy alone gives an abstention no credit,
+
+111
+00:07:06,234 --> 00:07:11,109
+while a guess sometimes scores, so it favours a model that guesses.
+
+112
+00:07:11,459 --> 00:07:15,695
+Finally, a reviewer applies a five-item checklist.
+
+113
+00:07:16,045 --> 00:07:19,809
+Each material claim needs a source, locator,
+
+114
+00:07:19,989 --> 00:07:23,808
+speaker and date, otherwise we mark it unknown.
+
+115
+00:07:24,158 --> 00:07:27,394
+We check claims outside the gold set as well.
+
+116
+00:07:27,744 --> 00:07:31,855
+We restate unsupported causes as hypotheses.
+
+117
+00:07:32,205 --> 00:07:36,316
+We recompute precision and recall on the edited answer.
+
+118
+00:07:36,666 --> 00:07:40,944
+An authorised reviewer resolves or accepts what remains.
+
+119
+00:07:41,294 --> 00:07:44,127
+If the answer asserts that a travel claim failed
+
+120
+00:07:44,187 --> 00:07:48,535
+for a missing receipt, we treat that cause as a hypothesis
+
+121
+00:07:48,595 --> 00:07:51,734
+for the recorded rejection code to confirm.
+
+122
+00:07:52,084 --> 00:07:56,681
+Grounding reduces unsupported claims without eliminating them,
+
+123
+00:07:56,861 --> 00:07:59,252
+so review stays in the path.
+
+124
+00:08:00,752 --> 00:08:05,386
+An unsupported claim stated as fact is a hallucination,
+
+125
+00:08:05,566 --> 00:08:08,275
+and its type determines which check we run.
+
+126
+00:08:08,625 --> 00:08:12,819
+Verification against the source is the most direct check,
+
+127
+00:08:12,999 --> 00:08:16,569
+and a passage counts only when entity, date,
+
+128
+00:08:16,749 --> 00:08:20,207
+quantity, scope and speaker all agree.
+
+129
+00:08:20,557 --> 00:08:26,265
+Self-consistency, a model judge and human spot checks extend coverage,
+
+130
+00:08:26,445 --> 00:08:29,626
+and each leaves a residual risk that we report.
+
+131
+00:08:29,976 --> 00:08:33,379
+We remediate before release through grounding,
+
+132
+00:08:33,559 --> 00:08:38,003
+a tighter specification, permitted abstention and review,
+
+133
+00:08:38,183 --> 00:08:40,489
+then score the edited answer again.
+
+134
+00:08:40,839 --> 00:08:45,061
+A practical habit is to request a locator in the first prompt,
+
+135
+00:08:45,241 --> 00:08:48,352
+so that every claim arrives with its evidence.
+
+136
+00:08:48,702 --> 00:08:52,521
+That habit is one instance of a broader principle running
+
+137
+00:08:52,581 --> 00:08:54,078
+through this module.
+
+138
+00:08:55,578 --> 00:08:58,574
+The principle connecting this module concerns
+
+139
+00:08:58,634 --> 00:09:01,300
+where an agent’s value originates.
+
+140
+00:09:01,650 --> 00:09:04,734
+An agent works toward whatever goal we give it,
+
+141
+00:09:04,914 --> 00:09:07,830
+so the value of its output depends on the goal,
+
+142
+00:09:08,010 --> 00:09:10,857
+context and success test we write,
+
+143
+00:09:11,037 --> 00:09:13,843
+on what we learn from the client before writing them,
+
+144
+00:09:14,023 --> 00:09:18,315
+and on the evidence we verify before anyone relies on the result.
+
+145
+00:09:18,665 --> 00:09:20,915
+The application differs by role.
+
+146
+00:09:21,265 --> 00:09:26,459
+A developer or software engineer moving into client-facing work
+
+147
+00:09:26,519 --> 00:09:30,811
+can ask the questions that separate a symptom from its cause.
+
+148
+00:09:31,161 --> 00:09:36,369
+A data, ML or cloud engineer adding agentic AI
+
+149
+00:09:36,429 --> 00:09:39,429
+to their stack can explain model behaviour,
+
+150
+00:09:39,609 --> 00:09:43,595
+and can choose between a prompt, a workflow and an agent.
+
+151
+00:09:43,945 --> 00:09:47,154
+A solution architect or technical consultant
+
+152
+00:09:47,214 --> 00:09:51,033
+who still writes code can score an answer fact by fact,
+
+153
+00:09:51,213 --> 00:09:54,112
+and can state what remains unverified.
+
+154
+00:09:55,612 --> 00:09:59,844
+All of this starts well before anyone reviews a draft.
+
+155
+00:10:00,194 --> 00:10:02,069
+Ahead of the next client meeting,
+
+156
+00:10:02,249 --> 00:10:05,568
+we write the success criterion first:
+
+157
+00:10:05,748 --> 00:10:09,354
+the one thing a reviewer could check to confirm completion.
+
+158
+00:10:10,854 --> 00:10:15,725
+Hallucinations are claims stated as fact without adequate support,
+
+159
+00:10:15,905 --> 00:10:18,543
+and their type determines the check.
+
+160
+00:10:18,893 --> 00:10:22,880
+A claim stays only when a source passage matches it.
+
+161
+00:10:23,230 --> 00:10:27,952
+Self-consistency, model judges and spot checks have blind spots,
+
+162
+00:10:28,132 --> 00:10:29,507
+so we combine them.
+
+163
+00:10:29,857 --> 00:10:33,148
+We then ground the answer, permit abstention,
+
+164
+00:10:33,328 --> 00:10:35,051
+and score the edit again.
+
+165
+00:10:35,401 --> 00:10:39,040
+We applied this to an HR policy assistant,
+
+166
+00:10:39,220 --> 00:10:42,622
+and the same checks apply to any grounded system.
+
+167
+00:10:42,972 --> 00:10:46,660
+That catches unsupported claims before release.

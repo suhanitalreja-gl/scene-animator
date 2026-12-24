@@ -16,13 +16,14 @@ Pronunciation map (applied to the spoken text only):
 - meta-prompting -> meta prompting
 - Meta-prompting -> Meta prompting
 - ReqElicitGym -> Rek Elicit Gym
+- Read these -> Reed these
 
 ---
 
 ## Segment 7: Discovery as Meta-Prompting
 *Source: `Segment7_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. A client reports slow claims and asks for an AI solution this quarter. Building immediately carries a specific risk: the delay may originate in a part of the process nobody examined, so the release succeeds technically while complaints continue. Discovery addresses this by testing causes before any code is written. In this video we apply it to an insurer's claims delay, separating symptom from root cause and turning interview findings into a prompt.
 

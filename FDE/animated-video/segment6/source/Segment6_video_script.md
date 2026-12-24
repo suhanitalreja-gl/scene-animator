@@ -15,7 +15,7 @@ Pronunciation map (applied to the spoken text only):
 ## Segment 6: When a Prompt Suffices
 *Source: `Segment6_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. A request for an AI solution often arrives as one sentence, and the first proposal on the table is a multi-agent system. Unneeded layers add cost, latency and failure modes that the client then has to operate. An under-built solution never becomes dependable. Five criteria settle the level of build: frequency, volume, integrations, need for determinism and risk. We apply them to outage and maintenance-log summaries at an energy utility and establish when a single prompt is enough.
 

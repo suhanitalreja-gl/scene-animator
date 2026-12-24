@@ -14,7 +14,6 @@ voice_notes:
 pronounce:
   GenAI: "gen A I"
   API: "A P I"
-  agentic: "ay-jentic"
 slides:
   - layout: cover
     title: From Model to Agent

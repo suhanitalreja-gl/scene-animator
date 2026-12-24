@@ -79,569 +79,569 @@ What must we add before a model can act,
 and how much control should it then receive?
 
 21
-00:01:10,358 --> 00:01:13,284
+00:01:10,358 --> 00:01:13,451
 Closing that gap starts with its cause,
 
 22
-00:01:13,464 --> 00:01:18,034
+00:01:13,631 --> 00:01:17,992
 since each component we add should answer a specific limitation.
 
 23
-00:01:18,384 --> 00:01:22,911
+00:01:18,342 --> 00:01:23,078
 First, we examine what a plain model cannot do on its own,
 
 24
-00:01:23,091 --> 00:01:25,591
+00:01:23,258 --> 00:01:25,647
 and why each limit exists.
 
 25
-00:01:25,941 --> 00:01:29,122
+00:01:25,997 --> 00:01:29,497
 Next, we define the terms the design depends on:
 
 26
-00:01:29,302 --> 00:01:34,969
+00:01:29,677 --> 00:01:35,024
 plain model, agent, tool call, working state and stored memory.
 
 27
-00:01:35,319 --> 00:01:38,985
+00:01:35,374 --> 00:01:38,707
 Finally, we compare four stages of design,
 
 28
-00:01:39,165 --> 00:01:42,415
+00:01:38,887 --> 00:01:42,179
 from an agentic chat assistant to an autonomous agent,
 
 29
-00:01:42,595 --> 00:01:45,692
+00:01:42,359 --> 00:01:45,644
 by how much control each gives the model.
 
 30
-00:01:47,192 --> 00:01:50,549
+00:01:47,144 --> 00:01:50,501
 Every limitation of a plain model follows
 
 31
-00:01:50,609 --> 00:01:52,956
+00:01:50,561 --> 00:01:52,908
 from how an application invokes it.
 
 32
-00:01:53,306 --> 00:01:57,917
+00:01:53,258 --> 00:01:57,869
 By a plain model we mean one that receives a request with no tools
 
 33
-00:01:57,977 --> 00:02:01,755
+00:01:57,929 --> 00:02:01,707
 and no memory attached: a context goes in,
 
 34
-00:02:01,935 --> 00:02:04,254
+00:02:01,887 --> 00:02:04,206
 and inference returns tokens.
 
 35
-00:02:04,604 --> 00:02:06,063
+00:02:04,556 --> 00:02:06,015
 Four limits follow.
 
 36
-00:02:06,413 --> 00:02:12,593
+00:02:06,365 --> 00:02:12,545
 First, it has no access to live data, because it sees only its context
 
 37
-00:02:12,653 --> 00:02:15,459
+00:02:12,605 --> 00:02:15,411
 and what training encoded in its weights.
 
 38
-00:02:15,809 --> 00:02:20,725
+00:02:15,761 --> 00:02:20,677
 Consider an IT service desk that wants to automate ticket triage.
 
 39
-00:02:21,075 --> 00:02:24,964
+00:02:21,027 --> 00:02:24,916
 A technician asks a plain model how many tickets are open
 
 40
-00:02:25,024 --> 00:02:29,385
+00:02:24,976 --> 00:02:29,337
 against the payroll application, and supplies no ticket data.
 
 41
-00:02:29,735 --> 00:02:32,680
+00:02:29,687 --> 00:02:32,632
 The model cannot query the ticketing system,
 
 42
-00:02:32,860 --> 00:02:36,374
+00:02:32,812 --> 00:02:36,326
 so the only sound answer is that it has no data.
 
 43
-00:02:36,724 --> 00:02:39,543
+00:02:36,676 --> 00:02:39,495
 Second, it takes no actions,
 
 44
-00:02:39,723 --> 00:02:43,390
+00:02:39,675 --> 00:02:43,342
 since generating text is its only operation.
 
 45
-00:02:43,740 --> 00:02:49,295
+00:02:43,692 --> 00:02:49,247
 Third, inference is stateless: each request stands alone,
 
 46
-00:02:49,475 --> 00:02:53,906
+00:02:49,427 --> 00:02:53,858
 and the application must resend any history the model needs.
 
 47
-00:02:54,256 --> 00:02:59,423
+00:02:54,208 --> 00:02:59,375
 Fourth, its parameters reflect data up to a training cutoff.
 
 48
-00:02:59,773 --> 00:03:03,814
+00:02:59,725 --> 00:03:03,766
 The effective cutoff can differ by topic from the published date,
 
 49
-00:03:03,994 --> 00:03:07,397
+00:03:03,946 --> 00:03:07,349
 so coverage of recent events is uneven.
 
 50
-00:03:07,747 --> 00:03:10,858
+00:03:07,699 --> 00:03:10,810
 A plain model can therefore describe an action,
 
 51
-00:03:11,038 --> 00:03:13,290
+00:03:10,990 --> 00:03:13,242
 and only a tool performs it.
 
 52
-00:03:14,790 --> 00:03:18,661
+00:03:14,742 --> 00:03:18,613
 Overcoming those limits requires code around the model,
 
 53
-00:03:18,841 --> 00:03:22,549
+00:03:18,793 --> 00:03:22,501
 and the standard arrangement is a loop with tools and memory.
 
 54
-00:03:22,899 --> 00:03:25,441
+00:03:22,851 --> 00:03:25,393
 An agent is a model in a loop with tools
 
 55
-00:03:25,501 --> 00:03:29,653
+00:03:25,453 --> 00:03:29,605
 and memory that chooses its next step from what it observes.
 
 56
-00:03:30,003 --> 00:03:34,934
+00:03:29,955 --> 00:03:34,886
 The loop is essential, because each result enters the context
 
 57
-00:03:34,994 --> 00:03:37,161
+00:03:34,946 --> 00:03:37,113
 and can change the next decision.
 
 58
-00:03:37,511 --> 00:03:42,330
+00:03:37,463 --> 00:03:42,282
 Tools give the agent a way to read and change external systems.
 
 59
-00:03:42,680 --> 00:03:47,166
+00:03:42,632 --> 00:03:47,118
 Memory carries what one iteration learned into the next.
 
 60
-00:03:47,516 --> 00:03:51,933
+00:03:47,468 --> 00:03:51,885
 Designs differ on whether an agent requires a persistent store.
 
 61
-00:03:52,283 --> 00:03:55,658
+00:03:52,235 --> 00:03:55,610
 The minimum is the state held across iterations,
 
 62
-00:03:55,838 --> 00:04:00,491
+00:03:55,790 --> 00:04:00,443
 and saving anything between sessions is a further design choice.
 
 63
-00:04:00,841 --> 00:04:02,452
+00:04:00,793 --> 00:04:02,404
 At the service desk,
 
 64
-00:04:02,632 --> 00:04:07,090
+00:04:02,584 --> 00:04:07,042
 a triage agent reads a ticket reporting payroll timeouts
 
 65
-00:04:07,150 --> 00:04:11,233
+00:04:07,102 --> 00:04:11,185
 and queries the configuration database for the affected service.
 
 66
-00:04:11,583 --> 00:04:13,111
+00:04:11,535 --> 00:04:13,063
 It then inspects what came back
 
 67
-00:04:13,171 --> 00:04:17,116
+00:04:13,123 --> 00:04:17,068
 and decides whether it also needs the recent change records.
 
 68
-00:04:17,466 --> 00:04:22,536
+00:04:17,418 --> 00:04:22,488
 A single request and response, with no loop, is a model call.
 
 69
-00:04:24,036 --> 00:04:28,212
+00:04:23,988 --> 00:04:28,164
 Of those additions, tools are what let the agent act,
 
 70
-00:04:28,392 --> 00:04:31,864
+00:04:28,344 --> 00:04:31,816
 so the contract between model and tool matters.
 
 71
-00:04:32,214 --> 00:04:36,867
+00:04:32,166 --> 00:04:36,819
 A tool call is a structured request that names one operation
 
 72
-00:04:36,927 --> 00:04:38,872
+00:04:36,879 --> 00:04:38,824
 and supplies its arguments.
 
 73
-00:04:39,222 --> 00:04:41,638
+00:04:39,174 --> 00:04:41,590
 Common categories are search,
 
 74
-00:04:41,818 --> 00:04:46,415
+00:04:41,770 --> 00:04:46,367
 code execution, API calls and file access.
 
 75
-00:04:46,765 --> 00:04:48,529
+00:04:46,717 --> 00:04:48,481
 How does the model choose?
 
 76
-00:04:48,879 --> 00:04:52,240
+00:04:48,831 --> 00:04:52,192
 The application supplies each tool’s name,
 
 77
-00:04:52,420 --> 00:04:54,990
+00:04:52,372 --> 00:04:54,942
 description and parameter schema,
 
 78
-00:04:55,170 --> 00:04:58,406
+00:04:55,122 --> 00:04:58,358
 and the model selects the tool that fits the task.
 
 79
-00:04:58,756 --> 00:05:02,895
+00:04:58,708 --> 00:05:02,847
 The model emits the request and executes nothing.
 
 80
-00:05:03,245 --> 00:05:06,814
+00:05:03,197 --> 00:05:06,766
 A controller, the application code that runs the loop,
 
 81
-00:05:06,994 --> 00:05:10,453
+00:05:06,946 --> 00:05:10,405
 validates the arguments, checks authorisation,
 
 82
-00:05:10,633 --> 00:05:13,660
+00:05:10,585 --> 00:05:13,612
 executes the call and returns the result.
 
 83
-00:05:14,010 --> 00:05:18,122
+00:05:13,962 --> 00:05:18,074
 This separation matters because code enforces permissions,
 
 84
-00:05:18,302 --> 00:05:20,899
+00:05:18,254 --> 00:05:20,851
 outside the model’s discretion.
 
 85
-00:05:21,249 --> 00:05:22,735
+00:05:21,201 --> 00:05:22,687
 For the payroll ticket,
 
 86
-00:05:22,915 --> 00:05:28,387
+00:05:22,867 --> 00:05:28,339
 the model calls the configuration database lookup, a read-only API,
 
 87
-00:05:28,567 --> 00:05:31,553
+00:05:28,519 --> 00:05:31,505
 and receives the service record with its owning team.
 
 88
-00:05:31,903 --> 00:05:34,556
+00:05:31,855 --> 00:05:34,508
 It may then propose reassigning the ticket
 
 89
-00:05:34,616 --> 00:05:38,297
+00:05:34,568 --> 00:05:38,249
 to that team through the ticketing API.
 
 90
-00:05:38,647 --> 00:05:42,869
+00:05:38,599 --> 00:05:42,821
 A proposed call and a confirmed change are different facts,
 
 91
-00:05:43,049 --> 00:05:44,854
+00:05:43,001 --> 00:05:44,806
 so the controller reads the ticket back
 
 92
-00:05:44,914 --> 00:05:47,228
+00:05:44,866 --> 00:05:47,180
 before the run reports success.
 
 93
-00:05:48,728 --> 00:05:51,210
+00:05:48,680 --> 00:05:51,162
 The second addition is memory,
 
 94
-00:05:51,390 --> 00:05:55,501
+00:05:51,342 --> 00:05:55,453
 which an agent holds in two layers with different lifetimes.
 
 95
-00:05:55,851 --> 00:05:59,573
+00:05:55,803 --> 00:05:59,525
 Working state is everything held within the current run:
 
 96
-00:05:59,753 --> 00:06:04,850
+00:05:59,705 --> 00:06:04,802
 the messages, the tool results and a scratchpad of intermediate notes.
 
 97
-00:06:05,200 --> 00:06:08,200
+00:06:05,152 --> 00:06:08,152
 The model reads it through the context window,
 
 98
-00:06:08,380 --> 00:06:11,880
+00:06:08,332 --> 00:06:11,832
 so its size has a limit, and it ends with the run.
 
 99
-00:06:12,230 --> 00:06:15,300
+00:06:12,182 --> 00:06:15,252
 Stored memory persists outside the run,
 
 100
-00:06:15,480 --> 00:06:19,188
+00:06:15,432 --> 00:06:19,140
 in files, databases or other stores.
 
 101
-00:06:19,538 --> 00:06:22,246
+00:06:19,490 --> 00:06:22,198
 Retrieval selects the relevant records
 
 102
-00:06:22,306 --> 00:06:25,167
+00:06:22,258 --> 00:06:25,119
 and places them in a later context.
 
 103
-00:06:25,517 --> 00:06:27,795
+00:06:25,469 --> 00:06:27,747
 Does every agent need both?
 
 104
-00:06:28,145 --> 00:06:33,104
+00:06:28,097 --> 00:06:33,056
 A task that finishes within one run needs only working state.
 
 105
-00:06:33,454 --> 00:06:35,565
+00:06:33,406 --> 00:06:35,517
 Stored memory earns its cost
 
 106
-00:06:35,625 --> 00:06:39,041
+00:06:35,577 --> 00:06:38,993
 when a later run must resume from an earlier one.
 
 107
-00:06:39,391 --> 00:06:43,780
+00:06:39,343 --> 00:06:43,732
 During triage, a run may find that the configuration database
 
 108
-00:06:43,840 --> 00:06:47,771
+00:06:43,792 --> 00:06:47,723
 lists no confirmed owner for the payroll service.
 
 109
-00:06:48,121 --> 00:06:53,107
+00:06:48,073 --> 00:06:53,059
 It writes the note owning team unconfirmed, and a file keeps it.
 
 110
-00:06:53,457 --> 00:06:57,957
+00:06:53,409 --> 00:06:57,909
 A later run retrieves the note, checks the current service record,
 
 111
-00:06:58,137 --> 00:07:01,317
+00:06:58,089 --> 00:07:01,269
 and keeps the question open if no owner appears.
 
 112
-00:07:01,667 --> 00:07:05,612
+00:07:01,619 --> 00:07:05,564
 A stored note can go stale or omit a condition,
 
 113
-00:07:05,792 --> 00:07:08,094
+00:07:05,744 --> 00:07:08,046
 so we record its source and date.
 
 114
-00:07:09,594 --> 00:07:13,492
+00:07:09,546 --> 00:07:13,667
 Tools and memory extend what a system can do,
 
 115
-00:07:13,672 --> 00:07:17,881
+00:07:13,847 --> 00:07:18,083
 and the designer still decides how much control the model receives.
 
 116
-00:07:18,231 --> 00:07:21,383
+00:07:18,433 --> 00:07:21,710
 We compare four stages on ticket triage.
 
 117
-00:07:21,733 --> 00:07:24,970
+00:07:22,060 --> 00:07:25,338
 An agentic chat assistant works turn by turn
 
 118
-00:07:25,030 --> 00:07:27,280
+00:07:25,398 --> 00:07:27,801
 and may call a tool when asked,
 
 119
-00:07:27,460 --> 00:07:30,737
+00:07:27,981 --> 00:07:31,273
 so a technician asks it for similar past tickets.
 
 120
-00:07:31,087 --> 00:07:35,421
+00:07:31,623 --> 00:07:36,442
 A GenAI workflow runs a fixed sequence written in code,
 
 121
-00:07:35,601 --> 00:07:37,976
+00:07:36,622 --> 00:07:39,025
 with a model performing some steps,
 
 122
-00:07:38,156 --> 00:07:42,128
+00:07:39,205 --> 00:07:43,247
 so every new ticket passes through the same classification step.
 
 123
-00:07:42,478 --> 00:07:46,464
+00:07:43,597 --> 00:07:47,138
 An agentic workflow keeps the control flow in code
 
 124
-00:07:46,524 --> 00:07:49,760
+00:07:47,198 --> 00:07:50,684
 and lets the model decide within bounded steps,
 
 125
-00:07:49,940 --> 00:07:51,829
+00:07:50,864 --> 00:07:52,837
 such as which source to query.
 
 126
-00:07:52,179 --> 00:07:56,748
+00:07:53,187 --> 00:07:57,825
 An autonomous agent chooses its own sequence until it meets a goal
 
 127
-00:07:56,808 --> 00:07:58,406
+00:07:57,885 --> 00:07:59,524
 or a review condition,
 
 128
-00:07:58,586 --> 00:08:02,336
+00:07:59,704 --> 00:08:03,315
 so it gathers evidence until triage is complete.
 
 129
-00:08:02,686 --> 00:08:04,075
+00:08:03,665 --> 00:08:05,165
 What separates them?
 
 130
-00:08:04,425 --> 00:08:08,508
+00:08:05,515 --> 00:08:09,585
 The deciding question is who chooses the next action.
 
 131
-00:08:08,858 --> 00:08:14,108
+00:08:09,935 --> 00:08:15,324
 The person drives the assistant, code drives the GenAI workflow,
 
 132
-00:08:14,288 --> 00:08:17,330
+00:08:15,504 --> 00:08:18,698
 code and model share the agentic workflow,
 
 133
-00:08:17,510 --> 00:08:20,079
+00:08:18,878 --> 00:08:21,406
 and the model drives the autonomous agent.
 
 134
-00:08:20,429 --> 00:08:23,873
+00:08:21,756 --> 00:08:25,395
 Other classifications sort by different properties,
 
 135
-00:08:24,053 --> 00:08:27,526
+00:08:25,575 --> 00:08:29,033
 such as how much oversight the person retains.
 
 136
-00:08:27,876 --> 00:08:30,959
+00:08:29,383 --> 00:08:32,578
 These stages do not form a maturity ladder.
 
 137
-00:08:31,309 --> 00:08:34,601
+00:08:32,928 --> 00:08:36,233
 A fixed workflow can give the model less latitude
 
 138
-00:08:34,661 --> 00:08:38,968
+00:08:36,293 --> 00:08:40,432
 than a chat assistant, so we match the design to the task.
 
 139
-00:08:40,468 --> 00:08:44,075
+00:08:41,932 --> 00:08:45,539
 The whole design follows from the gap between describing an action
 
 140
-00:08:44,135 --> 00:08:45,704
+00:08:45,599 --> 00:08:47,168
 and executing it.
 
 141
-00:08:46,054 --> 00:08:48,790
+00:08:47,518 --> 00:08:50,254
 A model on its own generates text,
 
 142
-00:08:48,970 --> 00:08:53,165
+00:08:50,434 --> 00:08:54,629
 and any effect on an external system passes through a tool.
 
 143
-00:08:53,515 --> 00:08:56,792
+00:08:54,979 --> 00:08:58,256
 A loop with tools and memory lets each step
 
 144
-00:08:56,852 --> 00:09:01,380
+00:08:58,316 --> 00:09:02,844
 depend on observed results, which turns the model into an agent.
 
 145
-00:09:01,730 --> 00:09:06,064
+00:09:03,194 --> 00:09:07,528
 The model proposes each call and the controller executes it,
 
 146
-00:09:06,244 --> 00:09:09,341
+00:09:07,708 --> 00:09:10,805
 so we judge success on the returned evidence.
 
 147
-00:09:09,691 --> 00:09:14,080
+00:09:11,155 --> 00:09:15,544
 Working state ends with the run, while stored memory persists,
 
 148
-00:09:14,260 --> 00:09:17,426
+00:09:15,724 --> 00:09:18,890
 with a source and date on every note.
 
 149
-00:09:17,776 --> 00:09:22,262
+00:09:19,240 --> 00:09:23,726
 Asking who chooses the next action places all four stages.
 
 150
-00:09:22,612 --> 00:09:25,974
+00:09:24,076 --> 00:09:27,438
 Before relying on an assistant that promises a check,
 
 151
-00:09:26,154 --> 00:09:30,167
+00:09:27,618 --> 00:09:31,631
 confirm which tool it holds and what that tool returned.
 
 152
-00:09:30,517 --> 00:09:33,684
+00:09:31,981 --> 00:09:35,148
 Each iteration of the loop has its own structure,
 
 153
-00:09:33,864 --> 00:09:36,114
+00:09:35,328 --> 00:09:37,578
 which is where the next video starts.
 
 154
-00:09:37,614 --> 00:09:41,429
+00:09:39,078 --> 00:09:42,893
 An agent is a model in a loop with tools and memory,
 
 155
-00:09:41,609 --> 00:09:45,248
+00:09:43,073 --> 00:09:46,712
 and a model on its own can only describe an action.
 
 156
-00:09:45,598 --> 00:09:49,834
+00:09:47,062 --> 00:09:51,298
 Inside the loop, it chooses each step from what tools return.
 
 157
-00:09:50,184 --> 00:09:55,003
+00:09:51,648 --> 00:09:56,467
 A controller executes every call, and we verify the result.
 
 158
-00:09:55,353 --> 00:09:57,451
+00:09:56,817 --> 00:09:58,915
 Working state ends with the run,
 
 159
-00:09:57,631 --> 00:10:00,714
+00:09:59,095 --> 00:10:02,178
 and stored notes keep their source and date.
 
 160
-00:10:01,064 --> 00:10:04,633
+00:10:02,528 --> 00:10:06,097
 We applied this to service desk ticket triage,
 
 161
-00:10:04,813 --> 00:10:08,397
+00:10:06,277 --> 00:10:09,861
 and it holds for any system that acts through tools.
 
 162
-00:10:08,747 --> 00:10:13,264
+00:10:10,211 --> 00:10:14,728
 When an assistant promises a check, we ask which tool performs it.

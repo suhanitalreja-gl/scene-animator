@@ -18,7 +18,7 @@ Pronunciation map (applied to the spoken text only):
 ## Segment 9: Catching Hallucinations
 *Source: `Segment9_video.html`*
 
-### Intro (the speaker, on camera)
+### Intro (the built-in voice)
 
 Hi everyone. An assistant grounded in policy documents can still state a rule that none of them contains. An employee who acts on it may lose leave or pay for a trip, and the organisation inherits the dispute. Here we classify these hallucinations, verify claims against their sources, compare automated and human checks, and repair an answer before release. The worked case is an HR leave-and-travel policy assistant.
 

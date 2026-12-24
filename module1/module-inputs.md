@@ -1,6 +1,6 @@
 # Module inputs: Week 1, Foundations and Prompting for Agents
 
-Profile: maia. Written by hand from the MAIA Week 1 outline (no master sheet). Check with `python module-animator/scripts/intake.py check --profile maia module1/module-inputs.md`.
+Profile: maia. Written by hand from the MAIA Week 1 outline (no master sheet). Check with `python .claude/skills/module-animator/scripts/intake.py check --profile maia module1/module-inputs.md`.
 
 Gate 1 (2026-12-15): topic 1 ("What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent") removed at the user's request; its essentials are folded into other segments, and learning outcomes 1 and 2 stay.
 

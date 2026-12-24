@@ -1,0 +1,11 @@
+INTRO: Discovery as Meta-Prompting
+Format: speaker full screen, talking to camera. About 30 seconds (75 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A client reports slow claims and asks for an AI solution this quarter. Building immediately carries a specific risk: the delay may originate in a part of the process nobody examined, so the release succeeds technically while complaints continue.
+3. The approach: Discovery addresses this by testing causes before any code is written. In this video we apply it to an insurer’s claims delay, separating symptom from root cause and turning interview findings into a prompt.
+
+SCRIPT (as spoken)
+Hi everyone. A client reports slow claims and asks for an AI solution this quarter. Building immediately carries a specific risk: the delay may originate in a part of the process nobody examined, so the release succeeds technically while complaints continue. Discovery addresses this by testing causes before any code is written. In this video we apply it to an insurer’s claims delay, separating symptom from root cause and turning interview findings into a prompt.

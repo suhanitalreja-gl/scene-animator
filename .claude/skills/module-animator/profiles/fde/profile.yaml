@@ -1,0 +1,67 @@
+# AI Forward Deployed Engineer (FDE) Program, Great Learning with Microsoft.
+# Rebuilt from profiles/_template on 24 December 2026 for Week 1 (unit folder FDE). Paths are relative to the repository root.
+# No master sheet: the program documents are not in the working copy, so FDE/module-inputs.md is written by hand from
+# the unit block of FDE/research/deep-research-prompt.md and is the source of truth. `intake.py check` needs no sheet.
+
+program: AI Forward Deployed Engineer Program
+unit: Week                             # headings in module-inputs.md use it; the unit folder is FDE
+
+research_glob: "research/research-brief-*.md"   # research-brief-chatgpt.md, research-brief-claude.md, research-brief-gemini.md
+output_folder: animated-video
+
+inputs:
+  required: [Week name, Learning outcomes, Conceptual topics]
+  deferred: [Hands-on exercises, Mentored Learning Session (MLS) Case Studies]   # titles only: no scene, no narration
+
+audience: >
+  Working engineers and technical professionals who already write code (software, data, ML, cloud and
+  platform engineers, and technical consultants who still build) and are moving into client-facing AI
+  delivery. They are comfortable with Python, APIs and the command line. They are new to discovering a
+  client's real problem, agreeing how success is measured, and running an AI solution from that problem
+  through to production and handover.
+
+module_close_readers:
+  - a developer or software engineer moving into client-facing work can
+  - a data, ML or cloud engineer adding agentic AI to their stack can
+  - a solution architect or technical consultant who still codes can
+
+limits:
+  wpm: 150
+  # Duration follows the topic. 10 minutes is advised, not a cap; 12 is the hard stop, and a topic that cannot be taught
+  # coherently in 12 is split in the plan. No floor: a short topic stays short.
+  segment_minutes: [0, 12]
+  segment_minutes_advise: 10
+  content_scene_seconds: [30, 150]
+  short_scene_seconds: {agenda: [20, 60], summary: [20, 60], landing: [0, 60]}
+  content_scenes_max: 9
+
+voice:
+  edge_voice: en-US-AndrewMultilingualNeural
+  edge_rate: "-10%"
+
+# course_label: program conventions are stated, never labelled. fde_internal: no planning, review or production
+# commentary in what the learner hears or reads. dev_format stays off: this audience reads JSON, YAML and code.
+rule_packs: [course_label, fde_internal]
+
+writing_additions: writing.md
+research_prompt: research-prompt.md
+# Both files are required for this program; profile.py does not check for them, so keep them in this folder.
+
+# Scene background: assets/backgrounds/bg.png, shared by every programme. It carries no logo and no footer.
+
+# Seed material is listed per run in the research prompt; Week 1 ran with none.
+seed_material: []
+
+# Every video gets a presenter intro and a "Key principles" outro (references/intro-outro.md).
+intro_outro: true
+# The built-in voice speaks the intro (over the video title). Set false for the blank slot a presenter records over.
+intro_voice: true
+
+# Plans use the skill's default layout: FDE/animated-video/plan/segment-plan.md and plan/segment_plans/segment{N}.md.
+# Gates follow SKILL.md (gate 1 plan, gate 1.5 transcripts, gate 2 videos); record decisions in plan/open-decisions.md.
+
+# Research rules for this program. Not read by any script; writers, reconcilers and reviewers apply them by hand:
+#   product window 6 months   (model names, product features, pricing, limits, documentation)
+#   evidence window 12 months (adoption surveys and industry research)
+#   all three briefs are required (research-brief-chatgpt.md, research-brief-gemini.md, research-brief-claude.md);
+#   reconciliation needs all three, or a signed exception in research/brief-exception.md.

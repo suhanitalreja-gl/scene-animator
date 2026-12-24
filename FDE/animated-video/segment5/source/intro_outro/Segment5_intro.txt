@@ -1,0 +1,12 @@
+INTRO: Goal, Context, Success
+Format: speaker full screen, talking to camera. About 30 seconds (76 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+Pronunciation: "KYC" is read as the letters K Y C.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A bank’s Know Your Customer review can turn on one gap between declared and recorded activity. An agent asked only to analyse the documents may return a fluent summary that supports no decision, leaving the reviewer with rework and compliance risk.
+3. The approach: A goal-style prompt addresses this with three parts: a Goal, a Context and a Success condition. We apply them to a KYC review memo and show how to diagnose a weak result.
+
+SCRIPT (as spoken)
+Hi everyone. A bank’s Know Your Customer review can turn on one gap between declared and recorded activity. An agent asked only to analyse the documents may return a fluent summary that supports no decision, leaving the reviewer with rework and compliance risk. A goal-style prompt addresses this with three parts: a Goal, a Context and a Success condition. We apply them to a KYC review memo and show how to diagnose a weak result.

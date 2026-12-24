@@ -1,0 +1,152 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 8
+title: Building a Gold Set
+example: e-commerce support ticket triage
+description: Why a fluent output needs a statement-by-statement check, how a gold set and atomic facts give that check a fixed key, how fact-level precision and recall come out of one ledger and must be read together, and why a gold set is only a sample.
+topic: "8. Evaluating LLM Outputs and Managing Hallucinations, first half: 8.1 Why evaluation matters, looks right is not the same as is right; 8.2 Building a gold test set, representative inputs, expert reference answers, and breaking answers down into atomic facts; 8.3 Fact-level precision and recall, precision = correct facts stated ÷ all facts stated, recall = gold facts captured ÷ all gold facts, plus scoring and interpreting the tradeoffs; 8.4 The limits of a gold set, a sample and not the whole problem space, so watch coverage gaps and distribution shift"
+learning_outcomes:
+  - "8. Obtain your first understanding of how to evaluate LLM outputs, using a gold test-set and using fact-level precision and recall, but also recognize that the gold test-set is only an indicator of the full scope of the problem, and so for the LLM outputs that fall outside the scope of the gold test-set, how to attempt to identify and remediate hallucinations before outputs are shared (Supported by the ChatGPT and Claude briefs, partly by the Gemini brief; this segment serves the gold set, precision, recall and the set's limits)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal; give the arithmetic lines room.
+  - No proper noun needs respelling; "Amherst" is read with a silent h. "Precision", "recall" and "ledger" are standard words.
+  - Fractions are spoken as "three of five". Percentages in words, "sixty percent". Dates in spoken form, "April twenty twenty-six".
+slides:
+  - layout: cover
+    title: Building a Gold Set
+    tagline: A well-formed output, and no signal of which claims hold
+    idea: A page of five equal grey lines appears; "Looks right" and "Is right" form beside it; the question forms under the title
+    labels: [Model output, Looks right, Is right, "Which lines hold?"]
+    narration: >
+      A model's output can parse cleanly, read fluently and still carry wrong statements. Schema validation confirms the structure, and the confident phrasing is identical across correct and incorrect claims. Any downstream system or reader that acts on the output inherits those errors. Evaluation has to separate plausibility from correctness. The first describes form and tone. The second asks whether each statement is true and supported by evidence we hold. So the engineering question is this: how do we measure which statements in an output are right?
+
+  - layout: agenda
+    title: What this video covers
+    tagline: A fixed reference, two metrics, and their limits
+    idea: Four numbered chips appear as each is spoken; the first chip carries four term pills
+    labels: [Define four terms, Score one output, Read both scores, Name the limits]
+    bullets:
+      - Define gold set, atomic fact, precision and recall.
+      - Score one ticket triage output, statement by statement.
+      - Read the two scores together.
+      - Name what a gold set leaves out.
+    narration: >
+      Measuring that takes a few steps, and each one depends on the one before it. First we define the terms: gold set, atomic fact, precision and recall. Then we score one model output from customer support, statement by statement. Next, we read precision and recall together and test what a high value on one of them means. Finally, we establish what a gold set cannot measure, since the set itself has boundaries.
+
+  - layout: comparison
+    title: Looks right against is right
+    tagline: Surface quality and correctness are separate measures
+    idea: Card "Looks right" builds three lines, card "Is right" builds three lines, then both light on the comparing line
+    labels: [Looks right, Fluent prose, Tidy layout, Confident tone, Is right, Each statement supported, Outcome checked, Human judgement used]
+    narration: >
+      Surface quality misleads, since the model produces it independently of factual accuracy. A language model generates likely next tokens, so supported and unsupported statements arrive with the same fluency. Fluent prose, tidy layout and a confident tone therefore measure presentation only. Correctness has three separate requirements. First, evidence we hold must support each statement. Second, when an agent acts through tools, we verify the resulting state as well as the text, since a model can report an action it never performed. Third, expert judgement confirms what automated scoring cannot decide. The distinction matters because a single output can mix supported and unsupported statements, and one overall rating averages them away. Evaluations of cited answers accordingly score fluency, correctness and citation quality as separate dimensions. Scoring statement by statement then requires a fixed reference to score against.
+    sources:
+      - claim: A paragraph can mix true and unsupported statements; fluency, correctness and citation quality are scored separately (ALCE, 2023)
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2305.14627
+        date: 2023-05-24
+      - claim: Agent evaluation also checks what happened outside the text; a model may describe an action without performing it
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-01-09
+      - claim: Combine metrics with human judgment
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+      - claim: Fluent output comes from next-token prediction, which does not verify facts
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+
+  - layout: definition
+    title: A gold set and its atomic facts
+    tagline: A versioned key of vetted answers, split into atomic facts
+    idea: The term Gold set appears with its ring and the term Atomic fact inside it; four ticket-fact chips land inside the ring; a fifth chip sits outside, labelled Outside the key
+    labels: [Gold set, Atomic fact, Late delivery, Damaged item, Duplicate charge, Return request, No order number, Outside the key]
+    narration: >
+      We call that reference the gold set, a versioned sample of inputs, each with a reference answer vetted by domain experts and instructions for scoring. Versioning keeps scores comparable across runs. The sample should cover routine cases, difficult cases and cases with no determinable answer, with reviewers agreeing each answer and its evidence. The reference stays out of the model’s input, since leaked labels inflate the score. Each reference answer then decomposes into atomic facts, statements small enough to verify independently. The granularity matters because one sentence can hold two facts, and an output can capture one and miss the other. As with the IT service desk, the task is ticket triage, here on an illustrative support ticket for an online retailer. The customer writes that the order arrived nine days late, one of two mugs is cracked, the customer sees two charges, and they want to return the cracked mug. A triage model must classify the ticket across delivery, payments and returns, recording each issue raised. The reference answer holds four atomic facts: late delivery, damaged item, duplicate charge and return request. Reviewers also confirm that the ticket gives no order number. That observation stays outside the key.
+    sources:
+      - claim: A gold set is a versioned sample of inputs with vetted references and scoring instructions, holding ordinary, difficult and answer-unknown cases, with reviewers agreeing the expected answer and evidence
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+      - claim: Keep the answer key outside the model input
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-01-09
+      - claim: An atomic fact is a claim small enough to verify independently (FActScore)
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2305.14251
+        date: 2023-05-23
+      - claim: The support ticket, its four gold facts (late delivery, damaged item, duplicate charge, return request) and the checked observation (no order number) held outside the key are illustrative
+        refs: [research-brief-chatgpt]
+
+  - layout: process
+    title: Scoring one output in a ledger
+    tagline: A verdict for every statement, a mark for every gold fact
+    idea: Five statement rows build with verdict pills and reasons; four gold chips appear, two hollow and marked missing; two formula frames build for precision and recall
+    labels: [Supported, Unsupported, G1, G2, G3, G4, Missing, Precision, Recall, Statements made, Gold facts]
+    narration: >
+      With the key fixed, we score an output one statement at a time. The record is a ledger: every statement the output makes, with a verdict of supported or unsupported and a short reason. The reason makes each verdict auditable, so a second reviewer can reproduce or dispute it. Suppose the triage model returns five statements. The first, that the delivery was late, is supported. The second says a payment failed, but the ticket reports two charges, so the verdict is unsupported. The third, that the customer wants to return a mug, is supported. The fourth says the ticket gives no order number, and the checked observation supports it. The fifth says the retailer has issued a refund, which nothing in the ticket shows, so it is unsupported. Against the four gold facts, the output captures the late delivery and the return request. The damaged item and the duplicate charge are missing. Precision is correct facts stated divided by all facts stated, where correct means supported: three of five, or sixty percent. Recall is gold facts captured divided by all gold facts: two of four, or fifty percent. Precision penalises unsupported statements, and recall penalises omissions. Across a whole gold set, we total these counts over every ticket.
+    sources:
+      - claim: "The five-statement triage output is illustrative: late delivery, a failed payment, a return request, no order number, a refund issued"
+        refs: [research-brief-chatgpt]
+      - claim: A contradicting statement does not capture a gold fact (duplicate charge missing); the damaged item is an omission
+        refs: [research-brief-chatgpt]
+      - claim: Precision = correct facts stated / all facts stated; recall = gold facts captured / all gold facts
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+      - claim: Precision 3 of 5 (60 percent), recall 2 of 4 (50 percent) on the illustrative ticket ledger
+        refs: [research-brief-chatgpt]
+      - claim: Precision penalises false or fabricated statements; recall penalises missed facts
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://arxiv.org/abs/2604.03141
+        date: 2026-04-03
+
+  - layout: comparison
+    title: Two scores, read together
+    tagline: A shorter output can raise precision by saying less
+    idea: Card "Full output" shows precision and recall bars at 3 of 5 and 2 of 4; card "Two statements" shows precision full at 2 of 2 and recall still at 2 of 4; a caption names the repaired output
+    labels: [Full output, Two statements, Precision, Recall, 3 of 5, 2 of 4, 2 of 2]
+    narration: >
+      The two scores capture different failure modes, so optimising one alone can degrade the output. Precision covers only what the model said, so a model can raise it by saying less. Recall is the measure that exposes omissions. We therefore report both, and neither one alone establishes that an output is acceptable. The triage ledger shows the effect. Remove everything except the two statements that captured gold facts, the late delivery and the return request. Precision rises to two of two, a hundred percent. Recall remains at two of four. The shorter output has perfect precision and never mentions the duplicate charge or the damage. Researchers at the University of Massachusetts Amherst and the University of Maryland examined six models in April twenty twenty-six. In long-form answers, they reported substantially better precision than recall overall, although one benchmark mostly showed the reverse. Now repair the output: add the damaged item and the duplicate charge, keep the order number observation, and delete the failed-payment and refund claims. It scores five of five and four of four on this one ticket. The cause of the double charge remains unknown, since the score only covers what the ticket contains.
+    sources:
+      - claim: Keeping only the two statements that capture gold facts gives precision 2 of 2 (100 percent) and recall 2 of 4 (50 percent); a shorter response can hide omissions
+        refs: [research-brief-chatgpt, research-brief-gemini]
+      - claim: Recall of required facts is a measure separate from precision ("whether the generated response covers the relevant facts that should be included")
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/abs/2604.03141
+        date: 2026-04-03
+      - claim: Jafari and Allan (UMass Amherst) and Iyyer (University of Maryland), April 2026, across six models, substantially better precision than recall overall (abstract); on the LongFact benchmark most models scored higher recall than precision
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/abs/2604.03141
+        date: 2026-04-03
+      - claim: The repaired output scores 5 of 5 precision and 4 of 4 recall on this one ticket; the reason for the double charge stays unknown (illustrative)
+        refs: [research-brief-chatgpt]
+
+  - layout: process
+    title: A gold set is a sample
+    tagline: A high score covers the sample, and the gaps stay unchecked
+    idea: A large circle "All inputs" holds a small circle "Gold set"; a gap opens in the large circle; the large circle drifts along a dotted path away from the small one
+    labels: [All inputs, Gold set, Coverage gap, Distribution shift]
+    narration: >
+      Every score so far describes performance on the cases inside the gold set, while production sends the system every input users produce. Two effects separate the sample from that population. The first is a coverage gap: a relevant type of case the sample never included. The second is distribution shift: the mix of live inputs moving away from the mix we sampled. A high score therefore demonstrates performance on the sample and establishes nothing about the cases outside it. Researchers at Dartmouth College tested a hundred and ninety-two prompt shift settings across time, user group and geography. Their April twenty twenty-six paper reports large performance drops even under moderate shifts. In support triage, a gold set holding only late delivery tickets can score well and reveal nothing about disputed charges. A sale period or a new returns policy can also change the ticket mix. We respond by adding the missing case types with vetted references, and by reporting misses by category: delivery, returns, payments and untested. Listing the untested category makes the limit of the evaluation explicit.
+    sources:
+      - claim: Seegmiller (Dartmouth College) and Preum evaluated 192 prompt-shift settings along time, user-group and geographic dimensions; even moderate shifts came with large performance drops (April 2026)
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2604.17650
+        date: 2026-04-19
+      - claim: A coverage gap is a relevant case missing from the sample; distribution shift is a change in the mix of inputs relative to the sample; a high score does not show safety on all inputs
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: Sample by category, report misses by category and state what remains untested; late delivery tickets against disputed charges, a sale period and a new returns policy (illustrative)
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://hamel.dev/blog/posts/evals-faq/
+
+  - layout: summary
+    title: What we established
+    tagline: Four points, in the order we built them
+    idea: Four points build one per line with the cover's small page as an anchor; all light on the hand-off
+    labels: [Statements, Gold set, Both scores, A sample]
+    bullets:
+      - A fluent output is a set of statements.
+      - A gold set holds vetted facts, kept from the model.
+      - Precision and recall are read together.
+      - A gold set is a sample with gaps and shift.
+    narration: >
+      Reliable evaluation starts from treating every output as a set of individual claims, each of which needs its own support. A versioned gold set of vetted atomic facts, withheld from the model, gives those claims a stable reference. The ledger then yields precision and recall, which we read together, since a terse output can score perfectly on one while omitting required facts. Since the set is a sample, coverage gaps and distribution shift bound what any score can claim. In practice, include an untested line in every evaluation report, even when it is the longest one. What remains are the confident statements the gold set never covered, which is where the next video starts.

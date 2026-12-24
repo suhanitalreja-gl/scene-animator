@@ -1,0 +1,245 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 7
+title: Discovery as Meta-Prompting
+topic: "7. FDE Discovery as Meta-Prompting: 7.1 the Forward Deployed Engineer (FDE) mindset, embedding with the client and solving the real problem, not the stated one; 7.2 symptoms vs. root causes, techniques such as the 5 Whys, current-state walkthroughs and pain-point mapping; 7.3 structuring the discovery interview, question bank, stakeholders, data and sources, constraints, what success looks like; 7.4 mapping interview answers to GCS, root cause to Goal, environment and constraints to Context, client KPIs to Success; 7.5 discovery as meta-prompting, using the LLM itself to draft interview questions, find gaps, and refine the GCS prompt"
+learning_outcomes:
+  - "Outcome 7: Understand the FDE process of running a discovery interview with a client to separate symptoms from root causes, and turn the answers from that interview into a GCS prompt (using Discovery as a Meta-prompting approach to hone your GCS prompt). Partly supported in all three briefs; the Claude brief finds the interview-to-GCS mapping supported by no source. Stated as practice, never labelled: embedding on site is not universal, the interview structure, the answer-to-GCS mapping (OD-6, OD-9)."
+description: How a Forward Deployed Engineer separates a client's symptom from its causes, structures the discovery interview, maps the answers to Goal, Context and Success, and uses a model to sharpen the questions.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"FDE" is read "F D E", only after "Forward Deployed Engineer" has been said in full. "COO" is read "C O O", after "chief operating officer". "KPI" is read "K P I" and "KPIs" "K P Is".'
+  - '"meta-prompting" is read "meta prompting". "ReqElicitGym" is read "Rek Elicit Gym". "Five Whys" is two plain words.'
+  - Years and dates are spoken in full ("twenty sixteen", "March twenty twenty-five"). Numbers in words. GCS is never spoken; say Goal, Context and Success.
+pronounce:
+  FDE: "F D E"
+  COO: "C O O"
+  KPI: "K P I"
+  KPIs: "K P Is"
+  meta-prompting: "meta prompting"
+  Meta-prompting: "Meta prompting"
+  ReqElicitGym: "Rek Elicit Gym"
+example: insurer claims delay
+example_reuse: The unit's business case returns because this video is the discovery work on that engagement.
+slides:
+  - layout: cover
+    title: Discovery as Meta-Prompting
+    tagline: Finding the cause before building anything
+    idea: A speech card with a one-line complaint and no person; three tool cards fan out from it; a Cause doc with a question mark appears behind them, joined by a dotted path
+    labels: ["It’s too slow.", Tool A, Tool B, Tool C, Cause]
+    narration: >
+      A client reports that a process is too slow, and within minutes the discussion turns to models, platforms and vendors.
+      The complaint is a symptom, and the discussion treats it as though it named the cause.
+      A solution aimed at the wrong cause leaves the delay in place, however well we engineer it.
+      The discipline that guards against this is discovery, and a language model can assist with it.
+      How do we establish what is causing the problem before anyone builds anything, and turn those findings into a prompt?
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Five pieces of work, in the order the work runs
+    idea: Five numbered chips appear one per line; the first carries six pills in the order the scenes define them
+    labels: [Discovery, Symptom, Root cause, Five Whys, KPI, Meta-prompting]
+    bullets:
+      - Define discovery, symptom, root cause, Five Whys, KPI, meta-prompting.
+      - Separate a client’s symptom from competing causes.
+      - Structure interview questions by stakeholder and evidence.
+      - Map the answers to Goal, Context and Success.
+      - Use a model to draft questions and find gaps.
+    narration: >
+      Answering that question takes five pieces of work, ordered so that each one supplies the input to the next.
+      First, we define discovery, symptom, root cause, the Five Whys, the key performance indicator or KPI, and meta-prompting.
+      Second, we separate a client’s symptom from the competing causes that could explain it.
+      Third, we structure the interview by deciding whom to ask and what evidence to request.
+      Fourth, we map the answers onto Goal, Context and Success.
+      Finally, we use a model to draft questions and identify gaps.
+
+  - layout: definition
+    title: The discovery mindset
+    tagline: Find what is true before building
+    idea: The term Discovery with its definition label; then an engineer stands beside a process owner and a specialist, and a Business decision badge attaches to the process owner; then three role questions appear one per line
+    labels: [Discovery, Finding what is true, Engineer, Process owner, Specialist, Business decision, "Who owns the client?", "Build or advise?", "On site or remote?"]
+    narration: >
+      All five depend on an accurate problem definition, and establishing one is our first responsibility in an engagement, the period of work with one client.
+      A Forward Deployed Engineer, or FDE, works alongside the client’s teams and specialists to solve the underlying problem, which may differ from the stated one.
+      Discovery is the work of establishing what is true before building: questioning assumptions, observing the process and testing explanations.
+      The FDE investigates and builds, while the process owner, who is accountable for how the work runs, retains the business decision.
+      That division holds because the owner remains accountable for the process after the engineer leaves.
+      The scope of the FDE role also varies considerably between employers.
+      Three questions establish which version applies: who owns the client relationship, whether the engineer builds or mainly advises, and whether the work is on site, remote or both.
+    sources:
+      - claim: "GOV.UK Service Manual, How the discovery phase works: “Break down assumptions and ask lots of questions.”"
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works
+        date: 2016-08-04
+      - claim: The FDE works with client teams and technical specialists while the process owner keeps the business decision; the FDE works with specialists and does not replace them
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: Solve the problem the client actually has (the program's own phrasing, stated as practice)
+        refs: [research-brief-claude]
+      - claim: The role differs by employer and no single company's description defines it; working on site is common and not universal
+        refs: [research-brief-claude, research-brief-chatgpt]
+        url: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+        date: 2025-08-12
+      - claim: The three questions that tell which version of the role a reader faces (program practice, from the profile's writing rules)
+        refs: [fde-writing]
+
+  - layout: comparison
+    title: Symptom and cause
+    tagline: Every answer is a lead to test
+    idea: A Symptom card faces a Root cause card; the Root cause card splits into two Hypothesis cards; a dotted path for one claim crosses both, with pins Wait and Silence
+    labels: [Symptom, Root cause, Hypothesis, Waiting for documents, Poor status updates, One claim walked through, Wait, Silence]
+    narration: >
+      Discovery begins by separating two things that a problem statement often merges.
+      A symptom is the observable effect that people report.
+      A root cause is a condition that produces it, and one symptom can have several, so each candidate is a hypothesis until tested.
+      Return to the mid-size general insurer whose chief operating officer, or COO, says claims are “too slow”.
+      Complaints are rising, the regulator has started asking questions, and the board wants an AI solution within the quarter.
+      Long waits for documents could explain the complaints, and so could poor status updates.
+      The Five Whys, a root-cause analysis technique from manufacturing, asks why repeatedly, putting each question to the previous answer.
+      Each answer remains a hypothesis, five is never a required count, and a single causal chain can miss contributing causes.
+      A walkthrough tests the answers by tracing one claim from first notice to decision.
+      In an illustrative delayed file, documents were complete on day three, the decision came on day twenty-one, and no update went out between days four and eighteen.
+      A comparable ordinary file closed in seven days with three status messages.
+      Document collection does not explain this delay: the wait follows day three, and the missing updates may account for the complaint.
+      Pain-point mapping, which locates where staff or claimants struggle, adds leads.
+      Establishing the cause across all claims still requires comparable cases and a baseline, meaning the measured performance before any change.
+    sources:
+      - claim: "The case: a mid-size general insurer; the COO says claims are “too slow”; complaints rising; the regulator asking questions; the board wants an AI solution within the quarter"
+        refs: [module-inputs]
+      - claim: Rising complaints might follow long waits for evidence or poor status updates; compare a delayed and an ordinary file
+        refs: [research-brief-chatgpt, research-brief-claude]
+      - claim: Five Whys is a questioning habit from manufacturing problem-solving; five is a starting point, never a required count; every answer is a hypothesis
+        refs: [research-brief-claude, fde-writing]
+      - claim: "Card, The problem with 5 whys, BMJ Quality and Safety, 2016: forces one causal pathway, incidents rarely have one cause, popularity lacks evidence of effectiveness; written about accident investigation in health care"
+        refs: [research-brief-claude]
+        url: https://qualitysafety.bmj.com/content/early/2016/09/02/bmjqs-2016-005849.full
+        date: 2016-09-02
+        contradiction: "The Claude brief's quotable line dates Card's article 2017 (the print issue); its own citation gives early online publication on 2016-09-02."
+        side_taken: Narration states the single-chain limit as a concept and names no article; the date of first publication is 2016-09-02.
+        monitor: true
+      - claim: Walk a recent case from first notice to decision; observe people to see how they do things now (GOV.UK Service Manual, User research in discovery)
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/user-research/user-research-in-discovery
+        date: 2016-11-18
+      - claim: "Illustrative, invented figures: a delayed file with documents complete on day 3 and no update until day 18"
+        refs: [illustrative]
+      - claim: A pain point marks where someone experienced difficulty; an interview alone cannot determine the dominant cause of portfolio-wide delay; seek comparable cases and a baseline
+        refs: [research-brief-chatgpt, research-brief-claude]
+
+  - layout: process
+    title: Structuring the interview
+    tagline: Neutral questions, concrete examples
+    idea: Three stages along a path (Prepare, Conduct, Confirm); the path shrinks and six role cards appear one per line, each with one neutral question; then a yellow-tagged leading question beside its neutral rewrite
+    labels: [Prepare, Conduct, Confirm, COO or sponsor, Claims handler, Operations lead, Complaints team, Data owner, Compliance, Leading question, Neutral rewrite]
+    narration: >
+      An interview tests these hypotheses only when we plan its questions, so we structure it in three stages.
+      First, we prepare by setting the objective, choosing participants and reading the existing process documents.
+      Second, we conduct it with neutral, open questions that ask for specific cases, and follow up with “Where is that recorded?”
+      Third, we confirm our understanding with the people who provided it.
+      Each stakeholder receives a different opening question.
+      We ask the COO, as the sponsor, which decision is due this quarter.
+      We ask the claims handler to walk through the most recent slow claim, and the operations lead which events start and stop the clock.
+      The complaints team separates late payments from missing updates, the data owner names the systems holding those events, and compliance states what the regulator asked.
+      A leading question such as “How much time would AI save?” presupposes both the solution and the benefit.
+      The neutral form asks what would change a decision, and how we would measure that change.
+    sources:
+      - claim: "Prepare, Conduct, Confirm Elicitation Results: the IIBA BABOK Guide v3 elicitation and interview stages, read through a summary (IIBA task cards and HEFLO)"
+        refs: [research-brief-gemini]
+        url: https://www.iiba.org/contentassets/c7acae5a90d447dea6c0567a393b9028/all-task-cards-elicitation-and-collaboration.pdf
+        monitor: true
+      - claim: "GOV.UK Service Manual, Using in-depth interviews: “focus on stories and real examples”"
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/user-research/using-in-depth-interviews
+        date: 2017-02-21
+      - claim: "“Where is that recorded?” as a follow-up; neutral question bank by stakeholder (COO or sponsor, claims handler, operations lead, complaints team, data owner, compliance)"
+        refs: [research-brief-chatgpt, research-brief-claude]
+      - claim: "“How much time would AI save?” assumes both a solution and a benefit; ask what would change a decision and how it could be measured"
+        refs: [research-brief-chatgpt]
+      - claim: The three-stage interview structure applied to this case is stated as practice (OD-6)
+        refs: [research-brief-claude, research-brief-gemini]
+
+  - layout: process
+    title: From answers to a prompt
+    tagline: A suspected cause stays a hypothesis
+    idea: Three target cards (Goal, Context, Success) fed by three sources (Root cause, Environment and constraints, Client KPIs); then a four-row mapping of hypothetical reply to prompt fragment; a Hypothesis badge settles on the Goal row
+    labels: [Goal, Context, Success, Root cause, Environment and constraints, Client KPIs, Business measure, Hypothesis]
+    narration: >
+      The interview answers now need to become a specification the model can act on, and each has a defined destination.
+      The suspected root cause informs the Goal, stated as something to test.
+      The environment and constraints, including systems, rules, people and limits, form the Context.
+      The client's KPIs define Success.
+      Consider four hypothetical replies from the insurer.
+      “We suspect a queue after documents arrive” yields a Goal: test whether waiting after receipt coincides with delayed status updates.
+      “The service standard defines the intended route, and complaints come from escalated cases” yields Context that separates designed steps from reported experience.
+      That Context also prevents projecting the escalated complaint rate onto all claims.
+      “We care about time from complete file to decision” yields Success that names both events, the claim cohort and the data source.
+      Where a timestamp is missing, the elapsed time stays unknown.
+      “We have not agreed who signs off” becomes an open Success question about review ownership.
+      The suspected queue remains a hypothesis, and the prompt must label it as one.
+      A KPI also differs from a quality test on the written memo we ask the model to produce.
+      The memo can pass review before any claim moves faster, so Success must state which of the two it checks.
+    sources:
+      - claim: Root cause to Goal, environment and constraints to Context, client KPIs to Success (the program's mapping, stated as practice; no source links interview findings to prompt sections)
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: A key performance indicator (KPI) is a measure of business performance
+        refs: [research-brief-chatgpt]
+      - claim: "Four hypothetical replies and their prompt fragments (queue after documents arrive; intended route and escalated complaints; time from complete file to decision; who signs off). The service standard is an illustrative stand-in."
+        refs: [research-brief-chatgpt]
+      - claim: A suspected cause must remain a hypothesis until supported
+        refs: [research-brief-chatgpt]
+      - claim: A business target and the quality test for a written memo are different; a well-supported document can pass review before any operational improvement has been measured (OD-9)
+        refs: [research-brief-chatgpt]
+
+  - layout: process
+    title: Meta-prompting in discovery
+    tagline: The client confirms the measure
+    idea: A loop builds one node per line (Draft questions, Check and edit, Ask the client, Find gaps, Refine prompt) and a marker circles once; a caption sentence on Find gaps; then a Client confirms badge and a yellow tag
+    labels: [Draft questions, Check and edit, Ask the client, Find gaps, Refine prompt, Client confirms, Check for leading questions]
+    narration: >
+      We can also use a model to help build that specification, a practice known as meta-prompting.
+      The term means using a model to draft or improve a prompt.
+      In discovery, it extends to the interview questions whose answers feed the prompt, and it runs as a loop.
+      The model drafts questions, we review and edit them, and then we put them to the client.
+      The model then reads our notes, identifies gaps and uses the answers to refine the prompt.
+      Its coverage has limits.
+      In ReqElicitGym, a February twenty twenty-six benchmark, seven models interviewing simulated website clients elicited fewer than half of the unstated requirements.
+      A simulation across one hundred and one scenarios cannot predict a particular interview with a COO, but it justifies treating generated questions as drafts.
+      A practical instruction reads: “Read these de-identified notes. List unresolved terms, and propose a neutral probe for each.”
+      If the model proposes “Why is the team late?”, we rewrite it as “When did this file first wait, if at all?”, which presumes neither fault nor delay.
+      We then check for leading questions and missing stakeholders.
+      The model can propose a measure, but only the client can confirm that it is the intended one.
+    sources:
+      - claim: Meta-prompting here means using a model to help design or revise a later prompt; in discovery it drafts questions, finds gaps and critiques the draft prompt
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: "San José State University School of Information, March 2025: “AI can assist in generating interview questions tailored to research objectives”"
+        refs: [research-brief-chatgpt]
+        url: https://ischool.sjsu.edu/research-tips-blog/harnessing-ai-designing-data-collection-instruments
+        date: 2025-03-14
+      - claim: "ReqElicitGym (Jin et al.), February 2026: 101 simulated website-requirements scenarios across 10 application types, 7 models, fewer than half of implicit requirements elicited; no prediction for a real COO interview"
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2602.18306
+        date: 2026-02-20
+        monitor: true
+      - claim: "Illustrative request and reviewer edit: “Read these de-identified notes. List unresolved terms, propose a neutral probe for each”; “Why is the team late?” rewritten as “When did this file first wait, if at all?”"
+        refs: [research-brief-chatgpt]
+      - claim: Check for leading questions and omitted stakeholders; the model can suggest a missing KPI definition; only the client can confirm the intended measure
+        refs: [research-brief-chatgpt, research-brief-gemini]
+
+  - layout: summary
+    title: What we established
+    tagline: Five ideas, in the order we built them
+    idea: Five points build one per line in the order taught, with the Symptom card from the symptom-and-cause scene as a small anchor; all light on the hand-off
+    labels: [Discovery first, Answers are leads, Neutral questions, Answers fill the prompt, Client confirms]
+    bullets:
+      - Discovery finds what is true first.
+      - One symptom can have several causes.
+      - Neutral questions ask for real cases.
+      - Cause to Goal, constraints to Context, KPIs to Success.
+      - A model drafts, and the client confirms.
+    narration: >
+      Discovery establishes what is true before anyone builds anything, while the business decision stays with the process owner.
+      A symptom such as slow claims can have several causes, and each answer remains a hypothesis until evidence supports it.
+      Neutral questions about specific cases avoid presupposing the solution.
+      The suspected cause then shapes the Goal, constraints form the Context, and the client’s KPIs define Success.
+      A model drafts questions and identifies gaps, and the client confirms the measure.
+      After each interview, mark which answers came with evidence and which came only with confidence.
+      A model writes with equal fluency from either, so the next step is checking its output against known facts.

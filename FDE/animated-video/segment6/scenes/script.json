@@ -1,0 +1,975 @@
+{
+  "title": "Prompting, Discovery and Evaluations: When a Prompt Suffices",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 6,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 34
+    },
+    {
+      "id": "s01",
+      "title": "When a Prompt Suffices",
+      "tagline": "How much we build before anything is useful",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A request for an AI solution often arrives as one sentence,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "attached to a problem nobody has measured.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "Cycle time, queueing points and ownership are all still unknown.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "For a Forward Deployed Engineer,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "the first design decision is how much to build:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "a single prompt, a GenAI workflow or an agentic workflow.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "An under-built solution fails to deliver.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "An over-built one adds cost,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "latency and failure modes that the client has to operate.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "So how much must we build before anything is useful?",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "The options first, then how to judge them",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Answering that question starts with the options,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "since we cannot assess a problem against undefined choices.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define a prompt alone",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "and set it against the two kinds of workflow.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Second, we assess a problem on five criteria.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Third, we identify the work a prompt handles",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "with nothing built around it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Then we examine the signals that a prompt has been outgrown.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we weigh the cost of building what nobody needed.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Three ways to build",
+      "tagline": "Choose the lowest level that works",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Three levels of build are available to us,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "and two of them are workflows.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "In a GenAI workflow, our code fixes the order of the model calls.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "In an agentic workflow, the model selects some of the steps itself",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "and executes them through tool calls.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "The third option is a prompt alone:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "a person writes one prompt containing the material,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "reviews the output, and builds nothing around it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "We default to the prompt and move up a level only",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "when one of five criteria demands it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "Frequency comes first,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "since an occasional task rarely repays the cost of automation.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "Volume follows, because one reviewer can check a handful of outputs,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "while thousands exceed any review capacity.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Integrations matter because a prompt sees only the context we supply.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "The need for determinism counts,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "since generated output varies between runs,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "and exact repeatability requires code.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "Finally, risk sets how much control each action requires.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "None of the five carries a fixed threshold,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "and the aim throughout is the lowest level of complexity",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "that reliably meets the requirements.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c23",
+          "text": "Consider an energy utility that wants help",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c24",
+          "text": "with its outage reports and maintenance logs.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c25",
+          "text": "Computing an outage’s duration from two validated timestamps under",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c26",
+          "text": "an agreed rule belongs in ordinary code, where a model adds nothing.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Prompt-sized problems",
+      "tagline": "Bounded work on supplied material",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Where a task does call for a model, we test a single prompt first,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "so we need to know which work it can complete.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "A prompt is sufficient for a bounded task that arrives",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "with its material and has a human reviewer.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "Bounded means that a single pass completes the task.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "Supplied material means that the task needs no retrieval",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "or integration.",
+          "dur": 1.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "Review catches errors before they carry a cost,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "provided the reviewer can verify the output in the time available.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "Five kinds of work usually qualify:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "research memos, summaries and comparisons, drafted communications,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "one-off data analysis, and policy answers or meeting notes.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "The task category alone does not establish fit;",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "these three properties do.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "At the utility,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "an operations manager wants a short note on one feeder fault.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "It compares the outage report,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "the crew’s maintenance log and the inspection standard.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "All three go into one goal,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "context and success prompt, the model drafts,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "and an engineer checks each statement against its source passage.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "If the note needs a freshly computed reliability table,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "or another system must receive it, we reassess.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Outgrowing a prompt",
+      "tagline": "Each signal points somewhere different",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "A prompt that fits the work today can stop fitting as usage grows,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and four signals indicate when.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "The first signal, repeated runs,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "appears when the same task recurs every week",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "and manual pasting becomes the bottleneck.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "The second is multiple systems,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "since reading and writing live state requires integration.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "The third is an audit requirement",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "for a durable record of who decided what and why,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "which a chat history provides poorly.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "The fourth is a service level,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "a response time the client commits to and measures,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "which ad hoc prompting cannot guarantee.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "Suppose every maintenance log that records a defect needs",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "an engineer’s acknowledgement within two working days.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "As an illustration, about forty such logs arrive each week.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "A weekly prompt can summarise them,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "yet it cannot show that each received its acknowledgement on time.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "What should replace it?",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "The utility needs a record of receipt, acknowledgement and exceptions,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "and we know the steps, so a fixed workflow or plain code fits.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "The same holds wherever predictability",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "and auditability are the requirement.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "An agentic branch earns its place only",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c25",
+          "text": "where the path is open-ended across systems,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c26",
+          "text": "such as a repeat fault where each lookup determines the next.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The cost of extra layers",
+      "tagline": "Keep a stage only if it earns it",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Building beyond what the work requires carries three costs.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "Each additional layer raises inference cost,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "since we pay for every model call.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "It raises latency, as stages wait on one another.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "It also introduces failure modes,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "and an error in one stage can compound in the next.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "A layer can also outlive its purpose.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "In April twenty twenty-six,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "Anthropic’s engineering team reported building context resets,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "which restart a model with a fresh context window.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "They addressed a model that tended to end tasks early.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "A later model no longer did so,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "which left the resets as overhead with no function.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "This is one system,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "and it yields no general figure for the cost of over-engineering.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "We therefore ask each stage to prove its value by measurement.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "Suppose a design for the utility adds separate agents",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "for outage reports, maintenance logs and inspection records.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "Before building them,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "we compare that design with one reviewed summary on fact coverage,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "unsupported statements, time and cost.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "Pressure to deliver before storm season is a reason to run",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "this comparison, because weeks spent on unneeded layers are lost.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "A stage stays only for a measured gain or a required control,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c25",
+          "text": "so a mandatory review remains even when it slows the process.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What we established",
+      "tagline": "Build the least that reliably does the job",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "The right starting point is the lowest level of build",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "that reliably meets the requirements.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "We move up only when frequency, volume, integrations,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "determinism or risk demand it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "A prompt alone suffices",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "for a bounded task on supplied material with human review.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Repeated runs, multiple systems, audit requirements",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "and service levels indicate that it has been outgrown.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "The usual replacement is a fixed workflow",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "or plain code, ahead of any agent.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "Each additional stage must justify itself with a measured gain",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "or a required control.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Before proposing a build,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "record which of the five criteria the work demands more than a prompt;",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "if none does, ship the prompt.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "Applying those criteria takes facts about the client’s work,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "which is where finding the real problem begins.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "When a Prompt Suffices",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Build at the lowest level",
+          "dur": 2.4,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "that reliably meets the requirements.",
+          "dur": 2.4,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A prompt is enough when the task is bounded, the material is supplied",
+          "dur": 5.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "and a person reviews the result.",
+          "dur": 2.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "Repeated runs, multiple systems, audits and service levels outgrow it,",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "and point first to a fixed workflow or code.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "An extra stage stays only for a measured gain or a required control.",
+          "dur": 5.8,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc8",
+          "text": "We applied these to a utility’s outage logs,",
+          "dur": 3.7,
+          "beat": "The known card (Utility outage logs) appears top right"
+        },
+        {
+          "id": "outroc9",
+          "text": "and they transfer to any one-line request.",
+          "dur": 3.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any one-line request"
+        },
+        {
+          "id": "outroc10",
+          "text": "We can now justify a level of build.",
+          "dur": 3.7,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"GenAI\" is read \"Gen A I\". \"Anthropic\" as usual. \"Agentic\" is read as an ordinary English word.",
+    "Dates in spoken form, \"April twenty twenty-six\". Numbers in words."
+  ],
+  "pronounce": {
+    "GenAI": "Gen A I"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

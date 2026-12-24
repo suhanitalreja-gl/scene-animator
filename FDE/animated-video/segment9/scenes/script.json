@@ -1,0 +1,1062 @@
+{
+  "title": "Prompting, Discovery and Evaluations: Catching Hallucinations",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 9,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 30
+    },
+    {
+      "id": "s01",
+      "title": "Catching Hallucinations",
+      "tagline": "A fluent claim that no source supports",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A generated answer can pass every case in the gold set",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and still state, in production, something that no source supports.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The gold set samples the inputs we anticipated,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and users will ask questions outside it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "The model writes the unsupported claim as fluently",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "as the supported ones, so style offers no signal.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "This failure is called a hallucination.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "It takes several forms, and each calls for a different check.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "So the question for this video is practical.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "How do we detect and remediate unsupported claims",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "that our evaluation never covered, before anyone relies on the answer?",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Name it, check it, then repair it",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Detection depends on knowing which failure we are looking for,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "so the taxonomy comes first.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define hallucination and four working types:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "fabricated fact, wrong attribution,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "unsupported inference and outdated information.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Then we verify a single claim against its source passage,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "which is the most direct check available.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Next, we compare repeated runs, a model judge and a human spot check,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "including the failures each one misses.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we remediate a draft answer before we release it.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Hallucination and its four types",
+      "tagline": "Four kinds of unsupported statement, each with its check",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A hallucination is a generated statement presented as fact",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "without adequate support, or in conflict with the available evidence.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "We use four working types, because the type determines the check.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "The first is the fabricated fact,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "an event or entity that does not exist,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "and we check it by searching for the original.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "Second, wrong attribution credits a claim to a source",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "that does not contain it, so we open the named source.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Third, an unsupported inference draws a conclusion",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "without the premise it needs, so we ask for that premise.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "Finally, outdated information was once correct",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "and now appears as current, so we compare effective dates.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "Consider an assistant that answers leave",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "and travel questions from a company’s HR policy documents.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Its draft says, “Unused leave carries over until the end of March.”",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "A fabricated version would cite a circular that HR never issued.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "A misattributed one would credit the date",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "to a travel policy that never mentions leave.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "An unsupported inference would treat frequent late approvals as",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "a rule, and an outdated answer would quote a superseded leave policy.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "A statement can carry more than one label,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "and these categories imply nothing about frequency.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Checking a claim against its source",
+      "tagline": "Verify the exact passage, or remove the claim",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "All four types send us back to evidence,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "so verification against the source comes first.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "We locate the passage that supposedly supports the claim,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "and accept it only when five attributes agree.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The entity identifies who or what the claim concerns.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The date and the quantity must match exactly.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "The scope defines the population and period covered.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The speaker is the party with authority to make the statement.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "A passage that fails on any one of these can look like support",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "while supporting nothing.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "The same standard applies to citations.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "We require a locator for every claim,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "meaning the document and the position within it, and we open each one,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "since a citation can resolve to a real passage",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "that does not entail the sentence.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "For the carry-over claim, we search the leave policy,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "the travel policy and the HR circulars.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "None of them states a carry-over deadline.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "We therefore remove the date from the answer",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and ask the policy owner for the governing rule.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "This procedure verifies one claim at a time,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "and production traffic generates thousands.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Checks that sample and judge",
+      "tagline": "Each check catches something and misses something",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Verifying every claim by hand does not scale,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "so we add checks that sample and automate,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "and three are in common use.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The first is self-consistency.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "We run the same prompt several times",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "and flag claims that differ between responses,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "since a guessed detail tends to vary across samples.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "It misses systematic errors, which the model reproduces on every run.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The second is LLM as judge, where another model grades each statement",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "against a rubric at a volume no review team could cover.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "Judges show position bias, verbosity bias and self-enhancement bias,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "a preference for their own outputs.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "We therefore calibrate the judge against expert labels",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "before relying on its grades.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "The third is a human spot check,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "in which a reviewer reads every high-impact statement in full",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and samples the remainder.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "It applies the most judgment,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "and it establishes nothing about the claims outside the sample.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "In the policy assistant,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "every run might repeat the same carry-over date,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "while no document supports it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "We combine the three and report what remains unverified.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Repairing the answer before release",
+      "tagline": "Ground, tighten, allow unknown, then review",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Once detection has located the gaps,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "remediation follows in four steps.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "First, we ground the response.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "The model answers only from the documents we supply",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "and quotes the supporting passage for each claim,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "which makes verification direct.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "Second, we tighten Goal, Context and Success,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "so that Context lists the permitted documents",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "and Success states what a reviewer will check.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "Third, we explicitly permit abstention,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "allowing the model to answer “I do not know.”",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "Scoring on accuracy alone gives an abstention no credit,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "while a guess sometimes scores, so it favours a model that guesses.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "Finally, a reviewer applies a five-item checklist.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Each material claim needs a source, locator,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "speaker and date, otherwise we mark it unknown.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "We check claims outside the gold set as well.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "We restate unsupported causes as hypotheses.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "We recompute precision and recall on the edited answer.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "An authorised reviewer resolves or accepts what remains.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "If the answer asserts that a travel claim failed",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "for a missing receipt, we treat that cause as a hypothesis",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "for the recorded rejection code to confirm.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "Grounding reduces unsupported claims without eliminating them,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c25",
+          "text": "so review stays in the path.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What we established",
+      "tagline": "From an unsupported claim to a reviewed answer",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "An unsupported claim stated as fact is a hallucination,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and its type determines which check we run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Verification against the source is the most direct check,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "and a passage counts only when entity, date,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "quantity, scope and speaker all agree.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Self-consistency, a model judge and human spot checks extend coverage,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "and each leaves a residual risk that we report.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "We remediate before release through grounding,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "a tighter specification, permitted abstention and review,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "then score the edited answer again.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "A practical habit is to request a locator in the first prompt,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "so that every claim arrives with its evidence.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "That habit is one instance of a broader principle running",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "through this module.",
+          "dur": 1.6,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What each of us takes away",
+      "tagline": "Value follows the goal we write and the evidence we check",
+      "bg": "bg.png",
+      "layout": "close",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "The principle connecting this module concerns",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "where an agent’s value originates.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "An agent works toward whatever goal we give it,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "so the value of its output depends on the goal,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "context and success test we write,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "on what we learn from the client before writing them,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "and on the evidence we verify before anyone relies on the result.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "The application differs by role.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "A developer or software engineer moving into client-facing work can",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "ask the questions that separate a symptom from its cause.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "A data, ML or cloud engineer adding agentic AI",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "to their stack can explain model behaviour,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "and can choose between a prompt, a workflow and an agent.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "A solution architect or technical consultant",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "who still writes code can score an answer fact by fact,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "and can state what remains unverified.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "One thing to keep",
+      "tagline": "One thing a reviewer could check",
+      "bg": "bg.png",
+      "layout": "landing",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "All of this starts well before anyone reviews a draft.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "Ahead of the next client meeting,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "we write the success criterion first:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "the one thing a reviewer could check to confirm completion.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Catching Hallucinations",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Hallucinations are claims stated as fact without adequate support,",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "and their type determines the check.",
+          "dur": 2.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A claim stays only when a source passage matches it.",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "Self-consistency, model judges and spot checks have blind spots,",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "so we combine them.",
+          "dur": 2.0,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "We then ground the answer, permit abstention,",
+          "dur": 3.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "and score the edit again.",
+          "dur": 2.4,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc8",
+          "text": "We applied this to an HR policy assistant,",
+          "dur": 3.7,
+          "beat": "The known card (HR policy assistant) appears top right"
+        },
+        {
+          "id": "outroc9",
+          "text": "and the same checks apply to any grounded system.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any grounded system"
+        },
+        {
+          "id": "outroc10",
+          "text": "That catches unsupported claims before release.",
+          "dur": 2.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Formal and direct.",
+    "\"HR\" is read as letters, \"H R\". \"LLM\" is read \"L L M\". \"ML\" is read \"M L\". \"AI\" is read as letters.",
+    "No figures or percentages are spoken; \"March\" is read as the month.",
+    "Quoted sentences from the assistant's answer are read in the same voice, with a short pause before each."
+  ],
+  "pronounce": {
+    "HR": "H R",
+    "LLM": "L L M",
+    "ML": "M L"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

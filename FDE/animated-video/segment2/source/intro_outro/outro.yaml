@@ -1,0 +1,36 @@
+# outro.yaml: the "Key principles" outro of From Model to Agent (references/intro-outro.md).
+# module, segment and video_title come from the segment spec.
+
+points:
+  - head: Only a tool acts
+    body: A model can describe an action, and only a tool performs it.
+  - head: A model in a loop
+    body: An agent chooses each next step from what its tools return.
+  - head: Proposed is not confirmed
+    body: A controller runs every tool call, and we check the evidence it returns.
+  - head: Two layers of memory
+    body: Working state ends with the run; stored notes keep their source and date.
+
+known: Ticket triage
+unknown: Any tool-using system
+
+pronounce:
+  agentic: "ay-jentic"
+
+cues:
+  - text: An agent is a model in a loop with tools and memory,
+  - text: and a model on its own can only describe an action.
+    show: p1
+  - text: Inside the loop, it chooses each step from what tools return.
+    show: p2
+  - text: A controller executes every call, and we verify the result.
+    show: p3
+  - text: Working state ends with the run,
+    show: p4
+  - text: and stored notes keep their source and date.
+  - text: We applied this to service desk ticket triage,
+    show: known
+  - text: and it holds for any system that acts through tools.
+    show: unknown
+  - text: When an assistant promises a check, we ask which tool performs it.
+    show: output

@@ -1,0 +1,12 @@
+INTRO: From Model to Agent
+Format: speaker full screen, talking to camera. About 30 seconds (83 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+Pronunciation: "agentic", if it comes up, is said ay-JEN-tik. "IT" is read as the letters.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An assistant with no tools can report that it will check a ticket while no query ever runs. In production that gap is a real risk, because a team may believe a record was read or changed when nothing happened.
+3. The approach: Agents address it by placing a model in a loop, with tools that execute actions and memory that carries results forward. We build that design one component at a time and apply it to ticket triage on an IT service desk.
+
+SCRIPT (as spoken)
+Hi everyone. An assistant with no tools can report that it will check a ticket while no query ever runs. In production that gap is a real risk, because a team may believe a record was read or changed when nothing happened. Agents address it by placing a model in a loop, with tools that execute actions and memory that carries results forward. We build that design one component at a time and apply it to ticket triage on an IT service desk.

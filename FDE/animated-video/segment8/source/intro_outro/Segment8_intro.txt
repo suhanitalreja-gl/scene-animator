@@ -1,0 +1,11 @@
+INTRO: Building a Gold Set
+Format: speaker full screen, talking to camera. About 30 seconds (73 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A triage model can return well-formed, confident output that misreports what a customer ticket says, and nothing in the formatting marks the error. Routed downstream, it can send a billing dispute to the wrong queue.
+3. The approach: Fact-level evaluation addresses this. We build a gold set of vetted facts, score each statement against it, and read precision and recall together. This video applies the method to a support ticket from an online retailer.
+
+SCRIPT (as spoken)
+Hi everyone. A triage model can return well-formed, confident output that misreports what a customer ticket says, and nothing in the formatting marks the error. Routed downstream, it can send a billing dispute to the wrong queue. Fact-level evaluation addresses this. We build a gold set of vetted facts, score each statement against it, and read precision and recall together. This video applies the method to a support ticket from an online retailer.

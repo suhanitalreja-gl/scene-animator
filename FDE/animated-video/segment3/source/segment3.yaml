@@ -1,0 +1,233 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 3
+title: The Agent Loop
+topic: "3. The Agent Loop: 3.1 the loop's anatomy (reason, act, observe, decide, repeat or stop); 3.2 reading tool results; 3.3 stopping conditions; 3.4 how loops fail; 3.5 walking through a live trace"
+learning_outcomes:
+  - "Get a first glimpse of the agent loop: reason, call a tool, read the result, decide the next step, stop (supported in all three briefs; no source supports a quantified loss from failed loops, so none is stated)"
+description: What decides each step of an agent run, how the result of one step shapes the next, the four ways a run ends and the four ways it goes wrong, and how to read a published trace.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal; slow slightly through the trace.
+  - '"ReAct" is read "ree-act", one word with the stress on "act". "ALFWorld" is read "A L F world". "Forward Deployed Engineer" is said in full; "FDE" is not used.'
+  - Dates in spoken form ("October twenty twenty-two", "March twenty twenty-six"). Numbers in words.
+pronounce:
+  ReAct: "ree-act"
+  ALFWorld: "A L F world"
+example: ReAct ALFWorld clean-knife run
+slides:
+  - layout: cover
+    title: The Agent Loop
+    tagline: What drives each step, and what terminates the run
+    idea: An agent followed by four filled step circles on a dotted path; the path ends in a gap with three faint tags, which give way to one question
+    labels: [Agent, Read, Search, "Goal met?", "Failed?", "Limit reached?", "Why did it stop?"]
+    narration: >
+      An agent can issue a series of tool calls and then terminate, leaving no clear account of why. It reads a
+      file, runs a search, reads another file, searches again and returns. The output alone does not show
+      whether it met its goal, exhausted a limit or failed. The control structure behind this behaviour is the
+      agent loop, in which model inference and tool execution alternate until a termination condition holds.
+      Each pass determines the next action, and separate logic determines when the passes end. We can specify
+      both and inspect both afterwards. So what drives each step, and what terminates the run?
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Three terms, one run, then exits and failures
+    idea: Three numbered chips appear as each is spoken; the first carries three term pills in the order they are defined
+    labels: [Define three terms, Follow one run, Exits and failures, observation, stopping condition, trace]
+    bullets:
+      - Define observation, stopping condition and trace.
+      - Follow one run step by step.
+      - Compare four exits and four failures.
+    narration: >
+      Answering that requires a precise vocabulary for what happens inside a run, so we build it in the order
+      the loop uses it. We define three terms, observation, stopping condition and trace, each at the point
+      where the argument first needs it. We then follow a single run and examine how each result shapes the next
+      action. Finally, we compare the four ways a run can terminate with the four ways it can fail, because
+      their outputs can look alike.
+
+  - layout: process
+    title: Four moves on every pass
+    tagline: Reason, act, observe, decide, then repeat or stop
+    idea: A ring of four nodes with clockwise arrows and a Stop branch; a marker circles once; a Controller frame closes round the ring; then the knife run captions each node
+    labels: [Reason, Act, Observe, Decide, Repeat, Stop, Observation, Controller, Runs the tool, Sets the exits, Find a knife, Check countertop 1, No knife there, Try countertop 2]
+    narration: >
+      Each pass through the loop performs four operations, and the fourth ends in a branch. The model first
+      reasons about what it needs next. It then acts by emitting a tool call. Next, it receives an observation,
+      the result that the action returns, such as file contents, search hits or an error. Finally, it decides
+      whether to continue or stop. ReAct, a method published in October twenty twenty-two, interleaves reasoning
+      and action in this pattern. The model only requests a call. A controller, the surrounding application
+      code, executes it, returns the result and enforces the conditions that end the run. The four operations
+      are an explanatory model, and some runs complete without any tool call. Consider one published ReAct run
+      in the ALFWorld household simulator, where the task is to put a clean knife on a countertop. Partway
+      through the search, the agent reasons that a knife may be on a countertop and moves to the first one. It
+      observes no knife there, so it decides to try the second.
+    sources:
+      - claim: Reason, act, observe, decide; a controller supplies execution and exit conditions
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-01-15
+      - claim: The stages are a teaching decomposition; a run can finish without a tool
+        refs: [research-brief-chatgpt]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+      - claim: ReAct, published October 2022, interleaves reasoning and action; an agent receives an observation
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/abs/2210.03629
+        date: 2022-10-06
+      - claim: In the published ALFWorld run the first countertop has no knife and the agent moves to the second
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+        date: 2022-10-06
+        side_taken: checked against the paper itself (arXiv v3, Appendix D.2.1) on 24 December 2026 (OD-20); paraphrased
+
+  - layout: process
+    title: What comes back steers the next step
+    tagline: Each observation re-enters the context
+    idea: A bot sends an action card to the simulator; the observation returns onto a context stack; the question card above the bot swaps; two small cards say what a hit and an empty result mean
+    labels: [Go to countertop 2, Simulator, Observation, Context, "Where is a knife?", "How to clean it?", Hit is a lead, Empty proves nothing]
+    narration: >
+      The decision to try another location illustrates the property that makes iteration useful. The controller
+      appends each observation to the context, the input the model reads on its next pass. The next decision
+      therefore rests on information that was unavailable when the run began. How much weight an observation can
+      bear depends on what it establishes. A retrieval hit is a candidate, and the passage needs reading before
+      anything rests on it. An empty result shows only that this particular query or location returned nothing.
+      In the knife run, an early observation reports a closed cabinet. That leaves its contents unknown, because
+      the agent never opens it. Later, the second countertop returns a knife. That observation enters the
+      context, and the open question shifts from where a knife is to how to clean it. A reliable agent updates
+      its plan on what the observation establishes, and no further.
+    sources:
+      - claim: Each set of tool results feeds back to the model for the next decision
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+      - claim: A search hit is a lead; an empty result may reflect the query or scope
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2305.14627
+        date: 2023-05-24
+      - claim: A closed cabinet observation and a knife found on countertop two, in the published run
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+        date: 2022-10-06
+
+  - layout: process
+    title: Four ways a run ends
+    tagline: A limit says why a run stopped, and nothing more
+    idea: The ring shrinks; four coloured exits leave it; the Controller frame returns with two counters; a result card gets an Exit reason tag beside a separate Task passed? badge
+    labels: [Goal met, Error, Limit reached, Needs a person, Controller, Step count, Budget, Exit reason, "Task passed?"]
+    narration: >
+      Explicit rules govern whether a run continues or ends. A stopping condition is a predicate that terminates the
+      run. We distinguish four. The goal is met. The run exhausts a step limit or budget. An unrecoverable error
+      occurs. Or a decision requires a person. Limits belong in the controller code, outside the model's
+      judgement. A stuck model cannot be relied on to terminate itself. A budget checked only between steps can
+      still be overshot within a step. In the knife run, placing the cleaned knife meets the goal. A simulator
+      that stops responding is an error. A request with an ambiguous target would call for a person. Now suppose
+      we cap the run at ten actions, an illustrative figure. Six cabinets, three drawers and one countertop
+      consume all ten, and the run halts before it sees a knife. The exit reason records that the limit fired,
+      and leaves task success undetermined. We therefore persist the exit reason with the result. For a Forward
+      Deployed Engineer, that field keeps a partial result from reaching the client as a finished one.
+    sources:
+      - claim: Four exits (goal met, step or budget limit, error, human input) are set outside the model
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+      - claim: Turn and budget limits live in the code around the model
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+      - claim: Always bound autonomous loops; a budget checked after an iteration can be exceeded during it
+        refs: [research-brief-chatgpt]
+        url: https://learn.microsoft.com/en-us/agent-framework/agents/looping
+        date: 2026-12-18
+      - claim: Hitting a limit tells why work stopped without establishing that the task passed; store the exit reason with the result
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-01-09
+      - claim: The four endings applied to the knife run and the cap of ten actions are illustrative
+        refs: [research-brief-chatgpt]
+
+  - layout: process
+    title: Failures that look like progress
+    tagline: Four failure modes on one run toward its goal
+    idea: One row of step circles heads for a Goal flag; two circles repeat in place; the row veers; a tint carries forward from one circle; grey output cards fill a context bar
+    labels: [Goal, Repeated calls, Goal drift, Closed cabinet, Assumed empty, Early wrong conclusion, Context, Context filling]
+    narration: >
+      A run can also fail while every step appears productive, and four failure modes recur. The first is the
+      repeated call: the agent reissues an action, gains no new information and makes no progress. Returning
+      again and again to the same closed cabinet would be one. The second is goal drift, a gradual departure
+      from the original objective, whose extent varies with model and prompt. Here, the agent might start
+      rearranging the mug it found while searching. The third is an early wrong inference that propagates, so
+      errors compound. Suppose the agent records a closed cabinet as empty. Later passes treat that as fact,
+      exclude the location and may report that no knife exists. The remedy is to return to the original
+      observation before acting on the summary. The fourth is context exhaustion from accumulated tool output.
+      The context window is finite, so verbose results displace details the model still needs. An agent may also
+      declare a task complete without verifying it end to end. Activity alone is therefore no evidence of
+      progress.
+    sources:
+      - claim: Repeated calls without a new observation can stall a loop
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2210.03629
+      - claim: Goal drift measured in a simulation; results vary by model and prompt (Menon et al., March 2026)
+        refs: [research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/abs/2603.03258
+        date: 2026-03-03
+      - claim: All evaluated models showed some goal drift (Arike et al., May 2025)
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2505.02709
+        date: 2025-05-05
+      - claim: Context is a finite resource; tool output consumes space needed for relevant details
+        refs: [research-brief-gemini, research-brief-chatgpt]
+        url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        date: 2025-09-29
+      - claim: Long-running coding agents marked work finished without end-to-end checks
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+      - claim: The repeated visit, the drift to the mug and the closed cabinet read as empty are illustrative variants
+        refs: [research-brief-chatgpt]
+
+  - layout: excerpt
+    title: Reading a published trace
+    tagline: One observation at a time, asking what would change
+    idea: Ten paraphrased lines in action and observation pairs build in a panel, one callout per pair; a replay caption; the panel fades to one question
+    labels: ["Closed, no evidence", A lead, Pickup confirmed, Cleaned, Run ends, "If it had failed?"]
+    narration: >
+      We can diagnose any of these failures after the fact, provided the run leaves a trace. A trace is the
+      ordered log of a run, recording each action and the observation it returned. Here is the whole knife run,
+      replayed from the trace published with ReAct. Between actions, the agent
+      writes short reasoning notes, which expose the reasoning step. It visits six cabinets and three drawers.
+      One cabinet holds a bowl, another a glass bottle and another a mug. It finds the remaining three cabinets
+      and all three drawers closed, and leaves them unopened. The first countertop has no knife. The second has
+      one, so the agent takes it, and the simulator confirms the pickup. It cleans the knife at the sink, and
+      the simulator confirms that too. Finally, it places the knife on the first countertop, which satisfies the
+      task. At each observation, we ask which subsequent decision would change if the action had failed. The
+      same question applies to every step of any agent run.
+    sources:
+      - claim: Published ReAct trajectory in a household simulator (ALFWorld, Appendix D.2.1); task "put a clean knife in countertop"
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+        date: 2022-10-06
+      - claim: Six cabinets and three drawers visited; cabinets one, three and four hold a bowl, a glass bottle and a mug; cabinets two, five and six and all three drawers closed and never opened
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+        side_taken: checked against the paper itself (arXiv v3, Appendix D.2.1) on 24 December 2026 (OD-20)
+      - claim: Knife on countertop two, taken, cleaned at sinkbasin one, put on countertop one; "think" lines between actions; the authors say ReAct correctly finds, cleans and places the knife
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+        side_taken: checked against the paper itself on 24 December 2026 (OD-20); paraphrased, no line quoted
+      - claim: A closed cabinet supplies no evidence about its contents; ask which decision would change if the action had failed; a replay, no new execution
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2210.03629
+
+  - layout: summary
+    title: What governs a run
+    tagline: Every step is explainable, and the exit reason persists
+    idea: Five lines build in the order taught; the cover's step chain returns small with its last step labelled Exit reason; all five light for the tip and hand-off
+    labels: [Four moves, Observations inform, Four exits, Four failures, Read the trace, Exit reason]
+    bullets:
+      - Reason, act, observe, decide, repeat
+      - Each observation informs the next step
+      - Four exits, and the reason is stored
+      - Four failures can resemble progress
+      - Read a trace one observation at a time
+    narration: >
+      An agent run is a controlled iteration, and we can account for its behaviour step by step. Every pass
+      reasons, acts, observes and decides, while the controller executes tools and enforces the exits. Each
+      observation joins the context, which is how finding a knife redirected the search toward cleaning it. A
+      run terminates for one of four reasons, and we persist that reason, since a limit leaves success
+      undetermined. Failures can resemble progress, and a trace lets us isolate them one observation at a time.
+      In practice, check the exit reason of a stopped run before reading its answer. Every pass also works from
+      the instruction the loop receives, which is where writing that instruction well comes in.

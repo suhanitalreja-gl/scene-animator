@@ -1,0 +1,218 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 4
+example: prior-authorisation request summaries
+title: Goals Before Steps
+description: Why a first useful answer is a milestone and a baseline, how goal-style and instruction-style prompts differ, delegation with explicit limits, and what a vague request leaves undecided.
+topic: "4. Why Goal-Oriented Prompting Is the Preferred Mode for Agents (4.1 Prompting as the first milestone; 4.2 Instruction-style vs. goal-style prompting; 4.3 Delegation instead of dictation; 4.4 What goes wrong with vague prompts)"
+learning_outcomes:
+  - "Understand why merely prompting or interacting with such an Agentic LLM represents the first accomplishment, and understand then why Goal-oriented Prompting (GCS) is the preferred mode to prompt Agents (partly supported in all three briefs: the first accomplishment is a program decision, and the preference for goals is contested, OD-4; stated as practice)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"What Prompts Don’t Say" is a paper title, read as plain English words.'
+  - Dates in spoken form, "February twenty twenty-six". Counts in words, "fifty-one target tasks", "forty-page", "five coverage criteria".
+pronounce: {}
+slides:
+  - layout: cover
+    title: Goals Before Steps
+    tagline: A short request comes back answering a different question
+    idea: A person sends a three-line request card to a bot; a confident answer comes back with one word on the request circled; the handle and the question appear
+    labels: [Us, Quick request, Confident answer, Its own meaning, Steps against goals, "How should we ask?"]
+    narration: >
+      An underspecified request to an agent rarely announces itself. The agent plans, calls its tools and
+      returns a fluent, well-structured result for a task we did not intend. One ambiguous term admitted two
+      readings, and the model resolved it without asking. The fault lies upstream of execution, in how we
+      specified the task. A prompt can give instructions, the steps to execute, or it can give a goal, the end
+      state to reach. That choice, steps against goals, determines how much of the route the model decides. So
+      how should we specify a task for an agent that plans its own actions?
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Five parts, in the order the work raises them
+    idea: Five numbered chips appear one per spoken item; five term pills sit under the first chip
+    labels: [Define the terms, What it proves, Compare the styles, Delegate with limits, What vague leaves open, Milestone, Baseline, Instruction-style prompt, Goal-style prompt, Delegation]
+    bullets:
+      - Define milestone, baseline, instruction-style, goal-style prompt, delegation.
+      - Explain what a first useful answer proves.
+      - Compare when each prompt style fits.
+      - Describe delegation with explicit limits.
+      - Name what a vague request leaves undecided.
+    narration: >
+      We answer that in five parts, ordered as they arise in delivery work. First, we define the terms:
+      milestone, baseline, instruction-style and goal-style prompts, and delegation. Second, we establish what a
+      first useful answer proves and what it leaves open. Third, we compare the two prompt styles and decide
+      where each fits. Fourth, we specify delegation with explicit limits. Finally, we identify what a vague
+      request leaves undecided and how an agent resolves the gap.
+
+  - layout: process
+    title: The first useful answer
+    tagline: A milestone and a baseline, with two questions still open
+    idea: A person hands a short request to a bot; a dotted path leads to a one-page summary that opens into two columns; a Baseline flag lands, then two yellow badges
+    labels: [Us, Short request, One-page summary, What the file states, Still open, Baseline, Accuracy unproven, Production unproven]
+    narration: >
+      Before improving any prompt, we need one useful result and a precise view of what it
+      establishes. The first milestone is a useful, checkable output obtained by prompting the agent directly,
+      before we build any custom tooling or orchestration. That output becomes the baseline: the reference
+      against which we measure every later change. We start simple so that any added complexity has a measured
+      gain to show. Consider a client, a health insurer, that handles prior authorisation, the approval it
+      requires before paying for certain treatments. A clinical reviewer receives an illustrative forty-page
+      request and judges it against five coverage criteria. We ask the agent to summarise it. The resulting
+      one-page summary separates what the file states from what remains open, such as criteria without evidence
+      and records that are missing. The reviewer can verify it against the source pages. It establishes neither
+      accuracy on other requests nor readiness for production, meaning reliable use in the client’s daily work.
+      With a baseline recorded, how do we specify the task so the next result improves on it?
+    sources:
+      - claim: "Illustrative case: a health insurer's clinical reviewer receives a forty-page prior-authorisation request judged against five coverage criteria; all details and figures invented"
+        refs: [research-brief-chatgpt]
+      - claim: A useful, checkable first result is a first milestone and a baseline for later attempts (stated as practice)
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        contradiction: "Claude brief: “First milestone” is the unit's framing. The sources support it only in the sense that output quality depends on the brief before tools are added."
+        side_taken: Stated as practice without labelling it a course convention (OD-4).
+      - claim: Start with the simplest approach and add complexity only when needed
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2024-12-19
+      - claim: "Illustrative: a one-page summary separating what the file states from open items"
+        refs: [research-brief-chatgpt]
+      - claim: A useful draft proves neither a root cause nor that a production workflow will work
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works
+
+  - layout: comparison
+    title: Two ways to ask
+    tagline: Steps for fixed procedures, goals for open work
+    idea: Two cards face each other, instruction-style built first and then goal-style, three rows each; both light and a thin line joins them on the line about no study ranking them
+    labels: [Instruction-style prompt, Steps and their order, Fits fixed procedures, Breaks when inputs change, Goal-style prompt, Outcome and limits, Fits open work, Route left open]
+    narration: >
+      Improving on the baseline starts with a choice between two prompt styles. An instruction-style prompt
+      specifies the procedure: the steps and their order. A goal-style prompt specifies the end state and its
+      constraints, and leaves the route to the agent. An agent’s advantage is choosing its next action from what
+      each tool call returns. A fixed script discards that advantage where many routes are valid, and it breaks
+      when an input arrives in an unexpected format. Goal-style is therefore the default for open-ended work.
+      Explicit steps remain correct where order or policy is mandatory, so specificity should track how fragile
+      and variable the task is. For the prior authorisation summary, an instruction-style prompt says extract
+      the diagnosis, list prior treatments, then fill a template. A goal-style prompt asks for the evidence for
+      and against each of the five criteria, cited by page. It still keeps one mandatory step, verifying every
+      citation before release. No controlled study has ranked the two styles, and more detail is no safer by
+      default. Over-specific guidance can degrade results on some models. The twenty twenty-five paper What
+      Prompts Don’t Say also found performance falling on some software tasks as requirements accumulated. If
+      the route stays open, what must the prompt still fix?
+    sources:
+      - claim: Scripting each step underuses an agent and breaks when inputs differ from the scripted sequence
+        refs: [research-brief-gemini, research-brief-chatgpt]
+        url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+      - claim: Goal-style is the default for open work; explicit steps where order or policy is mandatory
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        contradiction: "Claude brief: Anthropic says “Claude responds well to clear, explicit instructions” and recommends sequential numbered steps “when the order or completeness of steps matters”; Microsoft says “Leave as little to interpretation as possible.”"
+        side_taken: Goal-style as the default for open work, explicit steps where order or policy is mandatory, no ranking claimed (OD-4, reconciliation contradiction 6).
+      - claim: Match the level of specificity to the task's fragility and variability
+        refs: [research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+      - claim: "Illustrative: steps version (extract diagnosis, list treatments, fill template) against goal version (evidence for and against five criteria, cited by page, citations verified)"
+        refs: [research-brief-claude, research-brief-chatgpt]
+      - claim: No controlled study ranks goal-style against instruction-style prompting
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: Over-specific guidance can hinder results on some models (one OpenAI developer post, September 2026, about one model)
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+        date: 2026-09-11
+        monitor: true
+      - claim: What Prompts Don't Say (2025) found performance fell in some software tasks as more requirements were specified
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2505.13360
+        date: 2025-10-07
+        contradiction: "Claude brief quotes performance “can drop by 19% as we specify more requirements”; Gemini brief cites the same paper for unspecified requirements being 22.6 percent less likely to be implemented."
+        side_taken: No figure narrated; the narration says performance fell in some software tasks.
+
+  - layout: definition
+    title: Delegation with limits
+    tagline: Precision on the outcome and the limits, the path left open
+    idea: The term Delegation and its definition label; a person hands a document to a bot and it builds five rows; the rows dim and two badges separate who enforces and who decides
+    labels: [Delegation, Outcome and limits, Decision to inform, Reader, Sources, Forbidden actions, When to come back, Application enforces permissions, Client keeps the decision]
+    narration: >
+      Fixing the outcome and the limits, while leaving the execution path to the agent, is what we call
+      delegation. A practical test applies: if a competent colleague without our context could not act on the
+      request, the model is unlikely to. A complete delegation settles five things. First, the decision the work
+      will inform, which determines what counts as relevant. Second, the reader, who sets the terminology and
+      depth. Third, the permitted sources, so that every claim stays traceable. Fourth, the forbidden actions.
+      Fifth, the return condition, which says when to stop and come back to us. Search order stays open.
+      Delegation therefore demands more precision on outcome and constraints than a script does, and less on the
+      path. For the insurer, the work informs the reviewer’s authorisation decision, and that reviewer is the
+      reader. The agent uses only the request, clinical notes and coverage policy, marks missing evidence, asks
+      before querying patient records, and drafts only. A written limit enforces nothing by itself. The
+      application enforces permissions, and the client keeps the decision. What does an agent do when the prompt
+      omits these?
+    sources:
+      - claim: A request a colleague with minimal context could not act on is likely to confuse the model too
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+      - claim: A good delegation gives the decision to inform, the audience, the sources, forbidden actions and the condition for returning, and leaves search order open
+        refs: [research-brief-chatgpt]
+      - claim: Delegation asks for more precision on the outcome and the limits
+        refs: [research-brief-claude, research-brief-chatgpt]
+      - claim: "Illustrative: support the reviewer's authorisation decision using only the request, clinical notes and coverage policy, mark missing evidence, ask before querying patient records, draft only"
+        refs: [research-brief-chatgpt]
+      - claim: A written limit grants no authority; the application enforces permissions and the client keeps the decision
+        refs: [research-brief-chatgpt]
+        url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/business-strategy-plan
+
+  - layout: process
+    title: What a vague request leaves open
+    tagline: Target, measure and stopping rule, chosen by the agent
+    idea: A request card forks along three dotted paths to three readings and a bot takes one path; the readings fade and three dashed slots appear, which the bot fills with defaults
+    labels: ["Summarise this request", Clinical history, Criteria evidence, Missing documents, Target, Measure, Stopping rule]
+    narration: >
+      The model resolves every requirement we leave unstated, and the output rarely shows where. A vague request
+      leaves three things undecided: the target, the measure and the stopping rule. Take the request to
+      summarise a prior authorisation file. The target could be the clinical history, the evidence against
+      coverage criteria, or the list of missing documents. Each reading produces a different, plausible page.
+      The measure could be brevity, completeness or traceability to source pages. The stopping rule could end at
+      the attached documents or continue into the patient record system. An agent often selects one reading and
+      proceeds without flagging the choice. A May twenty twenty-six benchmark of data-science agents found that
+      obscuring the prediction target or the evaluation objective lowered performance, across fifty-one target
+      tasks, sixty-one objective tasks and five agents. A benchmark of underspecified software tasks, revised in
+      February twenty twenty-six, found that models almost never ask clarifying questions unless prompted.
+      Prompting for questions is no complete remedy, since the data-science agents also mistimed theirs. A
+      missing stopping rule can end a run early or let it overrun, although both have other causes too. The
+      prompt has to settle all three before the agent does.
+    sources:
+      - claim: "Illustrative: a request to summarise a prior-authorisation file leaves target, measure and stopping rule open"
+        refs: [research-brief-chatgpt]
+      - claim: Agents quietly commit to plausible but unintended task framings (paraphrased)
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2605.09698
+        date: 2026-05-10
+      - claim: A May 2026 benchmark of data-science agents found obscuring a prediction target or evaluation objective lowered performance across 51 target tasks, 61 objective tasks and five agents
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2605.09698
+        date: 2026-05-10
+      - claim: A benchmark of underspecified software tasks (v3 February 2026) found models almost never ask unless prompted to
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2502.13069
+        date: 2026-02-21
+      - claim: In the data-science benchmark agents also mistimed their questions
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2605.09698
+        date: 2026-05-10
+      - claim: Stopping too early and running too long have other causes as well
+        refs: [research-brief-chatgpt, research-brief-gemini]
+
+  - layout: summary
+    title: What we established
+    tagline: Four points, in the order we met them
+    idea: Four tiles build one per spoken point beside the one-page summary as a small anchor; all stay lit for the tip and the hand-off
+    labels: [Milestone and baseline, Steps against goals, Precise outcome and limits, Target, measure, stopping rule]
+    bullets:
+      - A first answer is a milestone and baseline.
+      - Goals for open work, steps where mandatory.
+      - Precision on the outcome and the limits.
+      - Settle target, measure and stopping rule.
+    narration: >
+      A first useful answer is both a milestone and a baseline, something to verify and measure against, with
+      reliability and production readiness still unproven. Beyond that baseline, a goal-style prompt states the
+      end state and constraints, while mandatory order or policy stays written as explicit steps. Delegation
+      puts the precision on the outcome and the limits, with permissions enforced by the application and the
+      decision held by the client. A vague request hands the target, the measure and the stopping rule to the
+      agent. Before sending a request, write one line for each of those three, and check that a colleague would
+      read them the same way. Those lines feed the three parts of a well-formed goal-style prompt, which is
+      where we go next.

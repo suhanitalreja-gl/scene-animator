@@ -1,0 +1,1054 @@
+{
+  "title": "Prompting, Discovery and Evaluations: Building a Gold Set",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 8,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Building a Gold Set",
+      "tagline": "A well-formed output, and no signal of which claims hold",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A model’s output can parse cleanly,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "read fluently and still carry wrong statements.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "Schema validation confirms the structure,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and the confident phrasing is identical",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "across correct and incorrect claims.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "Any downstream system or reader",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "that acts on the output inherits those errors.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "Evaluation has to separate plausibility from correctness.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "The first describes form and tone.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "The second asks whether each statement is true",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "and supported by evidence we hold.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "So the engineering question is this:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "how do we measure which statements in an output are right?",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "A fixed reference, two metrics, and their limits",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Measuring that takes a few steps,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and each one depends on the one before it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First we define the terms: gold set,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "atomic fact, precision and recall.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we score one model output from customer support,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "statement by statement.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Next, we read precision and recall together",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "and test what a high value on one of them means.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we establish what a gold set cannot measure,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "since the set itself has boundaries.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Looks right against is right",
+      "tagline": "Surface quality and correctness are separate measures",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Surface quality misleads,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "since the model produces it independently of factual accuracy.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A language model generates likely next tokens,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "so supported and unsupported statements arrive with the same fluency.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "Fluent prose, tidy layout",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "and a confident tone therefore measure presentation only.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "Correctness has three separate requirements.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "First, evidence we hold must support each statement.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Second, when an agent acts through tools,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "we verify the resulting state as well as the text,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "since a model can report an action it never performed.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Third, expert judgement confirms what automated scoring cannot decide.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "The distinction matters because a single output can mix supported",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "and unsupported statements, and one overall rating averages them away.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Evaluations of cited answers accordingly score fluency,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "correctness and citation quality as separate dimensions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "Scoring statement by statement",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "then requires a fixed reference to score against.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "A gold set and its atomic facts",
+      "tagline": "A versioned key of vetted answers, split into atomic facts",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "We call that reference the gold set, a versioned sample of inputs,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "each with a reference answer vetted by domain experts",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "and instructions for scoring.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "Versioning keeps scores comparable across runs.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The sample should cover routine cases,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "difficult cases and cases with no determinable answer,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "with reviewers agreeing each answer and its evidence.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The reference stays out of the model’s input,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "since leaked labels inflate the score.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "Each reference answer then decomposes into atomic facts,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "statements small enough to verify independently.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The granularity matters because one sentence can hold two facts,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "and an output can capture one and miss the other.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "As with the IT service desk, the task is ticket triage,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "here on an illustrative support ticket for an online retailer.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "The customer writes that the order arrived nine days late,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "one of two mugs is cracked, the customer sees two charges,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "and they want to return the cracked mug.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "A triage model must classify the ticket across delivery,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "payments and returns, recording each issue raised.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "The reference answer holds four atomic facts:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "late delivery, damaged item, duplicate charge and return request.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "Reviewers also confirm that the ticket gives no order number.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c24",
+          "text": "That observation stays outside the key.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Scoring one output in a ledger",
+      "tagline": "A verdict for every statement, a mark for every gold fact",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "With the key fixed, we score an output one statement at a time.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "The record is a ledger: every statement the output makes,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "with a verdict of supported or unsupported and a short reason.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The reason makes each verdict auditable,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "so a second reviewer can reproduce or dispute it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "Suppose the triage model returns five statements.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The first, that the delivery was late, is supported.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "The second says a payment failed, but the ticket reports two charges,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "so the verdict is unsupported.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "The third, that the customer wants to return a mug, is supported.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "The fourth says the ticket gives no order number,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "and the checked observation supports it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "The fifth says the retailer has issued a refund,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "which nothing in the ticket shows, so it is unsupported.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "Against the four gold facts,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "the output captures the late delivery and the return request.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "The damaged item and the duplicate charge are missing.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "Precision is correct facts stated divided by all facts stated,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "where correct means supported: three of five, or sixty percent.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "Recall is gold facts captured divided by all gold facts:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "two of four, or fifty percent.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "Precision penalises unsupported statements,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "and recall penalises omissions.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "Across a whole gold set, we total these counts over every ticket.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Two scores, read together",
+      "tagline": "A shorter output can raise precision by saying less",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The two scores capture different failure modes,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "so optimising one alone can degrade the output.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Precision covers only what the model said,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "so a model can raise it by saying less.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "Recall is the measure that exposes omissions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "We therefore report both,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and neither one alone establishes that an output is acceptable.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "The triage ledger shows the effect.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "Remove everything except the two statements that captured gold facts,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "the late delivery and the return request.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "Precision rises to two of two, a hundred percent.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "Recall remains at two of four.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "The shorter output has perfect precision",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "and never mentions the duplicate charge or the damage.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Researchers at the University of Massachusetts Amherst and the",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "University of Maryland examined six models in April twenty twenty-six.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "In long-form answers, they reported substantially better precision",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "than recall overall, although one benchmark mostly showed the reverse.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "Now repair the output: add the damaged item and the duplicate charge,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "keep the order number observation,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "and delete the failed-payment and refund claims.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "It scores five of five and four of four on this one ticket.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "The cause of the double charge remains unknown,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "since the score only covers what the ticket contains.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "A gold set is a sample",
+      "tagline": "A high score covers the sample, and the gaps stay unchecked",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Every score so far describes performance on the cases inside the gold",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "set, while production sends the system every input users produce.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Two effects separate the sample from that population.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The first is a coverage gap:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "a relevant type of case the sample never included.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "The second is distribution shift:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "the mix of live inputs moving away from the mix we sampled.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "A high score therefore demonstrates performance on the sample",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "and establishes nothing about the cases outside it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "Researchers at Dartmouth College tested a hundred",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "and ninety-two prompt shift settings across time,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "user group and geography.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Their April twenty twenty-six paper reports large performance",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "drops even under moderate shifts.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "In support triage,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "a gold set holding only late delivery tickets can score well",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "and reveal nothing about disputed charges.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "A sale period or a new returns policy can also change the ticket mix.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "We respond by adding the missing case types with vetted references,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "and by reporting misses by category:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "delivery, returns, payments and untested.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "Listing the untested category makes",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "the limit of the evaluation explicit.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What we established",
+      "tagline": "Four points, in the order we built them",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Reliable evaluation starts from treating every output",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "as a set of individual claims, each of which needs its own support.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "A versioned gold set of vetted atomic facts, withheld from the model,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "gives those claims a stable reference.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "The ledger then yields precision and recall, which we read together,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "since a terse output can score perfectly on one",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "while omitting required facts.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "Since the set is a sample,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "coverage gaps and distribution shift bound what any score can claim.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "In practice, include an untested line in every evaluation report,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "even when it is the longest one.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "What remains are the confident statements the gold set never covered,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "which is where the next video starts.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Building a Gold Set",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Fact-level evaluation treats an output as separate statements,",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "and each one needs its own support.",
+          "dur": 3.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A gold set stores vetted atomic facts, withheld from the model.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "We read precision and recall together,",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "because a terse output can score well on one and poorly on the other.",
+          "dur": 6.2,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "A high score covers the sampled cases only.",
+          "dur": 3.7,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We scored a single support ticket,",
+          "dur": 2.8,
+          "beat": "The known card (One support ticket) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the same ledger applies to any output with checkable claims.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any model output"
+        },
+        {
+          "id": "outroc9",
+          "text": "Each statement gets a verdict, and each omission gets counted.",
+          "dur": 4.5,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal; give the arithmetic lines room.",
+    "No proper noun needs respelling; \"Amherst\" is read with a silent h. \"Precision\", \"recall\" and \"ledger\" are standard words.",
+    "Fractions are spoken as \"three of five\". Percentages in words, \"sixty percent\". Dates in spoken form, \"April twenty twenty-six\"."
+  ],
+  "pronounce": {},
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

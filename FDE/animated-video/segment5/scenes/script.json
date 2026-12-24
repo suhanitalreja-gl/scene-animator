@@ -1,0 +1,1027 @@
+{
+  "title": "Prompting, Discovery and Evaluations: Goal, Context, Success",
+  "module": "Prompting, Discovery and Evaluations",
+  "segment": 5,
+  "profile": "fde",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Goal, Context, Success",
+      "tagline": "What a request has to hold",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A delegated task often comes back fluent and well structured,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and the person who asked for it still rejects it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "We re-read the request and struggle to locate the gap,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "since it never stated its acceptance criteria.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "An agent fills each unstated decision with an assumption:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "the objective, the permitted sources,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "the required evidence and the point at which to stop.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "The output can satisfy the wording of the request",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "and still fail its purpose,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "and the cost surfaces as rework or a poor decision.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "A goal-style prompt makes those decisions explicit,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "so a reviewer can verify the output like any other deliverable.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "That leaves one design question.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "What must a request hold",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "so a reviewer can check the result against it?",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Name the parts, rewrite a request, diagnose a result",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "A request has to hold three parts,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and each one answers a question a reviewer will ask.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define the Goal, the Context and the Success condition,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "since a gap is easier to diagnose once it has a name.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we rewrite a weak request for a compliance review memo,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "so all three parts appear on one piece of work.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Finally, we use the three parts",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "to trace a weak result back to its likely cause.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The Goal",
+      "tagline": "One outcome, and the decision it serves",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Every other choice in a request depends on what the work is for,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "so we fix that first.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A Goal is a single outcome,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "stated together with the decision it serves.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "A single outcome matters because an agent given two objectives may",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "trade one against the other without reporting which it favoured.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "The decision matters because it tells the agent what is relevant,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "how much depth is enough and what the reader will act on.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Consider the periodic review that a bank runs under its Know",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "Your Customer obligations, usually shortened to KYC.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "In an illustrative case, a business customer declared an expected",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "monthly turnover of two hundred thousand dollars at onboarding.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "Over the last six months,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "the account has averaged about five hundred thousand a month.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "An analyst sends an agent one line:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "“review this customer and fix our onboarding checks”.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "That line holds two outcomes, a judgement about one customer",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "and a change to a process, with different evidence and owners.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "We separate them and restate the first: prepare a one-page review memo",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "so the compliance officer can decide whether to escalate the customer.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "That Goal still leaves open what the agent should read",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "and whom it writes for.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The Context",
+      "tagline": "What the agent should know, use and trust",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "With the objective fixed,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "the agent needs the information and the limits that govern the work.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "Context is everything the agent should know,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "use and trust to reach the Goal.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "It covers the background, the reader, the scope, the format, the tone",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and the exclusions, and anything left unstated invites an assumption.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "Where a constraint matters, we state its reason,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "so the model can apply it to cases the wording never listed.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "Context also assigns each source a role,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "since a document can only establish the kind of fact it records.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "In the KYC review,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "the onboarding file records what the customer declared.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "The transaction export records what moved through the account.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "The bank’s policy sets the checks a review requires,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "and it is no evidence that anyone performed them for this customer.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "Order matters as well: long documents go above the instruction,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "so the request follows the material it governs.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Context settles what to read and how far to trust it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "while completion remains undefined.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The Success condition",
+      "tagline": "Something a reviewer can inspect",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "An agent works in a loop, so it needs a testable condition for ending",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "that loop, and so does the reviewer.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "A Success condition is a set of criteria",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "that a reviewer can verify on the finished result.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "It specifies the required content, the evidence behind each claim,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "the treatment of unknowns and the stopping point.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "We write these criteria before testing the prompt, because criteria",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "written after reading an output tend to accommodate it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "Automated checks cover part of the set,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "and human judgement covers the rest.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "A format check can confirm that a citation exists,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "but it cannot establish that the cited passage supports the claim.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "An instruction such",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "as “make the memo accurate” gives a reviewer nothing to test.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "We replace it with four checks.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "Each customer fact carries a document and a locator,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "such as a page or a row.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "The memo labels each explanation of the turnover gap as a hypothesis.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "It lists the evidence against each one separately.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "It marks as unknown anything the sources cannot resolve.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "The stop rule is to finish after the supplied documents.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "A reviewer can now answer yes or no on every line.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "One request, before and after",
+      "tagline": "The same request with all three parts written in",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The three definitions combine into a template that we can version",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and test like any other artefact.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "The Goal reads: prepare this deliverable",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "so that this person can decide this question.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "The Context reads: for this reader,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "use these sources in these roles, within these limits.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "The Success condition reads: include these elements,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "check the locators, mark the unknowns and stop at this point.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "We call the pattern GCS, for Goal, Context and Success,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "and we can edit each part independently.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "A second weak version of the request reads,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "“Analyse these documents and tell me what’s wrong.”",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "It states no decision and no standard of proof.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "In the rewrite, the three documents come first.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "The Goal asks for a one-page review memo,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "so the compliance officer can decide whether to escalate.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "The Context names the officer as reader, assigns the three roles",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "and forbids inferring intent from missing data.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "The Success condition asks for a likely explanation",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "and a credible alternative, each with what could disprove it,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "plus a locator for every fact.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "A tighter specification can still fail,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "so we run both versions on the same evidence",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "and checks before claiming an improvement.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Diagnose before editing",
+      "tagline": "Trace the failure, change one thing, rerun the same cases",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A complete request can still return a weak result,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and the tempting response is to rewrite the whole prompt.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "We diagnose before editing, starting from the check that failed.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "A wrong decision target points to the Goal.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "An unapproved source, or the wrong audience, points to the Context.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "An ending that nobody can test points to the Success condition.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "The mapping is a heuristic for where to look first,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "and a single failure can have several causes.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Suppose the draft memo proposes new onboarding controls",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and never addresses escalation.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "We restore the Goal, rerun the same cases",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "and inspect any new failures.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "We make one change at a time, because nobody can attribute a gain",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "from several changes to any one of them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "In a November twenty twenty-six Anthropic simulation of agent memory,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "the first version captured forty-one of fifty-seven graded facts,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "and the revised version captured all fifty-seven.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The storage design and the instructions had changed together,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "so neither change can claim the gain.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "Inputs need checking too:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "if the relevant passage was absent, truncated or overlooked,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "rewriting the Goal is likely to achieve little.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What a request has to hold",
+      "tagline": "Three parts, and a way to find the one that failed",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "A request that a reviewer can verify holds three parts,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and each prevents a different failure.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The Goal ties one outcome to the decision it serves.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "The Context names the reader",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "and limits each source to what it can establish.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "The Success condition converts “done” into criteria,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "including the handling of unknowns and the stopping point.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "When a result is weak, we trace the failed check to one part",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "and change one thing at a time.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "After any rewrite, rerun the same cases before you credit the change.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "That discipline takes a single prompt a long way,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "which raises the question of when a problem needs anything more.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Goal, Context, Success",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A request that a reviewer can verify starts with its Goal,",
+          "dur": 4.9,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "one outcome tied to the decision it serves.",
+          "dur": 3.7,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Context names the reader and assigns each source a role,",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and Success specifies unknowns and the stopping point.",
+          "dur": 3.7,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "When a result is weak, we trace the failed check to one part",
+          "dur": 5.8,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "and change one thing at a time.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "We built this on a KYC review memo,",
+          "dur": 3.7,
+          "beat": "The known card (A KYC review memo) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and it applies to any request we write.",
+          "dur": 3.7,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any request we write"
+        },
+        {
+          "id": "outroc9",
+          "text": "Each output can then be checked, and each failure traced to a cause.",
+          "dur": 5.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal; a small pause before each of the three parts is named.",
+    "\"KYC\" is read as the letters \"K Y C\". \"GCS\" is read as the letters \"G C S\". \"Goal\", \"Context\" and \"Success\" are said with a slight stress when they name a part of a request.",
+    "Numbers in words (\"forty-one of fifty-seven\"). The one date is said \"November twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "KYC": "K Y C",
+    "GCS": "G C S"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

@@ -1,0 +1,11 @@
+INTRO: Catching Hallucinations
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: direct and formal, a practitioner briefing colleagues. "HR" is read as letters.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An assistant grounded in policy documents can still state a rule that none of them contains. An employee who acts on it may lose leave or pay for a trip, and the organisation inherits the dispute.
+3. The approach: Here we classify these hallucinations, verify claims against their sources, compare automated and human checks, and repair an answer before release. The worked case is an HR leave-and-travel policy assistant.
+
+SCRIPT (as spoken)
+Hi everyone. An assistant grounded in policy documents can still state a rule that none of them contains. An employee who acts on it may lose leave or pay for a trip, and the organisation inherits the dispute. Here we classify these hallucinations, verify claims against their sources, compare automated and human checks, and repair an answer before release. The worked case is an HR leave-and-travel policy assistant.

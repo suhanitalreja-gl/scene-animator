@@ -1,0 +1,11 @@
+INTRO: Beyond the Single Prompt
+Format: speaker full screen, talking to camera. About 30 seconds (85 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A prompt can pass its test in the morning and return a different answer in the afternoon, because a colleague typed it from memory. When that answer decides where a repair crew is sent, the difference costs a wasted trip and a longer outage.
+3. The approach: A passed test shows that one wording worked on one case. Our clients need the same work done on many cases. This video follows a fibre cut through a telecoms operations centre, and shows what must stay the same for the work to repeat.
+
+SCRIPT (as spoken)
+Hi everyone. A prompt can pass its test in the morning and return a different answer in the afternoon, because a colleague typed it from memory. When that answer decides where a repair crew is sent, the difference costs a wasted trip and a longer outage. A passed test shows that one wording worked on one case. Our clients need the same work done on many cases. This video follows a fibre cut through a telecoms operations centre, and shows what must stay the same for the work to repeat.

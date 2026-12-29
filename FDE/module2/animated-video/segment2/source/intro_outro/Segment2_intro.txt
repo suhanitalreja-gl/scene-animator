@@ -1,0 +1,11 @@
+INTRO: Prompts as Files
+Format: speaker full screen, talking to camera. About 30 seconds (82 words). The built-in voice also speaks it over the video title.
+Delivery: direct and formal, a practitioner briefing colleagues. ".md" is read "dot M D".
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A team relies on a prompt that nobody has saved, so a changed line goes unseen and a wrong result cannot be traced.
+3. The approach: Keep the prompt in a Markdown file, separate the rules from each case, and apply it to a clothing retailer’s supplier data.
+
+SCRIPT (as spoken)
+Hi everyone. When a team depends on a prompt that exists only in someone’s chat history, nobody else can see when a line has changed. If the output is wrong a month later, nobody can trace which wording produced it. A prompt file fixes that by giving the prompt one current version and a history. This video shows what belongs in the file, why Markdown suits it, and where a single file stops being enough. Our example is a clothing retailer cleaning up supplier product data.

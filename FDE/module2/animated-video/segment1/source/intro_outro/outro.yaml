@@ -1,0 +1,29 @@
+points:
+  - head: One test covers one case
+    body: A passed test covers the wording and the case that were tested.
+  - head: Errors move forward
+    body: A wrong early answer enters every step that depends on it.
+  - head: Shared know-how
+    body: A rule left in a private chat cannot help the rest of the team.
+  - head: Three fixed parts
+    body: Instructions, context and the definition of success stay the same.
+known: One fibre cut
+unknown: Any repeated task
+pronounce: {}
+cues:
+  - text: A tested prompt covers one wording and one case.
+    show: p1
+  - text: In a series of tasks, a wrong early answer moves forward,
+    show: p2
+  - text: unless a check between steps stops it.
+  - text: Rules left in a private chat are lost to the team.
+    show: p3
+  - text: Keep the instructions, the context and the definition of success
+    show: p4
+  - text: the same on every run.
+  - text: We used one fibre cut in a telecoms network as the example,
+    show: known
+  - text: and the same advice applies to any task a team repeats.
+    show: unknown
+  - text: A colleague can now run the work and check it the same way.
+    show: output

@@ -1,0 +1,1435 @@
+{
+  "title": "Context and Process Mapping: Ten Cases, One Skill",
+  "module": "Context and Process Mapping",
+  "segment": 6,
+  "profile": "FDE",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "A client asks how reliable a new Skill is,",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "and the only evidence is one demonstration that went well.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "If we quote a number then,",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "the client will plan around it as a promise.",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "A small, deliberate test set gives a more honest answer.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "This video builds one with ten cases, runs it with",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "and without the Skill, and shows how much the score can prove.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "The worked example is a freight broker",
+          "dur": 3.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc10",
+          "text": "whose Skill proposes customs codes for invoice items.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Ten Cases, One Skill",
+      "tagline": "The Skill works in the demo and never opens for a colleague",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A Skill can pass every demonstration its author gives",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and still do nothing for the colleague who needs it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "A Skill is a folder of instructions and supporting files",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "that an agent loads when a request matches its description,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "so the agent decides something before it writes any answer:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "open the Skill, or carry on without it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "When it stays closed, the agent still replies, fluently,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "from general knowledge, and nobody sees an error.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "Skill evaluation tests that whole sequence:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "whether the Skill loads, whether the agent follows its steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "and whether the results hold across cases and people.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "A demonstration covers one request,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "and its author also wrote the description,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "so the request is likely to match the description and open the Skill.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "So how do we test a Skill before other people depend on it,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "and how far can we believe the score?",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Define the terms, run the tests, then fix what failed",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "A score means something only when we know what the test covered,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "so we settle the terms and the cases before we read any result.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We define two terms, the rubric and the should-not-load case.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "We test whether a Skill loads, whether the agent follows its steps,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "and whether results stay consistent.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "We build a test set of ten cases.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "We run it with and without the Skill,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "and read what ten cases can prove.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Then we trace a failure to the file that caused it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "and look at what the score leaves out once other people use the Skill.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The checks that carry over",
+      "tagline": "Answer checks still apply, and a Skill needs two more tools",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Every check we apply to a model’s answer still applies",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "when a Skill produces that answer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A gold test set supplies inputs",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "whose correct outputs an expert has already settled.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "Precision and recall, counted fact by fact, show two errors:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "invented facts lower precision, and missing facts lower recall.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "A hallucination check traces each claim back to the input.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "All three inspect the finished answer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "A Skill can go wrong before that,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "for example by never loading, so we add two tools.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "The first is a rubric:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "a written list of criteria, each marked pass or fail.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "It can cover how the agent did the work as well as the answer it gave.",
+          "dur": 7.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The second is the should-not-load case:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "a request outside the Skill’s job,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "where the correct behaviour is to stay closed.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "Consider a freight broker whose agent uses a Skill",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "to propose a six-digit customs code, called a Harmonised System code",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "or HS code, for each item on an invoice.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "A licensed broker reviews every proposal.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "The answer checks tell us whether the code is right.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "They cannot tell us whether the Skill took part at all,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c23",
+          "text": "and we have to establish that first.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Three questions before the answer",
+      "tagline": "Did it load, were the steps followed, does it hold up",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "We ask three questions before we judge any single answer.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "If the Skill fails one of them,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "even a correct answer tells us little about it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "The first is whether the Skill loaded.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The agent decides that from the name and description,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "so a request in different words can leave the right Skill closed.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "The second is whether the agent followed the required steps.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "If the agent skipped a check and was still correct, that was luck,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "and the next answer may be wrong.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "The third is whether the Skill holds up across different cases,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "repeated runs and different people,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "since model output varies and so does the way people ask.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "Take one invoice at the freight broker.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "The Skill opens.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "The agent applies the classification rules",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "and flags a lithium battery as hazardous.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "Then a second clerk sends the same invoice with a looser request,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "and we look for the same code.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "One correct code cannot answer all three questions,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "so we need a set of cases chosen on purpose.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Ten cases, three kinds",
+      "tagline": "Five typical, three edge, two that should stay closed",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Even a small test set needs three kinds of case,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "because each kind catches a failure that the other two miss.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "Typical cases show whether the Skill does its everyday job.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "Edge cases bring missing fields,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "conflicting details and unusual combinations,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "which the written instructions often do not cover.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The should-not-load cases catch the opposite problem:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "a Skill that opens for every request",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "and interferes with unrelated work.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "Ten is a starting size, small enough to rerun after each change",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "and large enough to expose an obvious failure.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "We can split it into five typical, three edge and two should-not-load.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "One pass may be chance, so we run each case three times,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "and a case passes only when all three runs do.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "For the freight broker,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "five ordinary invoices list electronics and textiles.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "The three edge cases are a kit with several components,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "a device with a lithium battery, and an invoice in mixed currencies.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "The last two requests concern warehouse staffing",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "and fleet maintenance, and the Skill should stay closed for both.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "With the cases chosen, we can decide what counts as a pass.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "The same ten cases, run twice",
+      "tagline": "Pass or fail per criterion, with and without the Skill",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "A pass has to mean the same thing whoever marks it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "so each criterion in the rubric names something observable.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Anyone can answer yes or no to “the code has six digits”.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "Reviewers can disagree about “good classification”,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "because it does not say what to check.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "A script settles the mechanical criteria,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and an expert judges the rest.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "A model can grade too,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "but one from the agent’s own model family may miss the same mistakes,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "so an expert checks a sample of its marks.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "The total means little alone,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "because the agent can pass some cases without the Skill.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "So we run the same ten without it,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "and the difference shows what the Skill adds.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "In SkillsBench, a benchmark of eighty-seven tasks published",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "in February twenty twenty-six,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "curated Skills raised the average pass rate",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "from thirty-three point nine percent to fifty point five.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "A single Skill may do better or worse than that average,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "so we measure our own.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "Suppose the freight broker’s agent passes five cases alone",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "and eight with the Skill.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "Four failed cases now pass, and one that passed now fails,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "because the Skill wrongly opened for the fleet maintenance question.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c25",
+          "text": "The total hides that loss,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c26",
+          "text": "so we compare case by case before asking how far to trust the eight.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What eight out of ten proves",
+      "tagline": "Ten cases are too few to show the true pass rate",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Eight out of ten sounds like eighty percent reliable,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and ten cases cannot support that reading.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "In a sample this small, chance moves the score a long way.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "Across all its work,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "the Skill has a true pass rate that we cannot see.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Eight passes tell us, with ninety-five percent confidence, only",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "that it lies between about forty-four and about ninety-seven percent.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "The Skill could be failing more than half its work,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "or almost none of it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "Even a perfect score leaves doubt:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "a Skill that passes ten out of ten could still have a true pass rate",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "as low as sixty-nine percent.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "The gain from five to eight is a promising sign,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "and it needs more cases to confirm it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "The arithmetic also assumes cases drawn at random from real work.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "We chose ours by hand, so even that range is a rough guide.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "So ten cases can expose a Skill that is badly broken,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "and they cannot establish that one is reliable.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "We tell the client the count, eight of ten cases,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "and leave the percentage out, because it sounds too certain.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "The two failures are worth more than the total,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "because each one leads to something we can fix.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "From a failed case to the file to fix",
+      "tagline": "Find the cause, change one file, rerun every case",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "The symptom of a failure tells us",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "which part of the Skill to open first.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "When a Skill stays closed or opens for the wrong request,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "we read the description, since the agent uses it to decide.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "When a step goes missing, we read the instructions,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "where the step may be lost in a long paragraph.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "A wrong fact leads to the reference files,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "which may be out of date or contradict each other.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "A wrong format leads to the examples,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "because the agent copies the format it sees there.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "These are only the first places to look,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "because a failure can have more than one cause.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "We make one change at a time, then rerun all ten cases,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "because a change that repairs one case can break another.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "At the freight broker, the kit failed",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "when the agent gave every component its own code,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "and the reference files had no rule for kits.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "We add the rule and run all ten.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "The fleet maintenance failure leads to the description,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "which offered help with “anything in freight”.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "We narrow it to customs codes and run all ten again.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "The full rerun shows whether a fix broke a case that used to pass.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "It tells us nothing about a request that nobody thought to include.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "What the author cannot see",
+      "tagline": "Test cases are visible, and daily use is hidden",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Once colleagues have the Skill,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "most of its runs happen where its author cannot see them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "The author does not know how often people use it,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "which requests failed to open it,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "or how heavily people edit what it returns.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "A model update can also change its behaviour without raising an error.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Observability would show this by logging every run,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "and a shared folder does not provide it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "Until that logging exists, two habits supply partial evidence.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "The first is regular feedback on when the Skill stayed closed",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "and what people had to correct.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "The second is the spot check:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "the author asks colleagues for a few real runs on a schedule,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "including runs nobody complained about,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "since people often repair a poor result and move on.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "Suppose a spot check at the freight broker finds a clerk",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "who asks for a “tariff line”.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "Every case meant to open the Skill said “customs code”,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "so the test never showed that the Skill stays closed",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "when someone says “tariff line”.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "That wording joins the test set, with an invented invoice,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "because client data stays out of test files.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "The rubric score is an indicator of how the Skill performs",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "in real use, and each case we add",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c25",
+          "text": "from real use brings the test set closer to what people ask.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What the ten cases tell us",
+      "tagline": "Test it, compare it, repair it, and read the score with care",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Loading comes first, because an answer given",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "while the Skill stays closed tells us nothing about the Skill.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "Ten cases of three kinds cover everyday work,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "awkward inputs and the requests to ignore.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "Running them with and without the Skill shows what it adds.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "The score is an indicator:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "a low score can show that a Skill is broken,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "and a high score does not prove that it is reliable.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "After a failure, we fix the file behind it and rerun all ten.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "Before you write the eight cases where your Skill should work,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "write the two where it should stay closed.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "They force you to decide where its job ends.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "The same boundary matters when a client lists the processes they want",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "to automate, because only some of that work fits a Skill.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Ten Cases, One Skill",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "The first check on any shared Skill is whether it loads at all.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "The test cases cover typical work, awkward inputs,",
+          "dur": 3.7,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "and requests the Skill should leave alone.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "We run them with the Skill and without it, to see what it adds,",
+          "dur": 6.2,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and after any fix, we run the whole set again.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "The freight broker’s customs codes gave us one set,",
+          "dur": 4.1,
+          "beat": "The known card (Customs code Skill) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same method fits any Skill a team shares.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any shared Skill"
+        },
+        {
+          "id": "outroc8",
+          "text": "We can now tell a client what a score shows, and what it leaves open.",
+          "dur": 6.6,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"SkillsBench\" is read \"skills bench\". \"HS\" is said as letters, \"H S\".",
+    "Percentages, counts and dates are written out in words, as spoken."
+  ],
+  "pronounce": {
+    "SkillsBench": "skills bench",
+    "HS": "H S"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

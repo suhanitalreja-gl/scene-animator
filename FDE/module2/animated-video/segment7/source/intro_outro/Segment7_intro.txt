@@ -1,0 +1,11 @@
+INTRO: Work That Fits Skills
+Format: voiced over the video title, or speaker full screen, talking to camera. About 30 seconds.
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A client’s list of processes to automate; the wrong one lets errors through, and the right one can still cost more than it saves.
+3. The approach: Recognise the fit, then work out the cost per task for a legal team reviewing supplier contracts.
+
+SCRIPT (as spoken)
+Hi everyone. Clients often arrive with a list of processes to automate, and a language model will attempt every one of them. Pick the wrong process and its errors go out with nobody checking. Pick a suitable one and the review can still cost more than the work it replaced. This video covers how to recognise a process that suits a Skill. We then work out the cost per task for a legal team that reviews supplier contracts.

@@ -1,0 +1,1484 @@
+{
+  "title": "Context and Process Mapping: Measure Before You Build",
+  "module": "Context and Process Mapping",
+  "segment": 8,
+  "profile": "FDE",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "A team can deliver a system that works exactly as specified",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "while the client’s process stays as slow as it was.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "That is an expensive result,",
+          "dur": 2.4,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "and it follows when nobody has measured where the time goes.",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "In this video, we map a process as it runs today,",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "separate working time from waiting time,",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "and turn a complaint into a target that a client can sign.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "The worked example is an electricity network company",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc10",
+          "text": "and its requests for new connections.",
+          "dur": 2.8,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Measure Before You Build",
+      "tagline": "The cause everyone agrees on, and nobody has measured",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A client tells us that a process is slow",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "because its staff take too long to read the documents.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The explanation is plausible,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and it describes work that a language model does well,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "so the obvious response is to build something that reads faster.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "Nobody has measured the process, however,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "which means the cause is still a guess.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "Building on a guess is expensive, because the system can work exactly",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "as designed and leave the turnaround where it was.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "The discipline that prevents this is process mapping:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "we draw the work as it runs today, measure it,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and agree what will count as an improvement.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "So how do we find where the time goes,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and settle on a target, before we build anything?",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "From a guess to a signed target",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Replacing that guess with a measurement takes five pieces of work,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and each one depends on the one before it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We define four terms as we need them:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "current state, hand-off, lead time and waiting time.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "We map the steps of the process and the data source behind each step.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "On that map, we mark where a Skill fits.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Then we measure a baseline and set a target,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "because a target with no starting point cannot show progress.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we write the problem statement that the client signs.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Start from the current state",
+      "tagline": "Question each step before making it faster",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Every process carries the assumptions",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "of the time in which it was designed.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "Clients usually ask a Forward Deployed Engineer, or FDE,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "to improve a process that already exists,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "and its steps often predate language models.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "They reflect what people and software could do at that time.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "One person retypes a letter because no system could read it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "and a second person checks the typing.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Redesign means questioning each step before making it faster.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "We ask whether the step still needs to exist,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "who or what should carry it out, and what the next step needs from it.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "The reason is practical:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "a model added to one step speeds up only that step.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "Every other step, and every pause between steps,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "takes as long as before.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "To answer those questions, we first need to know the current state.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "The current state is the process as it actually runs,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "including its queues, its workarounds and the work that is sent back.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "A procedure manual describes how the work should run,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "and the two often differ.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "We redesign from the current state, so our first job is to draw it.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Map the work as it runs",
+      "tagline": "Steps, hand-offs, waits, manual checks and data sources",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A current-state map records the steps, the hand-offs, the waits,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "the manual checks, and the data source behind each step.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "A hand-off is the point where work passes from one person,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "team or system to another.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "We mark every one, because that is where work tends to wait",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and information tends to get lost.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "We name the data source because a step",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "with no known data can be neither measured nor automated.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "No single input gives us the whole map.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "Documents describe the intended process,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "interviews tend to leave out the waiting,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "and logs miss the calls and emails.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "We therefore combine all three,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "and walk a few logged cases through with the people who handled them.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "Consider an electricity network company",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "that receives requests for new connections.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "One team logs each request in the customer",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "relationship management system, or CRM.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "A second checks the application documents by hand.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "Engineers assess capacity in the network model,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "a commercial team prepares the quote from the price list,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "and a manager approves it by email.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "The request passes four hand-offs, and it waits at every one.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Mark where a Skill fits",
+      "tagline": "One run finishes the step, and a person reviews it",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "With the map drawn, we can mark the steps that suit a Skill,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "the folder of instructions",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "and reference files an agent loads for one kind of task.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The test has two parts: one-shot execution,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "where a single run takes the step from complete input",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "to finished output, and a person who reviews the result.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "A step fails the test when it must pause for an approval,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "a missing document or another team,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "because the run then ends with nothing finished to review.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "A step with fixed rules,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "such as copying fields between systems, also stays unmarked,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "since ordinary code runs it the same way every time.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "On the connections map, the document check passes,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "because the application",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "and the checklist are both available at the start,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "and the team that checks by hand can review the result.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "Drafting the quote passes too,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "once the engineers have a capacity result.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "Chasing an applicant for a missing site plan fails,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "because it needs a wait, and the approval stays with the manager.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "The marks tell us where a Skill could work.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "Whether it would shorten the process is a separate matter,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "and it takes a measurement to settle.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Measure the baseline",
+      "tagline": "Separate the time worked from the time spent waiting",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "A baseline is the measured performance of a process",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "before anyone changes it, and it covers time, cost and errors.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Time needs three terms.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "Lead time runs from the moment a request arrives",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "to the moment it is finished.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "Touch time is the part in which someone is working on it,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and waiting time is the rest.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "We separate them because they need different remedies.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "Better tools reduce touch time, while waiting time falls only",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "when the next person picks up the work sooner.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "Suppose a typical connection request takes a hundred",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "and fifty minutes of work across its five steps.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "Between the steps it waits four times, for one,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "three, four and two working days.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "That makes ten working days, or eighty working hours.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "The lead time is eighty-two and a half working hours,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "and about three percent of it is work.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "For cost we count the staff hours per request,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "and for errors we count the share of requests sent back.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "A real baseline covers many requests,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "so we report the median and the ninetieth percentile,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "because a few very long cases distort an average.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "We count open requests separately,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "since the slowest requests may still be unfinished,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c25",
+          "text": "and figures from finished requests would miss them.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Faster reading barely helps",
+      "tagline": "One change saves minutes, the other saves days",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "The client blamed slow reading,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and the baseline shows that most of the delay is waiting.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Suppose a Skill halves the document check,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "from thirty minutes to fifteen.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "The request still takes more than eighty-two working hours,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "and the applicant notices nothing.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Now suppose the four-day wait before the quote drops to one day.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Three working days disappear,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "close to thirty percent of the lead time,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and nobody has worked any faster.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "The faster check may still be worth building,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "because it frees staff time.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "It cannot deliver the shorter turnaround the client asked for.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "When most of the lead time is waiting,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "the queues decide how long the process takes.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "From complaint to target",
+      "tagline": "What we measure, its value today, and a target with a date",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Locating the delay is a start, and a complaint becomes a measurable",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "problem once we name three things.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The first is what we measure.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "The second is where it stands today, which is the baseline.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "The third is where it needs to be and by when,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "which is the target key performance indicator, or target KPI.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "Each part prevents a dispute.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "Without the measure, two people can judge the same result differently.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Without the baseline, nobody can show an improvement.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "Without the date, nobody can say that the target was missed.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "The same three parts work for complaints about time, quality and cost,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "as three examples with illustrative figures show.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "“Expense approvals take forever” becomes a target:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "an approval takes five days today,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "and it should take two days by the end of the quarter.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "“Our invoices are full of mistakes” becomes:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "eight in a hundred need correction today,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "and the target is two in a hundred within six months.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "“Onboarding a supplier is too expensive” becomes:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "each one takes six staff hours today,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "and the target is three hours by year end.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "Each statement can now be checked,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "which means a client can agree to it.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "The problem statement",
+      "tagline": "Written down, and signed before anything is built",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "The agreement belongs in a short document called the problem",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "statement, which says what is wrong,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "how big it is, and what the target is.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "A good target also carries a guardrail measure,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "a second figure that must not get worse,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "because a team can easily go faster by doing the work less carefully.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "The last part is sign-off:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "written agreement to the baseline and the target from the sponsor,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "the person at the client who is accountable for the result.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "We obtain it before anyone starts to build,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "because otherwise people can change what counts",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "as success once the work is done.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "For the electricity company, the statement might run as follows.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "Applicants wait too long for a connection quote.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "A typical request takes just over ten working days,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "and about three percent of that is work.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "The target is under eight working days by the end of the quarter.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "The share of requests sent back does not rise.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "The sponsor signs and dates it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "The statement does not say that the solution must be a Skill,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "so the team is free to shorten a queue first.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What to settle before building",
+      "tagline": "Draw it, measure it, agree it",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A process has to be drawn as it runs",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "before anyone can say what is wrong with it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "The map shows which steps a single run could finish",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "and a person could review, and those are the candidates for a Skill.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "Separating work from waiting",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "then shows whether a faster step would shorten the turnaround at all.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "A target adds a value to reach and a date,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "and the sponsor signs the baseline",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "and the target before anyone chooses what to build.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "One finished request is enough to begin.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "Ask for its timestamps, set them along the map,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "and count the hours in which nobody touched it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "Making a step faster does not reduce those hours,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "however good the tool we build for that step.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What each of us can now do",
+      "tagline": "One takeaway for each reader",
+      "bg": "bg.png",
+      "layout": "close",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "A team can reuse expert know-how when we write it down as a Skill,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "test the Skill and limit what it can do.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "The Skill is worth building only",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "when someone has measured the process and shown that it would help.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "A developer or software engineer moving",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "into client-facing work can now turn an expert’s unwritten judgment",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "into a Skill that a teammate can run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "A data, ML or cloud engineer adding agentic AI",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "to their stack can test whether a Skill loads and holds up,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "and enforce its limits in the runtime.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "A solution architect or technical consultant",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "who still codes can map a process, measure its waiting time,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "and agree a target before anything is built.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "One thing to remember",
+      "tagline": "Find where the time goes before you choose what to build",
+      "bg": "bg.png",
+      "layout": "landing",
+      "cues": [
+        {
+          "id": "s12c1",
+          "text": "A request that sits in a queue for three days still waits three days,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s12c2",
+          "text": "whichever model we use.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s12c3",
+          "text": "Look at the queue first.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Measure Before You Build",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "First we map the process as it runs today, hand-offs included,",
+          "dur": 4.9,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "and name the data source behind every step.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "The baseline separates touch time from waiting time,",
+          "dur": 3.7,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "because each of them needs a different remedy.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "A target KPI adds the value to reach and the date,",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "and the sponsor signs before anyone starts to build.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "All of this came from requests for new electricity connections,",
+          "dur": 4.5,
+          "beat": "The known card (Connection requests) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and it applies to any process where work sits in a queue.",
+          "dur": 5.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any slow process"
+        },
+        {
+          "id": "outroc9",
+          "text": "With a signed baseline, the client can check the result.",
+          "dur": 4.5,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"KPI\" and \"CRM\" are read as letters, \"K P I\" and \"C R M\". \"FDE\", \"ML\" and \"AI\" are also read as letters.",
+    "Numbers, durations and percentages are written in words. The quoted complaints in the target scene are read plainly, without imitation."
+  ],
+  "pronounce": {
+    "KPI": "K P I",
+    "CRM": "C R M",
+    "FDE": "F D E"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

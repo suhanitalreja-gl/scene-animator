@@ -1,0 +1,1412 @@
+{
+  "title": "Context and Process Mapping: Inside a Skill",
+  "module": "Context and Process Mapping",
+  "segment": 3,
+  "profile": "FDE",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "An AI agent can read a loan agreement,",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "but it does not know how a bank’s credit team checks one.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "When two analysts each explain that method in their own prompt,",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "they can get two different answers about the same borrower.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "A Skill stores the method once,",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "in a folder the agent opens when a task calls for it.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "We look at what that folder contains,",
+          "dur": 3.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "how it loads, and when to build one.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc10",
+          "text": "The example is a bank checking",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc11",
+          "text": "that a borrower has kept a loan condition.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Inside a Skill",
+      "tagline": "Rules, definitions and a calculation crowd one prompt file",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A reusable prompt file works well",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "until the task it describes outgrows a single page.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The rules multiply, someone adds a table of definitions,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and then a calculation has to come out the same way every time.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "All three sit in one Markdown file,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "and the model reads the whole file on every run,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "so we pay for all of it in tokens.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "Models also follow instructions less reliably",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "as the file that holds them grows longer.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "The format built for this situation is the agent Skill,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "which gives the rules, the definitions",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and the calculation separate places",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "and lets the agent open each one when the work requires it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "What goes inside a Skill, how does an agent decide to open it,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "and when does a task need one?",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What we will work through",
+      "tagline": "Contents first, then loading, then the choice",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Those questions build on each other,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "because we cannot judge when a task needs a Skill",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "before we know what one holds and how it loads.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Three terms carry the explanation, and we define each as it comes up:",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Skill, description, and progressive disclosure.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "We read the parts of a SKILL.md file, then place references,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "examples and scripts around it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "After that, we follow three stages of loading",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "and count the tokens they save.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we choose between a one-off prompt,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "a prompt file, a Skill and a workflow.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A folder for one kind of task",
+      "tagline": "Stored know-how, built around a SKILL.md file",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A Skill is a folder of stored know-how for doing one kind of task,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "built around a file named SKILL.md.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "An agent, a system that plans and acts through tools",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "across several steps, opens the folder when a task calls for it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "Rules, reference material and code are updated at different times.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "A folder keeps them in separate files,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "so we can review and replace each one alone.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "Keeping each folder",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "to one kind of task helps the agent choose the right one.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "If a folder covered five jobs,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "the agent could not easily tell which requests it was meant for.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "A Skill never trains the model.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "The agent reads the files as context and no weights change,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "so the quality of the result still depends on which model we use.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "The format is an open standard,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "hosted since October twenty twenty-six by the Agentic AI Foundation,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "so one folder can serve agents from different vendors.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "Consider a commercial bank with a Skill named covenant-check.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "It covers one task: checking whether a borrower has kept a covenant,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "a condition the borrower accepts for the life of the loan.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "Whatever else that folder holds, the agent starts from one file.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Reading a SKILL.md",
+      "tagline": "A name, a description, then the instructions",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A SKILL.md file has two parts,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and the agent reads them at different moments.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "The first is a short block of YAML with two required fields.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "The name identifies the Skill and matches the name of its folder.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The description says what the Skill does and when to use it,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and the agent decides from that text whether to open the folder.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "The description needs both of these.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "If it names only the subject,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "the agent has to guess when to use the Skill.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "The second part is the instructions, steps and rules in Markdown,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "which the agent reads only after it has chosen the Skill.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The covenant-check description says",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "that it checks a borrower’s quarterly certificate, a statement of debt",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "and earnings, against the debt limit in the loan agreement.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "It adds when to use the Skill:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "a certificate has arrived, or a covenant review is due.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "Six numbered instructions follow,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "from reading the figures to handing a memo to a credit analyst.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "The agent uses the description to decide whether to open the Skill,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and then follows the instructions to do the work.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "Three of those six steps also point to another file.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Files that support the steps",
+      "tagline": "Each step calls the file it needs",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Supporting files hold the detail that only one step needs,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "which keeps the instructions short, and they come in three kinds.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "The first is reference material, such as definitions,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "tables or policy, which the agent consults.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "The second is an example or a template,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "which shows the agent what the output should look like,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "because a finished layout is easier",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "to follow than an explanation of one.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The third is a script,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "for any step that must give the same answer every time.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "To run a script, the agent needs a tool.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "A tool lets the agent do something, such as run code,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "while a Skill explains how to use that tool for the task.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "The covenant check has one file of each kind.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "The bank’s loan agreements let a borrower add certain costs back",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "to its earnings before the debt is compared with them.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "A definitions file lists those costs.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "A script divides debt by those adjusted earnings.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "Suppose the agreement allows debt of three and a half times earnings,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "and the script finds three point eight times.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "That is over the limit, so the borrower has breached the covenant,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "and the agent writes that finding into the memo template.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "The step that uses a file also names it,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "so the agent knows when to open it.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Three stages of loading",
+      "tagline": "The agent opens more only when the task needs it",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "An agent may have dozens of Skills installed, and reading them all",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "for every request would fill its context with unused material.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Skills therefore load by progressive disclosure:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "the agent reads only enough to make its next decision,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "and opens more when the task requires it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "The first stage happens when a session starts.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "The agent loads the name and description of every installed Skill,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "roughly a hundred tokens each,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "because that is enough to recognise a match.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "The second stage happens when a request matches a description.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "The agent loads that Skill’s full instructions,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "best kept under five thousand tokens,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "since they enter the context window all at once.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "The third stage happens during the work.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "A supporting file opens only when a step calls for it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "and a script can return its output",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "without its code entering the context.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "When an analyst asks whether a borrower met its debt limit,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "the agent matches the request to covenant-check, reads the six steps,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "and opens the definitions file at step two.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "The memo template stays closed until step five.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "At each stage, the agent loads more only when the task calls for it,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "and we can count the tokens that this saves.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What staged loading saves",
+      "tagline": "Twenty Skills, loaded in full or by description",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Staged loading saves more as the number of Skills grows.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "The agent reads a short description of every Skill,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "and it reads the full instructions only for the one it chooses.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "Staged loading lowers cost, and it also protects quality,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "because a model uses the important text less reliably",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "when irrelevant text surrounds it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Suppose the bank’s agent has twenty Skills,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "each with five thousand tokens of instructions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Loading every set would take a hundred thousand tokens",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "before the first request arrives.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "Loading only the names and descriptions takes two thousand,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "or two percent of that.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "When the agent chooses covenant-check, it adds five thousand more,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "and the other nineteen Skills stay closed.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "Real Skills vary in size, but each new one adds only about a hundred",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "tokens to the start of a session, so a team can keep a broad library.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "This approach has one weakness.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The agent chooses from the names and descriptions alone,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "and if it misses the right Skill,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "it never sees the rest of that folder.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "A relevant Skill can stay closed",
+      "tagline": "The agent recognises a Skill from very little text",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "A match between a request",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and a description is a judgment the model makes,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "so a relevant Skill can stay closed.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "The model is predicting, from a few lines of text,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "whether a Skill will help, and some of its predictions are wrong.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "In an April twenty twenty-six preprint,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "researchers at UC Santa Barbara",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "and MIT measured how often Claude loaded Skills in realistic settings.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Claude loaded them forty-four percent of the time.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "When the researchers rewrote the Skills for each task,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "that rose to seventy-two percent.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "They also report that agents struggle to recognise a relevant Skill",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "from its name and description alone.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "These figures come from one preprint, so the exact numbers may change.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "The safer lesson is that agents often miss a relevant Skill.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "A miss is also hard to detect.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "The agent raises no error and answers from general knowledge,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "without the team’s definitions, template or script.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "The description therefore decides whether the agent",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "uses anything inside the folder,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "and it deserves the same testing as the instructions.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "When each approach fits",
+      "tagline": "Move to a more complex approach only when the task needs it",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Even a Skill that loads reliably takes effort to write,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "test and maintain, so we build one only",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "when a simpler approach is no longer enough.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "There are four approaches, from simplest to most complex,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "and a specific condition tells us when to move to the next one.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "A one-off prompt suits a task that is new or unlikely to return.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Once the task recurs, or colleagues need the same result,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "it belongs in a prompt file that someone runs by hand.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "The prompt file is no longer enough",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "when the task needs reference files or scripts,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "or when the instructions must load without anyone remembering them.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "That calls for a Skill, which suits repeated work that takes judgment",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "and ends with a person’s review.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "When steps must run identically at volume, span several systems,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "or wait for approvals, we move to a GenAI workflow,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "where code fixes the sequence and calls the model at set points.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "The covenant check began as one question about one borrower.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "It became a prompt file when it returned every quarter, and a Skill",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "when it needed the definitions, the template and the script.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "It stays a Skill while an analyst reviews each memo.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "Turning it into a workflow would add effort",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "that this task does not need.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What a Skill gives the agent",
+      "tagline": "What a Skill holds, how it loads and when to build one",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "An agent Skill packages the method for one kind of task in a folder,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "with SKILL.md directing the work and supporting files behind it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "If the description is vague, the agent may never open the folder,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "however good the instructions inside are.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "The agent loads the rest in stages, so a team can keep many Skills",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "and pay for the detail only when a task uses it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "We start with a one-off prompt, and move to a prompt file, a Skill",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "or a workflow only when the simpler approach is no longer enough.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "One check is worth making now.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "Read your Skill’s description alone, with the rest of the file closed,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "and ask whether it says when to use the Skill.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "If it does not, add the situations",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "and the words your colleagues would use.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "Once the Skill opens reliably,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "its answers depend on what we put inside,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "which is where the next video starts.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Inside a Skill",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent Skill is a folder of know-how for one kind of task.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "Its description says what it does and when to use it,",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "so the agent knows which folder to open.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "Instructions and supporting files load only when needed,",
+          "dur": 3.7,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and a Skill replaces a prompt file only when the task needs",
+          "dur": 5.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "reference files, scripts or automatic loading.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "We worked this out on a bank’s covenant check,",
+          "dur": 4.1,
+          "beat": "The known card (Covenant check) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and a team can package other expert checks the same way.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any repeated task"
+        },
+        {
+          "id": "outroc9",
+          "text": "The method now sits in files that we can read, test and change.",
+          "dur": 5.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"SKILL.md\" is read \"skill dot M D\". \"YAML\" is read \"yammel\". \"covenant-check\" is read as two plain words.",
+    "Dates in spoken form, \"October twenty twenty-six\". Numbers, percentages and ratios in words."
+  ],
+  "pronounce": {
+    "SKILL.md": "skill dot M D",
+    "YAML": "yammel",
+    "covenant-check": "covenant check"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

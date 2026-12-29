@@ -1,0 +1,207 @@
+profile: FDE
+module: Context and Process Mapping
+segment: 7
+title: Work That Fits Skills
+topic: "Business Processes That Map Well to Skills: what one-shot execution means; signs of a good fit; three examples; signs of a poor fit; build versus buy, and cost per task"
+example: "an in-house legal team reviewing supplier contracts against a twenty-five clause standard"
+learning_outcomes:
+  - "7. Identify business processes that an LLM can execute one-shot (in a single run, from input to finished output) and understand why these map well to Skills, weighing build vs buy and the cost per task against doing the work by hand (ChatGPT brief Medium; Claude brief Partly supported; Gemini brief Partly supported)"
+description: How to recognise a process that suits a Skill, and how to work out whether it pays.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"Skill" is plain English. "Claude Sonnet 5.6" is read "Claude Sonnet five point six"; Sonnet is the ordinary word.'
+  - Amounts of money and numbers are written in words. The date is "December twenty twenty-six".
+slides:
+  - layout: cover
+    title: Work That Fits Skills
+    tagline: Some processes finish in a single run, and others cannot
+    idea: A long row of process cards arrives from a client and only a few settle into the single-run slot.
+    labels: [A long list, "Which ones fit?"]
+    narration: >
+      A client asks for AI across a long list of business processes, and treats all of them as equal candidates.
+      Some of them suit an agent Skill, the folder of instructions an agent loads for one kind of task. Others need a
+      workflow written in code. The property that separates them is one-shot execution, which asks whether a single run
+      can carry the work to its end. A wrong choice is expensive in both directions. A Skill placed on the wrong process
+      makes errors that nobody catches, and a workflow built for a simple drafting task takes engineering time the task
+      may never repay. Even a process that suits a Skill can cost more to review than it saves. So which of them belong in a Skill, and how do we show the client that each one pays?
+    sources:
+      - claim: "Skills suit repeated judgment tasks that finish in one run with a reviewer; fixed, multi-system processes belong in workflows (passage: Skills suit repeated judgment tasks)"
+        refs: [research-brief-claude]
+      - claim: A client’s long list of processes (illustrative, never a reported case)
+        refs: [segment7-plan]
+  - layout: agenda
+    title: What this video covers
+    tagline: Fit first, then cost
+    idea: Numbered chips appear as each item is spoken; the first item shows its term as a pill.
+    labels: [One-shot execution, Good fit, Three examples, Poor fit, Build or buy]
+    bullets:
+      - Define one-shot execution
+      - Check four signs of a good fit
+      - Compare claims, contracts and proposals
+      - Spot three signs of a poor fit
+      - Weigh build, buy and cost per task
+    narration: >
+      We settle fit before cost, because the price of a run means little if the process should never have been a Skill.
+      First, we define one-shot execution and separate it from a prompting term with a similar name. Next, we check
+      the four signs of a good fit. Then we compare three pieces of work, on claims, contracts and proposals, that all follow the same pattern. After that, we look at the three signs of a poor fit, and at what to use for that work when a Skill is unsuitable. Finally, we weigh
+      building against buying, and work out the cost per task against doing the work by hand.
+  - layout: comparison
+    title: One example or one run
+    tagline: Two similar names for two different properties
+    idea: One side shows a prompt with a single example inside; the other shows an input running through to a finished output with no pause.
+    labels: [One-shot prompting, One-shot execution, One example, One run]
+    narration: >
+      One-shot prompting describes what goes into a prompt, which is exactly one worked example for the model to
+      imitate. One-shot execution describes how the work flows. A single run takes the input to a finished output, with no
+      approval partway through and no waiting on another system. That run may still contain several model calls. The agent
+      can load the Skill, read a reference file, run a script and draft the result, and all of it counts as one run,
+      because nobody has to step in and nothing further has to arrive. One-shot execution matters because a run that stops partway, for an approval or a reply, needs other software to manage it. That software has to store the progress so far, resume the run later, and deal with a reply that never comes. A Skill is a folder of instructions, so it can do none of those things. So the first check on any process is
+      whether everything the run needs is available when it starts.
+    sources:
+      - claim: "One-shot execution means no mid-run approvals or waits, and is different from a single model call (passages: 'One-shot execution' means no mid-run; cleanly separate three similar-sounding terms)"
+        refs: [research-brief-claude, research-brief-gemini]
+        contradiction: "Both briefs note the term is the program’s own usage: 'was not found used in this sense outside the program'."
+        side_taken: Defined plainly as a working term, with no claim that it is an industry standard.
+      - claim: "One-shot prompting means one example in the prompt (passage: one-shot prompting means one example in the prompt)"
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: "Retries, waits and transactional state belong to a workflow (passage: The real disqualifier is unverified probabilistic error)"
+        refs: [research-brief-gemini]
+  - layout: process
+    title: Four signs of a good fit
+    tagline: Three make the draft useful, and one makes it safe
+    idea: A contract passes four signs in turn and each lights as it is met.
+    labels: [Clear input and output, Known steps, Judgment written down, A person reviews]
+    narration: >
+      A Skill can attempt any process that finishes in one run, and four signs tell us whether it should. The first is
+      a clear input and a clear output, because the agent cannot supply information that is missing from the input, and a reviewer cannot judge an output if nobody agreed what it should contain. The second is
+      known steps, so the instructions can state what to do and a reviewer can tell what the run missed. The third is
+      expert judgment that the team can write down, because a rule that stays in an expert’s head never reaches the model. The
+      fourth is a person who reviews the result, because a model will sometimes be wrong and someone has to own the
+      decision. Consider an in-house legal team that checks supplier contracts against a standard of twenty-five
+      clauses. A contract goes in and a list of deviations comes out. The lawyers follow known steps, and they can write down, as rules, which contract terms they will accept. A lawyer reads every draft before anyone acts on
+      it, so all four signs hold. The first three signs make the draft useful, and the fourth makes it safe to use.
+    sources:
+      - claim: "Clear inputs and outputs, documented judgment and a human reviewer mark a good fit (passages: start with high-frequency, playbook-driven; Skills suit repeated judgment tasks where)"
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://legalbriefs.deloitte.com/post/102mk05/agentic-skills-the-next-step-in-making-legal-ai-genuinely-operational
+      - claim: "Legal team, supplier contracts, a standard of 25 clauses (illustrative; passage: An in-house legal team reviews 150)"
+        refs: [research-brief-gemini]
+  - layout: process
+    title: One pattern, three kinds of work
+    tagline: A document, a written standard and a named reviewer
+    idea: Three inputs each travel through one run to a draft and a named reviewer; the picture changes with each example.
+    labels: [Claim and checklist, Contract and standard, First-draft proposal, Reviewer]
+    narration: >
+      The same pattern appears in many industries, because much professional work starts with comparing one document with a known reference. The document and the reference are both available at the start, so a single run can finish the comparison and return a draft. What
+      changes is the document, the reference and the person who decides. In insurance, the run reads a claim against a
+      checklist and returns a summary showing which items are met and which are missing. An adjuster decides what happens
+      to the claim. In our legal team, the run reads a contract against the clause standard and returns the
+      deviations, each with its page. A lawyer decides what to negotiate. In sales, the run reads a buyer’s requirements against approved past proposals and returns a first draft. An account lead corrects it and decides what to promise.
+      Every one of these runs ends at a draft. Paying the claim, signing the contract or submitting the proposal is a
+      separate step, and it stays with a person.
+    sources:
+      - claim: "Summarising a claim against a checklist suits one run (illustrative; passage: One-shot candidate: summarise against)"
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: "One run extracts the clauses, checks them and drafts a deviation summary with page citations for an attorney (illustrative; passage: One uninterrupted Skill run extracts)"
+        refs: [research-brief-gemini]
+      - claim: "Proposal drafting from approved samples, with people keeping the final sign-off (passages: A grounded first-draft proposal ready; people retained bid/no-bid decisions)"
+        refs: [research-brief-gemini, research-brief-claude]
+        contradiction: "Claude brief: no qualifying deployment was found for the three examples."
+        side_taken: Taught as cases of the shape. The narration claims no deployment and no measured result.
+  - layout: comparison
+    title: Three signs of a poor fit
+    tagline: Work that needs a guarantee belongs in a fixed workflow
+    idea: Three processes are turned away from the Skill and handed to a fixed workflow.
+    labels: [No reviewer, Identical every time, Many systems, Fixed workflow]
+    narration: >
+      A process is a poor fit when it needs a guarantee that a model run cannot give, and three signs show it. The first is
+      an output nobody checks. A model can make an error even when it handles only a few tasks, and without a reviewer that error gets through. So a process with no reviewer should not become a Skill, and the more tasks it handles, the more damage the errors do. The second sign is steps that must run identically every time. A model interprets its instructions on
+      each run, so a step that allows no variation belongs in code. The third is work that spans many systems, because any
+      update can fail halfway and something has to retry it or undo it. Such work belongs in a deterministic workflow, where
+      code fixes the order of the steps and enforces the checks. Suppose the legal team’s Skill also approved each contract
+      and updated the payment system. No lawyer would see the draft before it became a commitment, and a failed
+      update could leave a signed contract that finance has no trace of. The review still fits a Skill. The approval goes back to a lawyer, and the updates move to a workflow.
+    sources:
+      - claim: "The missing check disqualifies a Skill, and volume multiplies the damage (passages: The real disqualifier is unverified; The main risk is the missing review)"
+        refs: [research-brief-gemini, research-brief-claude]
+        contradiction: "The topic’s wording is 'high volume with no one reviewing'."
+        side_taken: Program owner decision. A missing reviewer rules out a Skill, and volume multiplies the damage.
+      - claim: "Steps that must run identically and multi-system work belong in deterministic workflows (passages: use predefined code workflows; Consistency is critical)"
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.anthropic.com/research/building-effective-agents
+  - layout: comparison
+    title: Build or buy
+    tagline: Buy the standard need, build around the client’s own rules
+    idea: A standard need goes to a ready product; a need full of the client’s own rules goes to a Skill.
+    labels: ["Buy: standard need", "Build: own rules"]
+    narration: >
+      Once a process fits a Skill, we still have to ask whether a product already does the job. That is the build versus buy
+      decision, a choice between paying for a ready product and making something for this client. Buying suits a standard
+      need, one that many organisations meet in much the same way, because the vendor spreads the engineering and the upkeep
+      across everyone who uses it. Building suits work that depends on the client’s own rules, because a general product
+      does not contain them. Both choices can sit in one solution. The legal team can buy a product to store its contracts and
+      extract their text. Its clause standard and the terms it will accept are its own, and no general product contains them, so the team builds the review as a Skill. The
+      client should own its rules and its test cases in either case, including when a vendor runs the software. With
+      those in hand, the client can test what the vendor delivers, and can change vendors without
+      writing its standard again.
+    sources:
+      - claim: "Buy for standard functions, build where proprietary rules matter, and always keep ownership of rules and test cases (passage: Practitioner analysis favors a hybrid boundary)"
+        refs: [research-brief-gemini]
+        url: https://rasa.com/blog/build-vs-buy-ai-agents
+        contradiction: "Claude brief: no dated outcome evidence was found for build versus buy."
+        side_taken: Taught as reasoning about who carries the engineering and the rules. No failure rate or survey figure is used.
+  - layout: comparison
+    title: The cost of one task
+    tagline: Everything spent to get one approved output
+    idea: Two cost stacks on one scale, 40 dollars by hand and 19 with the Skill, where the model is a sliver.
+    labels: [40 dollars, 19 dollars, Review 12, Build and upkeep 7, Model nine cents]
+    narration: >
+      Whatever we build has to pay for itself, and the measure is cost per task, which is everything spent to get one approved
+      output. Four costs go into it. The model’s share covers every call in the run, retries included. Review is the time a
+      person spends checking and correcting the draft. We divide the build cost across all the tasks the Skill will serve, and the upkeep across each month’s tasks. An estimate that counts only the model will always look cheap. Take illustrative
+      figures for the legal team, at sixty dollars an hour. By hand, a contract takes forty minutes, so it costs forty
+      dollars. With the Skill, review takes twelve minutes, or twelve dollars. The build costs nine thousand dollars. Spread over eighteen hundred contracts, that adds five dollars to each one. Upkeep costs three hundred dollars a month. Spread over a hundred and fifty contracts, that adds two dollars to each. The model adds about nine cents. That assumes five calls for each contract and ten percent retries, at the December twenty twenty-six list price of Claude Sonnet 5.6. The total is about nineteen dollars a contract, against forty dollars by hand, and the model is the smallest part of it.
+    sources:
+      - claim: "Model cost of about 0.092 dollars a run on Claude Sonnet 5.6: five calls, each 4,000 uncached input, 8,000 cached input and 800 output tokens, with 10 percent retries, at 2, 0.10 and 10 dollars per million tokens (passage: Token cost per run)"
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        date: 2026-12-29
+        monitor: true
+      - claim: "Cost per task combines model calls and retries, review time, and build and upkeep spread over volume (passage: Accurate unit economics measure total cost)"
+        refs: [research-brief-gemini, research-brief-claude]
+      - claim: "Illustrative labour and build figures from the plan, arithmetic ours: 60 dollars an hour; 40 minutes is 40 dollars; 12 minutes is 12 dollars; 9,000 over 1,800 contracts (150 a month for 12 months) is 5 dollars; 300 a month over 150 contracts is 2 dollars; total 19.09 dollars"
+        refs: [segment7-plan]
+  - layout: number
+    title: Where the saving disappears
+    tagline: The longer the review takes, the less the Skill saves
+    idea: The review bar grows minute by minute until the two stacks meet at about 33 minutes.
+    labels: [33 minutes, Saving gone]
+    narration: >
+      The reviewer makes the Skill safe to use, and the time they spend on each draft decides whether the Skill saves money. Every minute of review adds a dollar, while the
+      model, the build and the upkeep stay at about seven dollars a contract. With twelve minutes of review, we save about
+      twenty-one dollars. With twenty minutes, we save about thirteen. At about thirty-three minutes, the Skill costs as much as doing the work by hand, so the saving is gone. The lawyer is still faster than the forty minutes it took by hand, but the seven dollars of other costs use up the difference. Reviews grow that long when the
+      lawyer cannot trust the draft and reads the whole contract again to check it. A cheaper model can save
+      at most nine cents, and one minute less review saves a dollar.
+    sources:
+      - claim: "Review time and volume decide whether a Skill pays; the model’s price does not (passages: Review time and volume, not tokens; human review cancels the entire saving)"
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: "Arithmetic ours on the illustrative figures: 40 minus 7.09 is 32.91, so about 33 minutes; saving 20.91 dollars at 12 minutes and 12.91 at 20 minutes"
+        refs: [segment7-plan]
+  - layout: summary
+    title: What decides the fit
+    tagline: One run, a reviewer, and a saving we can show
+    idea: The points build one per line beside a small contract from the running example, then all stay lit.
+    labels: [One run, Four signs, A reviewer, Buy or build, Review time]
+    bullets:
+      - One run, no pauses
+      - Four signs of fit
+      - A reviewer is required
+      - Buy standard, build specific
+      - Review time sets the saving
+    narration: >
+      A process suits a Skill when one run can finish it without stopping for anyone. The four signs then show whether its
+      draft will be useful and safe. Of those four, the reviewer is the one we never give up, because unchecked errors grow
+      with every extra task. We buy where the need is standard, and build where the rules belong to the client. The saving
+      then depends mostly on how long the review takes. So before you price anything else, give one draft to the person
+      who will review it, and time them. That time decides most of what the Skill saves on each task. Whether the task was slowing
+      the process down in the first place is a separate measurement, and the next video starts there.

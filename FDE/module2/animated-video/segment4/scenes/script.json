@@ -1,0 +1,1432 @@
+{
+  "title": "Context and Process Mapping: Writing Down Know-How",
+  "module": "Context and Process Mapping",
+  "segment": 4,
+  "profile": "FDE",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hi everyone.",
+          "dur": 1.2,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "A support desk may depend on two people who know",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "when a ticket needs a manager.",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "Ask them how they know, and they often cannot say.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "Give an agent the whole shared drive to make up for it,",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "and the answers get worse,",
+          "dur": 2.4,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "because old and conflicting files come along too.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "We can choose what goes into a Skill,",
+          "dur": 3.7,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "and turn that unwritten judgment into rules.",
+          "dur": 3.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc10",
+          "text": "The example is a software company’s support desk.",
+          "dur": 3.7,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Writing Down Know-How",
+      "tagline": "More files, worse answers",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Copying an entire shared drive",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "into a Skill often makes an AI agent’s answers worse.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The agent now has every policy,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "every old draft and every meeting note,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "and its replies grow vague and begin to contradict each other.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "A Skill is the folder of instructions and files an agent loads",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "for one kind of task, so every file the agent opens there competes",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "for the model’s attention.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "We call the work of choosing those files context curation.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "Too many files are only half of the difficulty, however.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "The judgment that makes an expert good at the task is often missing",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "from the drive altogether, because nobody has written it down.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "So what belongs in a Skill,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and how do we capture know-how that exists only in someone’s head?",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Choose the material first, then capture the judgment",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We choose the files before writing the expert’s rules,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "because a careful rule loses its effect",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "when another file says the opposite.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "We define context curation and tacit knowledge,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "each at the point where the work depends on it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "We decide what to exclude, and why each kind of material does harm.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Then we turn expert judgment into rules that somebody else can apply.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "After that, we map goal, context and success to the parts of a Skill,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "and settle who performs the checks.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we decide when the work is worth packaging,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "and how much freedom to leave the agent.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Context curation",
+      "tagline": "The smallest set of material that does the job",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Context curation is the work of deciding what an agent reads",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "for a task, and what it never sees.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "The aim is the smallest set that lets the agent do the task well,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "and it has three parts.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "Instructions state the steps, the rules and the limits.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "Reference files hold facts, such as a policy or a price list,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "so that the agent can look them up when it would otherwise guess.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "Worked examples pair an input with a good output,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "so the agent can see what good work looks like.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "A few varied examples are usually enough, because accuracy tends",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "to level off after the first handful and can then fall.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Consider a support desk at a software company",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "that wants an agent to draft replies to tickets.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The instructions say how to handle a ticket,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "and the reference file is the current refund policy.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "The examples are three past tickets with the customer details removed:",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "a routine question, a billing dispute",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "and a complaint that went to a manager.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "The set stays this small only if we keep other files out.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "What stays out of the folder",
+      "tagline": "Outdated, duplicate, conflicting and sensitive files",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "What we leave out matters",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "because a model does not pay equal attention to everything it reads.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "When Chroma tested eighteen models in July twenty twenty-five,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "they became less reliable as the input grew longer",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "and as distracting passages appeared.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "A model can also overlook a fact in the middle of a long input,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "an effect known as lost in the middle.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "Four kinds of material therefore stay out.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "The first is any outdated file,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "because the text of an old policy rarely tells the model",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "that the policy has expired.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The second is duplicates, which add length and no information.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "The third is conflicting files, because a model with two instructions",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "that disagree may pick either one arbitrarily.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "The fourth is sensitive material.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "People copy and share a Skill,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "and any customer data or password inside it travels with every copy.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "On the support desk’s drive,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "that removes last year’s refund policy, a second price list,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "another team’s reply rules and a spreadsheet of customer accounts.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "What remains is short, current and consistent.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "It is also incomplete,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "because the most useful knowledge was never on the drive.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Drawing out tacit knowledge",
+      "tagline": "Ask about one hard case, and write down what the expert noticed",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Tacit knowledge is what experts use to make decisions",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and seldom put into words.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "With experience, they react to small signs, or cues, automatically.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "When asked to describe the job,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "they give the official steps and leave out many of the real decisions.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "The critical decision method, published in nineteen eighty-nine,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "takes an expert back through one difficult case",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "and stops at each decision.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "We ask what they noticed,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "what they rejected and what would have changed their mind.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "Each answer reveals a cue,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "and we write that cue as a rule with its exception.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "Suppose the support desk’s senior specialist says,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "“I know when to escalate,” which means passing a ticket to a manager.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "We go through the last hard ticket,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "then two more, and three conditions emerge.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "The customer mentions a lawyer or a regulator,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "a billing dispute passes five hundred dollars,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "or a ticket comes back unresolved for the third time.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "There is one exception: a dispute over a duplicate invoice stays",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "with the desk when its refund is already approved.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "If a second specialist gives a conflicting rule,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "the manager accountable for escalations decides,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "and only the confirmed version goes into the Skill.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Putting judgment into writing",
+      "tagline": "Write judgment down as a list, a set of conditions or examples",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The form a rule takes depends on the kind of judgment behind it,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and three kinds come up often.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Some judgments sort things into categories, and those become a list.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "We put the reason beside each entry,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "because it helps the agent with a case the list does not mention.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "In contract review, “this clause feels risky” becomes a list",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "of clauses to accept, negotiate or reject.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "We reject a clause that leaves the client’s liability uncapped,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "because a single claim could cost more than the contract is worth.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "Other judgments are about when to act, and those become conditions.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "In customer support, “I know when to escalate” becomes the conditions",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "that send a ticket to a manager.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "The third kind is about style, which is hard to put into rules.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "We write the few rules we can, and use examples for the rest.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "In sales proposals,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "“a good proposal sounds like us” becomes a standard structure,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "a few tone rules and two strong past proposals.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "In all three, a colleague who has never met the expert should be able",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "to read the written form and reach the same decision.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "Each piece then needs a place inside the Skill.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "From goal, context, success to a Skill",
+      "tagline": "Each part of a good prompt has a home in the Skill",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A well-made prompt already holds the raw material of a Skill,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "because it states a goal, the context and what counts as success.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "We call that pattern GCS, and each part has a home in the folder.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The goal becomes the description,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "which states the purpose of the Skill.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "An agent reads the description",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "to decide whether the Skill fits the task.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "If the goal is missing there, the agent may never use the Skill.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "The context becomes the instructions and the reference files.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "Success becomes the checks",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "that every result must pass before anyone uses it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "For the support desk, the description says",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "that the Skill drafts ticket replies and decides when to escalate.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "The three conditions and their exception go into the instructions,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and the refund policy becomes a reference file.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "The first check is that every reply carries its ticket number,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "and the second is that every ticket needing a manager reaches one.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The checks are now written down,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "and we still have to decide who performs them.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Who runs the final check",
+      "tagline": "A model often misses its own errors",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "A check written into a Skill looks like a safeguard,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "but the model that did the work is an unreliable judge of it.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The Self-Correction Illusion, a preprint from twenty twenty-six,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "planted a wrong claim in the earlier reasoning of nine models",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "and asked each one to audit it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "Depending on the model and the task, they caught the error anywhere",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "from none to about three quarters of the time.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "When the same claim seemed to come from outside the model,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "they caught it far more often in most settings.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "A model tends to accept what it has already written.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "This is one preprint, so the exact figures may change,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "and our advice does not depend on them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "Something outside the model should make the final check.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "A script checks whatever we can compute,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "such as whether the ticket number is present",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "or the disputed amount passes the limit.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "A person checks whatever needs judgment,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "such as whether an angry message amounts to a legal threat.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "When packaging is worth it",
+      "tagline": "The task repeats, few people know it, and mistakes are costly",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Interviews, rules and outside checks all take effort,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "and three signals tell us when that effort will pay.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "The first is that the task repeats.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "Most of the work of writing a Skill happens once,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "so each use costs less the more often we use it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "The second is that only a few people know how to do the task well.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Packaging puts their judgment within everyone’s reach,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "and keeps it available after they move on.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "The third is that mistakes are costly.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "We look for all three together, because a frequent task",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "that anyone can do gains little from an expert’s rules.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "The support desk shows all three.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "Tickets arrive every day, two specialists know when to escalate,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "and a missed legal complaint is expensive.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "A one-time summary of last month’s tickets shows none of them,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "so a single prompt is enough.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "Once the case for a Skill is clear,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "we decide how much freedom to give the agent.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Know-how, with room to decide",
+      "tagline": "Require only the steps the expert would never skip",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Know-how loses its value when we write it as a complete procedure,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "with every step the expert happened to take.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "A Skill gives the agent a goal and room to decide,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "and it requires only the steps the expert would never skip.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "If the agent has only a full procedure to follow,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "nothing guides it when a case does not match.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "We set the amount of freedom by asking what a wrong step would cost.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "Where several approaches are valid,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "we state the goal and leave the method open.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "Where a step is fragile or expensive to miss, we specify it precisely,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "and often give it to a script.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "On the support desk, the agent chooses which question to ask first,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "when to open the refund policy and how to word the reply.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "Two steps stay fixed whatever route it takes.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "The agent compares the ticket",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "with the three conditions before it drafts anything,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c17",
+          "text": "and the outside check runs before the reply goes out.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What belongs in a Skill",
+      "tagline": "Choose the files, write down the judgment, check from outside",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "An agent does better with a little material that we have chosen than",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "with everything a team has saved.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "Old, repeated, conflicting and sensitive files stay out.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "We find the judgment that nobody wrote down",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "by asking about real cases,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "and turn each cue into a rule with its exception.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "The Skill also says what a good result is,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "and a script or a person confirms that we have one.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "The effort pays when the task repeats,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "few people know it and mistakes are costly.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "When we do write the Skill, we require only the essential steps.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "A good first move is to ask an expert about their last difficult case,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "and write down the cue that decided it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c14",
+          "text": "Once that cue is in a Skill, colleagues will want a copy,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c15",
+          "text": "and sharing it safely is where the next video starts.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Writing Down Know-How",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A Skill holds a small set of files that we chose on purpose.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "When an expert says they just know, we ask about a hard case",
+          "dur": 5.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "and write down the cue that decided it.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "A script or a person makes the final check,",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and we require only the steps an expert would never skip.",
+          "dur": 4.9,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "The support desk needed three conditions and one exception,",
+          "dur": 4.1,
+          "beat": "The known card (Support tickets) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and we can write down other expert work in the same way.",
+          "dur": 5.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any expert’s work"
+        },
+        {
+          "id": "outroc8",
+          "text": "A colleague can then apply that judgment when the expert is away.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"GCS\" is read as letters, \"G C S\". \"Skill\" is the plain English word. \"Chroma\" is read \"KROH-ma\".",
+    "Years in spoken form, \"twenty twenty-six\", \"nineteen eighty-nine\". Percentages and money in words.",
+    "The quoted expert statements are read evenly, with no acting."
+  ],
+  "pronounce": {
+    "GCS": "G C S"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

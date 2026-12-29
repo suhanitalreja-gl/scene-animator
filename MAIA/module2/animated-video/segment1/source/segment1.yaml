@@ -1,0 +1,344 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 1
+title: How Models Behave
+topic: "How LLMs behave, and choosing a model: context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough"
+learning_outcomes:
+  - "LO1: Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed (supported in all briefs; choosing on accuracy, cost and speed alone is partly supported)"
+description: The four characteristics of LLMs that set inference cost and reliability, then how to use them to choose a model tier and an effort level.
+voice_notes:
+  - Conversational pace, an expert teaching working professionals. Clear sentences, no rush.
+  - 'LLM is said as letters, "L L M". GCS is said as letters, "G C S".'
+  - '"Claude Haiku 5.5" is read "Claude Haiku five point five". "Claude Fable 5.2" is read "Claude Fable five point two". Haiku and Fable are plain English words.'
+  - '"GPT-6 Luna" is read "G P T six Luna". "GPT-6.3 Astra" is read "G P T six point three Astra".'
+  - Money and years in spoken form, "a dollar thirty", "twenty twenty-six". Claim 231 is read "claim two thirty-one".
+pronounce:
+  LLM: L L M
+  GCS: G C S
+  Claude Haiku 5.5: Claude Haiku five point five
+  Claude Fable 5.2: Claude Fable five point two
+  GPT-6 Luna: G P T six Luna
+  GPT-6.3 Astra: G P T six point three Astra
+slides:
+  - layout: cover
+    title: How Models Behave
+    subtitle: An agent is a model we give a goal, tools and limits
+    tagline: One prompt, two confident answers
+    idea: A vendor demo; one prompt goes to a chat assistant twice, and two different answer cards come back, each marked just as confident
+    labels: [Vendor demo, Same prompt, Two answers]
+    narration: >
+      Let’s start with a vendor demo where an AI product answers a question well, and then someone in the room asks the
+      same question again. The second answer is different, and it sounds just as certain as the first. For the
+      large language models behind chat assistants, that’s ordinary behaviour, however unwelcome. It’s one of
+      four characteristics that shape every product built on these models. The context window caps how much a
+      model can take in per request. Reasoning effort trades speed for depth. Output varies from run to run.
+      And usage is priced by the token, the unit of text a model processes. Between them, they set the
+      reliability and the unit economics of whatever we build on top. So what does each one do to cost, how
+      far can we rely on an output, and which model belongs on which workload?
+    sources:
+      - claim: The same question can bring back different answers, and a model has a limited window, an effort setting and a charge per token
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+        date: 2026-12-28
+  - layout: agenda
+    title: What this video covers
+    tagline: Define the terms, trace the cost, then choose a tier
+    idea: Numbered chips appear as each item is spoken; the definitions item lists its five terms as pills
+    labels: [Define five terms, Test temperature zero, Trace inference cost, Compare model tiers, Decide on smaller]
+    bullets:
+      - Define model, token, context window, effort and non-determinism
+      - Test whether temperature zero makes output repeatable
+      - Trace where inference cost compounds
+      - Compare model tiers on capability, cost and latency
+      - Decide when a smaller model is enough
+    narration: >
+      Those four characteristics have precise definitions, and the cost argument depends on them, so we’ll
+      start there. We’ll define a large language model, a token, a context window, reasoning effort and
+      non-determinism. Then we’ll test whether temperature zero, the setting that should remove randomness,
+      makes output repeatable. From there we’ll trace inference cost, the price of running a model, and why it
+      compounds over a conversation. With the cost structure clear, we’ll compare model tiers on capability,
+      price and latency, which is response time. And last, we’ll decide when a smaller model is enough for
+      production.
+  - layout: list
+    title: What you will be able to do
+    tagline: Six capabilities, starting with model selection
+    idea: Six lines light up one at a time, one per outcome
+    labels:
+      - Choose a model and an effort level
+      - Tell an agent from a chat or workflow
+      - Trace one run of the agent loop
+      - Specify tools with checkable output
+      - Write and version a GCS prompt
+      - Limit an agent and test it
+    bullets:
+      - Choose a model and an effort level
+      - Tell an agent from a chat or workflow
+      - Trace one run of the agent loop
+      - Specify tools with checkable output
+      - Write and version a GCS prompt
+      - Limit an agent and test it
+    narration: >
+      Model selection is the first of six things you’ll be able to do by the end of this module. You’ll also
+      distinguish an agent, a model in a loop with tools and memory that chooses its own next step, from a
+      chat or a fixed workflow. You’ll trace one run of the agent loop. You’ll specify tools, with structured
+      output that a script can validate. You’ll write and version a GCS prompt, short for Goal, Context,
+      Success. And you’ll set limits on an agent and evaluate it against a test set. All six rest on how the
+      underlying model behaves.
+  - layout: definition
+    title: Tokens and the context window
+    tagline: Window size is capacity, and accuracy is separate
+    idea: "A document breaks into tokens, and the tokens load into a context window of fixed size until it is nearly full; then a small focused input is lit beside the full window. Caption: Window sizes as listed in December 2026."
+    labels: [Token, Context window, Focused input]
+    narration: >
+      That underlying model is a large language model, or LLM, a neural network trained to generate text by
+      predicting what comes next. Inference means running it to get an output. It processes text as
+      tokens, units of about three quarters of an English word, and vendors price by the token too. The
+      context window is the maximum one request can hold: instructions, conversation history, documents and
+      the output being generated. Current models from Anthropic and OpenAI list about a million tokens. Does a
+      bigger window mean better answers? Capacity and accuracy are separate, because irrelevant text dilutes
+      the model’s attention, a decline known as context rot. Researchers at Chroma tested eighteen models in
+      July twenty twenty-five, and accuracy was clearly better on focused inputs of about three hundred tokens
+      than on full inputs of about a hundred and thirteen thousand. That’s the case for context engineering,
+      which means deciding what goes into the window. So when a product advertises its window size, ask how
+      accuracy holds up as the window fills.
+    sources:
+      - claim: A token is about four characters of English, or three quarters of a word
+        refs: [prompt-template-seed]
+        url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+      - claim: The context window holds the instructions, every message, documents and the reply being written
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+        date: 2026-12-28
+      - claim: Current Anthropic models list a window of 1M tokens and current OpenAI models 1.05M
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/about-claude/models/overview
+        date: 2026-12-28
+        monitor: true
+      - claim: Accuracy falls as tokens accumulate, and irrelevant content degrades model focus
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+        date: 2026-12-28
+      - claim: Chroma tested 18 models in July 2025; focused inputs of about 300 tokens gave clearly better answers than full inputs of about 113,000
+        refs: [research-brief-claude]
+        url: https://www.trychroma.com/research/context-rot
+        date: 2025-07-14
+  - layout: definition
+    title: Reasoning effort
+    tagline: More reasoning tokens, more cost, more latency
+    idea: An effort control moves from low to high, and a stack of hidden reasoning tokens grows behind a short answer while a cost meter and a latency meter rise
+    labels: [Reasoning effort, Reasoning tokens, Short answer]
+    narration: >
+      Context is the first lever we control, and reasoning effort is the second. Before it answers, a model
+      can generate reasoning tokens, intermediate steps where it plans, tests an approach and corrects itself,
+      mostly hidden from the user. Reasoning effort is the parameter that sets how much of that it does.
+      Higher effort adds capability on multi-step problems, such as debugging or analysing a financial
+      statement. It also has two costs. The first is money, because vendors bill reasoning tokens as output,
+      so a one-line answer can carry far more hidden tokens than visible ones. The second is latency, because
+      the user waits while the model generates them. So is higher effort always better? A twenty twenty-five
+      study says no, because its authors built tasks where longer reasoning lowered accuracy. Classification
+      and extraction usually need very little. Raise effort when the model skips steps. When it lacks a fact,
+      fix the context, because more reasoning can’t supply one and may produce a hallucination, a confident
+      invention. At production volume, effort is a margin decision, so we set it per workload.
+    sources:
+      - claim: Effort is set per request and controls how much reasoning the model does, and hidden reasoning is billed as output
+        refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/effort
+        date: 2026-12-28
+        contradiction: "The default effort level differs: claude lists medium for most current models and high for Claude Fable 5.2; the seed says high is the default on current Claude models."
+        side_taken: States no default effort level, in narration or on screen
+      - claim: A 2025 study by Gema and colleagues built tasks on which longer reasoning lowered accuracy
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://arxiv.org/pdf/2507.14417
+        date: 2025
+        contradiction: "research-brief-openai: \"higher effort yields deeper reasoning\" and \"generally improves answer consistency\"."
+        side_taken: More effort helps on multi-step work and is not always better, as claude and the seed show
+      - claim: Longer reasoning on knowledge-intensive questions raised hallucination rates in a 2025 study of 14 reasoning models
+        refs: [prompt-template-seed]
+        url: https://arxiv.org/abs/2509.06861
+        date: 2025
+      - claim: A short visible answer can carry far more hidden reasoning tokens than visible ones (22,276 against 3,223 in one published example)
+        refs: [prompt-template-seed]
+        url: https://simonwillison.net/2026/Aug/16/qwen-38-27b/
+        date: 2026-08-16
+      - claim: Raise effort for multi-step work and skipped steps; use low effort for sorting and extraction; missing knowledge is a context problem
+        refs: [prompt-template-seed]
+        url: https://claude.com/blog/claude-model-and-effort-level-in-claude-code
+        date: 2026-07-07
+  - layout: definition
+    title: Why outputs vary
+    tagline: One sampled token can redirect the whole output
+    idea: A model draws the next token from a probability distribution over candidates, and two runs leave the same start on different paths
+    labels: [Non-determinism, Next token, Two outputs]
+    narration: >
+      Neither lever guarantees a repeatable answer, because LLMs are non-deterministic, meaning the same input
+      can produce different outputs. The cause is sampling. For each token, the model computes a probability
+      distribution over the candidates, then draws one of them. A high-probability token usually wins, and
+      occasionally a less likely one does. Why does a single token matter? Because generation is sequential
+      and each token becomes input to the next, so an early divergence carries through the rest of the output.
+      Take an answer that begins “this expense is”. The likeliest next token might be “allowed”, and a less
+      likely “excluded” reverses the decision. Both versions read fluently, so a confident tone carries no
+      information about reliability. That makes one good demo weak evidence, and the question to ask is how
+      often the product gets the same case right across repeated runs. We can narrow the variation with
+      temperature, the parameter that controls the spread of that distribution. Lower values favour the
+      likeliest token, and the floor is zero.
+    sources:
+      - claim: A model predicts the next token from probabilities, and temperature controls how far it favours the likeliest one
+        refs: [research-brief-gemini, research-brief-openai]
+      - claim: Identical prompts do not guarantee identical answers
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+  - layout: number
+    title: Temperature zero still varies
+    tagline: One prompt, sent a thousand times
+    idea: "A counter runs through 1,000 identical requests at temperature zero while the count of different outputs climbs to 80. Caption: Thinking Machines Lab, September 2025, one open model."
+    labels: ["1,000 runs", 80 different outputs]
+    narration: >
+      At temperature zero, the model should select the highest-probability token every time, so identical
+      requests should return identical outputs. Horace He and colleagues at Thinking Machines Lab tested that
+      in September twenty twenty-five. They sent one open model the same prompt a thousand times at that
+      setting, and they got eighty different outputs. So sampling is only one source of non-determinism, and
+      the other is the serving infrastructure. Providers use batching, which processes many users’ requests
+      together to raise throughput, the volume a system can handle. Batch size shifts with load, which
+      introduces small numerical differences, and a small difference can select a different token. When the
+      team rebuilt the serving code to remove that effect, all thousand outputs matched. But on a hosted API,
+      that fix belongs to the provider. So repeatability depends on the whole serving stack, and temperature
+      alone can’t promise it. When a vendor claims deterministic output, ask how they serve the model. And in
+      production, we validate an output before a downstream system relies on it.
+    sources:
+      - claim: 1,000 runs of one prompt at temperature 0 on an open Qwen3 model gave 80 different answers
+        refs: [research-brief-claude]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+        contradiction: "research-brief-openai: \"A temperature of 0 forces the single most probable token each step (deterministic).\""
+        side_taken: Answers vary even at temperature 0, because claude and gemini cite the experiment and openai cites nothing against it
+      - claim: The cause is changing batch sizes and tiny numerical differences; a modified set-up gave 1,000 identical answers
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+  - layout: process
+    title: Where inference cost compounds
+    tagline: Every call resends the full conversation history
+    idea: An application resends a conversation to a stateless model on every call, and the input stack grows with each turn; on the finance lines the stack is every earlier expense claim, then a single claim per call
+    labels: [Input tokens, Output tokens, Resent history]
+    narration: >
+      Each of those outputs has an inference cost, and it splits into input tokens and output tokens. Input
+      covers everything in the context window. Output covers everything the model generates, reasoning tokens
+      included, and on current Anthropic and OpenAI models it’s priced at five times the input rate. The less
+      obvious driver is conversation history. The model is stateless, meaning it keeps nothing between calls,
+      so the application resends the full history each time. By the tenth turn we’re paying for the previous
+      nine again, and input cost compounds. Prompt caching softens that, because vendors discount text they’ve
+      recently processed, but cached tokens still occupy the context window. Picture a finance team that runs
+      two thousand expense claims a month through a model, classifying each one against policy. In a single
+      long conversation, every new claim resends all the earlier ones. With a separate call per claim, input
+      is the policy plus that claim, and cost per claim stays flat. So application design shapes unit
+      economics. When a product’s cost per user climbs with session length, look at resent history first.
+    sources:
+      - claim: Output tokens cost five times as much as input tokens on the current Anthropic and OpenAI models
+        refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        date: 2026-12-28
+        monitor: true
+      - claim: Every turn resends the whole conversation, so the tenth message also pays for the nine before it
+        refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
+        url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        date: 2026-12-28
+      - claim: Prompt caching cuts the price of repeated text, and cached text still takes up window space
+        refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+        date: 2026-12-28
+      - claim: A finance team handles 2,000 expense claims a month (illustrative case from the segment plan, introduced as a case to picture)
+        refs: [segment1]
+  - layout: comparison
+    title: Small tier and frontier tier
+    tagline: The same workload at two very different rates
+    idea: "Two model cards face each other, a small one and a frontier one, and the monthly inference cost for the same 2,000 claims rises beside each. Caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per claim."
+    labels: [Small tier, Frontier tier, $1.30 a month, $104 a month]
+    narration: >
+      Token volume is one half of inference cost, and the other half is the rate, which depends on the model
+      tier. A tier is a vendor’s grade of model, priced by capability. Frontier models, the top tier, handle
+      harder reasoning and long-running work. Small models suit high-throughput workloads, and they usually
+      respond with lower latency. The price gap between them is wide. Take our two thousand claims, and assume
+      four thousand input tokens and five hundred output tokens for each. At December twenty twenty-six list
+      prices, a small model such as Claude Haiku 5.5 or GPT-6 Luna processes the month for a dollar thirty. A
+      frontier model such as Claude Fable 5.2 or GPT-6.3 Astra costs a hundred and four dollars, eighty times
+      as much. We assumed those token counts, and prices change, so remember the ratio more than the figures.
+      But a low rate can still produce an expensive result, because somebody has to rerun or correct a wrong
+      output. So the metric to compare is cost per successful task, the total spend divided by the results
+      that pass.
+    sources:
+      - claim: "Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        date: 2026-12-28
+        contradiction: "research-brief-openai prices GPT-4.1 mini at \"~$0.40 per million input tokens and $1.60 per million output tokens\"; the seed lists Sonnet 5 at $2 and $10, Fable 5.1 at $10 and $50."
+        side_taken: The December 2026 line-up in claude and gemini; the older prices are left out
+        monitor: true
+      - claim: "Top tier, $104 a month: 8M tokens in at $8 and 1M out at $40 per million (Claude Fable 5.2, GPT-6.3 Astra); 80 times the small tier. Calculated on the same assumed token counts"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/pricing
+        date: 2026-12-28
+        monitor: true
+      - claim: Small tiers are positioned for high volume and speed, top tiers for demanding reasoning and long work
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://platform.claude.com/docs/en/about-claude/models/overview
+        date: 2026-12-28
+        monitor: true
+      - claim: Compare models on cost per completed task
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        date: 2026-12-28
+  - layout: process
+    title: When a smaller model is enough
+    tagline: Set a baseline, then step down while the check passes
+    idea: "Claims go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school maths questions."
+    labels: [Small model, Validation check, Larger model]
+    narration: >
+      Cost per successful task tells us when a smaller model is enough, which is when its outputs pass the
+      same quality check as the larger model’s. First, set a baseline on a strong model, because it shows what
+      good output looks like. Next, write that standard down as a check you can run. Then step down, one tier
+      or one effort level at a time, and stop at the last configuration that passes. Model routing goes
+      further and sends each request to the model that suits it. In one form, the cascade, the small model
+      goes first and only outputs that fail validation escalate to a larger one. Does quality hold? On a
+      twenty twenty-six benchmark of school maths questions, a cascade matched the larger model’s accuracy at
+      less than half the cost. That’s one benchmark, so it’s a hint. Now picture the small model approving
+      claim two thirty-one, a sixty-dollar taxi ride with no receipt. Policy requires a receipt above
+      twenty-five dollars, so validation fails and the claim escalates. The saving is only as good as the
+      check, so ask any team running small models how they detect a wrong output.
+    sources:
+      - claim: Set the quality bar on a strong model, then step down while the check still passes
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-28
+        contradiction: "Starting points differ: Anthropic suggests its second tier, OpenAI its top tier, and the seed starts tasks in the middle tier."
+        side_taken: Start on a strong model, naming no tier, then step down while the check still passes
+      - claim: "Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school maths questions (Elbakoury and colleagues, 2026)"
+        refs: [research-brief-claude]
+        url: https://arxiv.org/pdf/2611.15911
+        date: 2026
+        monitor: true
+      - claim: When outputs can be checked, run cheap first and re-run only the failures
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
+      - claim: Claim 231, a $60 taxi with no receipt, against a policy that wants a receipt above $25 (illustrative case from the segment plan)
+        refs: [segment1]
+  - layout: summary
+    title: Four characteristics, one decision
+    tagline: What each one means for cost and reliability
+    idea: The five points build one per line, then all stay lit for the hand-off; an expense claim passing a validation check anchors the corner
+    labels: [The window is finite, Effort costs output tokens, Outputs vary, History compounds cost, "Start strong, then step down"]
+    bullets:
+      - The window is finite
+      - Effort costs output tokens and latency
+      - Outputs vary, even at temperature zero
+      - Resent history compounds input cost
+      - Start strong, then step down
+    narration: >
+      So where does that leave a model decision? The context window is finite, so we engineer what goes into
+      it. Reasoning effort adds capability, and we pay for it in output tokens and latency. Outputs vary, even
+      at temperature zero, so we validate them. The model is stateless, so resent history compounds input
+      cost, and separate jobs get separate conversations. And on tier, we start strong, then step down while
+      the check still passes. This week, take one workload with a check you can run in a minute, and test it
+      one tier below the model you use now. All of this assumed a model that only generates text. Once it can
+      call tools and choose its own next step, the cost and the risk both change, which is where the next
+      video starts.

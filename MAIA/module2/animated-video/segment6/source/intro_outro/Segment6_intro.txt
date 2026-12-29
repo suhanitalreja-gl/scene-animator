@@ -1,0 +1,11 @@
+INTRO: Prompts for Agents
+Format: speaker full screen, talking to camera. About 30 seconds (84 words).
+Delivery: relaxed and conversational, one professional talking to another.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent passes its pilot and fails in production on a case the prompt never covered. An untracked patch then breaks a different case.
+3. The easy way through: Specify the prompt (goal, named sources, success criteria) and put it under version control. We build one for an agent that reviews expense claims.
+
+SCRIPT (as spoken)
+Hi everyone. An agent can do well in a pilot, then fail in production on a case its prompt never covered. Someone patches the wording, nobody records why, and a month later a different case breaks. The fix is good specification. We set a goal, ground it in named sources, write success criteria that pass or fail, and put the prompt under version control. We’ll do that for an agent that reviews expense claims, so we can test, explain and roll back every change.

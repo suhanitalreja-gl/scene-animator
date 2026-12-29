@@ -1,0 +1,1447 @@
+{
+  "title": "Foundations and Prompting for Agents: Prompts for Agents",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 6,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Prompts for Agents",
+      "tagline": "A production prompt is a specification with a history",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Picture an agent that passed its pilot",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and then mishandled a case in production.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The team opens the prompt and finds that no rule covers the case.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The wording has also changed since the pilot,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "and nobody can say who changed it or why.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "Both are failures of prompt engineering,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "the work of specifying what a model should do,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "what it may rely on, and when it should stop.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "In a chat, an underspecified prompt costs one poor reply,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "because a person reads that reply and corrects it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "An agent applies the same prompt on every run,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "with nobody reviewing each step, so one gap becomes a repeated error.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "So how do we specify a prompt well enough for production,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and keep control of it as it changes?",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Specify the prompt, then manage it like code",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We’ll answer that by building one production prompt,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "in the order an engineer would specify it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define what the model reads:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "the system prompt, the instruction and the example.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we build the goal and context blocks,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "which set the outcome and the sources behind it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Next, we write success criteria that pass or fail,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "the acceptance criteria for the output.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "After that, we set the stopping condition and the hand-back,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "which is the escalation path to a person.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "And finally, we keep the prompt as a versioned file, so we can test,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s02c12",
+          "text": "explain and roll back every change.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "What the model reads",
+      "tagline": "Standing policy, one request and a worked sample",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A model reads its prompt in layers,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "and those layers carry different authority.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "The system prompt is the standing text that applies to every run.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "The API takes it separately from the user message,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "which carries the current request.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "Vendors set an instruction hierarchy,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "a ranking for when the two conflict,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "and the system prompt outranks the user message.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "An instruction is a single directive,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "such as a rule to apply, and both layers contain them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "A few-shot example is a sample input paired with the output we want.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "The model picks up the pattern at inference time, with no retraining,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "and that’s called in-context learning.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "Why does the layering matter commercially?",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Because we specify and test the stable layer once,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "every run reuses it,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "and prompt caching bills the repeated text at a lower rate.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "Take a finance team with two thousand expense claims a month",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "and an agent reviewing them.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "Its system prompt carries the policy,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "including a hotel limit of two hundred dollars a night.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "The user message says: check claim two oh four.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c23",
+          "text": "And an example shows one completed claim,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c24",
+          "text": "with its decision and the policy rule behind it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c25",
+          "text": "So most of the specification work goes into the system prompt.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Goal first, then context",
+      "tagline": "Each line removes an assumption the model would make",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "For delegated goals,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "we give that specification a fixed structure called GCS,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "short for goal, context and success.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "The goal states the outcome that should be true at the end of the run.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "On its own it’s underspecified, so the model assumes the rest,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and the context block replaces those assumptions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "First, it names the audience,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "which sets the tone and the level of detail.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "Then it explains the situation, because a model",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "that has the reason can generalise to an edge case no rule covers.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "Next, it lists the sources of truth.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "That’s grounding: tying the output to named data",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "and documents, and nothing else.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "Last, it sets the constraints, phrased as what to do,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "since naming a forbidden item draws the model’s attention to it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "For the expense agent,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "the goal is a decision on every claim in the file.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "The audience is the finance team,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "and a wrong approval costs them money.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "The sources of truth are the claims file and the expense policy.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "The constraint is to recommend a decision",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "and leave payment to the team.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "What does the business get?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c24",
+          "text": "An auditable output, because a reviewer can trace it to its source.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Success criteria that pass or fail",
+      "tagline": "Two reviewers should reach the same verdict",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "An agent with a goal and context can act,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "but it still has no definition of an acceptable result.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "Success criteria supply one.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "They’re acceptance criteria:",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "statements that the output either meets or fails.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "We use the list twice.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The agent checks its output before finishing,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "and a reviewer uses it to accept or reject the work.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "That holds only if two domain experts,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "working independently, would reach the same verdict.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "How do we write criteria that precise?",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "Each one carries a single requirement,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "because a compound line can half pass.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "It describes the result and leaves the method to the agent.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "And a reviewer can check it in under a minute,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "since review time is part of what each output costs.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "Suppose the expense prompt asks",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "for a review that is accurate and clear.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "One reviewer passes the output,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "another rejects it, and both have a case.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "Now we rewrite the line:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "every decision cites the policy rule behind it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "Both reviewers reach the same verdict,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "and a script can confirm that the rule is there.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c25",
+          "text": "Five to seven criteria are enough, most important first.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c26",
+          "text": "When a vendor calls an agent accurate,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c27",
+          "text": "ask for the criteria behind the word.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Examples teach judgement",
+      "tagline": "Varied samples, kept only when testing supports them",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Criteria define an acceptable output,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and few-shot examples show the judgement that produces one.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Because in-context learning copies the pattern in the samples,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "the set has to cover every type of decision.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "A set made only of approvals will bias the agent towards approving.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "For the expense agent, three samples cover three decisions.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "Claim two oh four, a hotel at a hundred",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "and ninety dollars a night with a receipt, is an approval.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "Claim two thirty-one,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "a sixty-dollar taxi with no receipt, is a refusal.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "Claim two nineteen, a conference fee of six hundred and forty dollars,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "is a hand-back to a person.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "Do examples always help?",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "The vendors differ.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Anthropic recommends three to five varied ones,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "while OpenAI suggests trying its reasoning models without any first.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "So we test both versions, and keep the examples if results improve.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "The trade-off is token overhead:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "the runtime resends the prompt at every step,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "so extra length adds input cost to every run.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "In one twenty twenty-six study of coding agents,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "model-written instruction files raised cost by roughly twenty percent,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "with no significant gain in success.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "At production volume, prompt length is an operating cost,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c25",
+          "text": "and each line has to justify it.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "When to stop, and when to hand back",
+      "tagline": "One line ends the run, the other escalates to a person",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Even an agent with sound judgement on each claim needs a defined exit,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and two lines in the goal block provide it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "The stopping condition is the state in which the run is complete.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "Without it, an agent may stop early,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "or keep iterating and consuming tokens.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "The hand-back trigger is an escalation rule.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "It names the cases that go to a person, the human in the loop.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Which cases qualify?",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Usually actions that are hard to reverse,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "outputs other people will see,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "and decisions the policy doesn’t settle.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "In the expense prompt,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "the stopping condition is a decision on every claim in the file.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "The hand-back trigger is any claim above five hundred dollars.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "So claim two nineteen, at six hundred and forty,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "goes to the finance team, and the run continues with the rest.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "Both lines return under success,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "so a reviewer confirms that the run ended and escalated as specified.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "But a prompt steers a probabilistic model,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "so compliance is likely and never certain.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "Anthropic’s own prompting guide says so plainly:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "“A prompt isn’t a guarantee.”",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "So when a product promises that its agent will never do something,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c24",
+          "text": "ask what enforces that outside the prompt.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "A prompt under version control",
+      "tagline": "Each version records what changed, and why",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Once a prompt is live, every edit to it is a production change.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "Small untracked edits add up to prompt drift:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "behaviour moves away from what the team tested,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "and nobody can say when.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "So we manage the prompt as code, in a text file under version control.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "The commit history keeps every version with its author and date,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "and a rollback restores any earlier one.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "Is that enough?",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Almost, because the history leaves out the reason",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "unless somebody writes it.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "So each change gets a version note,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "a changelog entry that states the change and why we made it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "The next editor then knows",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "which failure a rule prevents before deleting it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "The expense prompt went live as version one.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "Version two adds the five-hundred-dollar hand-back,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "because version one approved a fee of six hundred and forty dollars.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "Version three refuses any claim above twenty-five dollars",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "with no receipt, because version two guessed at a missing one.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "Each version makes one change,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "so when results shift, we can trace the cause.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "And before release we rerun the same test cases.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "That’s a regression test,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c24",
+          "text": "and it catches behaviour that used to work and no longer does.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c25",
+          "text": "The payoff is faster diagnosis when an incident happens.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "One added line, three percent lower",
+      "tagline": "Anthropic’s own figure, from April 2026",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Adding an instruction looks like the lowest-risk edit,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "since everything already in the prompt stays in place.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "In April twenty twenty-six, Anthropic added one to Claude Code,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "its coding agent, to limit the length of replies.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "Several weeks of internal tests had shown no regression.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "Then a broader evaluation measured a three percent drop in quality",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "on two models, Claude Opus four point six and four point seven.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "Four days after the release, the company rolled the line back.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "That’s Anthropic’s own figure,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "and newer models have since replaced both of those.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "So what does a single line put at risk?",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "Potentially the whole prompt, because the model interprets",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "each instruction alongside all the others.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "An added line is a new release of the agent,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "and it needs a regression test wider",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "than the edge case that prompted it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "Narrow tests can pass while quality falls elsewhere,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "and then the product ships with the regression in it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "Fast rollback then depends on knowing which line changed,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "and the commit history answers that.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we built",
+      "tagline": "A production prompt, specified and versioned",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "So the prompt is written, and it has a commit history.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "The standing policy sits in the system prompt,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "because it applies to every run.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "GCS gives it structure: a goal, the context that grounds it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "and success criteria that pass or fail.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "A few varied examples carry the judgement,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "as long as testing justifies the token overhead.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "The stopping condition ends the run,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "and the hand-back escalates what a person should decide.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "And every edit ships as a version,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "with its reason and a regression test.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "The next time you change a production prompt,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "write the reason into the commit while you still remember it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "A prompt can only ask, though.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "A rule that must always hold needs enforcement in the code around",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "the model, and that code is the harness.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Prompts for Agents",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A production prompt starts with the goal and the context behind it,",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "so the agent works from named sources of truth.",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "Success criteria pass or fail, so two reviewers reach one verdict.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "The stopping condition ends the run, and the hand-back escalates.",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "Every edit becomes a version, with a reason and a regression test.",
+          "dur": 5.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We built that for one expense-claim agent,",
+          "dur": 3.3,
+          "beat": "The known card (Expense-claim agent) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same structure holds for any delegated workflow.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any delegated workflow"
+        },
+        {
+          "id": "outroc8",
+          "text": "When behaviour shifts, we can trace the change and roll it back.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, an expert talking to working professionals. Direct sentences, no rush.",
+    "\"GCS\" is said as three letters, G C S. \"Claude Opus 4.6\" is read \"Claude Opus four point six\", and \"4.7\" is read \"four point seven\". \"Opus\" is a plain word, OH-pus.",
+    "Claim numbers are read the way people say them, \"two oh four\", \"two nineteen\", \"two thirty-one\". Dollar amounts, percentages and years are in words, \"April twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "GCS": "G C S",
+    "Claude Opus 4.6": "Claude Opus four point six"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -48,7 +48,7 @@ Three tables open the plan, in this order.
 | Tensions and costs | whether costs are a topic of their own or a clause | a cost slide or a cost sentence |
 | Reversal | the strongest genuine reversal per topic, from reconciliation | where a click lands, if anywhere |
 | Experience | the situation the learner has lived that each topic answers | each segment's cover |
-| Audience | the profile's `audience`, and the three readers in its `module_close_readers` | the vocabulary ceiling: terms that are taught then used, and terms that stay out |
+| Audience | the profile's `audience`, and the three readers in its `module_close_readers` | the vocabulary range: the industry terms every segment uses (glossed once at first use), and the ones too specialised for this audience, which stay out |
 
 ## Step 3: spine
 

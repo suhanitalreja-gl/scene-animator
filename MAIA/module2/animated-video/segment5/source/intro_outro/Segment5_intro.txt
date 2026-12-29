@@ -1,0 +1,11 @@
+INTRO: Task or Goal
+Format: speaker full screen, talking to camera. About 30 seconds (83 words).
+Delivery: relaxed and conversational, like explaining something to a colleague.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent pilot on expense claims says the month is complete, and nobody can confirm it, because the prompt had no acceptance criteria, stopping condition or escalation rule.
+3. The easy way through: One question classifies the work as a task or a goal, and each has its own prompt pattern, written for that same finance team.
+
+SCRIPT (as spoken)
+Hi everyone. Picture an agent pilot on expense claims. The agent says the month is complete, and nobody can confirm it, because the prompt never defined complete. It had no acceptance criteria, no stopping condition and no escalation rule. That’s a specification problem, and it comes before any choice of model. Some work is a task, some is a goal, and each needs its own prompt. One question tells you which you have. Then we’ll write both prompts for that same finance team.

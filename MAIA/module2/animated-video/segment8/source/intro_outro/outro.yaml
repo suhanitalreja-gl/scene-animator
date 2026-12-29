@@ -1,0 +1,33 @@
+module: Foundations and Prompting for Agents
+segment: 8
+video_title: Testing an Agent
+points:
+  - head: Binary success criteria
+    body: Two independent reviewers should reach the same verdict.
+  - head: Baseline before features
+    body: A fixed test set exposes regressions after every change.
+  - head: Root cause in the trace
+    body: The trace shows the first step that failed.
+  - head: Guardrails in production
+    body: A live check can stop failures that the eval missed.
+known: Expense-claim agent
+unknown: Any production agent
+pronounce: {Eval: ee-val, eval: ee-val, Evals: ee-vals, evals: ee-vals}
+cues:
+  - text: A useful eval starts with binary success criteria,
+    show: p1
+  - text: so independent reviewers reach the same verdict.
+  - text: A fixed test set gives us a baseline before the first feature,
+    show: p2
+  - text: and exposes regressions after every change.
+  - text: When a case fails, the trace leads us to the root cause,
+    show: p3
+  - text: and guardrails can stop what the eval missed.
+    show: p4
+  - text: We applied this to an expense-claim agent,
+    show: known
+  - text: and the same method holds for any agent in production.
+    show: unknown
+  - text: When someone asks about reliability, we can give a pass rate,
+    show: output
+  - text: and say how far to trust it.

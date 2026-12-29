@@ -1,0 +1,275 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 2
+title: What an Agent Is
+topic: "What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent"
+learning_outcomes:
+  - "Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow (partly supported: memory is not part of every definition; the distinction from chat and workflow is supported)"
+description: Defines an agent by its components, then separates it from a chat and a fixed workflow by asking who picks the next step.
+voice_notes:
+  - Conversational pace, an expert teaching working professionals. Short sentences, no rush.
+  - '"Anthropic" is read "an THROP ik". "OpenAI" is read "open A I".'
+  - Claim numbers are read in pairs, "claim two thirty-one". Amounts are in words, "sixty dollars". Dates in spoken form, "June twenty twenty-five".
+pronounce:
+  Anthropic: Anthropic
+  OpenAI: open A I
+slides:
+  - layout: cover
+    title: What an Agent Is
+    tagline: Two products carry the label, and one is agentic
+    idea: On a product shortlist, two systems both carry the label Agent; the first returns one response and stops, the second takes a goal and works through several systems before it returns
+    labels: [Responds and waits, Works towards a goal]
+    narration: >
+      Suppose a shortlist comes down to two products, and both vendors call theirs an agent.
+      The first product takes a prompt, generates a response, and waits for the next prompt.
+      The second takes a goal, calls other systems, checks what came back, and returns with the work complete.
+      Only the second one is agentic, which means the model itself directs the work towards a goal.
+      How far it can go without a person steering each step is its autonomy.
+      Autonomy is what an agent adds, and it’s also where the extra cost and the extra risk come from.
+      A product without it can still be the right purchase.
+      But it has a different cost profile and different failure modes, and it needs different controls.
+      So the label affects what we budget for and what we test.
+      How do we tell, from the architecture, whether a product is really an agent?
+    sources:
+      - claim: A chat model answers once and waits for the person; an agent directs its own next actions toward a goal
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+  - layout: agenda
+    title: What this video covers
+    tagline: Components first, then control flow and cost
+    idea: Four numbered chips appear as each item is spoken; the first lists agent, loop, tool and memory as pills
+    labels: [Core components, Tool execution, Control flow, Cost and fit]
+    bullets:
+      - Define agent, loop, tool and memory
+      - Show which component executes a tool call
+      - Compare chat, fixed workflow and agent
+      - Decide when an agent justifies its cost
+    narration: >
+      To answer that, we need the components of an agent before we compare it with anything else.
+      So first we’ll define four terms: agent, loop, tool and memory.
+      Along the way we’ll follow a tool call, to show which component executes it and where the permissions sit.
+      Then we’ll compare a chat, a fixed workflow and an agent on control flow, meaning what decides the order of the steps.
+      And finally we’ll decide when an agent justifies its token consumption and its operational risk.
+  - layout: definition
+    title: A model, a loop and tools
+    tagline: The architecture that turns a model into an agent
+    idea: A ring forms around a model, a path circles it, and a tool clips on to the ring
+    labels: [Agent, Loop, Tool]
+    narration: >
+      A chat product and an agent can run on the same model, so the difference sits in the architecture around it.
+      An agent is a model running in a loop, with tools, that chooses its own next step towards a goal.
+      On its own, a model only performs inference: text goes in, generated text comes out, and the call ends.
+      So the architecture adds two components.
+      The first is the loop, code that calls the model repeatedly until it meets a stopping condition.
+      On each iteration the model reads the current state, meaning everything gathered so far, and picks an action.
+      Why iterate? Because in multi-step work the right third action depends on the result of the second.
+      The second is the tool, a function the model can request, such as a database query or a draft email.
+      Tools connect the model to live systems, so it can work with current data and take action.
+      That raises the product’s value and its risk together.
+      So ask any vendor which tools the model can call, and on which systems.
+      Memory completes the set, and it depends on how tool calls work.
+    sources:
+      - claim: An agent is a language model that runs tools in a loop to reach a goal
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://simonwillison.net/2025/Sep/18/agents/
+        date: 2025-09-18
+      - claim: A model on its own only generates text; tools let it query live data or act on software
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+  - layout: process
+    title: The model requests, the runtime executes
+    tagline: Every tool call passes through code you control
+    idea: A structured tool call leaves the model, the runtime checks it and executes it against the system of record, and the result returns to the context
+    labels: [Model requests, Runtime executes, Result returns]
+    narration: >
+      Giving a model tools sounds like giving it direct access to your systems, but the model never executes anything.
+      It emits a tool call, also known as a function call: a structured request that names the function and supplies its arguments, such as a claim number.
+      The runtime, the application code around the model, receives that request.
+      It executes the call against the system of record, the database the business treats as authoritative.
+      Then it appends the result to the model’s context, and the model chooses its next action.
+      So every step splits three ways: the model requests, the runtime executes, and the result returns.
+      Why does that separation matter? Because it puts a control point between the decision and the change in a live system.
+      The runtime can enforce permissions, reject a call, or hold it at an approval gate until a person signs off.
+      Those controls are deterministic, which means the same rule applies every time, whatever the model generates.
+      So when a product claims to be safe, ask which controls the runtime enforces.
+      A rule that exists only in the prompt is a request, and the model can miss it.
+    sources:
+      - claim: The model never runs the tool itself; the surrounding software runs it and passes the result back
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+        date: 2026-12-28
+      - claim: The surrounding software can refuse a tool request or pause it for a person's approval
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://openai.github.io/openai-agents-python/running_agents/
+        date: 2026-12-28
+      - claim: Instructions in a prompt are not enforced, so a rule that must always hold belongs in the application code
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+        date: 2026-12-28
+  - layout: comparison
+    title: Stateless model, managed memory
+    tagline: Short-term state for one run, long-term storage across runs
+    idea: On one card a log of tool calls and results fills during a run and is discarded; on the other a data store persists and feeds a later run
+    labels: [Short-term memory, Long-term memory]
+    narration: >
+      Every tool result has to stay available for later steps, and the model can’t hold it.
+      A model is stateless: it retains nothing between calls.
+      So memory is state that the runtime stores and puts back into the context window, the text a model can process in one call.
+      There are two types. Short-term memory is the state of a single run, one execution from goal to finish.
+      The runtime logs each tool call and result, resends that history on every call, and discards it when the run ends.
+      Long runs strain it, because near the context limit the runtime typically summarises older history, and early instructions can drop out.
+      Long-term memory persists across runs, usually in files or a database that the agent reaches through a tool.
+      When is that worth building? Only when one run should inform another,
+      because stored data needs upkeep, access rules and a retention policy.
+      So a product that claims to remember should be able to say what it stores, where, and for how long.
+      That completes the definition: a model in a loop, with tools and memory, choosing its own next step.
+    sources:
+      - claim: Memory is part of what makes an agent, alongside the model, the loop and the tools
+        refs: [research-brief-gemini, research-brief-openai, research-brief-claude]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+        contradiction: "research-brief-claude: \"OpenAI's guide names three foundations, and memory is not one of them: model, tools, instructions\""
+        side_taken: Memory is taught as part of the definition because the module inputs say so; the test that separates an agent from a workflow is who picks the next step
+      - claim: The model keeps nothing between calls; the history is sent back to it at each step
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/claude_api_primer
+        date: 2026-12-28
+      - claim: Memory works within a run (the growing history) and across runs (saved files), and the second is optional
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
+        date: 2026-12-28
+      - claim: Near the context limit older history is summarised, and early instructions can be lost
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+        date: 2026-12-28
+  - layout: comparison
+    title: Control flow in a chat and a workflow
+    tagline: Who picks the next step, the user or the code
+    idea: On one card a user triggers each step in turn; on the other a coded sequence fixes every step in advance, and an edge case falls outside it
+    labels: [Chat, Fixed workflow, Who picks next]
+    narration: >
+      A system can have every one of those components and still not be an agent, because what classifies it is control flow.
+      So the test is one question: who picks the next step?
+      In a chat, the user does. The model generates one response, and execution stops until the next prompt.
+      A person reviews every turn, so the risk is low, but throughput is limited to that person’s time.
+      In a fixed workflow, a developer has already picked, and wrote the sequence into code.
+      That’s deterministic orchestration, the approach behind traditional workflow automation.
+      A model may run inside a step, classifying a message for example, but it can’t add, skip or reorder steps.
+      So cost is predictable, and the system is easy to audit.
+      Where does it break? On edge cases, the inputs that fall outside the planned paths.
+      Each one needs another rule, and the maintenance burden grows.
+      Check the terminology too: Anthropic uses workflow for this alternative to an agent,
+      while OpenAI describes an agent as managing a workflow.
+      So a chat leaves control with the user, and a fixed workflow puts it in code.
+    sources:
+      - claim: In a chat the person picks the next step; in a fixed workflow, code written in advance does
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: A fixed workflow is consistent on well-defined tasks and brittle on cases outside its path
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-28
+      - claim: Anthropic uses workflow as the alternative to an agent; OpenAI describes an agent as managing a workflow
+        refs: [research-brief-claude]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-28
+        contradiction: "research-brief-claude: \"for Anthropic it is the alternative to an agent, while OpenAI describes an agent as managing a workflow\""
+        side_taken: Workflow is defined once, in Anthropic's sense, as steps written in advance; both uses are named because both parties are public
+      - claim: A fixed workflow has bounded, predictable cost and is easier to audit than an agent
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-28
+  - layout: process
+    title: An agent selects its own next step
+    tagline: The model controls the flow while the run is live
+    idea: Claim 231 moves along a path the model selects step by step, from the claim look-up to the missing receipt, the policy check and the refusal
+    labels: [Claim 231, No receipt, Check policy, Refuse]
+    narration: >
+      The third option gives control flow to the model, and that’s the defining property of an agent.
+      We supply a goal, a set of tools and some limits, and the model selects each step from the result of the last one.
+      Why accept less predictability? Because some processes branch on what they find,
+      and nobody can list every path at design time.
+      Picture a finance team with two thousand expense claims a month,
+      and an agent with two read-only tools: one retrieves a claim, and the other checks the policy.
+      On claim two thirty-one, the first call returns a taxi, sixty dollars and no receipt.
+      Does the missing receipt matter? The agent calls the policy check to find out,
+      and the policy requires a receipt above twenty-five dollars.
+      So the agent stops, and returns a refusal that cites the policy rule.
+      A claim above five hundred dollars would end in escalation to a person.
+      The trade-off is testing. The same input can produce different runs,
+      so a single demo says little about reliability, and you need pass rates across many cases.
+    sources:
+      - claim: In an agent the model decides the next step from what the last one returned, and the steps cannot be listed in advance
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: "Illustrative case from the segment plan, invented for the module and told as a case to picture: 2,000 expense claims a month; claim 231 is a $60 taxi with no receipt; the policy asks for a receipt above $25 and sends any claim above $500 to a person"
+        refs: [segment2]
+      - claim: The same input can give different results, so an agent is tested over several trials and many cases
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://anthropic.com/engineering/demystifying-evals-for-ai-agents
+        date: 2026-12-28
+  - layout: number
+    title: The cost of autonomy
+    tagline: About four times the token consumption of a chat
+    idea: A token bar for a chat stands at one, and the agent's bar climbs to four times its height
+    labels: [Chat, Agent, 4 times the tokens]
+    narration: >
+      Autonomy has a running cost, and the first part of it is token consumption.
+      Tokens are the units of text a model processes and we pay for.
+      The runtime resends the history on every iteration, so input tokens compound as a run gets longer.
+      By how much? In Anthropic’s own data from June twenty twenty-five,
+      agents used about four times as many tokens as chats.
+      That’s one vendor’s internal data, so measure your own workload before you set a price or a margin.
+      Reliability is the second cost, because errors compound: an early wrong result feeds every later step.
+      So when does an agent justify both? Anthropic and OpenAI advise starting with the simplest solution that works,
+      and OpenAI gives three signs that a use case needs more.
+      The first is complex judgement. The second is a rule set that has become too hard to maintain.
+      And the third is heavy reliance on unstructured data, such as emails and documents.
+      If every expense claim needed the same two checks in the same order, a fixed workflow would cost less.
+      Choose an agent when the path varies by case, and that flexibility is worth the inference cost.
+    sources:
+      - claim: Agents used about four times as many tokens as chats, in Anthropic's own data from June 2025
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2025-06-13
+        monitor: true
+      - claim: The history is sent back to the model at each step, so early tokens are billed again
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        date: 2026-01-23
+      - claim: Errors can compound over an agent's steps
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: Anthropic and OpenAI both advise starting with the simplest thing that works
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: "OpenAI's three signs that an agent is worth it: complex judgement, rules that are hard to maintain, heavy use of unstructured text"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+        date: 2026-12-28
+  - layout: summary
+    title: What makes it an agent
+    tagline: Four components, and one question about control flow
+    idea: The four points build one per line, then all stay lit for the hand-off
+    labels: [A model in a loop, Runtime executes tools, Memory outside the model, Who picks next]
+    bullets:
+      - A model in a loop
+      - The runtime executes every tool call
+      - Memory lives outside the model
+      - Who picks the next step
+    narration: >
+      So we can classify any product sold as an agent, and it takes one question once we know the components.
+      An agent is a model in a loop, iterating until it meets a stopping condition.
+      Tools connect it to live systems, while the runtime executes each call and enforces permissions.
+      Memory lives outside the model, because the model is stateless and the runtime manages the state.
+      A fixed workflow can include all of that, so control flow decides it.
+      The user directs a chat, code directs a workflow, and the model directs an agent.
+      So at your next product review, ask who picks the next step.
+      If the answer is code, expect lower inference cost and an easier audit.
+      And if the answer is the model, that choice happens inside the loop, and the loop is short enough to read.

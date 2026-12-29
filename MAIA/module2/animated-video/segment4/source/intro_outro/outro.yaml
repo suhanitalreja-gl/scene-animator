@@ -1,0 +1,35 @@
+module: Foundations and Prompting for Agents
+segment: 4
+video_title: Tools and Checkable Output
+
+points:
+  - head: Specify the tool
+    body: The definition says what the tool does and when to call it.
+  - head: Return actionable errors
+    body: An actionable error says what failed and what to try next.
+  - head: Define a schema
+    body: A schema lets code validate every field of the output.
+  - head: Check against ground truth
+    body: A semantic check compares values with the system of record.
+
+known: Expense claims
+unknown: Agents in production
+
+pronounce: {}
+
+cues:
+  - text: An agent connects to a business through its tools and its output.
+  - text: The tool definition tells the model what to call and when.
+    show: p1
+  - text: If a call fails, an actionable error lets the run recover.
+    show: p2
+  - text: A schema makes every field of the output testable,
+    show: p3
+  - text: and a semantic check compares the values with ground truth.
+    show: p4
+  - text: We applied that to a finance team’s expense claims,
+    show: known
+  - text: and the same contracts apply to any agent in production.
+    show: unknown
+  - text: A bad record stops at our checks, before it reaches the ledger.
+    show: output

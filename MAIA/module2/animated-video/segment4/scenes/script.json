@@ -1,0 +1,1391 @@
+{
+  "title": "Foundations and Prompting for Agents: Tools and Checkable Output",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 4,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "Tools and Checkable Output",
+      "tagline": "Two interfaces connect an agent to the business",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Think about an agent pilot that looked good in the demo,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "then stalled when its output had to feed a finance system.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "In the demo, a person read every answer and filled in the gaps.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The finance system reads fields,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "and it rejects a date that turns up where an amount should be.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "That’s an integration problem, and it runs in both directions.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "An agent reaches other systems through function calling,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "also known as tool calling: the model emits a structured request,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "and application code executes it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "Then it passes its result to a downstream system,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "the next software in the process.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "Both are interfaces, and an interface needs a contract:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "which fields, which data types, and what happens on failure.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "Without one, people check and re-key the output by hand,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "and that labour eats into the saving.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "So how do we specify both contracts",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "so that a model can use them and software can check them?",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What we’ll work through",
+      "tagline": "The tool interface first, then the output interface",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Those two contracts break down into five pieces of work,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and we’ll take them in the order a run meets them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define tool definition, input schema and tool result,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "the three parts of any function call.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we specify a tool by what it can read,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "what it can do and what it remembers, because that sets its risk.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Next, we handle a tool call that fails,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "since the error message decides whether the run recovers.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "After that, we build structured output,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "so a downstream system can validate every field.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "And last, we handle malformed output, which breaks its schema,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c12",
+          "text": "and we test what a schema can’t.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The parts of a function call",
+      "tagline": "The model requests, and the runtime executes",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Function calling connects a model to systems it can’t reach by itself,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "such as a database or an API,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "the interface an application exposes to other software.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "Three terms describe that contract.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "The tool definition is the specification we send the model:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "the tool’s name, a description, and the inputs it accepts.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "The model never sees the implementation,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "so it selects a tool from the definition.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "The input schema is the part that lists each input field,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "its data type, and whether it’s required.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "The usual format is JSON Schema,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "a standard for describing structured data.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "The tool result is whatever comes back after execution,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "and it joins the context for the model’s next decision.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "So what executes the call?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "For the tools we build, it’s the runtime,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "the application code around the model.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "That separation matters commercially, because permissions,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "logging and spending limits then sit in code we control.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "So when a vendor says its agent integrates with your systems,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "ask for the tool definitions.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "They show what the model can request.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "A tool definition, part by part",
+      "tagline": "The model selects a tool from this specification",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A tool definition works like a prompt,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "because the model reads it on every call",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "and picks its next action from it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "We write it in JSON, a text format that pairs field names with values.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The name identifies the tool.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The description states what the tool does,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "when to call it, and its limits.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "Anthropic calls this the biggest single influence on how well a tool",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "gets used, and advises at least three or four sentences.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "The input schema gives each field a data type,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "and the required list names the fields a call can’t omit.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "Picture a finance team whose agent reviews expense claims.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "Its look-up tool is get_claim, with one required field, claim_id,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "typed as a string, which means text.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "The description says to call it before deciding,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "and warns that it can’t search by employee name.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "Would a larger tool set make the agent more capable?",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Only up to a point,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "because every definition adds input tokens to each call,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and gives the model another chance to select the wrong tool.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "So a long list of integrations carries a cost in tokens",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "and in reliability.",
+          "dur": 1.6,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "What a tool can read, do and remember",
+      "tagline": "Access decides what a wrong call can cost",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "A good definition helps the model make the right call,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and access decides what a wrong call can cost.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "So we specify three things.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The first is read access, the data a tool can return.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "All of it enters the context, so we apply least privilege:",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "grant only the access the job needs.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The second is write access, what a tool can change.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Each change to another system is a side effect,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "and a payment is hard to reverse.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "A retry can repeat it, unless the tool is idempotent,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "meaning a duplicate call has no further effect.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "The third is memory.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "A tool definition has no field for it,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "so the runtime stores any state and returns it when the model asks.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "For our finance team, get_claim reads one claim at a time.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "It has no write access, so it can’t pay anyone,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and a repeated call does no harm.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "Is it enough to state those limits in the description?",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "The model needs them there, but the runtime has to enforce them.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "So access design sets an agent’s operational risk,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "and read-only is the lowest-risk way to start a pilot.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "When a tool call fails",
+      "tagline": "The error message decides whether the run recovers",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Even a read-only tool will fail in production, through a timeout,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "a dropped connection, or a request for missing data.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Error handling decides whether the run recovers,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "because the model knows only what the tool result tells it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "An opaque error reports a failure and gives no cause.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "The model can’t tell a temporary fault from a bad input,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "so it may repeat the call and burn tokens,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "or cover the gap with a guess.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "An actionable error says what went wrong and what to try next.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "We also mark it as an error, so the model doesn’t read it as data.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "Say the agent requests claim nine nine nine,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "which isn’t in the claims file.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "An opaque error stalls the run.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "An actionable one says no such claim exists,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "so check the number or ask the submitter.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "The agent can correct the input, or hand the case back.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "What if the failure never clears?",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "The runtime needs its own limits,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "and OpenAI recommends a cap on calls and a timeout for each one.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "So error handling affects both reliability and token cost.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "When you assess an agent, ask to see a tool fail.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Structured output",
+      "tagline": "A record that a downstream system can validate",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Once its tool calls succeed, the agent reaches a decision,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and a downstream system has to act on it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "By default, a model returns prose.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The same decision can come back in different wording each time,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "so any code that parses it will be brittle.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Structured output fixes that interface:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "the model returns a record with set fields,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "defined by a JSON Schema, as the tool’s input was.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "What does that give us?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "Validation, an automated check on every field.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "Code can confirm that required fields are present,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "that an amount is a number, and that a decision comes from an enum,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "a closed list of allowed values.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "Anthropic and OpenAI both accept a schema with the request,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and hold the reply to it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "Take claim two oh four, a hotel bill for two nights.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "The claim_id identifies it.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The amount is three hundred and eighty dollars.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "The decision is approve,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "from an enum of approve, refuse and hand_back.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "The policy_rule cites the limit,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "hotels up to two hundred dollars a night.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "So the finance system can process that record with no re-keying,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c24",
+          "text": "and an auditor can see which rule the agent applied.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Handling malformed output",
+      "tagline": "Discard, retry once, then fall back to a person",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Schema enforcement fails rarely,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "but at production volume a rare failure still turns up.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "We call it malformed output: a reply that breaks its schema,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "because a field is missing, a data type is wrong,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "or the reply hit its token limit partway through.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "Could the code repair the record itself?",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "It could, but that writes a guess into the system of record,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "the database the business treats as authoritative.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "So we set a retry policy,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "which fixes the number of attempts and what follows.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "First, we discard the whole record,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "because we can’t trust the fields that did arrive.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "Next, we retry once, since a one-off failure may not recur.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "Then we use a fallback,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "and hand the case to a person after the second failure.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "Two in a row suggest that the prompt and the schema conflict,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "and a third call won’t fix that.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "Schema design also reduces hallucinated values.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "If a value may be missing, let the field accept an empty one.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "Claim nine nine nine has no amount,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "and a schema that insists on a number pushes the model to invent one.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "So malformed output becomes a cost we can plan for:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "one extra call, and occasionally a reviewer’s time.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Valid structure, wrong value",
+      "tagline": "A schema checks structure, and accuracy needs ground truth",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Once a record passes validation,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "it’s tempting to treat that pass as evidence of accuracy.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "What did the schema test, though?",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "Structure alone: the required fields are present,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "and each data type is correct.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "It never queried the claims file,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "so it can’t know whether the values are true.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "OpenAI’s own guide to the feature says so in one line:",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "“Structured Outputs can still contain mistakes.”",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "Go back to claim two oh four.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "The agent could return three hundred and eighty dollars,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "or it could return three thousand eight hundred.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "Both are numbers, both sit in the right field, and both pass.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "Only the claims file tells them apart,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "because it holds the ground truth, the known correct value.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "So validation needs a second stage, a semantic check,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "which tests whether a value is right.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "Here, it looks up the claim in the system of record",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "and compares the two amounts.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "That’s ordinary code, so it adds no inference cost.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "When a vendor quotes a schema compliance rate,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "that figure measures format.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "Ask how often the values are correct,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "and which ground truth the vendor used.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Two interfaces, two contracts",
+      "tagline": "What the model can call, and what it hands on",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "So a tool and its output are both interfaces,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "and each one needs a contract.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "The tool definition tells the model what to call and when.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "Least privilege limits the damage from a wrong call,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "and the runtime holds any memory.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "When a call fails, an actionable error lets the run recover.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "On the output side, a schema makes every field testable,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "and a retry policy covers the replies that break it:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "discard, retry once, then hand back to a person.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "And because a valid record can still be wrong,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "add one semantic check first:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "pick the field that carries the most financial risk,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "and compare it with your system of record.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "With both contracts in place,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "what’s left to specify is the work itself,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "and whether we’re delegating a task or a goal.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Tools and Checkable Output",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent connects to a business through its tools and its output.",
+          "dur": 5.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "The tool definition tells the model what to call and when.",
+          "dur": 4.9,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "If a call fails, an actionable error lets the run recover.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "A schema makes every field of the output testable,",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and a semantic check compares the values with ground truth.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We applied that to a finance team’s expense claims,",
+          "dur": 4.1,
+          "beat": "The known card (Expense claims) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same contracts apply to any agent in production.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Agents in production"
+        },
+        {
+          "id": "outroc8",
+          "text": "A bad record stops at our checks, before it reaches the ledger.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, an expert teaching working professionals. Short sentences, no rush.",
+    "\"JSON\" is said Jason. \"get_claim\" is said get claim. \"claim_id\" is said claim I D. \"policy_rule\" is said policy rule, and \"hand_back\" is said hand back.",
+    "\"enum\" is said ee-num. \"API\" is said as letters, A P I. \"idempotent\" has its stress on the second syllable, eye-DEM-potent.",
+    "Claim numbers are said digit by digit, \"two oh four\" and \"nine nine nine\". Money is spoken in full, \"three hundred and eighty dollars\"."
+  ],
+  "pronounce": {
+    "JSON": "Jason",
+    "get_claim": "get claim",
+    "claim_id": "claim I D",
+    "policy_rule": "policy rule",
+    "hand_back": "hand back"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

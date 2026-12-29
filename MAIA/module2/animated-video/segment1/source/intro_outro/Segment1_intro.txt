@@ -1,0 +1,11 @@
+INTRO: How Models Behave
+Format: speaker full screen, talking to camera. About 30 seconds (79 words).
+Delivery: relaxed and conversational, one professional to another.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: Every AI project reaches a model choice. Too large, and inference cost cuts into the margin; too small, and wrong outputs reach the people relying on them.
+3. The easy way through: Four things explain most of that decision: the context window, reasoning effort, non-determinism and token cost. A finance team's expense claims are the representative example.
+
+SCRIPT (as spoken)
+Hi everyone. Every AI project reaches a model choice, and the vendor's line-up won't make it for you. Go too large, and inference cost cuts into the margin every month. Go too small, and wrong outputs reach the people relying on them. Four things explain most of that decision: the context window, reasoning effort, non-determinism and token cost. We'll define each one, then use all four to choose a model for a representative example, a finance team's expense claims.

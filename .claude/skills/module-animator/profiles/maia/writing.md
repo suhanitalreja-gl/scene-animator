@@ -2,11 +2,30 @@
 
 Read after `references/narration.md`. These rules hold for MAIA only. The rule pack `course_label` in `profile.yaml` makes the checker enforce the last one.
 
+## Technical people with a business lens
+
+The audience is quite technical. They have to be, because they decide which AI companies, products and projects deserve money. They see all of it through a business lens, and a deep researcher's lens would lose them.
+
+- **Pitch it at that level.** Assume they know the AI industry's working vocabulary, or want it: inference, frontier model, input and output tokens, latency, throughput, tool calling, orchestration, state, guardrails, evals, regression, observability, human in the loop, unit economics. Use these terms in every scene, each glossed once in a clause at first use in the module.
+- **Land every concept on a business consequence.** Each content scene says what its mechanism does to cost, margin, reliability, risk, scalability or time to production, or gives the question to ask when judging an AI product or company. One or two sentences, drawn from the mechanism just explained.
+- **Stop before research depth.** Explain how a mechanism works and why it matters commercially. Leave out proofs, training mathematics, kernel-level detail and benchmark methodology beyond what a claim needs to be trusted.
+- **Never give investment advice.** The narration sharpens judgement about technology. It never recommends a company, a stock or a valuation, and it never tells the listener that they are an investor.
+
+## Voice for this cohort
+
+Part of this audience does not write code day to day, so MAIA adjusts the voice in `references/narration.md`, section 3. Where the two differ, this section wins for MAIA. Everything else in that guide holds, including the peer test and the banned phrases.
+
+- **An expert teaching working professionals.** Conversational and precise, one step at a time. The listener is an intelligent adult at work, never a beginner being talked down to.
+- **Lead with the professional term, and gloss it once.** Say the term, give its meaning in one clause, then use the term from there on. Never swap it for a homely paraphrase ("the story so far" for conversation history, "goes round again" for iterates).
+- **Short, direct sentences, about fifteen words on average.** Light contractions are welcome (that's, we'll, don't), with ordinary verbs around the professional terms. A sentence may start with So, And or But at about the rate people do.
+- **Pose a question and answer it at once**, one or two a content scene, where the walk needs to move on.
+- **Analogies are rare.** One in a segment at most, only for a mechanism that is hard to picture. Prefer the real mechanism, a real system or a business case.
+
 ## Three readers in every scene
 
 The cohort mixes functional professionals, hands-on builders (developers, analysts, data scientists) and technical leads. Each scene must work for all three:
 
-- Lead with the idea in plain language, then show the mechanism. A functional professional should be able to follow the narration with the code hidden.
+- Lead with the idea in professional language, then show the mechanism. The narration should make sense with the code hidden.
 - Code is welcome on screen, kept short: the five to fifteen lines that carry the idea (the loop, a tool definition, a schema, a limit check), never a full file. Narration says what the lines do, not how to type them.
 - Where a decision is the point (model tier, effort, when to stop, when to hand back), say what it costs and who decides, so the lead has something to take into a planning meeting.
 

@@ -1,0 +1,33 @@
+video_title: A Simple Harness
+
+points:
+  - head: Start with a prompt
+    body: A prompt is enough when a person reviews every output.
+  - head: Least privilege
+    body: An allowlist grants only the tools the job requires.
+  - head: Hard limits
+    body: Caps on steps, time and cost stop a runaway run.
+  - head: Validate both ends
+    body: Schema checks keep malformed output out of downstream systems.
+
+known: Expense claims
+unknown: Any unattended agent
+
+pronounce: {}
+
+cues:
+  - text: A harness is the control layer between a model and your systems,
+  - text: and a prompt can do without one when a person reviews every output.
+    show: p1
+  - text: For an unattended agent, an allowlist enforces least privilege,
+    show: p2
+  - text: hard limits cap its steps, its time and its cost,
+    show: p3
+  - text: and validation protects the downstream systems.
+    show: p4
+  - text: We built this for a finance team’s expense claims,
+    show: known
+  - text: and the same design fits any agent that runs unattended.
+    show: unknown
+  - text: When a run fails, it fails within budget, and the log shows why.
+    show: output

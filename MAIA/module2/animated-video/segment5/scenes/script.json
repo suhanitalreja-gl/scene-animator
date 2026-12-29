@@ -1,0 +1,1235 @@
+{
+  "title": "Foundations and Prompting for Agents: Task or Goal",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 5,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Task or Goal",
+      "tagline": "Two requests to one AI system, two kinds of delegation",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "Suppose two requests reach the same AI system on one working day.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "The first asks for a one-page summary of a contract.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The second asks the system to clear a backlog of supplier disputes.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The first is a task: one deliverable, and one person who reviews it.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "The second is a goal: an outcome,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "with the method delegated to the system.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "Both can arrive as a single sentence,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "and that similarity carries a risk.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "For the contract, a one-shot prompt is usually enough,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "meaning one request and one response.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "For the disputes, that same sentence is underspecified:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "it doesn’t say what counts as resolved,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "which decisions need a person, or when the run should end.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "The output may still read well,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "so the gap can stay hidden until someone audits the work.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "So how do we tell a task from a goal,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "and what specification does each one need?",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Classify the work, then specify it",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Classification comes first, because the type of work sets how much",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "specification the prompt has to carry.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We’ll start by defining a task and a goal.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Then we’ll compare supervised work with delegated work,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "and look at who checks the output in each.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Next, we’ll build a prompt for both.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "TCR stands for task, context, result,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "and GCS stands for goal, context, success.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "And finally, we’ll classify a few workloads with one question,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "and see what a wrong classification costs in tokens and reliability.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Task and goal, defined",
+      "tagline": "Known steps to a deliverable, or an open route to an outcome",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "The dividing line is how much of the work you can specify",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "before it starts.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A task has a defined deliverable and known steps,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "so its scope is fixed in advance.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "A goal is an outcome with an open route.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "You can state the end condition,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "but the steps depend on what the work turns up.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "So who plans those steps?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "For a goal, an agent does: a model in a loop, with tools and memory,",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "that chooses its own next step.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "You’re granting it autonomy,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "the authority to make decisions during the run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "Now picture a finance team",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "that handles two thousand expense claims a month.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Converting a claims export into a table is a task,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "because every row gets the same treatment.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "Bringing every claim that month to a decision is a goal,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "because the exceptions set the path.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "One claim has no receipt, another exceeds a policy limit,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "and the agent learns that only by looking each one up.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "The distinction reaches the budget too.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "A task has a predictable cost per run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c23",
+          "text": "A goal’s token consumption varies",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c24",
+          "text": "with the number of steps the agent decides to take.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Who checks the work",
+      "tagline": "Supervised tasks get human review, and agents need a check",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Autonomy also moves the quality check,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "because a long-running agent keeps working",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "after its user has stopped watching.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "A task runs as a one-shot prompt.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "The model responds in a single pass, a person reviews the output,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and a weak prompt costs one more attempt.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "A goal is delegated work.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The agent calls tools and reads results over many steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "often unattended.",
+          "dur": 1.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "So who checks the output along the way?",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "The agent does, through self-verification:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "it tests its own work against criteria you supplied.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "Without those criteria,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "its only signal is its own impression that the work is complete.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "Anthropic says so in one line about its own coding agent:",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "Claude stops when the work looks done.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "For our finance team, human review covers one table easily.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Reviewing two thousand decisions line by line doesn’t scale,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "so each one needs a check the agent can run.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "That puts reliability in the hands of whoever writes the criteria.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "When you assess an agent product,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "ask what the agent checks itself against,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "and who signs off the result.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "TCR, a prompt for a task",
+      "tagline": "Specify the deliverable so a reviewer can accept or reject it",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Human review works when the deliverable is specified precisely,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and a task prompt exists to do that.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "TCR has three blocks.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The task block states the instruction, and the wording counts,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "because current models follow instructions literally.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "Ask whether the model can suggest changes, and it returns suggestions.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The context block supplies what the model can’t infer:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "the input file, the constraints, and who uses the output.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The result block defines the deliverable and its acceptance criteria,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "the conditions it has to meet before sign-off.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "A task prompt rarely needs a stopping rule,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "because the run ends when the model returns the deliverable.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "What does that look like for the finance team?",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "The task is to list every claim above five",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "hundred dollars in this month’s file.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "The context is that file alone,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and the manager who decides those claims.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "The result is one row per claim, with claim number,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "category and amount, and every amount matching the file.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "So TCR keeps the scope tight.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "One model call does the work, one person reviews it,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "and there’s no agent to build or maintain.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "GCS, a prompt for a goal",
+      "tagline": "Specify the outcome, the stop and the escalation",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "An unattended agent needs limits on its autonomy,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and a goal prompt has to state them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "GCS has three blocks.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "The goal block states the end condition, then adds two controls.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "The stopping condition is the rule that ends the run,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "because without one an agent may quit early or keep consuming tokens.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "The hand-back trigger is the escalation rule:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "it names the cases the agent passes to a person.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "The context block sets the constraints:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "the policy, the files and the tools the agent may call.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "The success block lists acceptance criteria as yes or no checks.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "It restates both controls, so the agent tests them too.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "For the finance team, the goal is a decision on every claim:",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "approve, refuse or hand back.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "The run stops when every claim has one,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "and anything above five hundred dollars goes to a person,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "such as a conference fee of six hundred and forty.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "The context is the expense policy,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "the claims file and two read-only tools.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "Success is one decision per claim, with the policy rule behind it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "So you design the exception handling before the run,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "and human review goes where the financial risk is.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "One question classifies the work",
+      "tagline": "Could you write the steps, and would you want them followed?",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Most workloads arrive unclassified,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "so it helps to have one question that applies to all of them.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Could you write the steps yourself,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "and would you want the model to follow them?",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "If yes, it’s a task, and TCR fits.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "If no, because the steps depend on intermediate findings,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "it’s a goal, and GCS fits.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Extracting the commitments from one sales call transcript is a task.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Finding out why operating costs came in above plan is a goal,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "since each finding decides the next query.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "A wrong classification costs you in both directions.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "Running a task through an agent is over-engineering:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "it adds tokens, latency and variance where a single call would do.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "Forcing a goal into a fixed script makes it brittle,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and it fails when live data departs from the expected path.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "How sharp is the boundary?",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "It’s a spectrum.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "Scale that one transcript to forty,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "and the output outgrows human review,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "so the task starts to behave like a goal.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "The less of the output you can review yourself,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "the more the prompt needs a stopping condition",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "and a hand-back trigger.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "A goal needs a fuller specification",
+      "tagline": "Models met about 41% of the requirements nobody stated",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "We said that a goal delegates the steps to the agent,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and that can sound like permission for a shorter prompt.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The specification gets longer.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "You leave out the procedure,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "and you state every requirement the agent can’t infer.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "How well do models infer what nobody stated?",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "In a study from twenty twenty-five,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "models met only about forty-one percent of unstated requirements.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Those were older models answering single prompts,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "so for agents, treat it as a strong hint.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "Unstated conditional rules,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "of the form if this, then that, did even worse.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "And a hand-back trigger is a conditional rule.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "So an instruction such",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "as improve expense processing is underspecified.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "It has no end condition, no constraints and no acceptance criteria,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "so the agent may declare success early,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "or drift through steps you pay for.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "When an agent pilot gives unreliable results,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "check the specification before you pay for a larger model.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "Delegate the route, and state the outcome,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "the constraints and the escalation rules.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Two kinds of work, two prompts",
+      "tagline": "Classify the work first, and the specification follows",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "That gives us two kinds of work,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "and each one calls for its own specification.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "A task has known steps and a deliverable that a person can review.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "A goal has an open route, and the agent often runs unattended,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "so it has to check its own work.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "TCR specifies a task through the task, the context and the result.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "GCS specifies a goal through the goal, the context and success,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "with a stopping condition and a hand-back trigger.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "In both, you state the requirements the model can’t infer.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "Before you write another prompt, take three items",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "from this week’s workload and classify each one, task or goal.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "You’ll very probably find a goal",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "that you were about to request in a single line.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "That one needs a full agent prompt, and writing it comes next.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Task or Goal",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Work we give an AI system is either a task with known steps",
+          "dur": 5.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "or a goal with an open route.",
+          "dur": 3.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "TCR specifies a task, its context and its result.",
+          "dur": 4.1,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "GCS specifies a goal, its context and its success criteria,",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "with a stopping condition and a hand-back trigger.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "Both state the requirements a model can’t infer.",
+          "dur": 3.7,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We specified both for a finance team’s expense claims,",
+          "dur": 4.1,
+          "beat": "The known card (Expense claims) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the method carries over to any workflow you delegate.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any delegated workflow"
+        },
+        {
+          "id": "outroc9",
+          "text": "So we can settle scope, review and escalation before a run starts.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Conversational pace, an expert teaching working professionals. Short, direct sentences, no rush.",
+    "\"TCR\" is read as letters, \"T C R\". \"GCS\" is read as letters, \"G C S\".",
+    "\"Claude\" is read as the ordinary name. \"Anthropic\" is read \"an THROP ic\".",
+    "Numbers, percentages, amounts and years are written in words and read as written."
+  ],
+  "pronounce": {
+    "TCR": "T C R",
+    "GCS": "G C S"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -1,0 +1,37 @@
+# The outro of Segment 3, "The Agent Loop". Rules: references/intro-outro.md.
+module: Foundations and Prompting for Agents
+segment: 3
+video_title: The Agent Loop
+
+points:
+  - head: Every step has a cost
+    body: Each iteration is another inference call on a longer history.
+  - head: The runtime executes
+    body: The model requests a tool call, and the runtime carries it out.
+  - head: Cap every run
+    body: A step limit and a token budget contain a runaway run.
+  - head: Check task success
+    body: A run can terminate normally and still return a wrong answer.
+
+known: One hotel claim
+unknown: Any agent's trace
+
+pronounce: {}
+
+cues:
+  - text: An agent iterates, and every step is another inference call
+  - text: on a longer message history.
+    show: p1
+  - text: The model requests a tool call, and the runtime executes it.
+    show: p2
+  - text: A step limit and a token budget contain a runaway run.
+    show: p3
+  - text: And because a run can terminate normally with a wrong answer,
+  - text: we measure task success separately.
+    show: p4
+  - text: We traced one hotel claim from request to decision,
+    show: known
+  - text: and any agent’s trace reads the same way.
+    show: unknown
+  - text: We can now say why a run stopped, and what it cost.
+    show: output

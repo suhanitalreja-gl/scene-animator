@@ -1,0 +1,33 @@
+# The outro of How Models Behave. module, segment and video_title come from the segment spec.
+points:
+  - head: Engineer the context
+    body: Models are more accurate on focused input than on a full window.
+  - head: Match effort to the workload
+    body: Reasoning tokens add capability, along with cost and latency.
+  - head: Validate the output
+    body: Outputs vary between runs, even at temperature zero.
+  - head: Start strong, step down
+    body: Move to a smaller tier while the quality check still passes.
+
+known: Expense claims
+unknown: Any checkable workload
+
+pronounce: {}
+
+cues:
+  - text: A model performs best on a focused context window,
+    show: p1
+  - text: with reasoning effort matched to the workload.
+    show: p2
+  - text: Its outputs vary between runs, even at temperature zero,
+  - text: so we validate them before anything downstream relies on them.
+    show: p3
+  - text: For model selection, we set a baseline on a strong tier,
+  - text: then step down while the quality check still passes.
+    show: p4
+  - text: We applied that to a finance team’s expense claims,
+    show: known
+  - text: and it holds for any workload with a check we can run.
+    show: unknown
+  - text: Now we can defend a model choice on cost, latency and reliability.
+    show: output

@@ -1,0 +1,11 @@
+INTRO: Tools and Checkable Output
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: relaxed and conversational, like one professional talking to another.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent that does well in a demo can still fail at integration, and then people check and re-key its output by hand.
+3. The easy way through: It is mostly interface design. One agent that reviews expense claims, a specified tool, a schema for its output, and a plan for failures.
+
+SCRIPT (as spoken)
+Hi everyone. An agent can do well in a demo and still fail at integration, because the system receiving its output needs the right fields and the right data types. When those break, someone ends up checking and re-keying records by hand, and the cost saving shrinks. Most of the fix is interface design. We’ll take one agent that reviews expense claims, specify its tool, give its output a schema, and decide in advance what happens when either one fails.

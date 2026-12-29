@@ -29,7 +29,7 @@ Rewritten throughout for a technical audience with a business lens. The rules ar
 - Scene 4, caption: Window sizes as listed in December 2026.
 - Scene 7, caption: Thinking Machines Lab, September 2025, one open model.
 - Scene 9, caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per claim.
-- Scene 10, caption: One 2026 benchmark, school maths questions.
+- Scene 10, caption: One 2026 benchmark, school math questions.
 
 ## 2. What an Agent Is
 

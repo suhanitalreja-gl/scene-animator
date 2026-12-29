@@ -132,7 +132,7 @@ slides:
       Context is the first lever we control, and reasoning effort is the second.
       Before it answers, a model can generate reasoning tokens, intermediate steps where it plans, tests an approach and corrects itself, mostly hidden from the user.
       Reasoning effort is the parameter that sets how much of that it does.
-      Higher effort adds capability on multi-step problems, such as debugging or analysing a financial statement.
+      Higher effort adds capability on multi-step problems, such as debugging or analyzing a financial statement.
       But it also comes with two costs.
       The first is financial cost, because vendors bill reasoning tokens as output tokens too, so a one-line answer can carry far more hidden output tokens than visible ones.
       The second is latency, because the user has to wait while the model generates reasoning tokens: the model has to complete its reasoning before the first actual output token is visible to the user.
@@ -186,7 +186,7 @@ slides:
       We can narrow the variation with temperature, the main parameter that controls the spread of that distribution.
       Lower values favor the likeliest token, and the lowest value the temperature parameter can take, is zero.
     sources:
-      - claim: A model predicts the next token from probabilities, and temperature controls how far it favours the likeliest one
+      - claim: A model predicts the next token from probabilities, and temperature controls how far it favors the likeliest one
         refs: [research-brief-gemini, research-brief-openai]
       - claim: Identical prompts do not guarantee identical answers
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -278,7 +278,7 @@ slides:
         url: https://platform.claude.com/docs/en/about-claude/pricing
         date: 2026-12-28
         contradiction: "research-brief-openai prices GPT-4.1 mini at \"~$0.40 per million input tokens and $1.60 per million output tokens\"; the seed lists Sonnet 5 at $2 and $10, Fable 5.1 at $10 and $50."
-        side_taken: The December 2026 line-up in claude and gemini; the older prices are left out
+        side_taken: The December 2026 lineup in claude and gemini; the older prices are left out
         monitor: true
       - claim: "Top tier, $104 a month: 8M tokens in at $8 and 1M out at $40 per million (Claude Fable 5.2, GPT-6.3 Astra); 80 times the small tier. Calculated on the same assumed token counts"
         refs: [research-brief-claude, research-brief-gemini]
@@ -297,7 +297,7 @@ slides:
   - layout: process
     title: When a smaller model is enough
     tagline: Set a baseline, then step down while the check passes
-    idea: "Claims go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school maths questions."
+    idea: "Claims go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school math questions."
     labels: [Small model, Validation check, Larger model]
     narration: >
       Cost per successful task tells us when a smaller model is enough, which is when its outputs pass the
@@ -306,7 +306,7 @@ slides:
       or one effort level at a time, and stop at the last configuration that passes. Model routing goes
       further and sends each request to the model that suits it. In one form, the cascade, the small model
       goes first and only outputs that fail validation escalate to a larger one. Does quality hold? On a
-      twenty twenty-six benchmark of school maths questions, a cascade matched the larger model’s accuracy at
+      twenty twenty-six benchmark of school math questions, a cascade matched the larger model’s accuracy at
       less than half the cost. That’s one benchmark, so it’s a hint. Now picture the small model approving
       claim two thirty-one, a sixty-dollar taxi ride with no receipt. Policy requires a receipt above
       twenty-five dollars, so validation fails and the claim escalates. The saving is only as good as the
@@ -318,7 +318,7 @@ slides:
         date: 2026-12-28
         contradiction: "Starting points differ: Anthropic suggests its second tier, OpenAI its top tier, and the seed starts tasks in the middle tier."
         side_taken: Start on a strong model, naming no tier, then step down while the check still passes
-      - claim: "Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school maths questions (Elbakoury and colleagues, 2026)"
+      - claim: "Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school math questions (Elbakoury and colleagues, 2026)"
         refs: [research-brief-claude]
         url: https://arxiv.org/pdf/2611.15911
         date: 2026

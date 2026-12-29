@@ -4,7 +4,7 @@ video_title: What an Agent Is
 
 points:
   - head: A model in a loop
-    body: An agent iterates towards a goal until it meets a stopping condition.
+    body: An agent iterates toward a goal until it meets a stopping condition.
   - head: The runtime executes
     body: The model requests a tool call, and the runtime enforces permissions.
   - head: Memory outside the model
@@ -18,7 +18,7 @@ unknown: Any agentic product
 pronounce: {}
 
 cues:
-  - text: An agent is a model in a loop, iterating towards a goal.
+  - text: An agent is a model in a loop, iterating toward a goal.
     show: p1
   - text: The model requests each tool call, and the runtime executes it,
     show: p2

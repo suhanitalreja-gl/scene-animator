@@ -18,12 +18,12 @@ slides:
     title: What an Agent Is
     tagline: Two products carry the label, and one is agentic
     idea: On a product shortlist, two systems both carry the label Agent; the first returns one response and stops, the second takes a goal and works through several systems before it returns
-    labels: [Responds and waits, Works towards a goal]
+    labels: [Responds and waits, Works toward a goal]
     narration: >
       Suppose a shortlist comes down to two products, and both vendors call theirs an agent.
       The first product takes a prompt, simply generates a response, and waits for the next prompt.
       The second product takes a goal, calls other systems, checks what came back, and returns with the work complete.
-      Only the second one is truly “agentic”, which means the model itself directs the work towards the goal.
+      Only the second one is truly “agentic”, which means the model itself directs the work toward the goal.
       How far a system like this can go without a person steering each step is referred to as its “autonomy”.
       Autonomy is what an agent adds, and it’s also where the extra cost and the extra risk come from.
       A product without this autonomy could still be the right purchase.
@@ -58,7 +58,7 @@ slides:
     labels: [Agent, Loop, Tool]
     narration: >
       A chat assistant and an agent can run on the same Large Language Model, so the difference sits in the architecture built around it.
-      An “agent” is simply a model running in a loop, with access to tools, that chooses its own next step towards a goal.
+      An “agent” is simply a model running in a loop, with access to tools, that chooses its own next step toward a goal.
       On its own, a model only performs inference: text goes in, generated text comes out, and the call ends.
       So the architecture adds two components.
       The first is what’s called the “agentic loop”, code that calls the model repeatedly until it meets a stopping condition.
@@ -126,7 +126,7 @@ slides:
       When is that worth building?
       Only when one run should inform another, because stored data needs upkeep, access rules and a retention policy.
       So a product that claims to remember should be able to say what it stores, where, and for how long.
-      That completes the definition of an agent: a model in a loop, with tools and memory, choosing its own next step towards achieving a goal.
+      That completes the definition of an agent: a model in a loop, with tools and memory, choosing its own next step toward achieving a goal.
     sources:
       - claim: Memory is part of what makes an agent, alongside the model, the loop and the tools
         refs: [research-brief-gemini, research-brief-openai, research-brief-claude]
@@ -142,7 +142,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini]
         url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
         date: 2026-12-28
-      - claim: Near the context limit older history is summarised, and early instructions can be lost
+      - claim: Near the context limit older history is summarized, and early instructions can be lost
         refs: [research-brief-claude, research-brief-gemini]
         url: https://code.claude.com/docs/en/agent-sdk/agent-loop
         date: 2026-12-28
@@ -229,7 +229,7 @@ slides:
       Reliability is the second cost, because errors compound: an early wrong result feeds every later step.
       So when does an agent justify both? Anthropic and OpenAI advise starting with the simplest solution that works,
       and OpenAI gives three signs that a use case needs more.
-      The first is complex judgement. The second is a rule set that has become too hard to maintain.
+      The first is complex judgment. The second is a rule set that has become too hard to maintain.
       And the third is heavy reliance on unstructured data, such as emails and documents.
       If every expense claim needed the same two checks in the same order, a fixed workflow would cost less.
       Choose an agent when the path varies by case, and that flexibility is worth the inference cost.
@@ -251,7 +251,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini]
         url: https://www.anthropic.com/engineering/building-effective-agents
         date: 2026-12-28
-      - claim: "OpenAI's three signs that an agent is worth it: complex judgement, rules that are hard to maintain, heavy use of unstructured text"
+      - claim: "OpenAI's three signs that an agent is worth it: complex judgment, rules that are hard to maintain, heavy use of unstructured text"
         refs: [research-brief-claude, research-brief-gemini]
         url: https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
         date: 2026-12-28

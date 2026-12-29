@@ -18,7 +18,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 | 5 | Longer reasoning on knowledge-intensive questions raised hallucination rates in a 2025 study of 14 reasoning models | prompt-template-seed | 1 | https://arxiv.org/abs/2509.06861 2025 |  |  | |
 | 5 | A short visible answer can carry far more hidden reasoning tokens than visible ones (22,276 against 3,223 in one published example) | prompt-template-seed | 1 | https://simonwillison.net/2026/Aug/16/qwen-38-27b/ 2026-08-16 |  |  | |
 | 5 | Raise effort for multi-step work and skipped steps; use low effort for sorting and extraction; missing knowledge is a context problem | prompt-template-seed | 1 | https://claude.com/blog/claude-model-and-effort-level-in-claude-code 2026-07-07 |  |  | |
-| 6 | A model predicts the next token from probabilities, and temperature controls how far it favours the likeliest one | research-brief-gemini, research-brief-openai | 2 | not cited in the document |  |  | |
+| 6 | A model predicts the next token from probabilities, and temperature controls how far it favors the likeliest one | research-brief-gemini, research-brief-openai | 2 | not cited in the document |  |  | |
 | 6 | Identical prompts do not guarantee identical answers | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/ 2025-09-10 |  |  | |
 | 7 | 1,000 runs of one prompt at temperature 0 on an open Qwen3 model gave 80 different answers | research-brief-claude | 1 | https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/ 2025-09-10 | research-brief-openai: "A temperature of 0 forces the single most probable token each step (deterministic)." |  | |
 | 7 | The cause is changing batch sizes and tiny numerical differences; a modified set-up gave 1,000 identical answers | research-brief-claude, research-brief-gemini | 2 | https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/ 2025-09-10 |  |  | |
@@ -31,7 +31,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 | 9 | Small tiers are positioned for high volume and speed, top tiers for demanding reasoning and long work | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://platform.claude.com/docs/en/about-claude/models/overview 2026-12-28 |  | yes | |
 | 9 | Compare models on cost per completed task | research-brief-claude, prompt-template-seed | 2 | https://platform.claude.com/docs/en/about-claude/pricing 2026-12-28 |  |  | |
 | 10 | Set the quality bar on a strong model, then step down while the check still passes | research-brief-claude, research-brief-gemini | 2 | https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/ 2026-12-28 | Starting points differ: Anthropic suggests its second tier, OpenAI its top tier, and the seed starts tasks in the middle tier. |  | |
-| 10 | Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school maths questions (Elbakoury and colleagues, 2026) | research-brief-claude | 1 | https://arxiv.org/pdf/2611.15911 2026 |  | yes | |
+| 10 | Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school math questions (Elbakoury and colleagues, 2026) | research-brief-claude | 1 | https://arxiv.org/pdf/2611.15911 2026 |  | yes | |
 | 10 | When outputs can be checked, run cheap first and re-run only the failures | research-brief-claude, prompt-template-seed | 2 | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence |  |  | |
 | 10 | Claim 231, a $60 taxi with no receipt, against a policy that wants a receipt above $25 (illustrative case from the segment plan) | segment1 | 1 | not cited in the document |  |  | |
 
@@ -44,7 +44,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 - Scene 5: Raise effort for multi-step work and skipped steps; use low effort for sorting and extraction; missing knowledge is a context problem (prompt-template-seed)
 - Scene 7: 1,000 runs of one prompt at temperature 0 on an open Qwen3 model gave 80 different answers (research-brief-claude)
 - Scene 8: A finance team handles 2,000 expense claims a month (illustrative case from the segment plan, introduced as a case to picture) (segment1)
-- Scene 10: Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school maths questions (Elbakoury and colleagues, 2026) (research-brief-claude)
+- Scene 10: Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school math questions (Elbakoury and colleagues, 2026) (research-brief-claude)
 - Scene 10: Claim 231, a $60 taxi with no receipt, against a policy that wants a receipt above $25 (illustrative case from the segment plan) (segment1)
 
 ## Contradictions and the side taken
@@ -52,7 +52,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 - Scene 5: Effort is set per request and controls how much reasoning the model does, and hidden reasoning is billed as output. Contradiction: The default effort level differs: claude lists medium for most current models and high for Claude Fable 5.2; the seed says high is the default on current Claude models.. Side taken: States no default effort level, in narration or on screen.
 - Scene 5: A 2025 study by Gema and colleagues built tasks on which longer reasoning lowered accuracy. Contradiction: research-brief-openai: "higher effort yields deeper reasoning" and "generally improves answer consistency".. Side taken: More effort helps on multi-step work and is not always better, as claude and the seed show.
 - Scene 7: 1,000 runs of one prompt at temperature 0 on an open Qwen3 model gave 80 different answers. Contradiction: research-brief-openai: "A temperature of 0 forces the single most probable token each step (deterministic).". Side taken: Answers vary even at temperature 0, because claude and gemini cite the experiment and openai cites nothing against it.
-- Scene 9: Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching. Contradiction: research-brief-openai prices GPT-4.1 mini at "~$0.40 per million input tokens and $1.60 per million output tokens"; the seed lists Sonnet 5 at $2 and $10, Fable 5.1 at $10 and $50.. Side taken: The December 2026 line-up in claude and gemini; the older prices are left out.
+- Scene 9: Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching. Contradiction: research-brief-openai prices GPT-4.1 mini at "~$0.40 per million input tokens and $1.60 per million output tokens"; the seed lists Sonnet 5 at $2 and $10, Fable 5.1 at $10 and $50.. Side taken: The December 2026 lineup in claude and gemini; the older prices are left out.
 - Scene 10: Set the quality bar on a strong model, then step down while the check still passes. Contradiction: Starting points differ: Anthropic suggests its second tier, OpenAI its top tier, and the seed starts tasks in the middle tier.. Side taken: Start on a strong model, naming no tier, then step down while the check still passes.
 
 ## MONITOR flags
@@ -62,7 +62,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 - Scene 9: Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching
 - Scene 9: Top tier, $104 a month: 8M tokens in at $8 and 1M out at $40 per million (Claude Fable 5.2, GPT-6.3 Astra); 80 times the small tier. Calculated on the same assumed token counts
 - Scene 9: Small tiers are positioned for high volume and speed, top tiers for demanding reasoning and long work
-- Scene 10: Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school maths questions (Elbakoury and colleagues, 2026)
+- Scene 10: Small first, escalate on a failed check: 97.95% against 97.88% accuracy at 2.19 times lower cost on 1,319 school math questions (Elbakoury and colleagues, 2026)
 
 ## Topic and learning outcomes
 

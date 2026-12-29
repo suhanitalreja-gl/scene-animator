@@ -64,7 +64,7 @@
         },
         {
           "id": "s01c8",
-          "text": "which means the model itself directs the work towards the goal.",
+          "text": "which means the model itself directs the work toward the goal.",
           "dur": 4.9,
           "beat": ""
         },
@@ -226,7 +226,7 @@
         },
         {
           "id": "s03c4",
-          "text": "that chooses its own next step towards a goal.",
+          "text": "that chooses its own next step toward a goal.",
           "dur": 4.1,
           "beat": ""
         },
@@ -640,7 +640,7 @@
         },
         {
           "id": "s05c23",
-          "text": "choosing its own next step towards achieving a goal.",
+          "text": "choosing its own next step toward achieving a goal.",
           "dur": 4.1,
           "beat": ""
         }
@@ -1033,7 +1033,7 @@
         },
         {
           "id": "s08c16",
-          "text": "The first is complex judgement.",
+          "text": "The first is complex judgment.",
           "dur": 2.4,
           "beat": ""
         },
@@ -1195,7 +1195,7 @@
       "cues": [
         {
           "id": "outroc1",
-          "text": "An agent is a model in a loop, iterating towards a goal.",
+          "text": "An agent is a model in a loop, iterating toward a goal.",
           "dur": 5.3,
           "beat": "Principle card 1 rises in"
         },

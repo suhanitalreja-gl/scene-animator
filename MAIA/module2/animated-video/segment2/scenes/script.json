@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 34
+      "minDuration": 35
     },
     {
       "id": "s01",
@@ -34,8 +34,8 @@
         },
         {
           "id": "s01c3",
-          "text": "The first product takes a prompt, generates a response,",
-          "dur": 4.1,
+          "text": "The first product takes a prompt, simply generates a response,",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -46,80 +46,86 @@
         },
         {
           "id": "s01c5",
-          "text": "The second takes a goal, calls other systems, checks what came back,",
-          "dur": 5.3,
+          "text": "The second product takes a goal, calls other systems,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s01c6",
-          "text": "and returns with the work complete.",
-          "dur": 2.8,
+          "text": "checks what came back, and returns with the work complete.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s01c7",
-          "text": "Only the second one is agentic,",
-          "dur": 2.8,
+          "text": "Only the second one is truly “agentic”,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s01c8",
-          "text": "which means the model itself directs the work towards a goal.",
+          "text": "which means the model itself directs the work towards the goal.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c9",
-          "text": "How far it can go without a person steering each step is its autonomy.",
-          "dur": 6.2,
+          "text": "How far a system like this can go",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s01c10",
+          "text": "without a person steering each step is referred to as its “autonomy”.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
           "text": "Autonomy is what an agent adds,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s01c11",
+          "id": "s01c12",
           "text": "and it’s also where the extra cost and the extra risk come from.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s01c12",
-          "text": "A product without it can still be the right purchase.",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
           "id": "s01c13",
-          "text": "But it has a different cost profile and different failure modes,",
+          "text": "A product without this autonomy could still be the right purchase.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c14",
+          "text": "But it has a different cost profile and different failure modes,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
           "text": "and it needs different controls.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s01c15",
+          "id": "s01c16",
           "text": "So the label affects what we budget for and what we test.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s01c16",
+          "id": "s01c17",
           "text": "How do we tell, from the architecture,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s01c17",
-          "text": "whether a product is really an agent?",
-          "dur": 3.3,
+          "id": "s01c18",
+          "text": "whether a product is really an agent or not?",
+          "dur": 4.1,
           "beat": ""
         }
       ]
@@ -133,14 +139,14 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "To answer that, we need the components of an agent",
+          "text": "To answer that question, we need to understand the components",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s02c2",
-          "text": "before we compare it with anything else.",
-          "dur": 3.3,
+          "text": "of an agent before we compare it with anything else.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -202,20 +208,20 @@
       "cues": [
         {
           "id": "s03c1",
-          "text": "A chat product and an agent can run on the same model,",
-          "dur": 5.3,
+          "text": "A chat assistant and an agent can run on the same Large Language",
+          "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s03c2",
-          "text": "so the difference sits in the architecture around it.",
-          "dur": 4.1,
+          "text": "Model, so the difference sits in the architecture built around it.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s03c3",
-          "text": "An agent is a model running in a loop, with tools,",
-          "dur": 4.9,
+          "text": "An “agent” is simply a model running in a loop, with access to tools,",
+          "dur": 6.2,
           "beat": ""
         },
         {
@@ -244,14 +250,14 @@
         },
         {
           "id": "s03c8",
-          "text": "The first is the loop, code that calls the model repeatedly",
-          "dur": 4.9,
+          "text": "The first is what’s called the “agentic loop”, code",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s03c9",
-          "text": "until it meets a stopping condition.",
-          "dur": 2.8,
+          "text": "that calls the model repeatedly until it meets a stopping condition.",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -274,20 +280,20 @@
         },
         {
           "id": "s03c13",
-          "text": "Because in multi-step work the right third action",
-          "dur": 3.7,
+          "text": "Because in multi-step work, for example,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s03c14",
-          "text": "depends on the result of the second.",
-          "dur": 3.3,
+          "text": "the correct fourth action depends on the result of the third.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s03c15",
-          "text": "The second is the tool, a function the model can request,",
-          "dur": 4.9,
+          "text": "The second component is the tool, a function the model can request,",
+          "dur": 5.3,
           "beat": ""
         },
         {
@@ -562,14 +568,14 @@
         },
         {
           "id": "s05c11",
-          "text": "Long runs strain it, because near the context limit the runtime",
-          "dur": 4.9,
+          "text": "Long runs strain it, because near the context limit,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s05c12",
-          "text": "typically summarises older history,",
-          "dur": 2.0,
+          "text": "the runtime typically summarizes older history,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -622,14 +628,20 @@
         },
         {
           "id": "s05c21",
-          "text": "That completes the definition:",
-          "dur": 2.0,
+          "text": "That completes the definition of an agent:",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s05c22",
-          "text": "a model in a loop, with tools and memory, choosing its own next step.",
-          "dur": 6.2,
+          "text": "a model in a loop, with tools and memory,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "choosing its own next step towards achieving a goal.",
+          "dur": 4.1,
           "beat": ""
         }
       ]

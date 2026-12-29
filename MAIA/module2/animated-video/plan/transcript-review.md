@@ -1,13 +1,13 @@
 # Transcript review, second version: Foundations and Prompting for Agents
 
-Eight videos, 13,420 words, about 79 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
+Eight videos, 13,555 words, about 80 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
 
 Rewritten throughout for a technical audience with a business lens. The rules are in the shared narration guide ("Professional register") and in the MAIA writing additions ("Technical people with a business lens"). The terms each video uses are in [register-revision.md](register-revision.md).
 
 | # | Video | Scenes | Words | Runtime | Words to approve | Sources |
 |---|---|---|---|---|---|---|
-| 1 | How Models Behave | 11 | 1,716 | 10.1 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
-| 2 | What an Agent Is | 9 | 1,510 | 8.9 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
+| 1 | How Models Behave | 11 | 1,817 | 10.7 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
+| 2 | What an Agent Is | 9 | 1,544 | 9.1 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
 | 3 | The Agent Loop | 10 | 1,661 | 9.8 min | [script](../segment3/source/Segment3_video_script.md) | [sources](../segment3/source/Segment3_video_provenance.md) |
 | 4 | Tools and Checkable Output | 10 | 1,729 | 10.2 min | [script](../segment4/source/Segment4_video_script.md) | [sources](../segment4/source/Segment4_video_provenance.md) |
 | 5 | Task or Goal | 9 | 1,463 | 8.6 min | [script](../segment5/source/Segment5_video_script.md) | [sources](../segment5/source/Segment5_video_provenance.md) |

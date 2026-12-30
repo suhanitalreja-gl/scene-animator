@@ -84,3 +84,12 @@ No salary figures, job-posting counts, hiring growth, demand forecasts or market
 ## Course conventions are stated, never labelled
 
 Rules the program teaches that have no outside source are stated as practice: "Discovery comes first", "The problem and the success metric are agreed before anything is built". Never say the course's, this course, the course framework, a rule of thumb, or no outside source names this. When a named outside source backs a rule, name it. The `course_label` pack fails the build on this vocabulary.
+
+## Intro greetings
+
+No two videos in a module open with the same greeting (Vishnu Subramanian's review, 29 December 2026). This replaces the fixed "Hi everyone." in the shared intro template.
+
+- The first video of a module or week welcomes the viewer to it: "Hi everyone, and welcome to this section."
+- A later video greets a returning viewer, in different words each time: "Welcome back.", "Hello again.", "Good to have you back."
+- The greeting is one sentence of eight words or fewer, and the situation follows straight after it.
+- Whoever writes a transcript sees only one video, so the main session assigns each video its greeting in the transcript brief and compares all the intros before gate 1.5.

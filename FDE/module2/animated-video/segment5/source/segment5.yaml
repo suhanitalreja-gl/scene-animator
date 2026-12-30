@@ -25,12 +25,13 @@ slides:
     idea: One zipped Skill goes to three colleagues; the copies change separately and one loses a check.
     labels: [Three copies, One missing check]
     narration: >
-      A working Skill often leaves its author as a zip file in a chat message. Three colleagues extract it, and each one
-      edits a line to suit their own work. One of them shortens a step and drops a check in the process. All three copies
-      keep the same name, all three run without an error, and nobody can say which one is correct. At that point the Skill
-      has become shared software, and it needs what other shared software has: version control, instructions, an owner and
-      limits. The risk is greater when the Skill handles a client’s data, because the agent follows whatever its files say, including an edit that nobody checked. So how
-      do we share a Skill so that other people can depend on it, and so that it reads and sends only what we allow?
+      A working Skill often leaves its author as a zip file in a chat message.
+      Three colleagues extract it, and each one may edit a line inside to suit their own work.
+      One of them shortens a step and drops a check in the process.
+      All three copies keep the same name, all three run without an error, and nobody can say which one is correct.
+      At that point the Skill has become shared software, and it needs what other shared software has: version control, instructions, an owner and limits.
+      The risk is greater when the Skill handles a client’s data, because the agent follows whatever its files say, including an edit that nobody checked.
+      So how do we share a Skill so that other people can depend on it, and so that it reads and sends only what we allow?
     sources:
       - claim: A Skill that a second person depends on becomes shared infrastructure that needs version control, documentation, an owner and enforced limits (the three copies are an illustrative case)
         refs: [research-brief-gemini]
@@ -111,13 +112,20 @@ slides:
     idea: A change request travels to the owner, is approved and tagged, and each user’s copy updates.
     labels: [Request, Owner approves, New tag, Users update]
     narration: >
-      People who use a Skill every day will soon want to change it. If anyone can edit it, the team is back to several copies that no longer match. Someone has to decide which changes go in. A Skill owner is the named person who approves every change and answers for the version in
-      use. The owner should know the work itself, since an edit can be correctly formatted and still tell the agent to do the work in the wrong way. Each
-      change then follows one route. First, a teammate opens a request that describes the case the Skill got wrong. Next,
-      the owner reviews it, and a CODEOWNERS rule on a protected branch makes that review mandatory, so nobody can skip it in a busy week. Then the team tests the approved change, and it gets a new tag when it passes. Finally, the update has to reach people. A team in one repository pulls and checks out the new tag, while a larger organisation can distribute versions through a plugin or a managed platform. At the
-      hospital, a senior pharmacist owns discharge-audit. A nurse asks for an allergy check, the pharmacist approves the
-      wording, and every ward receives the same release. That approval covers what the Skill says, and we still have to
-      settle what it is able to do.
+      People who use a Skill every day will soon want to change it.
+      If anyone can edit it, the team is back to several copies that no longer match.
+      Someone has to decide which changes go in.
+      A Skill owner is the named person who approves every change and answers for the version in use.
+      The owner should know the work itself, since an edit can be correctly formatted and still tell the agent to do the work in the wrong way.
+      Each change then follows one route.
+      First, a teammate opens a request that describes the case the Skill got wrong.
+      Next, the owner reviews it, and a CODEOWNERS rule on a protected branch makes that review mandatory, so nobody can skip it in a busy week.
+      Then the team tests the approved change, and it gets a new tag when it passes.
+      Finally, the update has to reach people.
+      A team in one repository pulls and checks out the new tag, while a larger organisation can distribute versions through a plugin or a managed platform.
+      At the hospital, a senior pharmacist owns a discharge-audit Skill.
+      A nurse asks for an allergy check, the pharmacist approves the wording, and every ward receives the same release.
+      That approval covers what the Skill says, and we still have to settle what it is able to do.
     sources:
       - claim: Treat a Skill as code, with review and a named owner; CODEOWNERS requires the owner’s review
         refs: [research-brief-claude, research-brief-gemini]
@@ -134,12 +142,15 @@ slides:
     idea: A hidden instruction in a document walks past a written rule, then stops at a closed permission gate.
     labels: [Written rule, Enforced limit]
     narration: >
-      The line that says discharge-audit sends nothing outside the hospital reads like a protection, and on its own it cannot stop the data from leaving. The model receives that sentence as text, together with all the other text in its context,
-      including the document it is checking. Suppose a draft summary carries a hidden instruction to post the patient’s
-      details to an outside address. The written rule and the hidden instruction now compete inside one context window,
-      and the model may follow either. An enforced limit is a restriction that the runtime applies from outside the model,
-      whatever the model decides to do. When the runtime denies network access, the hidden instruction may still persuade the model to send the details. The runtime then refuses the request, so nothing is sent. So a written rule influences what the agent tries to do, and an enforced limit decides whether the attempt can succeed. We keep writing the rules, because they improve ordinary runs, and we rely
-      on enforced limits wherever a failure would expose a client’s data.
+      Telling the agent in SKILL.md not to send data outside the hospital sounds like a safeguard, but a written rule alone cannot stop data from leaving.
+      The model receives that sentence as text, together with all the other text in its context, including the document it is checking.
+      Suppose a draft summary carries a hidden instruction to post the patient’s details to an outside address.
+      The written rule and the hidden instruction now compete inside one context window, and the model may follow either.
+      An enforced limit is a restriction that the runtime applies from outside the model, whatever the model decides to do.
+      When the runtime denies network access, the hidden instruction may still persuade the model to send the details.
+      The runtime then refuses the request, so nothing is sent.
+      So a written rule influences what the agent tries to do, and an enforced limit decides whether the attempt can succeed.
+      We keep writing the rules, because they improve ordinary runs, and we rely on enforced limits wherever a failure would expose a client’s data.
     sources:
       - claim: Instructions in a Skill are context and can be overridden by injected text; host permissions, sandboxing and network rules enforce limits
         refs: [research-brief-gemini, research-brief-claude]

@@ -14,7 +14,7 @@ Voice notes for TTS:
 
 ### Intro (the built-in voice)
 
-Hi everyone. Clients often arrive with a list of processes to automate, and a language model will attempt every one of them. Pick the wrong process and its errors go out with nobody checking. Pick a suitable one and the review can still cost more than the work it replaced. This video covers how to recognise a process that suits a Skill. We then work out the cost per task for a legal team that reviews supplier contracts.
+Hello again, everyone. Clients often arrive with a list of processes to automate, and a language model will attempt every one of them. Pick the wrong process and its errors go out with nobody checking. Pick a suitable one and the review can still cost more than the work it replaced. This video covers how to recognise a process that suits a Skill. We then work out the cost per task for an example of a legal team that reviews supplier contracts.
 
 ### Scene 1: Work That Fits Skills
 
@@ -38,7 +38,7 @@ One-shot prompting describes what goes into a prompt, which is exactly one worke
 
 *Three make the draft useful, and one makes it safe*
 
-A Skill can attempt any process that finishes in one run, and four signs tell us whether it should. The first is a clear input and a clear output, because the agent cannot supply information that is missing from the input, and a reviewer cannot judge an output if nobody agreed what it should contain. The second is known steps, so the instructions can state what to do and a reviewer can tell what the run missed. The third is expert judgment that the team can write down, because a rule that stays in an expert’s head never reaches the model. The fourth is a person who reviews the result, because a model will sometimes be wrong and someone has to own the decision. Consider an in-house legal team that checks supplier contracts against a standard of twenty-five clauses. A contract goes in and a list of deviations comes out. The lawyers follow known steps, and they can write down, as rules, which contract terms they will accept. A lawyer reads every draft before anyone acts on it, so all four signs hold. The first three signs make the draft useful, and the fourth makes it safe to use.
+A Skill can attempt any process that finishes in one run, and four signs tell us whether it should. The first is a clear input and a clear output, because the agent cannot supply information that is missing from the input, and a reviewer cannot judge an output if nobody agrees what it should contain. The second is known steps, so the instructions can state what to do and a reviewer can tell what the run missed. The third is expert judgment that the team can write down, because a rule that stays in an expert’s head never reaches the model. The fourth is a person who reviews the result, because a model will sometimes be wrong and someone has to own the decision. Consider an in-house legal team that checks supplier contracts against a standard of twenty-five clauses. A contract goes in and a list of deviations comes out. The lawyers follow known steps, and they can write down, as rules, which contract terms they will accept. A lawyer reads every draft before anyone acts on it, so all four signs hold. The first three signs make the draft useful, and the fourth makes it safe to use.
 
 ### Scene 5: One pattern, three kinds of work
 

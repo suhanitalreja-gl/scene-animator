@@ -1,6 +1,6 @@
 points:
   - head: One test covers one case
-    body: A passed test covers the wording and the case that were tested.
+    body: A passed test covers the wording and the case that was tested.
   - head: Errors move forward
     body: A wrong early answer enters every step that depends on it.
   - head: Shared know-how
@@ -21,9 +21,9 @@ cues:
   - text: Keep the instructions, the context and the definition of success
     show: p4
   - text: the same on every run.
-  - text: We used one fibre cut in a telecoms network as the example,
+  - text: We used one fibre cut in a telecom network as the example,
     show: known
-  - text: and the same advice applies to any task a team repeats.
+  - text: and the same advice applies
     show: unknown
-  - text: A colleague can now run the work and check it the same way.
+  - text: to any task a team repeats.
     show: output

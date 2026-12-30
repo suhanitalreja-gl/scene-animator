@@ -13,8 +13,8 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
-          "dur": 1.2,
+          "text": "Welcome back everyone.",
+          "dur": 1.6,
           "beat": "Title holds"
         },
         {
@@ -43,37 +43,31 @@
         },
         {
           "id": "introc6",
-          "text": "A Skill stores the method once,",
-          "dur": 2.8,
+          "text": "A “Skill” is the construct given to us",
+          "dur": 3.7,
           "beat": "Title holds"
         },
         {
           "id": "introc7",
-          "text": "in a folder the agent opens when a task calls for it.",
-          "dur": 5.3,
+          "text": "by AI providers that stores the method once,",
+          "dur": 3.7,
           "beat": "Title holds"
         },
         {
           "id": "introc8",
+          "text": "in a folder the agent opens only when a task calls for it.",
+          "dur": 5.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
           "text": "We look at what that folder contains,",
           "dur": 3.3,
           "beat": "Title holds"
         },
         {
-          "id": "introc9",
-          "text": "how it loads, and when to build one.",
-          "dur": 3.7,
-          "beat": "Title holds"
-        },
-        {
           "id": "introc10",
-          "text": "The example is a bank checking",
-          "dur": 2.8,
-          "beat": "Title holds"
-        },
-        {
-          "id": "introc11",
-          "text": "that a borrower has kept a loan condition.",
+          "text": "how it loads, and when to build one.",
           "dur": 3.7,
           "beat": "Title holds"
         }
@@ -90,91 +84,91 @@
           "id": "s01c1",
           "text": "A reusable prompt file works well",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A short prompt file appears with a few rules in it"
         },
         {
           "id": "s01c2",
           "text": "until the task it describes outgrows a single page.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A dashed page limit appears and the file grows toward it"
         },
         {
           "id": "s01c3",
           "text": "The rules multiply, someone adds a table of definitions,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "More rules land, then a definitions table pushes the file past the limit"
         },
         {
           "id": "s01c4",
           "text": "and then a calculation has to come out the same way every time.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "A calculation is added and the file grows again"
         },
         {
           "id": "s01c5",
           "text": "All three sit in one Markdown file,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The three section names light up and one outline closes around them"
         },
         {
           "id": "s01c6",
           "text": "and the model reads the whole file on every run,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A reading bar travels from the top of the file to the bottom; the model lights up"
         },
         {
           "id": "s01c7",
           "text": "so we pay for all of it in tokens.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A token bar fills completely under the model"
         },
         {
           "id": "s01c8",
           "text": "Models also follow instructions less reliably",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Two of the rules turn yellow"
         },
         {
           "id": "s01c9",
           "text": "as the file that holds them grows longer.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file grows a little more and a warning badge lands on it"
         },
         {
           "id": "s01c10",
-          "text": "The format built for this situation is the agent Skill,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "The format built for this situation is called the “Agent Skill”,",
+          "dur": 4.9,
+          "beat": "The file clears and a folder named Agent Skill takes its place"
         },
         {
           "id": "s01c11",
-          "text": "which gives the rules, the definitions",
-          "dur": 2.8,
-          "beat": ""
+          "text": "which gives the rules, the definitions and the calculation",
+          "dur": 4.1,
+          "beat": "Three cards leave the folder one after another"
         },
         {
           "id": "s01c12",
-          "text": "and the calculation separate places",
-          "dur": 2.4,
-          "beat": ""
+          "text": "separate places and lets the agent open each one",
+          "dur": 4.1,
+          "beat": "Each card rests in its own place; the agent arrives beside the folder"
         },
         {
           "id": "s01c13",
-          "text": "and lets the agent open each one when the work requires it.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "when the work requires it.",
+          "dur": 2.4,
+          "beat": "A dot travels from the agent to one card, which lights up"
         },
         {
           "id": "s01c14",
           "text": "What goes inside a Skill, how does an agent decide to open it,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The cards clear; two questions appear under the folder"
         },
         {
           "id": "s01c15",
           "text": "and when does a task need one?",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The third question appears"
         }
       ]
     },
@@ -187,69 +181,75 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "Those questions build on each other,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "Those three questions build on each other,",
+          "dur": 3.3,
+          "beat": "Three tiles appear in a row: contents, loading, choice"
         },
         {
           "id": "s02c2",
           "text": "because we cannot judge when a task needs a Skill",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The third tile is outlined and waits"
         },
         {
           "id": "s02c3",
-          "text": "before we know what one holds and how it loads.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "before we know what exactly a Skill holds, and how it loads.",
+          "dur": 5.3,
+          "beat": "A dot travels through the first two tiles to the third, which lights up"
         },
         {
           "id": "s02c4",
           "text": "Three terms carry the explanation, and we define each as it comes up:",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The tiles clear; the first agenda item appears"
         },
         {
           "id": "s02c5",
-          "text": "Skill, description, and progressive disclosure.",
+          "text": "Skill, Description, and Progressive Disclosure.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Three term pills appear one by one under the first item"
         },
         {
           "id": "s02c6",
-          "text": "We read the parts of a SKILL.md file, then place references,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "We read the parts of a SKILL.md file,",
+          "dur": 3.7,
+          "beat": "The second item appears"
         },
         {
           "id": "s02c7",
-          "text": "examples and scripts around it.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "then place references, examples and scripts around it.",
+          "dur": 3.7,
+          "beat": "The third item appears"
         },
         {
           "id": "s02c8",
           "text": "After that, we follow three stages of loading",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The fourth item appears with a long token bar beside it"
         },
         {
           "id": "s02c9",
           "text": "and count the tokens they save.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The token bar shrinks to a short one"
         },
         {
           "id": "s02c10",
-          "text": "Finally, we choose between a one-off prompt,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "Finally, we understand how to choose among a one-off prompt,",
+          "dur": 4.5,
+          "beat": "The fifth item appears and the first of four steps rises beside it"
         },
         {
           "id": "s02c11",
-          "text": "a prompt file, a Skill and a workflow.",
+          "text": "a prompt file, a Skill and a GenAI workflow,",
+          "dur": 4.1,
+          "beat": "Three more steps rise, each taller than the last"
+        },
+        {
+          "id": "s02c12",
+          "text": "because each has its place in your toolkit.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "All five numbers turn navy and hold"
         }
       ]
     },
@@ -264,127 +264,127 @@
           "id": "s03c1",
           "text": "A Skill is a folder of stored know-how for doing one kind of task,",
           "dur": 6.2,
-          "beat": ""
+          "beat": "The term Skill appears large, then a folder and its short definition"
         },
         {
           "id": "s03c2",
-          "text": "built around a file named SKILL.md.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "built around a file conventionally named SKILL.md.",
+          "dur": 3.3,
+          "beat": "A SKILL.md file rises out of the folder"
         },
         {
           "id": "s03c3",
-          "text": "An agent, a system that plans and acts through tools",
+          "text": "An agent, a system built around a large language model",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The agent appears facing the folder"
         },
         {
           "id": "s03c4",
-          "text": "across several steps, opens the folder when a task calls for it.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "that plans and acts through tools across several steps,",
+          "dur": 4.1,
+          "beat": "Three step dots under the agent fill in order"
         },
         {
           "id": "s03c5",
-          "text": "Rules, reference material and code are updated at different times.",
+          "text": "opens the Skill folder when a task calls for it.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A task reaches the agent, a dot travels to the folder and the file rises"
         },
         {
           "id": "s03c6",
-          "text": "A folder keeps them in separate files,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "A folder keeps rules, reference material and code in separate files,",
+          "dur": 4.9,
+          "beat": "Inside one wide folder, three separate file cards appear"
         },
         {
           "id": "s03c7",
           "text": "so we can review and replace each one alone.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The middle file slides out and a new one takes its place; the others stay"
         },
         {
           "id": "s03c8",
-          "text": "Keeping each folder",
-          "dur": 1.6,
-          "beat": ""
+          "text": "Keeping each folder to one kind of task",
+          "dur": 3.7,
+          "beat": "Three folders appear, one task on each"
         },
         {
           "id": "s03c9",
-          "text": "to one kind of task helps the agent choose the right one.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "helps the agent choose the right one.",
+          "dur": 3.3,
+          "beat": "A dot travels from the agent to one folder, which lifts and lights up"
         },
         {
           "id": "s03c10",
-          "text": "If a folder covered five jobs,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "It’s important to recognise that, like prompting,",
+          "dur": 3.3,
+          "beat": "A prompt block moves into the context window"
         },
         {
           "id": "s03c11",
-          "text": "the agent could not easily tell which requests it was meant for.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "a Skill never trains the model.",
+          "dur": 2.8,
+          "beat": "A Skill block moves into the same window; the model appears beyond it"
         },
         {
           "id": "s03c12",
-          "text": "A Skill never trains the model.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "The agent reads the files as context and no model weights change,",
+          "dur": 5.3,
+          "beat": "The context connects to the model and the weights stay as they were"
         },
         {
           "id": "s03c13",
-          "text": "The agent reads the files as context and no weights change,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "so the quality of the result still depends on which model we use.",
+          "dur": 5.8,
+          "beat": "Two result bars grow to different lengths for two models"
         },
         {
           "id": "s03c14",
-          "text": "so the quality of the result still depends on which model we use.",
-          "dur": 5.8,
-          "beat": ""
+          "text": "The format is an open standard,",
+          "dur": 2.8,
+          "beat": "A folder appears with the label Open standard"
         },
         {
           "id": "s03c15",
-          "text": "The format is an open standard,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "hosted since October twenty twenty-six by the Agentic AI Foundation,",
+          "dur": 4.5,
+          "beat": "The host appears under the label; three agents appear"
         },
         {
           "id": "s03c16",
-          "text": "hosted since October twenty twenty-six by the Agentic AI Foundation,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "so one folder can serve agents from different vendors.",
+          "dur": 4.1,
+          "beat": "Dots travel from the one folder to three agents, which light up in turn"
         },
         {
           "id": "s03c17",
-          "text": "so one folder can serve agents from different vendors.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "As an example, consider a commercial bank",
+          "dur": 3.3,
+          "beat": "A bank building appears"
         },
         {
           "id": "s03c18",
-          "text": "Consider a commercial bank with a Skill named covenant-check.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "with a Skill named covenant-check.",
+          "dur": 2.4,
+          "beat": "A folder named covenant-check moves out from the bank"
         },
         {
           "id": "s03c19",
           "text": "It covers one task: checking whether a borrower has kept a covenant,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The borrower appears with a covenant attached"
         },
         {
           "id": "s03c20",
           "text": "a condition the borrower accepts for the life of the loan.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A bar grows along the whole life of the loan"
         },
         {
           "id": "s03c21",
           "text": "Whatever else that folder holds, the agent starts from one file.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "SKILL.md rises from the folder and lights up"
         }
       ]
     },
@@ -399,127 +399,151 @@
           "id": "s04c1",
           "text": "A SKILL.md file has two parts,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The file appears with its first part shaded"
         },
         {
           "id": "s04c2",
           "text": "and the agent reads them at different moments.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The shading moves to the second part; each part gets its reading moment"
         },
         {
           "id": "s04c3",
-          "text": "The first is a short block of YAML with two required fields.",
+          "text": "The first is a short block of YAML with two required fields,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The shading returns to the YAML block, now named"
         },
         {
           "id": "s04c4",
-          "text": "The name identifies the Skill and matches the name of its folder.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "the name and the description.",
+          "dur": 2.4,
+          "beat": "Two field pills appear, name and description"
         },
         {
           "id": "s04c5",
-          "text": "The description says what the Skill does and when to use it,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "YAML is a simple, structured key-value format",
+          "dur": 3.3,
+          "beat": "The keys in the file turn blue; a key tile appears"
         },
         {
           "id": "s04c6",
-          "text": "and the agent decides from that text whether to open the folder.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "that’s easy for people to write",
+          "dur": 2.8,
+          "beat": "A value tile appears beside the key and its line writes itself"
         },
         {
           "id": "s04c7",
-          "text": "The description needs both of these.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "and lets the agent reliably pull out a Skill’s metadata",
+          "dur": 4.5,
+          "beat": "A metadata chip travels from the file to the agent"
         },
         {
           "id": "s04c8",
-          "text": "If it names only the subject,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "without reading the rest of the file.",
+          "dur": 3.3,
+          "beat": "The instructions in the file dim"
         },
         {
           "id": "s04c9",
-          "text": "the agent has to guess when to use the Skill.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "The name in the YAML identifies the Skill",
+          "dur": 3.7,
+          "beat": "The shading narrows to the name line"
         },
         {
           "id": "s04c10",
-          "text": "The second part is the instructions, steps and rules in Markdown,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "and matches the name of its folder.",
+          "dur": 3.3,
+          "beat": "The name moves down onto a folder"
         },
         {
           "id": "s04c11",
-          "text": "which the agent reads only after it has chosen the Skill.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "The description in the YAML says what the Skill does",
+          "dur": 4.5,
+          "beat": "The shading covers the description; the first sentence turns blue"
         },
         {
           "id": "s04c12",
-          "text": "The covenant-check description says",
-          "dur": 2.0,
-          "beat": ""
+          "text": "and when to use it,",
+          "dur": 2.4,
+          "beat": "The second sentence turns blue and its label appears"
         },
         {
           "id": "s04c13",
-          "text": "that it checks a borrower’s quarterly certificate, a statement of debt",
-          "dur": 4.9,
-          "beat": ""
+          "text": "and the agent decides from that text whether to open the folder.",
+          "dur": 5.3,
+          "beat": "A dot travels from the agent to the folder and its file rises"
         },
         {
           "id": "s04c14",
-          "text": "and earnings, against the debt limit in the loan agreement.",
+          "text": "The second part of the SKILL.md file is the instructions,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The shading moves down to the numbered steps"
         },
         {
           "id": "s04c15",
-          "text": "It adds when to use the Skill:",
-          "dur": 3.3,
-          "beat": ""
+          "text": "steps and rules in Markdown,",
+          "dur": 2.4,
+          "beat": "The label Steps in Markdown appears"
         },
         {
           "id": "s04c16",
-          "text": "a certificate has arrived, or a covenant review is due.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "which the agent reads only after it has chosen the Skill.",
+          "dur": 4.9,
+          "beat": "The chosen folder appears and its instructions rise out of it"
         },
         {
           "id": "s04c17",
-          "text": "Six numbered instructions follow,",
-          "dur": 2.0,
-          "beat": ""
+          "text": "In the covenant-check example, the description might say",
+          "dur": 3.7,
+          "beat": "The shading returns to the description"
         },
         {
           "id": "s04c18",
-          "text": "from reading the figures to handing a memo to a credit analyst.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "that it checks a borrower’s quarterly certificate,",
+          "dur": 3.3,
+          "beat": "The first sentence turns blue and a certificate appears"
         },
         {
           "id": "s04c19",
-          "text": "The agent uses the description to decide whether to open the Skill,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "a statement of debt and earnings,",
+          "dur": 2.8,
+          "beat": "Debt and earnings bars grow on the certificate"
         },
         {
           "id": "s04c20",
-          "text": "and then follows the instructions to do the work.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "against the debt limit in the loan agreement.",
+          "dur": 3.7,
+          "beat": "A dashed limit appears across the debt bar"
         },
         {
           "id": "s04c21",
+          "text": "It adds when to use the Skill:",
+          "dur": 3.3,
+          "beat": "The shading moves to the second sentence, which turns blue"
+        },
+        {
+          "id": "s04c22",
+          "text": "a certificate has arrived, or a covenant review is due.",
+          "dur": 4.5,
+          "beat": "Two occasions appear one after the other"
+        },
+        {
+          "id": "s04c23",
+          "text": "Six numbered instructions follow,",
+          "dur": 2.0,
+          "beat": "The shading covers the six steps"
+        },
+        {
+          "id": "s04c24",
+          "text": "from reading the figures to handing a memo to a credit analyst.",
+          "dur": 5.3,
+          "beat": "A marker travels down the steps and a memo reaches the analyst"
+        },
+        {
+          "id": "s04c25",
           "text": "Three of those six steps also point to another file.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Three file paths turn blue and three file cards appear"
         }
       ]
     },
@@ -534,145 +558,139 @@
           "id": "s05c1",
           "text": "Supporting files hold the detail that only one step needs,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A block of detail leaves SKILL.md and settles in its own file"
         },
         {
           "id": "s05c2",
-          "text": "which keeps the instructions short, and they come in three kinds.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "which keeps the instructions short,",
+          "dur": 2.4,
+          "beat": "SKILL.md closes the gap and becomes shorter"
         },
         {
           "id": "s05c3",
-          "text": "The first is reference material, such as definitions,",
+          "text": "and these supporting files come in three kinds.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Three empty places appear beside SKILL.md"
         },
         {
           "id": "s05c4",
-          "text": "tables or policy, which the agent consults.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "The first is reference material,",
+          "dur": 2.4,
+          "beat": "The first place takes a reference file"
         },
         {
           "id": "s05c5",
-          "text": "The second is an example or a template,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "such as definitions, tables or policy, which the agent consults.",
+          "dur": 4.5,
+          "beat": "A lookup marker moves down the rows of the reference"
         },
         {
           "id": "s05c6",
-          "text": "which shows the agent what the output should look like,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "The second is an example or a template,",
+          "dur": 3.7,
+          "beat": "The second place takes a template"
         },
         {
           "id": "s05c7",
-          "text": "because a finished layout is easier",
-          "dur": 2.8,
-          "beat": ""
+          "text": "which shows the agent what the output should look like.",
+          "dur": 4.5,
+          "beat": "An output copy fills in with the same outline as the template"
         },
         {
           "id": "s05c8",
-          "text": "to follow than an explanation of one.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "The third is a script,",
+          "dur": 2.4,
+          "beat": "The third place takes a script"
         },
         {
           "id": "s05c9",
-          "text": "The third is a script,",
-          "dur": 2.4,
-          "beat": ""
+          "text": "for any step that must give the same answer every time.",
+          "dur": 4.9,
+          "beat": "Two runs grow to exactly the same length"
         },
         {
           "id": "s05c10",
-          "text": "for any step that must give the same answer every time.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "To run a script, the agent needs a tool.",
+          "dur": 4.1,
+          "beat": "The agent, a tool and a script appear in one row"
         },
         {
           "id": "s05c11",
-          "text": "To run a script, the agent needs a tool.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "A tool lets the agent do something, such as run code,",
+          "dur": 4.9,
+          "beat": "The script travels into the tool and an output comes out"
         },
         {
           "id": "s05c12",
-          "text": "A tool lets the agent do something, such as run code,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "while a Skill explains how to use that tool for the task.",
+          "dur": 5.3,
+          "beat": "A Skill folder appears above and a dot travels down to the tool"
         },
         {
           "id": "s05c13",
-          "text": "while a Skill explains how to use that tool for the task.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "The covenant check has one file of each kind.",
+          "dur": 4.1,
+          "beat": "Three named files appear in a row"
         },
         {
           "id": "s05c14",
-          "text": "The covenant check has one file of each kind.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "The bank’s loan agreements let a borrower add certain costs back",
+          "dur": 4.9,
+          "beat": "An earnings block appears with a costs block beside it"
         },
         {
           "id": "s05c15",
-          "text": "The bank’s loan agreements let a borrower add certain costs back",
-          "dur": 4.9,
-          "beat": ""
+          "text": "to its earnings before the debt is compared with them.",
+          "dur": 4.5,
+          "beat": "The costs block slides on top of the earnings"
         },
         {
           "id": "s05c16",
-          "text": "to its earnings before the debt is compared with them.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "A definitions file lists those costs.",
+          "dur": 2.8,
+          "beat": "The definitions file lights up; the total is named"
         },
         {
           "id": "s05c17",
-          "text": "A definitions file lists those costs.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "A script divides debt by those adjusted earnings.",
+          "dur": 3.7,
+          "beat": "Adjusted earnings travel to the script and settle under the debt"
         },
         {
           "id": "s05c18",
-          "text": "A script divides debt by those adjusted earnings.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "Suppose the agreement allows debt of three and a half times earnings,",
+          "dur": 5.3,
+          "beat": "A dashed limit appears at three and a half times"
         },
         {
           "id": "s05c19",
-          "text": "Suppose the agreement allows debt of three and a half times earnings,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "and the script finds three point eight times.",
+          "dur": 3.7,
+          "beat": "A bar grows past the limit while the number counts up"
         },
         {
           "id": "s05c20",
-          "text": "and the script finds three point eight times.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "That is over the limit, so the borrower has breached the covenant,",
+          "dur": 5.3,
+          "beat": "The bar turns red and the finding appears"
         },
         {
           "id": "s05c21",
-          "text": "That is over the limit, so the borrower has breached the covenant,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "and the agent writes that finding into the memo template.",
+          "dur": 4.5,
+          "beat": "The finding travels into the memo"
         },
         {
           "id": "s05c22",
-          "text": "and the agent writes that finding into the memo template.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "The step that uses a file also names it,",
+          "dur": 4.1,
+          "beat": "Three steps appear, each with the path of its file"
         },
         {
           "id": "s05c23",
-          "text": "The step that uses a file also names it,",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
-          "id": "s05c24",
           "text": "so the agent knows when to open it.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A dot travels from each step to its file, which lights up"
         }
       ]
     },
@@ -685,141 +703,147 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "An agent may have dozens of Skills installed, and reading them all",
-          "dur": 5.3,
-          "beat": ""
+          "text": "An agent may have dozens of Skills installed,",
+          "dur": 3.7,
+          "beat": "A dozen folders appear beside an empty context window"
         },
         {
           "id": "s06c2",
-          "text": "for every request would fill its context with unused material.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "and reading them all for every request",
+          "dur": 3.3,
+          "beat": "A frame moves down the rows of folders as the window fills"
         },
         {
           "id": "s06c3",
-          "text": "Skills therefore load by progressive disclosure:",
-          "dur": 2.8,
-          "beat": ""
+          "text": "would fill its context with unused material.",
+          "dur": 3.3,
+          "beat": "The window is nearly full and is named as unused material"
         },
         {
           "id": "s06c4",
-          "text": "the agent reads only enough to make its next decision,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "Skills therefore load by progressive disclosure:",
+          "dur": 2.8,
+          "beat": "The folders clear and the term appears large"
         },
         {
           "id": "s06c5",
-          "text": "and opens more when the task requires it.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "the agent reads only enough to make its next decision,",
+          "dur": 4.5,
+          "beat": "A short card opens with one strip of text"
         },
         {
           "id": "s06c6",
-          "text": "The first stage happens when a session starts.",
+          "text": "and opens more when the task requires it.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The card grows and more text appears"
         },
         {
           "id": "s06c7",
-          "text": "The agent loads the name and description of every installed Skill,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "In practice, this works through Staged Loading.",
+          "dur": 3.3,
+          "beat": "Three numbered stages appear along a dotted path"
         },
         {
           "id": "s06c8",
-          "text": "roughly a hundred tokens each,",
-          "dur": 2.4,
-          "beat": ""
+          "text": "The first stage happens when a session starts.",
+          "dur": 3.7,
+          "beat": "A ring settles on stage one, which is named"
         },
         {
           "id": "s06c9",
-          "text": "because that is enough to recognise a match.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "The agent loads the name and description of every installed Skill,",
+          "dur": 4.9,
+          "beat": "Short name strips appear and the context window takes a thin slice"
         },
         {
           "id": "s06c10",
-          "text": "The second stage happens when a request matches a description.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "roughly a hundred tokens each,",
+          "dur": 2.4,
+          "beat": "The token figure appears under the strips"
         },
         {
           "id": "s06c11",
-          "text": "The agent loads that Skill’s full instructions,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "because that is enough to recognise a match.",
+          "dur": 3.7,
+          "beat": "One strip lights up as the match"
         },
         {
           "id": "s06c12",
-          "text": "best kept under five thousand tokens,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "The second stage happens when a request matches a description.",
+          "dur": 4.5,
+          "beat": "The ring travels to stage two, which is named"
         },
         {
           "id": "s06c13",
-          "text": "since they enter the context window all at once.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "The agent loads that Skill’s full instructions,",
+          "dur": 3.3,
+          "beat": "The full instructions page appears and its lines fill in"
         },
         {
           "id": "s06c14",
-          "text": "The third stage happens during the work.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "best kept under five thousand tokens,",
+          "dur": 2.8,
+          "beat": "The token figure appears under the page"
         },
         {
           "id": "s06c15",
-          "text": "A supporting file opens only when a step calls for it,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "since they enter the context window all at once.",
+          "dur": 4.1,
+          "beat": "The whole block drops into the context window in one move"
         },
         {
           "id": "s06c16",
-          "text": "and a script can return its output",
+          "text": "The third stage happens during the work.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The ring travels to stage three; three closed files appear"
         },
         {
           "id": "s06c17",
-          "text": "without its code entering the context.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "A supporting file opens only when a step calls for it,",
+          "dur": 4.9,
+          "beat": "One file lights up and its block drops into the window"
         },
         {
           "id": "s06c18",
-          "text": "When an analyst asks whether a borrower met its debt limit,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "and a script can return its output",
+          "dur": 3.3,
+          "beat": "An output block leaves the script for the window"
         },
         {
           "id": "s06c19",
-          "text": "the agent matches the request to covenant-check, reads the six steps,",
-          "dur": 4.9,
-          "beat": ""
+          "text": "without its code entering the context.",
+          "dur": 2.8,
+          "beat": "The script stays where it is, named as outside"
         },
         {
           "id": "s06c20",
-          "text": "and opens the definitions file at step two.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "When an analyst asks whether a borrower met its debt limit,",
+          "dur": 4.9,
+          "beat": "The stages clear; an analyst appears with the question"
         },
         {
           "id": "s06c21",
-          "text": "The memo template stays closed until step five.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "the agent matches the request to covenant-check,",
+          "dur": 3.3,
+          "beat": "A dot travels from the question to the covenant-check folder"
         },
         {
           "id": "s06c22",
-          "text": "At each stage, the agent loads more only when the task calls for it,",
-          "dur": 6.2,
-          "beat": ""
+          "text": "reads the six steps, and opens the definitions file at step two.",
+          "dur": 5.3,
+          "beat": "A marker moves along the steps to step two; the definitions file opens"
         },
         {
           "id": "s06c23",
-          "text": "and we can count the tokens that this saves.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "The memo template stays closed until step five.",
+          "dur": 3.7,
+          "beat": "The memo template appears under step five, still closed"
+        },
+        {
+          "id": "s06c24",
+          "text": "We can count the tokens that this saves.",
+          "dur": 3.7,
+          "beat": "A token bar fills a little and stops"
         }
       ]
     },
@@ -832,123 +856,141 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Staged loading saves more as the number of Skills grows.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "Staged Loading saves more context",
+          "dur": 2.4,
+          "beat": "Two Skills and two short bars appear"
         },
         {
           "id": "s07c2",
-          "text": "The agent reads a short description of every Skill,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and becomes more useful as the number of Skills grows.",
+          "dur": 4.5,
+          "beat": "More folders arrive; one bar grows fast and the other barely moves"
         },
         {
           "id": "s07c3",
-          "text": "and it reads the full instructions only for the one it chooses.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "The agent reads a short description of every Skill,",
+          "dur": 4.1,
+          "beat": "The description strip on every folder lights up in turn"
         },
         {
           "id": "s07c4",
-          "text": "Staged loading lowers cost, and it also protects quality,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and it reads the full instructions only for the one it chooses.",
+          "dur": 5.3,
+          "beat": "One folder opens and the short bar grows a little"
         },
         {
           "id": "s07c5",
-          "text": "because a model uses the important text less reliably",
+          "text": "Staged Loading lowers cost, and it also protects quality,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The bars clear; two benefits appear"
         },
         {
           "id": "s07c6",
-          "text": "when irrelevant text surrounds it.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "because a model uses the important text less reliably",
+          "dur": 4.1,
+          "beat": "One important line appears alone in the context"
         },
         {
           "id": "s07c7",
-          "text": "Suppose the bank’s agent has twenty Skills,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "when irrelevant text surrounds it.",
+          "dur": 2.4,
+          "beat": "Irrelevant lines slide in around it and the important line fades"
         },
         {
           "id": "s07c8",
-          "text": "each with five thousand tokens of instructions.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "From our earlier example, let’s suppose the bank’s agent",
+          "dur": 4.1,
+          "beat": "The context clears; the bank’s agent appears"
         },
         {
           "id": "s07c9",
-          "text": "Loading every set would take a hundred thousand tokens",
-          "dur": 4.1,
-          "beat": ""
+          "text": "has twenty Skills, each with five thousand tokens of instructions.",
+          "dur": 4.5,
+          "beat": "The number of Skills and the size of each appear beside it"
         },
         {
           "id": "s07c10",
-          "text": "before the first request arrives.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "Loading every set would take a hundred thousand tokens",
+          "dur": 4.1,
+          "beat": "A long bar grows as the figure counts up"
         },
         {
           "id": "s07c11",
-          "text": "Loading only the names and descriptions takes two thousand,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "before the first request arrives.",
+          "dur": 2.4,
+          "beat": "The first request appears at the end of the bar"
         },
         {
           "id": "s07c12",
-          "text": "or two percent of that.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "Loading only the names and descriptions takes two thousand,",
+          "dur": 4.1,
+          "beat": "A tiny bar on the same scale appears as its figure counts up"
         },
         {
           "id": "s07c13",
-          "text": "When the agent chooses covenant-check, it adds five thousand more,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "or two percent of that.",
+          "dur": 2.4,
+          "beat": "The share appears under the figure"
         },
         {
           "id": "s07c14",
-          "text": "and the other nineteen Skills stay closed.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "When the agent chooses covenant-check, it adds five thousand more,",
+          "dur": 4.5,
+          "beat": "A second small piece joins the tiny bar"
         },
         {
           "id": "s07c15",
-          "text": "Real Skills vary in size, but each new one adds only about a hundred",
-          "dur": 6.2,
-          "beat": ""
+          "text": "and the other nineteen Skills stay closed.",
+          "dur": 3.3,
+          "beat": "A stack of closed folders appears"
         },
         {
           "id": "s07c16",
-          "text": "tokens to the start of a session, so a team can keep a broad library.",
-          "dur": 6.6,
-          "beat": ""
+          "text": "This approach does have one weakness to keep in mind.",
+          "dur": 4.5,
+          "beat": "The bars clear; an agent faces three folders"
         },
         {
           "id": "s07c17",
-          "text": "This approach has one weakness.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "The agent chooses from the names and descriptions alone,",
+          "dur": 4.1,
+          "beat": "A ring moves across the three descriptions"
         },
         {
           "id": "s07c18",
-          "text": "The agent chooses from the names and descriptions alone,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and if it misses the right Skill,",
+          "dur": 3.3,
+          "beat": "The ring settles on the wrong one; the right one is named"
         },
         {
           "id": "s07c19",
-          "text": "and if it misses the right Skill,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "it never sees the rest of that folder.",
+          "dur": 3.7,
+          "beat": "The files inside the right folder show, grey and unopened"
         },
         {
           "id": "s07c20",
-          "text": "it never sees the rest of that folder.",
+          "text": "That’s why it’s often important to only expose",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A crowd of identical folders appears"
+        },
+        {
+          "id": "s07c21",
+          "text": "a smaller number of Skills to an agent,",
+          "dur": 3.7,
+          "beat": "Most folders leave and three spread out"
+        },
+        {
+          "id": "s07c22",
+          "text": "and ensure they’re as different from each other as possible,",
+          "dur": 4.5,
+          "beat": "The three folders take clearly different colours"
+        },
+        {
+          "id": "s07c23",
+          "text": "to make it easier for an agent to identify the right one.",
+          "dur": 5.3,
+          "beat": "A dot travels from the agent straight to one folder, which is checked"
         }
       ]
     },
@@ -961,129 +1003,135 @@
       "cues": [
         {
           "id": "s08c1",
-          "text": "A match between a request",
-          "dur": 2.4,
-          "beat": ""
+          "text": "A match between a request and a description",
+          "dur": 3.7,
+          "beat": "A request and a description appear, facing each other"
         },
         {
           "id": "s08c2",
-          "text": "and a description is a judgment the model makes,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "is a judgment the model makes,",
+          "dur": 2.8,
+          "beat": "The model appears between them and the request moves toward it"
         },
         {
           "id": "s08c3",
           "text": "so a relevant Skill can stay closed.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A relevant folder appears under the description, closed"
         },
         {
           "id": "s08c4",
           "text": "The model is predicting, from a few lines of text,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The lines of the description light up one by one"
         },
         {
           "id": "s08c5",
-          "text": "whether a Skill will help, and some of its predictions are wrong.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "whether a Skill will help,",
+          "dur": 2.4,
+          "beat": "The question the model asks appears"
         },
         {
           "id": "s08c6",
-          "text": "In an April twenty twenty-six preprint,",
-          "dur": 2.8,
-          "beat": ""
+          "text": "and some of its predictions can be wrong.",
+          "dur": 3.7,
+          "beat": "Three predictions arrive; the last one is wrong"
         },
         {
           "id": "s08c7",
-          "text": "researchers at UC Santa Barbara",
-          "dur": 2.4,
-          "beat": ""
+          "text": "In an April twenty twenty-six preprint,",
+          "dur": 2.8,
+          "beat": "The model clears; the preprint appears with its date"
         },
         {
           "id": "s08c8",
-          "text": "and MIT measured how often Claude loaded Skills in realistic settings.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "researchers at UC Santa Barbara and MIT measured",
+          "dur": 3.7,
+          "beat": "The two institutions appear on it"
         },
         {
           "id": "s08c9",
-          "text": "Claude loaded them forty-four percent of the time.",
+          "text": "how often Claude loaded Skills in realistic settings.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "An empty ring appears with its label"
         },
         {
           "id": "s08c10",
-          "text": "When the researchers rewrote the Skills for each task,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "In that study, Claude loaded them forty-four percent of the time.",
+          "dur": 4.9,
+          "beat": "The ring fills to 44% as the number counts up"
         },
         {
           "id": "s08c11",
-          "text": "that rose to seventy-two percent.",
-          "dur": 2.4,
-          "beat": ""
+          "text": "When the researchers rewrote the Skills for each task,",
+          "dur": 4.1,
+          "beat": "The lines of a whole Skill are wiped and written again"
         },
         {
           "id": "s08c12",
-          "text": "They also report that agents struggle to recognise a relevant Skill",
-          "dur": 4.9,
-          "beat": ""
+          "text": "that rose to seventy-two percent.",
+          "dur": 2.4,
+          "beat": "The ring fills on to 72%, leaving a mark at 44%"
         },
         {
           "id": "s08c13",
-          "text": "from its name and description alone.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "They also report that agents can struggle to recognise",
+          "dur": 4.1,
+          "beat": "The Skill dims except for its name and description"
         },
         {
           "id": "s08c14",
-          "text": "These figures come from one preprint, so the exact numbers may change.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "a relevant Skill from its name and description alone.",
+          "dur": 4.1,
+          "beat": "The two short lines left visible are named"
         },
         {
           "id": "s08c15",
-          "text": "The safer lesson is that agents often miss a relevant Skill.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "These figures come from one preprint, so the exact numbers may change,",
+          "dur": 5.3,
+          "beat": "The preprint is outlined, then the figure in the ring turns grey"
         },
         {
           "id": "s08c16",
-          "text": "A miss is also hard to detect.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "but the safer lesson is that agents often miss a relevant Skill.",
+          "dur": 5.3,
+          "beat": "The unfilled part of the ring turns yellow and is named"
         },
         {
           "id": "s08c17",
-          "text": "The agent raises no error and answers from general knowledge,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "These misses can also be hard to detect.",
+          "dur": 3.7,
+          "beat": "The ring clears; an agent hands over an answer"
         },
         {
           "id": "s08c18",
-          "text": "without the team’s definitions, template or script.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "The agent raises no error and answers from general knowledge,",
+          "dur": 4.5,
+          "beat": "The answer shows no error; general knowledge feeds the agent"
         },
         {
           "id": "s08c19",
-          "text": "The description therefore decides whether the agent",
+          "text": "without the team’s definitions, template or script.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Three team files appear, grey and unconnected"
         },
         {
           "id": "s08c20",
-          "text": "uses anything inside the folder,",
-          "dur": 2.4,
-          "beat": ""
+          "text": "The description therefore decides",
+          "dur": 2.0,
+          "beat": "The answer clears; the description stands alone"
         },
         {
           "id": "s08c21",
+          "text": "whether the agent uses anything inside the folder,",
+          "dur": 3.7,
+          "beat": "A dot travels from the description to the folder, which opens"
+        },
+        {
+          "id": "s08c22",
           "text": "and it deserves the same testing as the instructions.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Two test bars grow to the same length and both are checked"
         }
       ]
     },
@@ -1096,135 +1144,165 @@
       "cues": [
         {
           "id": "s09c1",
-          "text": "Even a Skill that loads reliably takes effort to write,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "Even a Skill that loads reliably takes effort",
+          "dur": 3.7,
+          "beat": "A Skill folder appears"
         },
         {
           "id": "s09c2",
-          "text": "test and maintain, so we build one only",
-          "dur": 3.7,
-          "beat": ""
+          "text": "to write, test and maintain,",
+          "dur": 2.4,
+          "beat": "Three pieces of work stack up beside it"
         },
         {
           "id": "s09c3",
-          "text": "when a simpler approach is no longer enough.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "so we build one only when a simpler approach is no longer enough.",
+          "dur": 5.8,
+          "beat": "A simple prompt appears next to it, much smaller"
         },
         {
           "id": "s09c4",
-          "text": "There are four approaches, from simplest to most complex,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "The choice then, for tasks at this level of agentic complexity,",
+          "dur": 4.9,
+          "beat": "The folder clears; the first of four steps rises"
         },
         {
           "id": "s09c5",
-          "text": "and a specific condition tells us when to move to the next one.",
-          "dur": 5.8,
-          "beat": ""
+          "text": "is often among four approaches.",
+          "dur": 2.4,
+          "beat": "The other three steps rise"
         },
         {
           "id": "s09c6",
-          "text": "A one-off prompt suits a task that is new or unlikely to return.",
-          "dur": 5.8,
-          "beat": ""
+          "text": "They go from simplest to most complex,",
+          "dur": 3.3,
+          "beat": "The steps light up in order, from low to high"
         },
         {
           "id": "s09c7",
-          "text": "Once the task recurs, or colleagues need the same result,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "and a specific condition tells us when to move to the next one.",
+          "dur": 5.8,
+          "beat": "Dotted links appear between the steps"
         },
         {
           "id": "s09c8",
-          "text": "it belongs in a prompt file that someone runs by hand.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "A one-off goal-oriented prompt suits a task that is new",
+          "dur": 4.5,
+          "beat": "A task marker lands on the first step, which is named"
         },
         {
           "id": "s09c9",
-          "text": "The prompt file is no longer enough",
-          "dur": 3.3,
-          "beat": ""
+          "text": "or exploratory in nature, and unlikely to return.",
+          "dur": 3.7,
+          "beat": "The condition for the first step appears"
         },
         {
           "id": "s09c10",
-          "text": "when the task needs reference files or scripts,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "Once the task recurs, or colleagues need the same result,",
+          "dur": 4.5,
+          "beat": "The condition for the second step appears"
         },
         {
           "id": "s09c11",
-          "text": "or when the instructions must load without anyone remembering them.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "it belongs in a prompt file that someone runs by hand.",
+          "dur": 4.9,
+          "beat": "The marker climbs to the second step"
         },
         {
           "id": "s09c12",
-          "text": "That calls for a Skill, which suits repeated work that takes judgment",
-          "dur": 5.3,
-          "beat": ""
+          "text": "Prompt files, however, are no longer enough",
+          "dur": 3.3,
+          "beat": "The second step dims under the marker"
         },
         {
           "id": "s09c13",
-          "text": "and ends with a person’s review.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "when the task needs reference files or scripts,",
+          "dur": 3.7,
+          "beat": "The first condition for the third step appears"
         },
         {
           "id": "s09c14",
-          "text": "When steps must run identically at volume, span several systems,",
+          "text": "or when the instructions must load without anyone remembering them.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The second condition for the third step appears"
         },
         {
           "id": "s09c15",
-          "text": "or wait for approvals, we move to a GenAI workflow,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "That calls for a Skill,",
+          "dur": 2.4,
+          "beat": "The marker climbs to the third step"
         },
         {
           "id": "s09c16",
-          "text": "where code fixes the sequence and calls the model at set points.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "which suits repeated work that takes judgment",
+          "dur": 3.3,
+          "beat": "The step shows that it takes judgment"
         },
         {
           "id": "s09c17",
-          "text": "The covenant check began as one question about one borrower.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "and ends with a person’s review.",
+          "dur": 2.8,
+          "beat": "A reviewer appears on the step"
         },
         {
           "id": "s09c18",
-          "text": "It became a prompt file when it returned every quarter, and a Skill",
-          "dur": 5.8,
-          "beat": ""
+          "text": "But, when steps must run identically at volume, span several systems,",
+          "dur": 4.9,
+          "beat": "Two conditions for the fourth step appear one after the other"
         },
         {
           "id": "s09c19",
-          "text": "when it needed the definitions, the template and the script.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "or have stages such as waiting for approvals,",
+          "dur": 3.7,
+          "beat": "The third condition for the fourth step appears"
         },
         {
           "id": "s09c20",
-          "text": "It stays a Skill while an analyst reviews each memo.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "we move to a GenAI workflow,",
+          "dur": 2.8,
+          "beat": "The marker climbs to the fourth step"
         },
         {
           "id": "s09c21",
-          "text": "Turning it into a workflow would add effort",
-          "dur": 3.7,
-          "beat": ""
+          "text": "where code fixes the sequence and only calls the model at set points.",
+          "dur": 5.8,
+          "beat": "A fixed chain of stages appears on the step and one of them lights up"
         },
         {
           "id": "s09c22",
-          "text": "that this task does not need.",
+          "text": "In our example so far, the covenant check began",
+          "dur": 4.1,
+          "beat": "The conditions clear; the marker returns as the covenant check"
+        },
+        {
+          "id": "s09c23",
+          "text": "as one question about one borrower.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Its first form appears above the first step"
+        },
+        {
+          "id": "s09c24",
+          "text": "It became a prompt file when it returned every quarter,",
+          "dur": 4.5,
+          "beat": "The covenant check climbs to the second step"
+        },
+        {
+          "id": "s09c25",
+          "text": "and a Skill when it needed the definitions,",
+          "dur": 3.7,
+          "beat": "It climbs to the third step"
+        },
+        {
+          "id": "s09c26",
+          "text": "the template and the script.",
+          "dur": 2.4,
+          "beat": "The three files that moved it there are named"
+        },
+        {
+          "id": "s09c27",
+          "text": "It stays a Skill while an analyst reviews each memo.",
+          "dur": 4.5,
+          "beat": "An analyst appears on the third step, which is outlined"
         }
       ]
     },
@@ -1237,99 +1315,111 @@
       "cues": [
         {
           "id": "s10c1",
-          "text": "An agent Skill packages the method for one kind of task in a folder,",
+          "text": "An Agent Skill packages the method for one kind of task in a folder,",
           "dur": 6.2,
-          "beat": ""
+          "beat": "The first point appears beside the covenant-check folder"
         },
         {
           "id": "s10c2",
           "text": "with SKILL.md directing the work and supporting files behind it.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "SKILL.md rises out of the folder"
         },
         {
           "id": "s10c3",
           "text": "If the description is vague, the agent may never open the folder,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The second point appears and the file slips back"
         },
         {
           "id": "s10c4",
           "text": "however good the instructions inside are.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The folder stays closed and pale"
         },
         {
           "id": "s10c5",
-          "text": "The agent loads the rest in stages, so a team can keep many Skills",
-          "dur": 6.2,
-          "beat": ""
+          "text": "The agent loads the rest in stages,",
+          "dur": 3.3,
+          "beat": "The third point appears and the file rises part of the way"
         },
         {
           "id": "s10c6",
-          "text": "and pay for the detail only when a task uses it.",
-          "dur": 4.9,
-          "beat": ""
+          "text": "so we pay for the detail only when a task uses it.",
+          "dur": 5.3,
+          "beat": "The file rises fully"
         },
         {
           "id": "s10c7",
-          "text": "We start with a one-off prompt, and move to a prompt file, a Skill",
-          "dur": 6.2,
-          "beat": ""
+          "text": "We start with a one-off prompt,",
+          "dur": 2.8,
+          "beat": "The fourth point appears"
         },
         {
           "id": "s10c8",
-          "text": "or a workflow only when the simpler approach is no longer enough.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "and move to a prompt file, a Skill or a workflow",
+          "dur": 4.9,
+          "beat": "Four short steps rise under the folder"
         },
         {
           "id": "s10c9",
-          "text": "One check is worth making now.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "only when the simpler approach is no longer enough.",
+          "dur": 4.1,
+          "beat": "The highest steps light up last"
         },
         {
           "id": "s10c10",
-          "text": "Read your Skill’s description alone, with the rest of the file closed,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "One check is worth making now.",
+          "dur": 2.8,
+          "beat": "The folder clears and a SKILL.md page takes its place"
         },
         {
           "id": "s10c11",
-          "text": "and ask whether it says when to use the Skill.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "Read your Skill’s description alone,",
+          "dur": 2.4,
+          "beat": "The description at the top of the page lights up"
         },
         {
           "id": "s10c12",
-          "text": "If it does not, add the situations",
+          "text": "with the rest of the file closed,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A cover slides over the rest of the page"
         },
         {
           "id": "s10c13",
-          "text": "and the words your colleagues would use.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "and ask whether it says when to use the Skill.",
+          "dur": 4.5,
+          "beat": "The question appears on the cover"
         },
         {
           "id": "s10c14",
-          "text": "Once the Skill opens reliably,",
-          "dur": 2.4,
-          "beat": ""
+          "text": "If it does not, add the situations",
+          "dur": 3.3,
+          "beat": "One new line writes itself into the description"
         },
         {
           "id": "s10c15",
-          "text": "its answers depend on what we put inside,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "and the words your colleagues would use.",
+          "dur": 3.3,
+          "beat": "A second new line writes itself in"
         },
         {
           "id": "s10c16",
+          "text": "Once the Skill opens reliably,",
+          "dur": 2.4,
+          "beat": "The cover fades and the page turns navy at the edge"
+        },
+        {
+          "id": "s10c17",
+          "text": "its answers depend on what we put inside,",
+          "dur": 3.7,
+          "beat": "The lines inside the page fill in"
+        },
+        {
+          "id": "s10c18",
           "text": "which is where the next video starts.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "All four points stay lit"
         }
       ]
     },
@@ -1342,7 +1432,7 @@
       "cues": [
         {
           "id": "outroc1",
-          "text": "An agent Skill is a folder of know-how for one kind of task.",
+          "text": "An Agent Skill is a folder of know-how for one kind of task.",
           "dur": 5.8,
           "beat": "Principle card 1 rises in"
         },

@@ -22,11 +22,43 @@ slides:
     idea: An analyst’s single prompt file tries to hold rules, a definitions table and a calculation, and splits
     labels: [Rules, Definitions, Calculation]
     narration: >
-      A reusable prompt file works well until the task it describes outgrows a single page. The rules multiply,
-      someone adds a table of definitions, and then a calculation has to come out the same way every time. All three sit in one Markdown file, and the model reads the whole file on every run, so we pay for all of it in tokens. Models also follow instructions less reliably as the file that holds them grows longer. The format built for this
-      situation is the agent Skill, which gives the rules, the definitions and the calculation separate places
-      and lets the agent open each one when the work requires it. What goes inside a Skill, how does an agent
-      decide to open it, and when does a task need one?
+      A reusable prompt file works well until the task it describes outgrows a single page.
+      The rules multiply, someone adds a table of definitions, and then a calculation has to come out the same way every time.
+      All three sit in one Markdown file, and the model reads the whole file on every run, so we pay for all of it in tokens.
+      Models also follow instructions less reliably as the file that holds them grows longer.
+      The format built for this situation is called the “Agent Skill”, which gives the rules, the definitions and the calculation separate places and lets the agent open each one when the work requires it.
+      What goes inside a Skill, how does an agent decide to open it, and when does a task need one?
+    cues:
+      - text: "A reusable prompt file works well"
+        beat: "A short prompt file appears with a few rules in it"
+      - text: "until the task it describes outgrows a single page."
+        beat: "A dashed page limit appears and the file grows toward it"
+      - text: "The rules multiply, someone adds a table of definitions,"
+        beat: "More rules land, then a definitions table pushes the file past the limit"
+      - text: "and then a calculation has to come out the same way every time."
+        beat: "A calculation is added and the file grows again"
+      - text: "All three sit in one Markdown file,"
+        beat: "The three section names light up and one outline closes around them"
+      - text: "and the model reads the whole file on every run,"
+        beat: "A reading bar travels from the top of the file to the bottom; the model lights up"
+      - text: "so we pay for all of it in tokens."
+        beat: "A token bar fills completely under the model"
+      - text: "Models also follow instructions less reliably"
+        beat: "Two of the rules turn yellow"
+      - text: "as the file that holds them grows longer."
+        beat: "The file grows a little more and a warning badge lands on it"
+      - text: "The format built for this situation is called the “Agent Skill”,"
+        beat: "The file clears and a folder named Agent Skill takes its place"
+      - text: "which gives the rules, the definitions and the calculation"
+        beat: "Three cards leave the folder one after another"
+      - text: "separate places and lets the agent open each one"
+        beat: "Each card rests in its own place; the agent arrives beside the folder"
+      - text: "when the work requires it."
+        beat: "A dot travels from the agent to one card, which lights up"
+      - text: "What goes inside a Skill, how does an agent decide to open it,"
+        beat: "The cards clear; two questions appear under the folder"
+      - text: "and when does a task need one?"
+        beat: "The third question appears"
     sources:
       - claim: A prompt file reaches its limit when instructions grow long, or it needs supporting references or scripts
         refs: [research-brief-gemini, research-brief-claude]
@@ -48,24 +80,95 @@ slides:
       - Follow three stages of loading
       - Choose between prompt, file, Skill and workflow
     narration: >
-      Those questions build on each other, because we cannot judge when a task needs a Skill before we know what
-      one holds and how it loads. Three terms carry the explanation, and we define each as it comes up: Skill,
-      description, and progressive disclosure. We read the parts of a SKILL.md file, then place references,
-      examples and scripts around it. After that, we follow three stages of loading and count the tokens they
-      save. Finally, we choose between a one-off prompt, a prompt file, a Skill and a workflow.
+      Those three questions build on each other, because we cannot judge when a task needs a Skill before we know what exactly a Skill holds, and how it loads.
+      Three terms carry the explanation, and we define each as it comes up: Skill, Description, and Progressive Disclosure.
+      We read the parts of a SKILL.md file, then place references, examples and scripts around it.
+      After that, we follow three stages of loading and count the tokens they save.
+      Finally, we understand how to choose among a one-off prompt, a prompt file, a Skill and a GenAI workflow, because each has its place in your toolkit.
+    cues:
+      - text: "Those three questions build on each other,"
+        beat: "Three tiles appear in a row: contents, loading, choice"
+      - text: "because we cannot judge when a task needs a Skill"
+        beat: "The third tile is outlined and waits"
+      - text: "before we know what exactly a Skill holds, and how it loads."
+        beat: "A dot travels through the first two tiles to the third, which lights up"
+      - text: "Three terms carry the explanation, and we define each as it comes up:"
+        beat: "The tiles clear; the first agenda item appears"
+      - text: "Skill, Description, and Progressive Disclosure."
+        beat: "Three term pills appear one by one under the first item"
+      - text: "We read the parts of a SKILL.md file,"
+        beat: "The second item appears"
+      - text: "then place references, examples and scripts around it."
+        beat: "The third item appears"
+      - text: "After that, we follow three stages of loading"
+        beat: "The fourth item appears with a long token bar beside it"
+      - text: "and count the tokens they save."
+        beat: "The token bar shrinks to a short one"
+      - text: "Finally, we understand how to choose among a one-off prompt,"
+        beat: "The fifth item appears and the first of four steps rises beside it"
+      - text: "a prompt file, a Skill and a GenAI workflow,"
+        beat: "Three more steps rise, each taller than the last"
+      - text: "because each has its place in your toolkit."
+        beat: "All five numbers turn navy and hold"
   - layout: definition
     title: A folder for one kind of task
     tagline: Stored know-how, built around a SKILL.md file
     idea: A folder opens around one SKILL.md file and takes on one kind of task
     labels: [Skill, Folder, SKILL.md, One kind of task]
     narration: >
-      A Skill is a folder of stored know-how for doing one kind of task, built around a file named SKILL.md. An
-      agent, a system that plans and acts through tools across several steps, opens the folder when a task calls
-      for it. Rules, reference material and code are updated at different times. A folder keeps them in separate files, so we can review and replace each one alone. Keeping each folder to one kind of task helps the agent choose the right one. If a folder covered five jobs, the agent could not easily tell which requests it was meant for. A Skill never trains the model. The agent reads the files as context and no weights change, so the quality of the result still depends on which model we use. The format is
-      an open standard, hosted since October twenty twenty-six by the Agentic AI Foundation, so one folder can
-      serve agents from different vendors. Consider a commercial bank with a Skill named covenant-check. It
-      covers one task: checking whether a borrower has kept a covenant, a condition the borrower accepts for the
-      life of the loan. Whatever else that folder holds, the agent starts from one file.
+      A Skill is a folder of stored know-how for doing one kind of task, built around a file conventionally named SKILL.md.
+      An agent, a system built around a large language model that plans and acts through tools across several steps, opens the Skill folder when a task calls for it.
+      A folder keeps rules, reference material and code in separate files, so we can review and replace each one alone.
+      Keeping each folder to one kind of task helps the agent choose the right one.
+      It’s important to recognise that, like prompting, a Skill never trains the model.
+      The agent reads the files as context and no model weights change, so the quality of the result still depends on which model we use.
+      The format is an open standard, hosted since October twenty twenty-six by the Agentic AI Foundation, so one folder can serve agents from different vendors.
+      As an example, consider a commercial bank with a Skill named covenant-check.
+      It covers one task: checking whether a borrower has kept a covenant, a condition the borrower accepts for the life of the loan.
+      Whatever else that folder holds, the agent starts from one file.
+    cues:
+      - text: "A Skill is a folder of stored know-how for doing one kind of task,"
+        beat: "The term Skill appears large, then a folder and its short definition"
+      - text: "built around a file conventionally named SKILL.md."
+        beat: "A SKILL.md file rises out of the folder"
+      - text: "An agent, a system built around a large language model"
+        beat: "The agent appears facing the folder"
+      - text: "that plans and acts through tools across several steps,"
+        beat: "Three step dots under the agent fill in order"
+      - text: "opens the Skill folder when a task calls for it."
+        beat: "A task reaches the agent, a dot travels to the folder and the file rises"
+      - text: "A folder keeps rules, reference material and code in separate files,"
+        beat: "Inside one wide folder, three separate file cards appear"
+      - text: "so we can review and replace each one alone."
+        beat: "The middle file slides out and a new one takes its place; the others stay"
+      - text: "Keeping each folder to one kind of task"
+        beat: "Three folders appear, one task on each"
+      - text: "helps the agent choose the right one."
+        beat: "A dot travels from the agent to one folder, which lifts and lights up"
+      - text: "It’s important to recognise that, like prompting,"
+        beat: "A prompt block moves into the context window"
+      - text: "a Skill never trains the model."
+        beat: "A Skill block moves into the same window; the model appears beyond it"
+      - text: "The agent reads the files as context and no model weights change,"
+        beat: "The context connects to the model and the weights stay as they were"
+      - text: "so the quality of the result still depends on which model we use."
+        beat: "Two result bars grow to different lengths for two models"
+      - text: "The format is an open standard,"
+        beat: "A folder appears with the label Open standard"
+      - text: "hosted since October twenty twenty-six by the Agentic AI Foundation,"
+        beat: "The host appears under the label; three agents appear"
+      - text: "so one folder can serve agents from different vendors."
+        beat: "Dots travel from the one folder to three agents, which light up in turn"
+      - text: "As an example, consider a commercial bank"
+        beat: "A bank building appears"
+      - text: "with a Skill named covenant-check."
+        beat: "A folder named covenant-check moves out from the bank"
+      - text: "It covers one task: checking whether a borrower has kept a covenant,"
+        beat: "The borrower appears with a covenant attached"
+      - text: "a condition the borrower accepts for the life of the loan."
+        beat: "A bar grows along the whole life of the loan"
+      - text: "Whatever else that folder holds, the agent starts from one file."
+        beat: "SKILL.md rises from the folder and lights up"
     sources:
       - claim: A Skill is a folder of stored know-how for one kind of task, built around a SKILL.md file
         refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
@@ -108,15 +211,67 @@ slides:
       5. Fill in assets/memo-template.md.
       6. Hand the memo to a credit analyst for review.
     narration: >
-      A SKILL.md file has two parts, and the agent reads them at different moments. The first is a short block
-      of YAML with two required fields. The name identifies the Skill and matches the name of its folder. The
-      description says what the Skill does and when to use it, and the agent decides from that text whether to
-      open the folder. The description needs both of these. If it names only the subject, the agent has to guess when to use the Skill. The second part is the instructions, steps and rules in Markdown,
-      which the agent reads only after it has chosen the Skill. The covenant-check description says that it
-      checks a borrower’s quarterly certificate, a statement of debt and earnings, against the debt limit in the
-      loan agreement. It adds when to use the Skill: a certificate has arrived, or a covenant review is due. Six
-      numbered instructions follow, from reading the figures to handing a memo to a credit analyst. The agent uses the description to decide whether to open the Skill, and then follows the instructions to do the work. Three of those six steps also
-      point to another file.
+      A SKILL.md file has two parts, and the agent reads them at different moments.
+      The first is a short block of YAML with two required fields, the name and the description.
+      YAML is a simple, structured key-value format that’s easy for people to write and lets the agent reliably pull out a Skill’s metadata without reading the rest of the file.
+      The name in the YAML identifies the Skill and matches the name of its folder.
+      The description in the YAML says what the Skill does and when to use it, and the agent decides from that text whether to open the folder.
+      The second part of the SKILL.md file is the instructions, steps and rules in Markdown, which the agent reads only after it has chosen the Skill.
+      In the covenant-check example, the description might say that it checks a borrower’s quarterly certificate, a statement of debt and earnings, against the debt limit in the loan agreement.
+      It adds when to use the Skill: a certificate has arrived, or a covenant review is due.
+      Six numbered instructions follow, from reading the figures to handing a memo to a credit analyst.
+      Three of those six steps also point to another file.
+    cues:
+      - text: "A SKILL.md file has two parts,"
+        beat: "The file appears with its first part shaded"
+      - text: "and the agent reads them at different moments."
+        beat: "The shading moves to the second part; each part gets its reading moment"
+      - text: "The first is a short block of YAML with two required fields,"
+        beat: "The shading returns to the YAML block, now named"
+      - text: "the name and the description."
+        beat: "Two field pills appear, name and description"
+      - text: "YAML is a simple, structured key-value format"
+        beat: "The keys in the file turn blue; a key tile appears"
+      - text: "that’s easy for people to write"
+        beat: "A value tile appears beside the key and its line writes itself"
+      - text: "and lets the agent reliably pull out a Skill’s metadata"
+        beat: "A metadata chip travels from the file to the agent"
+      - text: "without reading the rest of the file."
+        beat: "The instructions in the file dim"
+      - text: "The name in the YAML identifies the Skill"
+        beat: "The shading narrows to the name line"
+      - text: "and matches the name of its folder."
+        beat: "The name moves down onto a folder"
+      - text: "The description in the YAML says what the Skill does"
+        beat: "The shading covers the description; the first sentence turns blue"
+      - text: "and when to use it,"
+        beat: "The second sentence turns blue and its label appears"
+      - text: "and the agent decides from that text whether to open the folder."
+        beat: "A dot travels from the agent to the folder and its file rises"
+      - text: "The second part of the SKILL.md file is the instructions,"
+        beat: "The shading moves down to the numbered steps"
+      - text: "steps and rules in Markdown,"
+        beat: "The label Steps in Markdown appears"
+      - text: "which the agent reads only after it has chosen the Skill."
+        beat: "The chosen folder appears and its instructions rise out of it"
+      - text: "In the covenant-check example, the description might say"
+        beat: "The shading returns to the description"
+      - text: "that it checks a borrower’s quarterly certificate,"
+        beat: "The first sentence turns blue and a certificate appears"
+      - text: "a statement of debt and earnings,"
+        beat: "Debt and earnings bars grow on the certificate"
+      - text: "against the debt limit in the loan agreement."
+        beat: "A dashed limit appears across the debt bar"
+      - text: "It adds when to use the Skill:"
+        beat: "The shading moves to the second sentence, which turns blue"
+      - text: "a certificate has arrived, or a covenant review is due."
+        beat: "Two occasions appear one after the other"
+      - text: "Six numbered instructions follow,"
+        beat: "The shading covers the six steps"
+      - text: "from reading the figures to handing a memo to a credit analyst."
+        beat: "A marker travels down the steps and a memo reaches the analyst"
+      - text: "Three of those six steps also point to another file."
+        beat: "Three file paths turn blue and three file cards appear"
     sources:
       - claim: SKILL.md is YAML frontmatter followed by a Markdown body; name and description are the required fields, and the name matches the folder
         refs: [research-brief-claude, research-brief-gemini]
@@ -136,12 +291,66 @@ slides:
     idea: Three supporting files take their places around SKILL.md, and each is called by the step that needs it
     labels: [Definitions file, Memo template, Ratio script]
     narration: >
-      Supporting files hold the detail that only one step needs, which keeps the instructions short, and they
-      come in three kinds. The first is reference material, such as definitions, tables or policy, which the
-      agent consults. The second is an example or a template, which shows the agent what the output should look like, because a finished layout is easier to follow than an explanation of one. The third is a script, for any step that
-      must give the same answer every time. To run a script, the agent needs a tool. A tool lets the agent do something, such as run code, while a Skill explains how to use that tool for the task. The covenant check has one file
-      of each kind. The bank’s loan agreements let a borrower add certain costs back to its earnings before the debt is compared with them. A definitions file lists those costs. A script divides debt by those adjusted earnings. Suppose the agreement allows debt of three and a half times earnings, and the script finds three point eight times. That is over the limit, so the borrower has breached the covenant, and the agent writes that finding into the memo template. The step that uses a file also names it, so the
-      agent knows when to open it.
+      Supporting files hold the detail that only one step needs, which keeps the instructions short, and these supporting files come in three kinds.
+      The first is reference material, such as definitions, tables or policy, which the agent consults.
+      The second is an example or a template, which shows the agent what the output should look like.
+      The third is a script, for any step that must give the same answer every time.
+      To run a script, the agent needs a tool.
+      A tool lets the agent do something, such as run code, while a Skill explains how to use that tool for the task.
+      The covenant check has one file of each kind.
+      The bank’s loan agreements let a borrower add certain costs back to its earnings before the debt is compared with them.
+      A definitions file lists those costs.
+      A script divides debt by those adjusted earnings.
+      Suppose the agreement allows debt of three and a half times earnings, and the script finds three point eight times.
+      That is over the limit, so the borrower has breached the covenant, and the agent writes that finding into the memo template.
+      The step that uses a file also names it, so the agent knows when to open it.
+    cues:
+      - text: "Supporting files hold the detail that only one step needs,"
+        beat: "A block of detail leaves SKILL.md and settles in its own file"
+      - text: "which keeps the instructions short,"
+        beat: "SKILL.md closes the gap and becomes shorter"
+      - text: "and these supporting files come in three kinds."
+        beat: "Three empty places appear beside SKILL.md"
+      - text: "The first is reference material,"
+        beat: "The first place takes a reference file"
+      - text: "such as definitions, tables or policy, which the agent consults."
+        beat: "A lookup marker moves down the rows of the reference"
+      - text: "The second is an example or a template,"
+        beat: "The second place takes a template"
+      - text: "which shows the agent what the output should look like."
+        beat: "An output copy fills in with the same outline as the template"
+      - text: "The third is a script,"
+        beat: "The third place takes a script"
+      - text: "for any step that must give the same answer every time."
+        beat: "Two runs grow to exactly the same length"
+      - text: "To run a script, the agent needs a tool."
+        beat: "The agent, a tool and a script appear in one row"
+      - text: "A tool lets the agent do something, such as run code,"
+        beat: "The script travels into the tool and an output comes out"
+      - text: "while a Skill explains how to use that tool for the task."
+        beat: "A Skill folder appears above and a dot travels down to the tool"
+      - text: "The covenant check has one file of each kind."
+        beat: "Three named files appear in a row"
+      - text: "The bank’s loan agreements let a borrower add certain costs back"
+        beat: "An earnings block appears with a costs block beside it"
+      - text: "to its earnings before the debt is compared with them."
+        beat: "The costs block slides on top of the earnings"
+      - text: "A definitions file lists those costs."
+        beat: "The definitions file lights up; the total is named"
+      - text: "A script divides debt by those adjusted earnings."
+        beat: "Adjusted earnings travel to the script and settle under the debt"
+      - text: "Suppose the agreement allows debt of three and a half times earnings,"
+        beat: "A dashed limit appears at three and a half times"
+      - text: "and the script finds three point eight times."
+        beat: "A bar grows past the limit while the number counts up"
+      - text: "That is over the limit, so the borrower has breached the covenant,"
+        beat: "The bar turns red and the finding appears"
+      - text: "and the agent writes that finding into the memo template."
+        beat: "The finding travels into the memo"
+      - text: "The step that uses a file also names it,"
+        beat: "Three steps appear, each with the path of its file"
+      - text: "so the agent knows when to open it."
+        beat: "A dot travels from each step to its file, which lights up"
     sources:
       - claim: Optional folders hold references, assets such as templates, and scripts, loaded only when required
         refs: [research-brief-claude, research-brief-gemini]
@@ -165,17 +374,67 @@ slides:
     idea: A request passes three gates; the label is read, the instructions open, then one supporting file slides out
     labels: [Name and description, Full instructions, Supporting files]
     narration: >
-      An agent may have dozens of Skills installed, and reading them all for every request would fill its
-      context with unused material. Skills therefore load by progressive disclosure: the agent reads only enough
-      to make its next decision, and opens more when the task requires it. The first stage happens when a
-      session starts. The agent loads the name and description of every installed Skill, roughly a hundred
-      tokens each, because that is enough to recognise a match. The second stage happens when a request matches
-      a description. The agent loads that Skill’s full instructions, best kept under five thousand tokens, since
-      they enter the context window all at once. The third stage happens during the work. A supporting file
-      opens only when a step calls for it, and a script can return its output without its code entering the
-      context. When an analyst asks whether a borrower met its debt limit, the agent matches the request to
-      covenant-check, reads the six steps, and opens the definitions file at step two. The memo template stays
-      closed until step five. At each stage, the agent loads more only when the task calls for it, and we can count the tokens that this saves.
+      An agent may have dozens of Skills installed, and reading them all for every request would fill its context with unused material.
+      Skills therefore load by progressive disclosure: the agent reads only enough to make its next decision, and opens more when the task requires it.
+      In practice, this works through Staged Loading.
+      The first stage happens when a session starts.
+      The agent loads the name and description of every installed Skill, roughly a hundred tokens each, because that is enough to recognise a match.
+      The second stage happens when a request matches a description.
+      The agent loads that Skill’s full instructions, best kept under five thousand tokens, since they enter the context window all at once.
+      The third stage happens during the work.
+      A supporting file opens only when a step calls for it, and a script can return its output without its code entering the context.
+      When an analyst asks whether a borrower met its debt limit, the agent matches the request to covenant-check, reads the six steps, and opens the definitions file at step two.
+      The memo template stays closed until step five.
+      We can count the tokens that this saves.
+    cues:
+      - text: "An agent may have dozens of Skills installed,"
+        beat: "A dozen folders appear beside an empty context window"
+      - text: "and reading them all for every request"
+        beat: "A frame moves down the rows of folders as the window fills"
+      - text: "would fill its context with unused material."
+        beat: "The window is nearly full and is named as unused material"
+      - text: "Skills therefore load by progressive disclosure:"
+        beat: "The folders clear and the term appears large"
+      - text: "the agent reads only enough to make its next decision,"
+        beat: "A short card opens with one strip of text"
+      - text: "and opens more when the task requires it."
+        beat: "The card grows and more text appears"
+      - text: "In practice, this works through Staged Loading."
+        beat: "Three numbered stages appear along a dotted path"
+      - text: "The first stage happens when a session starts."
+        beat: "A ring settles on stage one, which is named"
+      - text: "The agent loads the name and description of every installed Skill,"
+        beat: "Short name strips appear and the context window takes a thin slice"
+      - text: "roughly a hundred tokens each,"
+        beat: "The token figure appears under the strips"
+      - text: "because that is enough to recognise a match."
+        beat: "One strip lights up as the match"
+      - text: "The second stage happens when a request matches a description."
+        beat: "The ring travels to stage two, which is named"
+      - text: "The agent loads that Skill’s full instructions,"
+        beat: "The full instructions page appears and its lines fill in"
+      - text: "best kept under five thousand tokens,"
+        beat: "The token figure appears under the page"
+      - text: "since they enter the context window all at once."
+        beat: "The whole block drops into the context window in one move"
+      - text: "The third stage happens during the work."
+        beat: "The ring travels to stage three; three closed files appear"
+      - text: "A supporting file opens only when a step calls for it,"
+        beat: "One file lights up and its block drops into the window"
+      - text: "and a script can return its output"
+        beat: "An output block leaves the script for the window"
+      - text: "without its code entering the context."
+        beat: "The script stays where it is, named as outside"
+      - text: "When an analyst asks whether a borrower met its debt limit,"
+        beat: "The stages clear; an analyst appears with the question"
+      - text: "the agent matches the request to covenant-check,"
+        beat: "A dot travels from the question to the covenant-check folder"
+      - text: "reads the six steps, and opens the definitions file at step two."
+        beat: "A marker moves along the steps to step two; the definitions file opens"
+      - text: "The memo template stays closed until step five."
+        beat: "The memo template appears under step five, still closed"
+      - text: "We can count the tokens that this saves."
+        beat: "A token bar fills a little and stops"
     sources:
       - claim: Loading has three stages; name and description cost about 100 tokens per Skill at startup
         refs: [research-brief-claude, research-brief-gemini]
@@ -199,12 +458,63 @@ slides:
     idea: Two bars on one scale for twenty Skills; 100,000 tokens with every body loaded, 2,000 with descriptions only
     labels: ["100,000 tokens", "2,000 tokens", Twenty Skills]
     narration: >
-      Staged loading saves more as the number of Skills grows. The agent reads a short description of every Skill, and it reads the full instructions only for the one it chooses. Staged loading lowers cost, and it also protects quality, because a model uses the important text less reliably when irrelevant text surrounds it. Suppose the bank’s agent has twenty Skills, each with five thousand tokens of
-      instructions. Loading every set would take a hundred thousand tokens before the first request arrives.
-      Loading only the names and descriptions takes two thousand, or two percent of that. When the agent chooses
-      covenant-check, it adds five thousand more, and the other nineteen Skills stay closed. Real Skills vary in
-      size, but each new one adds only about a hundred tokens to the start of a session, so a team can keep a
-      broad library. This approach has one weakness. The agent chooses from the names and descriptions alone, and if it misses the right Skill, it never sees the rest of that folder.
+      Staged Loading saves more context and becomes more useful as the number of Skills grows.
+      The agent reads a short description of every Skill, and it reads the full instructions only for the one it chooses.
+      Staged Loading lowers cost, and it also protects quality, because a model uses the important text less reliably when irrelevant text surrounds it.
+      From our earlier example, let’s suppose the bank’s agent has twenty Skills, each with five thousand tokens of instructions.
+      Loading every set would take a hundred thousand tokens before the first request arrives.
+      Loading only the names and descriptions takes two thousand, or two percent of that.
+      When the agent chooses covenant-check, it adds five thousand more, and the other nineteen Skills stay closed.
+      This approach does have one weakness to keep in mind.
+      The agent chooses from the names and descriptions alone, and if it misses the right Skill, it never sees the rest of that folder.
+      That’s why it’s often important to only expose a smaller number of Skills to an agent, and ensure they’re as different from each other as possible, to make it easier for an agent to identify the right one.
+    cues:
+      - text: "Staged Loading saves more context"
+        beat: "Two Skills and two short bars appear"
+      - text: "and becomes more useful as the number of Skills grows."
+        beat: "More folders arrive; one bar grows fast and the other barely moves"
+      - text: "The agent reads a short description of every Skill,"
+        beat: "The description strip on every folder lights up in turn"
+      - text: "and it reads the full instructions only for the one it chooses."
+        beat: "One folder opens and the short bar grows a little"
+      - text: "Staged Loading lowers cost, and it also protects quality,"
+        beat: "The bars clear; two benefits appear"
+      - text: "because a model uses the important text less reliably"
+        beat: "One important line appears alone in the context"
+      - text: "when irrelevant text surrounds it."
+        beat: "Irrelevant lines slide in around it and the important line fades"
+      - text: "From our earlier example, let’s suppose the bank’s agent"
+        beat: "The context clears; the bank’s agent appears"
+      - text: "has twenty Skills, each with five thousand tokens of instructions."
+        beat: "The number of Skills and the size of each appear beside it"
+      - text: "Loading every set would take a hundred thousand tokens"
+        beat: "A long bar grows as the figure counts up"
+      - text: "before the first request arrives."
+        beat: "The first request appears at the end of the bar"
+      - text: "Loading only the names and descriptions takes two thousand,"
+        beat: "A tiny bar on the same scale appears as its figure counts up"
+      - text: "or two percent of that."
+        beat: "The share appears under the figure"
+      - text: "When the agent chooses covenant-check, it adds five thousand more,"
+        beat: "A second small piece joins the tiny bar"
+      - text: "and the other nineteen Skills stay closed."
+        beat: "A stack of closed folders appears"
+      - text: "This approach does have one weakness to keep in mind."
+        beat: "The bars clear; an agent faces three folders"
+      - text: "The agent chooses from the names and descriptions alone,"
+        beat: "A ring moves across the three descriptions"
+      - text: "and if it misses the right Skill,"
+        beat: "The ring settles on the wrong one; the right one is named"
+      - text: "it never sees the rest of that folder."
+        beat: "The files inside the right folder show, grey and unopened"
+      - text: "That’s why it’s often important to only expose"
+        beat: "A crowd of identical folders appears"
+      - text: "a smaller number of Skills to an agent,"
+        beat: "Most folders leave and three spread out"
+      - text: "and ensure they’re as different from each other as possible,"
+        beat: "The three folders take clearly different colours"
+      - text: "to make it easier for an agent to identify the right one."
+        beat: "A dot travels from the agent straight to one folder, which is checked"
     sources:
       - claim: About 100 tokens per Skill for name and description, under 5,000 tokens for the instructions
         refs: [research-brief-claude, research-brief-gemini]
@@ -223,9 +533,61 @@ slides:
     idea: A loading ring fills to 44%, the whole Skill is rewritten for the task, and it fills to 72%
     labels: ["44% loaded", Skill rewritten, "72% loaded"]
     narration: >
-      A match between a request and a description is a judgment the model makes, so a relevant Skill can stay
-      closed. The model is predicting, from a few lines of text, whether a Skill will help, and some of its predictions are wrong. In an April twenty twenty-six preprint, researchers at UC Santa Barbara and MIT measured how often Claude loaded Skills in realistic settings. Claude loaded them forty-four percent of the time. When the researchers rewrote the Skills for each task, that rose to seventy-two percent. They also report that agents struggle to recognise a relevant Skill from its name and description alone. These figures come from one preprint, so the exact numbers may change. The safer lesson is that agents often miss a relevant Skill. A miss is also hard to detect. The agent raises no
-      error and answers from general knowledge, without the team’s definitions, template or script. The description therefore decides whether the agent uses anything inside the folder, and it deserves the same testing as the instructions.
+      A match between a request and a description is a judgment the model makes, so a relevant Skill can stay closed.
+      The model is predicting, from a few lines of text, whether a Skill will help, and some of its predictions can be wrong.
+      In an April twenty twenty-six preprint, researchers at UC Santa Barbara and MIT measured how often Claude loaded Skills in realistic settings.
+      In that study, Claude loaded them forty-four percent of the time.
+      When the researchers rewrote the Skills for each task, that rose to seventy-two percent.
+      They also report that agents can struggle to recognise a relevant Skill from its name and description alone.
+      These figures come from one preprint, so the exact numbers may change, but the safer lesson is that agents often miss a relevant Skill.
+      These misses can also be hard to detect.
+      The agent raises no error and answers from general knowledge, without the team’s definitions, template or script.
+      The description therefore decides whether the agent uses anything inside the folder, and it deserves the same testing as the instructions.
+    cues:
+      - text: "A match between a request and a description"
+        beat: "A request and a description appear, facing each other"
+      - text: "is a judgment the model makes,"
+        beat: "The model appears between them and the request moves toward it"
+      - text: "so a relevant Skill can stay closed."
+        beat: "A relevant folder appears under the description, closed"
+      - text: "The model is predicting, from a few lines of text,"
+        beat: "The lines of the description light up one by one"
+      - text: "whether a Skill will help,"
+        beat: "The question the model asks appears"
+      - text: "and some of its predictions can be wrong."
+        beat: "Three predictions arrive; the last one is wrong"
+      - text: "In an April twenty twenty-six preprint,"
+        beat: "The model clears; the preprint appears with its date"
+      - text: "researchers at UC Santa Barbara and MIT measured"
+        beat: "The two institutions appear on it"
+      - text: "how often Claude loaded Skills in realistic settings."
+        beat: "An empty ring appears with its label"
+      - text: "In that study, Claude loaded them forty-four percent of the time."
+        beat: "The ring fills to 44% as the number counts up"
+      - text: "When the researchers rewrote the Skills for each task,"
+        beat: "The lines of a whole Skill are wiped and written again"
+      - text: "that rose to seventy-two percent."
+        beat: "The ring fills on to 72%, leaving a mark at 44%"
+      - text: "They also report that agents can struggle to recognise"
+        beat: "The Skill dims except for its name and description"
+      - text: "a relevant Skill from its name and description alone."
+        beat: "The two short lines left visible are named"
+      - text: "These figures come from one preprint, so the exact numbers may change,"
+        beat: "The preprint is outlined, then the figure in the ring turns grey"
+      - text: "but the safer lesson is that agents often miss a relevant Skill."
+        beat: "The unfilled part of the ring turns yellow and is named"
+      - text: "These misses can also be hard to detect."
+        beat: "The ring clears; an agent hands over an answer"
+      - text: "The agent raises no error and answers from general knowledge,"
+        beat: "The answer shows no error; general knowledge feeds the agent"
+      - text: "without the team’s definitions, template or script."
+        beat: "Three team files appear, grey and unconnected"
+      - text: "The description therefore decides"
+        beat: "The answer clears; the description stands alone"
+      - text: "whether the agent uses anything inside the folder,"
+        beat: "A dot travels from the description to the folder, which opens"
+      - text: "and it deserves the same testing as the instructions."
+        beat: "Two test bars grow to the same length and both are checked"
     sources:
       - claim: Rewriting whole Skills for each task raised Claude’s loading rate from 44% to 72% (section 4.2 of the paper; the Claude brief credits descriptions, corrected here), and agents struggle to recognise relevant Skills from names and descriptions alone (section 3.3)
         refs: [research-brief-claude]
@@ -242,13 +604,72 @@ slides:
     idea: One task climbs four steps, and each step up opens only when its condition is met
     labels: [One-off prompt, Prompt file, Skill, GenAI workflow]
     narration: >
-      Even a Skill that loads reliably takes effort to write, test and maintain, so we build one only when a simpler approach is no longer enough. There are four approaches, from simplest to most complex, and a specific condition tells us when to move to the next one. A one-off prompt suits a task that is new or unlikely to return. Once the task recurs, or
-      colleagues need the same result, it belongs in a prompt file that someone runs by hand. The prompt file is no longer enough when the task needs reference files or scripts, or when the instructions must load without anyone remembering them. That calls for a Skill, which suits repeated work that takes judgment and ends with a
-      person’s review. When steps must run identically at volume, span several systems, or wait for approvals,
-      we move to a GenAI workflow, where code fixes the sequence and calls the model at set points. The covenant
-      check began as one question about one borrower. It became a prompt file when it returned every quarter,
-      and a Skill when it needed the definitions, the template and the script. It stays a Skill while an analyst
-      reviews each memo. Turning it into a workflow would add effort that this task does not need.
+      Even a Skill that loads reliably takes effort to write, test and maintain, so we build one only when a simpler approach is no longer enough.
+      The choice then, for tasks at this level of agentic complexity, is often among four approaches.
+      They go from simplest to most complex, and a specific condition tells us when to move to the next one.
+      A one-off goal-oriented prompt suits a task that is new or exploratory in nature, and unlikely to return.
+      Once the task recurs, or colleagues need the same result, it belongs in a prompt file that someone runs by hand.
+      Prompt files, however, are no longer enough when the task needs reference files or scripts, or when the instructions must load without anyone remembering them.
+      That calls for a Skill, which suits repeated work that takes judgment and ends with a person’s review.
+      But, when steps must run identically at volume, span several systems, or have stages such as waiting for approvals, we move to a GenAI workflow, where code fixes the sequence and only calls the model at set points.
+      In our example so far, the covenant check began as one question about one borrower.
+      It became a prompt file when it returned every quarter, and a Skill when it needed the definitions, the template and the script.
+      It stays a Skill while an analyst reviews each memo.
+    cues:
+      - text: "Even a Skill that loads reliably takes effort"
+        beat: "A Skill folder appears"
+      - text: "to write, test and maintain,"
+        beat: "Three pieces of work stack up beside it"
+      - text: "so we build one only when a simpler approach is no longer enough."
+        beat: "A simple prompt appears next to it, much smaller"
+      - text: "The choice then, for tasks at this level of agentic complexity,"
+        beat: "The folder clears; the first of four steps rises"
+      - text: "is often among four approaches."
+        beat: "The other three steps rise"
+      - text: "They go from simplest to most complex,"
+        beat: "The steps light up in order, from low to high"
+      - text: "and a specific condition tells us when to move to the next one."
+        beat: "Dotted links appear between the steps"
+      - text: "A one-off goal-oriented prompt suits a task that is new"
+        beat: "A task marker lands on the first step, which is named"
+      - text: "or exploratory in nature, and unlikely to return."
+        beat: "The condition for the first step appears"
+      - text: "Once the task recurs, or colleagues need the same result,"
+        beat: "The condition for the second step appears"
+      - text: "it belongs in a prompt file that someone runs by hand."
+        beat: "The marker climbs to the second step"
+      - text: "Prompt files, however, are no longer enough"
+        beat: "The second step dims under the marker"
+      - text: "when the task needs reference files or scripts,"
+        beat: "The first condition for the third step appears"
+      - text: "or when the instructions must load without anyone remembering them."
+        beat: "The second condition for the third step appears"
+      - text: "That calls for a Skill,"
+        beat: "The marker climbs to the third step"
+      - text: "which suits repeated work that takes judgment"
+        beat: "The step shows that it takes judgment"
+      - text: "and ends with a person’s review."
+        beat: "A reviewer appears on the step"
+      - text: "But, when steps must run identically at volume, span several systems,"
+        beat: "Two conditions for the fourth step appear one after the other"
+      - text: "or have stages such as waiting for approvals,"
+        beat: "The third condition for the fourth step appears"
+      - text: "we move to a GenAI workflow,"
+        beat: "The marker climbs to the fourth step"
+      - text: "where code fixes the sequence and only calls the model at set points."
+        beat: "A fixed chain of stages appears on the step and one of them lights up"
+      - text: "In our example so far, the covenant check began"
+        beat: "The conditions clear; the marker returns as the covenant check"
+      - text: "as one question about one borrower."
+        beat: "Its first form appears above the first step"
+      - text: "It became a prompt file when it returned every quarter,"
+        beat: "The covenant check climbs to the second step"
+      - text: "and a Skill when it needed the definitions,"
+        beat: "It climbs to the third step"
+      - text: "the template and the script."
+        beat: "The three files that moved it there are named"
+      - text: "It stays a Skill while an analyst reviews each memo."
+        beat: "An analyst appears on the third step, which is outlined"
     sources:
       - claim: Conditions for moving from one-off prompt to prompt file, Skill and GenAI workflow (a teaching framework, stated as practice)
         refs: [research-brief-claude, research-brief-gemini]
@@ -267,8 +688,48 @@ slides:
       - Detail loads when a step needs it
       - Conditions choose the approach
     narration: >
-      An agent Skill packages the method for one kind of task in a folder, with SKILL.md directing the work and
-      supporting files behind it. If the description is vague, the agent may never open the folder, however good the instructions inside are. The agent loads the rest in stages, so a team can keep many Skills and pay for the detail only when a task uses it. We start with a one-off prompt, and move to a prompt file, a Skill or a workflow only when the simpler approach is no longer enough. One check is worth making now. Read your Skill’s description alone, with the rest of the file
-      closed, and ask whether it says when to use the Skill. If it does not, add the situations and the words
-      your colleagues would use. Once the Skill opens reliably, its answers depend on what we put inside, which
-      is where the next video starts.
+      An Agent Skill packages the method for one kind of task in a folder, with SKILL.md directing the work and supporting files behind it.
+      If the description is vague, the agent may never open the folder, however good the instructions inside are.
+      The agent loads the rest in stages, so we pay for the detail only when a task uses it.
+      We start with a one-off prompt, and move to a prompt file, a Skill or a workflow only when the simpler approach is no longer enough.
+      One check is worth making now.
+      Read your Skill’s description alone, with the rest of the file closed, and ask whether it says when to use the Skill.
+      If it does not, add the situations and the words your colleagues would use.
+      Once the Skill opens reliably, its answers depend on what we put inside, which is where the next video starts.
+    cues:
+      - text: "An Agent Skill packages the method for one kind of task in a folder,"
+        beat: "The first point appears beside the covenant-check folder"
+      - text: "with SKILL.md directing the work and supporting files behind it."
+        beat: "SKILL.md rises out of the folder"
+      - text: "If the description is vague, the agent may never open the folder,"
+        beat: "The second point appears and the file slips back"
+      - text: "however good the instructions inside are."
+        beat: "The folder stays closed and pale"
+      - text: "The agent loads the rest in stages,"
+        beat: "The third point appears and the file rises part of the way"
+      - text: "so we pay for the detail only when a task uses it."
+        beat: "The file rises fully"
+      - text: "We start with a one-off prompt,"
+        beat: "The fourth point appears"
+      - text: "and move to a prompt file, a Skill or a workflow"
+        beat: "Four short steps rise under the folder"
+      - text: "only when the simpler approach is no longer enough."
+        beat: "The highest steps light up last"
+      - text: "One check is worth making now."
+        beat: "The folder clears and a SKILL.md page takes its place"
+      - text: "Read your Skill’s description alone,"
+        beat: "The description at the top of the page lights up"
+      - text: "with the rest of the file closed,"
+        beat: "A cover slides over the rest of the page"
+      - text: "and ask whether it says when to use the Skill."
+        beat: "The question appears on the cover"
+      - text: "If it does not, add the situations"
+        beat: "One new line writes itself into the description"
+      - text: "and the words your colleagues would use."
+        beat: "A second new line writes itself in"
+      - text: "Once the Skill opens reliably,"
+        beat: "The cover fades and the page turns navy at the edge"
+      - text: "its answers depend on what we put inside,"
+        beat: "The lines inside the page fill in"
+      - text: "which is where the next video starts."
+        beat: "All four points stay lit"

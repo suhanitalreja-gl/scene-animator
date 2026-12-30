@@ -1,4 +1,4 @@
-# Segment 1: Beyond the Single Prompt
+# Segment 1: Beyond a Single Prompt
 
 Module: Context and Process Mapping. This file holds everything the segment's worker needs. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 

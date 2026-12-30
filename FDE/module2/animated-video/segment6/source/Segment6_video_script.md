@@ -18,7 +18,7 @@ Pronunciation map (applied to the spoken text only):
 
 ### Intro (the built-in voice)
 
-Hi everyone. A client asks how reliable a new Skill is, and the only evidence is one demonstration that went well. If we quote a number then, the client will plan around it as a promise. A small, deliberate test set gives a more honest answer. This video builds one with ten cases, runs it with and without the Skill, and shows how much the score can prove. The worked example is a freight broker whose Skill proposes customs codes for invoice items.
+Good to have you back. A client may always ask how reliable a new Skill is, and the only evidence we may have is one demonstration that went well. If we quote a number then, the client will plan around it as a promise. A small, deliberate test set gives a more honest answer. This video builds one with ten cases, runs it with and without the Skill, and shows how much the score can prove. The worked example is a freight broker whose Skill proposes customs codes for invoice items.
 
 ### Scene 1: Ten Cases, One Skill
 
@@ -48,7 +48,7 @@ We ask three questions before we judge any single answer. If the Skill fails one
 
 *Five typical, three edge, two that should stay closed*
 
-Even a small test set needs three kinds of case, because each kind catches a failure that the other two miss. Typical cases show whether the Skill does its everyday job. Edge cases bring missing fields, conflicting details and unusual combinations, which the written instructions often do not cover. The should-not-load cases catch the opposite problem: a Skill that opens for every request and interferes with unrelated work. Ten is a starting size, small enough to rerun after each change and large enough to expose an obvious failure. We can split it into five typical, three edge and two should-not-load. One pass may be chance, so we run each case three times, and a case passes only when all three runs do. For the freight broker, five ordinary invoices list electronics and textiles. The three edge cases are a kit with several components, a device with a lithium battery, and an invoice in mixed currencies. The last two requests concern warehouse staffing and fleet maintenance, and the Skill should stay closed for both. With the cases chosen, we can decide what counts as a pass.
+Even a small test set needs three kinds of cases, because each kind catches a failure that the other two miss. Typical cases show whether the Skill does its everyday job. Edge cases bring missing fields, conflicting details and unusual combinations, which the written instructions often do not cover. The should-not-load cases catch the opposite problem: a Skill that opens for every request and interferes with unrelated work. Ten is a starting size, small enough to rerun after each change and large enough to expose an obvious failure. We can split it into five typical, three edge and two should-not-load. One pass may be chance, so we run each case three times, and a case passes only when all three runs do. For the freight broker, five ordinary invoices list electronics and textiles. The three edge cases are a kit with several components, a device with a lithium battery, and an invoice in mixed currencies. The last two requests concern warehouse staffing and fleet maintenance, and the Skill should stay closed for both. With the cases chosen, we can decide what counts as a pass.
 
 ### Scene 6: The same ten cases, run twice
 

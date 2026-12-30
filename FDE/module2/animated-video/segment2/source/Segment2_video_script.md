@@ -22,13 +22,13 @@ Pronunciation map (applied to the spoken text only):
 
 ### Intro (the built-in voice)
 
-Hi everyone. When a team depends on a prompt that exists only in someone's chat history, nobody else can see when a line has changed. If the output is wrong a month later, nobody can trace which wording produced it. A prompt file fixes that by giving the prompt one current version and a history. This video shows what belongs in the file, why Markdown suits it, and where a single file stops being enough. Our example is a clothing retailer cleaning up supplier product data.
+Welcome back. When a team depends on a prompt that exists only in someone's chat history or individual codebase, nobody else can see when a line has changed. If the output is wrong a month later, nobody can trace which wording produced it. A prompt file fixes that by giving the prompt one current version and a history. This video shows what belongs in the file, why the Markdown format suits it, and where a single file stops being enough. Our example for this video is a clothing retailer cleaning up supplier product data.
 
 ### Scene 1: Prompts as Files
 
 *The prompt works, and nobody knows which copy to run*
 
-A prompt that works often lives in one place only, the chat history of the person who wrote it. A colleague needs the same result, so the text goes into a message, then a shared document, then somebody’s notes. Each person adjusts a line along the way. Soon the team holds four near-copies, and nobody can say which one produced the output the client saw. The usual name for this is prompt sprawl, and it is a version control problem. Engineers solved it for code long ago, and the same remedy applies: keep the prompt in a file, in a repository, where it has one current version and a history. We call that a reusable prompt file. Copying the text into a file is only the first step. We also have to sort it, because a chat prompt mixes the general method with the details of one case. So what belongs in the file, what stays out of it, and when does a team need more than one file?
+A prompt that works often lives in one place only, the chat history or the code files of the person who wrote it. A colleague needs the same result, so the text goes into a message, then a shared document, then somebody’s notes. Each person adjusts a line along the way. Soon the team holds four near-copies, and nobody can say which one produced the output the client saw. The usual name for this is “Prompt Sprawl”, and it is a version control problem. Engineers solved it for code a long time ago, and the same remedy applies here: keep the prompt in a file, in a repository, where it has one current version and a history. We call that a reusable prompt file. Copying the text into a file is only the first step. We also have to sort it, because a chat prompt mixes the general method with the details of one case. So what belongs in the file, what stays out of it, and when does a team need more than one file?
 
 ### Scene 2: From a chat prompt to a file
 

@@ -13,7 +13,7 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
+          "text": "Hello everyone.",
           "dur": 1.2,
           "beat": "Title holds"
         },

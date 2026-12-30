@@ -13,8 +13,8 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
-          "dur": 1.2,
+          "text": "Hi again, everyone.",
+          "dur": 1.6,
           "beat": "Title holds"
         },
         {
@@ -43,8 +43,8 @@
         },
         {
           "id": "introc6",
-          "text": "We can manage a Skill the way we manage code, with versions,",
-          "dur": 5.3,
+          "text": "We need to manage a Skill the way we manage code, with versions,",
+          "dur": 5.8,
           "beat": "Title holds"
         },
         {
@@ -55,8 +55,8 @@
         },
         {
           "id": "introc8",
-          "text": "This video applies that to a hospital Skill",
-          "dur": 3.7,
+          "text": "This video applies that to an example of a hospital Skill",
+          "dur": 4.9,
           "beat": "Title holds"
         },
         {
@@ -94,8 +94,8 @@
         },
         {
           "id": "s01c4",
-          "text": "and each one edits a line to suit their own work.",
-          "dur": 4.9,
+          "text": "and each one may edit a line inside to suit their own work.",
+          "dur": 5.8,
           "beat": ""
         },
         {
@@ -646,8 +646,8 @@
         },
         {
           "id": "s05c22",
-          "text": "At the hospital, a senior pharmacist owns discharge-audit.",
-          "dur": 3.7,
+          "text": "At the hospital, a senior pharmacist owns a discharge-audit Skill.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -691,20 +691,20 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "The line that says discharge-audit sends nothing outside",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s06c2",
-          "text": "the hospital reads like a protection,",
+          "text": "Telling the agent in SKILL.md not",
           "dur": 2.8,
           "beat": ""
         },
         {
+          "id": "s06c2",
+          "text": "to send data outside the hospital sounds like a safeguard,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
           "id": "s06c3",
-          "text": "and on its own it cannot stop the data from leaving.",
-          "dur": 4.9,
+          "text": "but a written rule alone cannot stop data from leaving.",
+          "dur": 4.5,
           "beat": ""
         },
         {

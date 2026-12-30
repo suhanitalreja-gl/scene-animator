@@ -100,15 +100,17 @@ slides:
     idea: Ten case cards sort into groups of five, three and two; the last two leave the Skill closed
     labels: [Five typical, Three edge, Two should-not-load]
     narration: >
-      Even a small test set needs three kinds of case, because each kind catches a failure that the other two miss. Typical cases
-      show whether the Skill does its everyday job. Edge cases bring missing fields, conflicting details and unusual
-      combinations, which the written instructions often do not cover. The should-not-load cases catch the opposite problem: a Skill that opens for every request and interferes with unrelated work. Ten is a starting size, small enough
-      to rerun after each change and large enough to expose an obvious failure. We can split it into five typical,
-      three edge and two should-not-load. One pass may be chance, so we run each case three times, and a case passes
-      only when all three runs do. For the freight broker, five ordinary invoices list electronics and textiles. The
-      three edge cases are a kit with several components, a device with a lithium battery, and an invoice in mixed
-      currencies. The last two requests concern warehouse staffing and fleet maintenance, and the Skill should stay
-      closed for both. With the cases chosen, we can decide what counts as a pass.
+      Even a small test set needs three kinds of cases, because each kind catches a failure that the other two miss.
+      Typical cases show whether the Skill does its everyday job.
+      Edge cases bring missing fields, conflicting details and unusual combinations, which the written instructions often do not cover.
+      The should-not-load cases catch the opposite problem: a Skill that opens for every request and interferes with unrelated work.
+      Ten is a starting size, small enough to rerun after each change and large enough to expose an obvious failure.
+      We can split it into five typical, three edge and two should-not-load.
+      One pass may be chance, so we run each case three times, and a case passes only when all three runs do.
+      For the freight broker, five ordinary invoices list electronics and textiles.
+      The three edge cases are a kit with several components, a device with a lithium battery, and an invoice in mixed currencies.
+      The last two requests concern warehouse staffing and fleet maintenance, and the Skill should stay closed for both.
+      With the cases chosen, we can decide what counts as a pass.
     sources:
       - claim: An illustrative mix of 5 typical, 3 edge and 2 should-not-load cases, each run 3 times
         refs: [research-brief-claude, research-brief-gemini]

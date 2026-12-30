@@ -1,11 +1,11 @@
-INTRO: Beyond the Single Prompt
-Format: speaker full screen, talking to camera. About 30 seconds (85 words).
+INTRO: Beyond a Single Prompt
+Format: speaker full screen, talking to camera. About 30 seconds (93 words).
 Delivery: direct and formal, a practitioner briefing colleagues.
 
 STRUCTURE
-1. Hello: Hi everyone.
-2. Why it matters: A prompt can pass its test in the morning and return a different answer in the afternoon, because a colleague typed it from memory. When that answer decides where a repair crew is sent, the difference costs a wasted trip and a longer outage.
-3. The approach: A passed test shows that one wording worked on one case. Our clients need the same work done on many cases. This video follows a fibre cut through a telecoms operations centre, and shows what must stay the same for the work to repeat.
+1. Hello: Hi everyone, and welcome to this section.
+2. Why it matters: A prompt can pass its test and still return a different answer later, because a colleague typed it out from memory.
+3. The approach: A passed test covers one wording on one use case, and clients need the same work done across many. The video follows a fibre cut through a telecom operations centre.
 
 SCRIPT (as spoken)
-Hi everyone. A prompt can pass its test in the morning and return a different answer in the afternoon, because a colleague typed it from memory. When that answer decides where a repair crew is sent, the difference costs a wasted trip and a longer outage. A passed test shows that one wording worked on one case. Our clients need the same work done on many cases. This video follows a fibre cut through a telecoms operations centre, and shows what must stay the same for the work to repeat.
+Hi everyone, and welcome to this section. As we’ve seen previously, a prompt can pass its test in the morning and still return a different answer in the afternoon, simply because a colleague typed it out from memory. A passed test only shows that one wording of that prompt worked on one use case. However, clients usually need the same work done across many such cases. This video follows a representative example of a fibre cut through a telecom operations centre, and shows what must stay the same for the work to repeat.

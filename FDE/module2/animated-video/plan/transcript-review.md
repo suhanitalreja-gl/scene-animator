@@ -1,20 +1,20 @@
 # Transcript review: Context and Process Mapping
 
-Status: waiting for approval. Nothing is voiced or animated yet.
+Status: videos 1, 2 and 3 approved and locked on 30 December 2026 (video 1, scene 6: "steps being executed" corrected to "steps succeeding"). Videos 4 to 8 are waiting for approval.
 
 ## The eight transcripts
 
 | Video | Title | Scenes | Words | Narration, min | Whole video, min (early estimate) | Checker errors |
 |---|---|---|---|---|---|---|
-| 1 | [Beyond the Single Prompt](../segment1/source/Segment1_video_script.md) ([sources](../segment1/source/Segment1_video_provenance.md)) | 10 | 1,677 | 11.2 | 15.6 | 0 |
-| 2 | [Prompts as Files](../segment2/source/Segment2_video_script.md) ([sources](../segment2/source/Segment2_video_provenance.md)) | 9 | 1,580 | 10.5 | 14.6 | 0 |
-| 3 | [Inside a Skill](../segment3/source/Segment3_video_script.md) ([sources](../segment3/source/Segment3_video_provenance.md)) | 10 | 1,745 | 11.6 | 16.0 | 0 |
-| 4 | [Writing Down Know-How](../segment4/source/Segment4_video_script.md) ([sources](../segment4/source/Segment4_video_provenance.md)) | 11 | 1,799 | 12.0 | 16.4 | 0 |
-| 5 | [Sharing Skills Safely](../segment5/source/Segment5_video_script.md) ([sources](../segment5/source/Segment5_video_provenance.md)) | 9 | 1,560 | 10.4 | 14.5 | 0 |
+| 1 | [Beyond a Single Prompt](../segment1/source/Segment1_video_script.md) ([sources](../segment1/source/Segment1_video_provenance.md)) | 10 | 1,769 | 11.8 | 16.2 | 0 |
+| 2 | [Prompts as Files](../segment2/source/Segment2_video_script.md) ([sources](../segment2/source/Segment2_video_provenance.md)) | 9 | 1,587 | 10.6 | 14.8 | 0 |
+| 3 | [Inside a Skill](../segment3/source/Segment3_video_script.md) ([sources](../segment3/source/Segment3_video_provenance.md)) | 10 | 1,784 | 11.9 | 16.4 | 0 |
+| 4 | [Writing Down Know-How](../segment4/source/Segment4_video_script.md) ([sources](../segment4/source/Segment4_video_provenance.md)) | 11 | 1,800 | 12.0 | 16.8 | 0 |
+| 5 | [Sharing Skills Safely](../segment5/source/Segment5_video_script.md) ([sources](../segment5/source/Segment5_video_provenance.md)) | 9 | 1,565 | 10.4 | 14.5 | 0 |
 | 6 | [Ten Cases, One Skill](../segment6/source/Segment6_video_script.md) ([sources](../segment6/source/Segment6_video_provenance.md)) | 10 | 1,779 | 11.9 | 16.3 | 0 |
-| 7 | [Work That Fits Skills](../segment7/source/Segment7_video_script.md) ([sources](../segment7/source/Segment7_video_provenance.md)) | 10 | 1,639 | 10.9 | 15.0 | 0 |
+| 7 | [Work That Fits Skills](../segment7/source/Segment7_video_script.md) ([sources](../segment7/source/Segment7_video_provenance.md)) | 10 | 1,639 | 10.9 | 15.1 | 0 |
 | 8 | [Measure Before You Build](../segment8/source/Segment8_video_script.md) ([sources](../segment8/source/Segment8_video_provenance.md)) | 12 | 1,750 | 11.7 | 16.2 | 0 |
-| Total | | 81 | 13,529 | 90.2 | 124.6 | 0 |
+| Total | | 81 | 13,673 | 91.2 | 126.4 | 0 |
 
 Narration is counted at 150 words a minute. The 12-minute limit is checked against the narration of the scenes. The whole-video estimate adds the intro, the outro and pauses, and will change once the voice exists.
 
@@ -24,7 +24,8 @@ Nineteen rounds, each by a fresh reviewer reading all eight transcripts, intros 
 
 - Rounds 1 to 12 found 6, 1, 9, 5, 3, 3, 3, 7, 3, 2, 1 and 0 flaws. All 43 are fixed.
 - The program owner then reported sentences too concise to understand. Two readers checked every line as first-time listeners and flagged 198, and all were rewritten in plainer words.
-- Rounds 13 to 19 checked the new wording, with clarity on one hearing added to the review. They found 9, 4, 7, 7, 4, 2 and 0 flaws. All 33 are fixed, and no word has changed since the clean round.
+- Rounds 13 to 19 checked the new wording, with clarity on one hearing added to the review. They found 9, 4, 7, 7, 4, 2 and 0 flaws. All 33 are fixed, and no word had changed when they were sent to Drive.
+- 30 December 2026: Vishnu Subramanian's Drive edits to all eight videos were brought in, then errors and typos were fixed and video 3 was cut to fit 12 minutes. Every video now has its own greeting. These words have not had a review round.
 
 ## Corrections to the research briefs
 
@@ -37,7 +38,7 @@ The papers were checked directly, and the narration and the plan follow the pape
 
 ## Open points
 
-- Video 4 has 11.99 minutes of narration against a limit of 12, so any addition needs a cut.
+- Video 4 has exactly 12 minutes of narration, which is the limit, so any addition needs a cut. Its intro is 126 words against a target of 65 to 88.
 - Video 4, scene 4: the Chroma study (eighteen models, July 2025) could not be opened at its source. The Claude and Gemini briefs agree on it.
 - Other points that rest on one brief are marked in each provenance file.
 - Figures to check again before release, because they can change: the price of Claude Sonnet 5.6 (video 7), the SkillsBench averages (video 6), the vulnerability figures (video 5), the loading limits and rates (video 3), the self-correction range (video 4).

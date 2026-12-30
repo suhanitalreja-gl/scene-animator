@@ -13,20 +13,20 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
-          "dur": 1.2,
+          "text": "Good to have you back.",
+          "dur": 2.4,
           "beat": "Title holds"
         },
         {
           "id": "introc2",
-          "text": "A client asks how reliable a new Skill is,",
-          "dur": 4.1,
+          "text": "A client may always ask how reliable a new Skill is,",
+          "dur": 4.9,
           "beat": "Title holds"
         },
         {
           "id": "introc3",
-          "text": "and the only evidence is one demonstration that went well.",
-          "dur": 4.5,
+          "text": "and the only evidence we may have is one demonstration that went well.",
+          "dur": 5.8,
           "beat": "Title holds"
         },
         {
@@ -532,7 +532,7 @@
       "cues": [
         {
           "id": "s05c1",
-          "text": "Even a small test set needs three kinds of case,",
+          "text": "Even a small test set needs three kinds of cases,",
           "dur": 4.5,
           "beat": ""
         },

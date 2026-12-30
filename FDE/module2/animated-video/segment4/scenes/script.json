@@ -13,62 +13,86 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
+          "text": "Hello again.",
           "dur": 1.2,
           "beat": "Title holds"
         },
         {
           "id": "introc2",
+          "text": "Here’s an example to consider",
+          "dur": 2.4,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "that highlights the importance of writing down know-how in a Skill.",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
           "text": "A support desk may depend on two people who know",
           "dur": 4.5,
           "beat": "Title holds"
         },
         {
-          "id": "introc3",
-          "text": "when a ticket needs a manager.",
-          "dur": 2.8,
-          "beat": "Title holds"
-        },
-        {
-          "id": "introc4",
-          "text": "Ask them how they know, and they often cannot say.",
+          "id": "introc5",
+          "text": "when a ticket needs to be routed to a manager.",
           "dur": 4.5,
           "beat": "Title holds"
         },
         {
-          "id": "introc5",
-          "text": "Give an agent the whole shared drive to make up for it,",
-          "dur": 5.3,
-          "beat": "Title holds"
-        },
-        {
           "id": "introc6",
-          "text": "and the answers get worse,",
-          "dur": 2.4,
+          "text": "If you were to ask them how they know, they often cannot say.",
+          "dur": 5.8,
           "beat": "Title holds"
         },
         {
           "id": "introc7",
-          "text": "because old and conflicting files come along too.",
-          "dur": 3.7,
+          "text": "If you try to compensate by giving an agent the whole shared drive",
+          "dur": 5.8,
           "beat": "Title holds"
         },
         {
           "id": "introc8",
-          "text": "We can choose what goes into a Skill,",
-          "dur": 3.7,
+          "text": "to make up for it, the answers may actually get worse,",
+          "dur": 4.9,
           "beat": "Title holds"
         },
         {
           "id": "introc9",
-          "text": "and turn that unwritten judgment into rules.",
-          "dur": 3.3,
+          "text": "because old and conflicting files are present too.",
+          "dur": 3.7,
           "beat": "Title holds"
         },
         {
           "id": "introc10",
-          "text": "The example is a software company’s support desk.",
-          "dur": 3.7,
+          "text": "The best way out is to create a Skill",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc11",
+          "text": "and choose what goes into that Skill,",
+          "dur": 3.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc12",
+          "text": "and hence turn that unwritten judgment into rules of some kind.",
+          "dur": 4.9,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc13",
+          "text": "This example, a software company’s support desk,",
+          "dur": 3.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc14",
+          "text": "is what we’ll be referring to in this video.",
+          "dur": 4.1,
           "beat": "Title holds"
         }
       ]
@@ -130,14 +154,14 @@
         },
         {
           "id": "s01c9",
-          "text": "We call the work of choosing those files context curation.",
+          "text": "We call the work of choosing those files “Context Curation”.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s01c10",
-          "text": "Too many files are only half of the difficulty, however.",
-          "dur": 4.5,
+          "text": "Too many files are actually only half of the difficulty, however.",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -409,7 +433,7 @@
         },
         {
           "id": "s04c7",
-          "text": "an effect known as lost in the middle.",
+          "text": "an effect known as “Lost in the Middle”.",
           "dur": 3.7,
           "beat": ""
         },

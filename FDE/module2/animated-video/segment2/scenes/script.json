@@ -13,7 +13,7 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
+          "text": "Welcome back.",
           "dur": 1.2,
           "beat": "Title holds"
         },
@@ -25,8 +25,8 @@
         },
         {
           "id": "introc3",
-          "text": "that exists only in someone’s chat history,",
-          "dur": 3.3,
+          "text": "that exists only in someone’s chat history or individual codebase,",
+          "dur": 4.5,
           "beat": "Title holds"
         },
         {
@@ -61,20 +61,32 @@
         },
         {
           "id": "introc9",
-          "text": "This video shows what belongs in the file, why Markdown suits it,",
-          "dur": 5.3,
+          "text": "This video shows what belongs in the file,",
+          "dur": 3.7,
           "beat": "Title holds"
         },
         {
           "id": "introc10",
+          "text": "why the Markdown format suits it,",
+          "dur": 2.8,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc11",
           "text": "and where a single file stops being enough.",
           "dur": 3.7,
           "beat": "Title holds"
         },
         {
-          "id": "introc11",
-          "text": "Our example is a clothing retailer cleaning up supplier product data.",
-          "dur": 4.9,
+          "id": "introc12",
+          "text": "Our example for this video is a clothing retailer",
+          "dur": 4.1,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc13",
+          "text": "cleaning up supplier product data.",
+          "dur": 2.4,
           "beat": "Title holds"
         }
       ]
@@ -90,109 +102,109 @@
           "id": "s01c1",
           "text": "A prompt that works often lives in one place only,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A chat history card appears with a good prompt inside it"
         },
         {
           "id": "s01c2",
-          "text": "the chat history of the person who wrote it.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "the chat history or the code files of the person who wrote it.",
+          "dur": 5.8,
+          "beat": "Newer chat scrolls the prompt upward; a Code files tag appears"
         },
         {
           "id": "s01c3",
           "text": "A colleague needs the same result, so the text goes into a message,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "A copy of the prompt slides into a Message card"
         },
         {
           "id": "s01c4",
           "text": "then a shared document, then somebody’s notes.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The copy slides on into a shared document, then into notes"
         },
         {
           "id": "s01c5",
           "text": "Each person adjusts a line along the way.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One line changes in each copy, one copy after another"
         },
         {
           "id": "s01c6",
           "text": "Soon the team holds four near-copies,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The Four copies label appears under the row"
         },
         {
           "id": "s01c7",
           "text": "and nobody can say which one produced the output the client saw.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "All four link to one client output; a highlight hops across them"
         },
         {
           "id": "s01c8",
-          "text": "The usual name for this is prompt sprawl,",
+          "text": "The usual name for this is “Prompt Sprawl”,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The row clears; Prompt Sprawl appears over four scattered copies"
         },
         {
           "id": "s01c9",
           "text": "and it is a version control problem.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Version control problem appears under the term"
         },
         {
           "id": "s01c10",
-          "text": "Engineers solved it for code long ago, and the same remedy applies:",
-          "dur": 5.3,
-          "beat": ""
+          "text": "Engineers solved it for code a long time ago,",
+          "dur": 4.1,
+          "beat": "A code history track draws in with its versions as dots"
         },
         {
           "id": "s01c11",
-          "text": "keep the prompt in a file, in a repository,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and the same remedy applies here: keep the prompt in a file,",
+          "dur": 5.3,
+          "beat": "The scattered copies fold one by one into a single file"
         },
         {
           "id": "s01c12",
-          "text": "where it has one current version and a history.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "in a repository, where it has one current version and a history.",
+          "dur": 5.3,
+          "beat": "A repository surrounds the track and the file moves to the current version"
         },
         {
           "id": "s01c13",
           "text": "We call that a reusable prompt file.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The heading changes to Reusable prompt file"
         },
         {
           "id": "s01c14",
           "text": "Copying the text into a file is only the first step.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "One file appears with mixed lines inside it"
         },
         {
           "id": "s01c15",
-          "text": "We also have to sort it, because a chat prompt mixes the general",
-          "dur": 5.8,
-          "beat": ""
+          "text": "We also have to sort it, because a chat prompt mixes",
+          "dur": 4.9,
+          "beat": "The lines take two colours, method and case"
         },
         {
           "id": "s01c16",
-          "text": "method with the details of one case.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "the general method with the details of one case.",
+          "dur": 4.1,
+          "beat": "The case lines slide out of the file into their own box"
         },
         {
           "id": "s01c17",
           "text": "So what belongs in the file, what stays out of it,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A question lands under the file, then under the case box"
         },
         {
           "id": "s01c18",
           "text": "and when does a team need more than one file?",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A second file outline and the third question appear"
         }
       ]
     },
@@ -207,61 +219,73 @@
           "id": "s02c1",
           "text": "Those questions depend on one another,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Four numbered chips fade in, unlabelled"
         },
         {
           "id": "s02c2",
           "text": "so we take them in the order a team would meet them.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A thin line joins the chips in order"
         },
         {
           "id": "s02c3",
           "text": "First, we define three terms:",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The first item lights up"
         },
         {
           "id": "s02c4",
           "text": "prompt file, standing instructions and run-time input.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Its three terms appear one by one as pills"
         },
         {
           "id": "s02c5",
-          "text": "Second, we separate what stays the same on every run from what changes",
-          "dur": 5.8,
-          "beat": ""
+          "text": "Second, we separate what stays the same on every run",
+          "dur": 4.5,
+          "beat": "The second item lights up"
         },
         {
           "id": "s02c6",
-          "text": "with each case, because that decides what the file contains.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "from what changes with each case,",
+          "dur": 2.8,
+          "beat": "An outline marks the second item"
         },
         {
           "id": "s02c7",
-          "text": "Third, we compare what Markdown does for people,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "because that decides what the file contains.",
+          "dur": 3.3,
+          "beat": "The line from two to three fills"
         },
         {
           "id": "s02c8",
-          "text": "for models and for Git, and which of its elements a prompt file needs.",
-          "dur": 6.2,
-          "beat": ""
+          "text": "Third, we compare what Markdown does for people,",
+          "dur": 3.7,
+          "beat": "The third item lights up"
         },
         {
           "id": "s02c9",
-          "text": "Finally, we find where one file falls short,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "for models and for Git,",
+          "dur": 2.4,
+          "beat": "An outline marks the third item"
         },
         {
           "id": "s02c10",
+          "text": "and which of its elements a prompt file needs.",
+          "dur": 4.1,
+          "beat": "The line from three to four fills"
+        },
+        {
+          "id": "s02c11",
+          "text": "Finally, we find where one file falls short,",
+          "dur": 3.7,
+          "beat": "The fourth item lights up"
+        },
+        {
+          "id": "s02c12",
           "text": "so that we recognise the point at which a team needs more structure.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "An outline marks the fourth item; all four stay on screen"
         }
       ]
     },
@@ -276,109 +300,109 @@
           "id": "s03c1",
           "text": "A prompt file, the first of those terms,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The term Prompt file appears large beside a chat window"
         },
         {
           "id": "s03c2",
-          "text": "is a plain-text file that holds one tested prompt, with its goal,",
-          "dur": 5.3,
-          "beat": ""
+          "text": "is a plain-text file that holds one tested prompt,",
+          "dur": 4.1,
+          "beat": "A prompt lifts out of the chat and settles as a file"
         },
         {
           "id": "s03c3",
-          "text": "context and success criteria, outside any chat.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "with its goal, context and success criteria, outside any chat.",
+          "dur": 4.5,
+          "beat": "Goal, Context and Success criteria fill the file"
         },
         {
           "id": "s03c4",
           "text": "Storing it in a repository allows three things",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file sits in a repository above three empty cards"
         },
         {
           "id": "s03c5",
           "text": "that a chat history does not.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The three cards take their outlines"
         },
         {
           "id": "s03c6",
           "text": "The team can run it, because everyone starts from the same wording.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Run: one copy drops to the team and all three people light up"
         },
         {
           "id": "s03c7",
           "text": "The team can review it, because a change arrives as a proposal",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Review: a proposal with one changed line slides in"
         },
         {
           "id": "s03c8",
           "text": "that a colleague reads before it takes effect.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A colleague appears and the proposal is approved"
         },
         {
           "id": "s03c9",
-          "text": "And the team can improve it, because a correction made once reaches",
-          "dur": 5.3,
-          "beat": ""
+          "text": "And the team can improve it, because a correction made once",
+          "dur": 4.9,
+          "beat": "Improve: a correction rises from the card into the file"
         },
         {
           "id": "s03c10",
-          "text": "the next person who runs the file.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "reaches the next person who runs the file.",
+          "dur": 3.7,
+          "beat": "The corrected copy drops to the next person"
         },
         {
           "id": "s03c11",
           "text": "A prompt file is called on demand, when its task comes up.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Three sessions; the prompt file travels into the one that calls it"
         },
         {
           "id": "s03c12",
           "text": "That separates it from an always-loaded file, such as AGENTS.md,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "AGENTS.md appears as the always-loaded file"
         },
         {
           "id": "s03c13",
           "text": "which enters the context at the start of every session.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "AGENTS.md lands in session one, two and three in turn"
         },
         {
           "id": "s03c14",
           "text": "An always-loaded file costs tokens whether or not the task needs it,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A token bar grows in every session"
         },
         {
           "id": "s03c15",
           "text": "so we keep it to the conventions that every task shares",
           "dur": 4.9,
-          "beat": ""
+          "beat": "AGENTS.md is captioned Shared conventions"
         },
         {
           "id": "s03c16",
           "text": "and put the instructions for one recurring task in a prompt file.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The prompt file is captioned One recurring task"
         },
         {
           "id": "s03c17",
           "text": "A prompt file is therefore shared by the whole team and does one job.",
           "dur": 6.2,
-          "beat": ""
+          "beat": "The team stands around one file marked One job"
         },
         {
           "id": "s03c18",
           "text": "The next decision is which lines to put in it.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A marker moves down the blank lines of the file"
         }
       ]
     },
@@ -393,163 +417,163 @@
           "id": "s04c1",
           "text": "Every line of a prompt belongs to one of two groups,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "One prompt with lines in two colours"
         },
         {
           "id": "s04c2",
           "text": "and we sort them first.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The two groups of lines slide apart"
         },
         {
           "id": "s04c3",
           "text": "Standing instructions are the lines that hold for every case:",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The left card takes the name Standing instructions"
         },
         {
           "id": "s04c4",
           "text": "the goal, the rules and the output format.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Goal, Rules and Output format fill the left card"
         },
         {
           "id": "s04c5",
           "text": "Run-time input is the material for one case,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The right card takes the name Run-time input and holds one case"
         },
         {
           "id": "s04c6",
           "text": "supplied at the moment the prompt runs.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The case tile slides in as the prompt runs"
         },
         {
           "id": "s04c7",
           "text": "Standing instructions go in the file and run-time input stays out,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "In the file and Outside the file appear under the cards"
         },
         {
           "id": "s04c8",
           "text": "because a file that carries one case’s details needs an edit",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The case tile moves into the file"
         },
         {
           "id": "s04c9",
           "text": "before every run, and each edit creates another copy.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Two more copies stack up behind the file"
         },
         {
           "id": "s04c10",
           "text": "When the wording stays the same,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A file, an input, a model and a result in one picture"
         },
         {
           "id": "s04c11",
           "text": "a different result has one of two causes.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The result changes"
         },
         {
           "id": "s04c12",
           "text": "Either the input changed, or the model’s behaviour did,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The input lights up as a cause, then the model"
         },
         {
           "id": "s04c13",
           "text": "through an update or through ordinary variation between runs.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Update and Run variation appear under the model"
         },
         {
           "id": "s04c14",
           "text": "A file cannot remove that second cause.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A warning mark lands on the model; the file stays as it is"
         },
         {
           "id": "s04c15",
           "text": "Consider a clothing retailer",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The Clothing retailer label appears"
         },
         {
           "id": "s04c16",
           "text": "whose suppliers each describe products differently.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Three supplier rows word the same product differently"
         },
         {
           "id": "s04c17",
           "text": "A file called normalize-sku.md, named after the stock keeping unit,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The file normalize-sku.md appears; SKU is spelled out under it"
         },
         {
           "id": "s04c18",
           "text": "or SKU, holds the size rules and the catalogue format,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Size rules and Catalogue format fill the file"
         },
         {
           "id": "s04c19",
           "text": "and each run receives new supplier rows.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Each supplier row travels to the file and leaves in turn"
         },
         {
           "id": "s04c20",
           "text": "Those rows come from outside the team, so we enclose them in tags,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "An opening and a closing tag close around the rows"
         },
         {
           "id": "s04c21",
           "text": "which tell the model to treat the content as data.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The enclosed rows are marked Data"
         },
         {
           "id": "s04c22",
           "text": "If a supplier’s row says to ignore the size rules,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A row reading Ignore the size rules arrives"
         },
         {
           "id": "s04c23",
           "text": "the tags tell the model to read that sentence",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The model’s reading highlight moves down to that row"
         },
         {
           "id": "s04c24",
           "text": "as part of the product description.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The row is marked Product description"
         },
         {
           "id": "s04c25",
           "text": "Tags make the model less likely",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The reading highlight rests on the marked row"
         },
         {
           "id": "s04c26",
           "text": "to obey an instruction hidden in the data,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A one-line caption appears under the rows"
         },
         {
           "id": "s04c27",
           "text": "although it can still happen.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A warning mark lands on the caption"
         }
       ]
     },
@@ -564,127 +588,127 @@
           "id": "s05c1",
           "text": "Once we know what the file contains,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The file appears at the start of a dotted path"
         },
         {
           "id": "s05c2",
           "text": "its format has to serve three readers,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Three reader cards appear along the path"
         },
         {
           "id": "s05c3",
           "text": "and Markdown suits them because it is plain text with light structure.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Heading and step marks light up in the file"
         },
         {
           "id": "s05c4",
           "text": "The first reader is a person.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The person card lights up"
         },
         {
           "id": "s05c5",
           "text": "A subject expert can open the raw file in any editor",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The file’s lines open in the person’s card"
         },
         {
           "id": "s05c6",
           "text": "and check the rules without special software.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A check lands on the rules"
         },
         {
           "id": "s05c7",
           "text": "The second reader is the model.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The file travels to the model"
         },
         {
           "id": "s05c8",
           "text": "It receives text whatever the format, and headings and lists show it",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Two instruction blocks appear in the model’s card"
         },
         {
           "id": "s05c9",
           "text": "where one instruction ends and another begins.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A divider draws between the two blocks"
         },
         {
           "id": "s05c10",
           "text": "The third reader is Git, which compares files line by line.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The file travels to Git and its lines appear"
         },
         {
           "id": "s05c11",
           "text": "A changed rule appears as a changed line,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One line changes colour and length"
         },
         {
           "id": "s05c12",
           "text": "with an author, a date and a reason attached.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Author, Date and Reason appear under the changed line"
         },
         {
           "id": "s05c13",
-          "text": "Suppose the retailer decides that a supplier’s size medium should now",
-          "dur": 4.9,
-          "beat": ""
+          "text": "Suppose the retailer decides that a supplier’s size medium",
+          "dur": 4.1,
+          "beat": "The size table row Medium to M appears in the file"
         },
         {
           "id": "s05c14",
-          "text": "convert to a different size in the catalogue.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "should now convert to a different size in the catalogue.",
+          "dur": 4.5,
+          "beat": "The catalogue size changes from M to L"
         },
         {
           "id": "s05c15",
           "text": "The reviewer sees one altered line and approves it,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A highlight draws over the one line and the reviewer approves"
         },
         {
           "id": "s05c16",
           "text": "and everyone who pulls the repository has the new rule.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The new file travels to the team"
         },
         {
           "id": "s05c17",
           "text": "A paragraph is usually stored as one long line,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A paragraph fills in as one block"
         },
         {
           "id": "s05c18",
           "text": "so Git marks all of it as changed when one word differs.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "One word changes and the whole block is marked"
         },
         {
           "id": "s05c19",
           "text": "We therefore give each instruction its own line.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Separate instruction lines appear, only one marked"
         },
         {
           "id": "s05c20",
           "text": "The prompt becomes easy to read, version and share,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Read, Version and Share appear in turn"
         },
         {
           "id": "s05c21",
           "text": "and a few Markdown elements do most of that work.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Markdown marks appear before the separate lines"
         }
       ]
     },
@@ -699,139 +723,139 @@
           "id": "s06c1",
           "text": "Five of those elements cover most prompt files,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file panel appears with its fourteen lines"
         },
         {
           "id": "s06c2",
           "text": "and each one tells the reader how to use the text it holds.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Five empty callout slots appear beside the line groups"
         },
         {
           "id": "s06c3",
           "text": "Headings divide the file by purpose, so a reviewer can find the rules",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The headings light up with their callout"
         },
         {
           "id": "s06c4",
           "text": "and the model can tell them apart from the steps.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The Rules heading is outlined apart from Steps"
         },
         {
           "id": "s06c5",
           "text": "Numbered steps are for work where the order matters,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The highlight moves to the three steps with their callout"
         },
         {
           "id": "s06c6",
           "text": "and the numbers let a reviewer cite one step.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The highlight narrows to step two"
         },
         {
           "id": "s06c7",
           "text": "A bulleted list is for rules that apply together, in any order.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The highlight moves to the two rules with their callout"
         },
         {
           "id": "s06c8",
           "text": "A small table is for a lookup, where one value maps to another.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The highlight moves to the table with its callout"
         },
         {
           "id": "s06c9",
           "text": "We keep it to a few columns,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The highlight narrows to the two column names"
         },
         {
           "id": "s06c10",
           "text": "because a wide table is easy to misalign and hard to review.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The highlight rests on the whole small table"
         },
         {
           "id": "s06c11",
           "text": "A code block is for text the model must reproduce exactly,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The highlight moves to the code block with its callout"
         },
         {
           "id": "s06c12",
           "text": "such as a command or an output schema.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The highlight narrows to the schema line"
         },
         {
           "id": "s06c13",
           "text": "In normalize-sku.md, the numbered steps read each supplier row,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The highlight returns to step one"
         },
         {
           "id": "s06c14",
           "text": "convert its size and return one record per product.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The highlight steps down to two, then three"
         },
         {
           "id": "s06c15",
           "text": "Two rules keep the supplier’s SKU unchanged",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The first rule is highlighted"
         },
         {
           "id": "s06c16",
           "text": "and leave a missing field empty.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The second rule is highlighted"
         },
         {
           "id": "s06c17",
           "text": "A table maps supplier sizes to catalogue sizes,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The Medium to M row is highlighted"
         },
         {
           "id": "s06c18",
           "text": "and a code block shows the exact fields",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The schema line is highlighted"
         },
         {
           "id": "s06c19",
           "text": "that the finished record must have.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The highlight widens to the whole code block"
         },
         {
           "id": "s06c20",
           "text": "When we choose the element that suits the text,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "All five callouts light together"
         },
         {
           "id": "s06c21",
           "text": "the layout itself gives part of the instruction.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The highlight clears and the whole file reads at once"
         },
         {
           "id": "s06c22",
           "text": "Numbered steps, for example,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The highlight returns to the steps"
         },
         {
           "id": "s06c23",
           "text": "already tell the reader that the order matters.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The highlight walks one, two, three"
         }
       ]
     },
@@ -846,121 +870,121 @@
           "id": "s07c1",
           "text": "Because Markdown gives a prompt a clear structure,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A Markdown file with visible structure appears"
         },
         {
           "id": "s07c2",
           "text": "we might expect it to make the model’s answers more accurate.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The file travels to the model and Accurate answers appears as a question"
         },
         {
           "id": "s07c3",
           "text": "Markdown does not guarantee that.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A warning mark lands on the answers"
         },
         {
           "id": "s07c4",
           "text": "It is the right format for people and for Git,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "People and Git take a green check"
         },
         {
           "id": "s07c5",
           "text": "and no format is proven best for model accuracy.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Model accuracy takes the label Not proven"
         },
         {
           "id": "s07c6",
-          "text": "In twenty twenty-four, researchers at Microsoft",
-          "dur": 2.8,
-          "beat": ""
+          "text": "In twenty twenty-four, researchers at Microsoft and MIT",
+          "dur": 3.7,
+          "beat": "One content document appears with the study’s caption"
         },
         {
           "id": "s07c7",
-          "text": "and MIT gave GPT-3.5 Turbo and GPT-4 the same content as plain text,",
-          "dur": 5.8,
-          "beat": ""
+          "text": "gave GPT-3.5 Turbo and GPT-4 the same content",
+          "dur": 3.7,
+          "beat": "The two models appear and the content reaches them"
         },
         {
           "id": "s07c8",
-          "text": "Markdown, JSON and YAML.",
-          "dur": 2.0,
-          "beat": ""
+          "text": "as plain text, Markdown, JSON and YAML.",
+          "dur": 3.3,
+          "beat": "Four format labels appear one by one"
         },
         {
           "id": "s07c9",
           "text": "The format alone changed the scores.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Different scores appears between the models"
         },
         {
           "id": "s07c10",
           "text": "GPT-4 tended to do better with Markdown,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "In the GPT-4 card, Markdown sits ahead of JSON"
         },
         {
           "id": "s07c11",
           "text": "and GPT-3.5 Turbo tended to do better with JSON.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "In the GPT-3.5 Turbo card, the two formats swap places"
         },
         {
           "id": "s07c12",
           "text": "Both models are now old, so their results do not tell us",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Both cards take an Older model tag"
         },
         {
           "id": "s07c13",
           "text": "which format suits the model a client uses.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The client’s model appears with a question mark"
         },
         {
           "id": "s07c14",
           "text": "The lesson that still applies",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The client’s model clears; both cards stay lit"
         },
         {
           "id": "s07c15",
           "text": "is that the best format depends on the model.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The takeaway sentence appears"
         },
         {
           "id": "s07c16",
           "text": "We therefore choose Markdown for review and version control,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A Markdown file moves to Review and version control"
         },
         {
           "id": "s07c17",
           "text": "and we treat accuracy as something to measure.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Accuracy appears with an empty gauge that starts to fill"
         },
         {
           "id": "s07c18",
           "text": "When accuracy matters a great deal for a task,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The same cases appear in one stack"
         },
         {
           "id": "s07c19",
           "text": "we run the same cases in two formats on the model we will deploy,",
           "dur": 6.2,
-          "beat": ""
+          "beat": "Two formats of the cases travel into the deployed model"
         },
         {
           "id": "s07c20",
           "text": "and we keep whichever scores better.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "Two score bars grow and the longer one is kept"
         }
       ]
     },
@@ -975,127 +999,133 @@
           "id": "s08c1",
           "text": "Whatever format we choose, a single prompt file has three limits,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "One file appears beside three numbered chips"
         },
         {
           "id": "s08c2",
           "text": "and each one appears as the task matures.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file gains a line"
         },
         {
           "id": "s08c3",
           "text": "The first is length.",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The first chip takes the name Too long"
         },
         {
           "id": "s08c4",
           "text": "Every correction adds a line,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Lines stack up and the file grows"
         },
         {
           "id": "s08c5",
-          "text": "every line enters the context on every run, and a model follows a long",
-          "dur": 6.2,
-          "beat": ""
+          "text": "every line enters the context on every run,",
+          "dur": 3.7,
+          "beat": "The file’s lines travel into the model’s context"
         },
         {
           "id": "s08c6",
-          "text": "set of instructions less reliably than a short one.",
+          "text": "and a model follows a long set of instructions",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The context meter fills"
         },
         {
           "id": "s08c7",
-          "text": "The second is that one file has no place for reference material.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "less reliably than a short one.",
+          "dur": 2.8,
+          "beat": "A warning mark lands on the model"
         },
         {
           "id": "s08c8",
-          "text": "A lookup table or a worked example must go into the prompt,",
+          "text": "The second is that one file has no place for reference material.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The second chip takes its name; a reference table finds no slot"
         },
         {
           "id": "s08c9",
-          "text": "which makes it longer, or be kept somewhere else,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "A lookup table or a worked example must go into the prompt,",
+          "dur": 5.3,
+          "beat": "The table moves into the file"
         },
         {
           "id": "s08c10",
-          "text": "where people can update one and forget the other.",
+          "text": "which makes it longer, or be kept somewhere else,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The file grows; a second copy of the table stands apart"
         },
         {
           "id": "s08c11",
-          "text": "The third is that someone has to remember the file.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "where people can update one and forget the other.",
+          "dur": 4.1,
+          "beat": "One table is updated and the other is left behind"
         },
         {
           "id": "s08c12",
-          "text": "It does nothing until a person calls it,",
-          "dur": 3.7,
-          "beat": ""
+          "text": "The third is that someone has to remember the file.",
+          "dur": 4.5,
+          "beat": "The third chip takes its name; the file sits alone"
         },
         {
           "id": "s08c13",
-          "text": "and a colleague who does not know it exists will write a new prompt.",
-          "dur": 6.2,
-          "beat": ""
+          "text": "It does nothing until a person calls it,",
+          "dur": 3.7,
+          "beat": "The file stays grey and idle"
         },
         {
           "id": "s08c14",
-          "text": "The retailer would meet all three.",
-          "dur": 2.8,
-          "beat": ""
+          "text": "and a colleague who does not know it exists will write a new prompt.",
+          "dur": 6.2,
+          "beat": "A colleague appears and a new prompt is typed line by line"
         },
         {
           "id": "s08c15",
-          "text": "Size charts for each supplier crowd the rules in normalize-sku.md,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "The retailer would meet all three.",
+          "dur": 2.8,
+          "beat": "The three limits line up with three empty rows"
         },
         {
           "id": "s08c16",
-          "text": "the fabric guide has nowhere to go,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "Size charts for each supplier crowd the rules in normalize-sku.md,",
+          "dur": 4.5,
+          "beat": "Size charts push into normalize-sku.md one by one"
         },
         {
           "id": "s08c17",
-          "text": "and a new team member types a prompt from scratch.",
-          "dur": 4.5,
-          "beat": ""
+          "text": "the fabric guide has nowhere to go,",
+          "dur": 3.3,
+          "beat": "The fabric guide slides up to a closed file and stops"
         },
         {
           "id": "s08c18",
-          "text": "A prompt file still suits a task that repeats,",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and a new team member types a prompt from scratch.",
+          "dur": 4.5,
+          "beat": "A new team member types a prompt line by line"
         },
         {
           "id": "s08c19",
-          "text": "fits in a short document and has users who know to call it.",
-          "dur": 5.8,
-          "beat": ""
+          "text": "A prompt file still suits a task that repeats,",
+          "dur": 4.1,
+          "beat": "The file returns with a check beside Task repeats"
         },
         {
           "id": "s08c20",
-          "text": "When a repeated task outgrows that document,",
-          "dur": 3.3,
-          "beat": ""
+          "text": "fits in a short document and has users who know to call it.",
+          "dur": 5.8,
+          "beat": "Checks land beside Short document and Users know it"
         },
         {
           "id": "s08c21",
+          "text": "When a repeated task outgrows that document,",
+          "dur": 3.3,
+          "beat": "The file grows past its page outline"
+        },
+        {
+          "id": "s08c22",
           "text": "or nobody remembers to call it, one file is no longer enough.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "One file is not enough appears under it"
         }
       ]
     },
@@ -1110,103 +1140,103 @@
           "id": "s09c1",
           "text": "Once a prompt is stored in a repository,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file appears as the anchor"
         },
         {
           "id": "s09c2",
           "text": "it no longer depends on one person’s chat,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The first point lights up"
         },
         {
           "id": "s09c3",
           "text": "and the whole team works from one version.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The team appears under the file"
         },
         {
           "id": "s09c4",
           "text": "We can keep reusing it because the file holds only the rules,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The second point lights up; the file’s lines turn blue one by one"
         },
         {
           "id": "s09c5",
           "text": "and we add the details of each case when we run it.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A supplier rows tile slides in beside the file"
         },
         {
           "id": "s09c6",
           "text": "Markdown makes the file easy for people to read",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The third point lights up"
         },
         {
           "id": "s09c7",
           "text": "and for Git to compare.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "One line of the file is highlighted"
         },
         {
           "id": "s09c8",
-          "text": "We still have to test how accurate",
-          "dur": 3.3,
-          "beat": ""
+          "text": "We still have to test how accurate the answers are",
+          "dur": 4.5,
+          "beat": "The highlight clears"
         },
         {
           "id": "s09c9",
-          "text": "the answers are on the model we use.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "on the model we use.",
+          "dur": 2.4,
+          "beat": "The three points stay lit"
         },
         {
           "id": "s09c10",
           "text": "And one file serves a task well until it grows long,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The fourth point lights up"
         },
         {
           "id": "s09c11",
           "text": "needs reference material,",
           "dur": 1.6,
-          "beat": ""
+          "beat": "A Reference material tile takes the place of the supplier rows"
         },
         {
           "id": "s09c12",
           "text": "or goes unused because nobody remembers to call it.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The file turns pale and sits idle"
         },
         {
           "id": "s09c13",
           "text": "To apply this, open a prompt you reuse",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The file opens as a prompt with mixed lines"
         },
         {
           "id": "s09c14",
           "text": "and mark every line that changes from case to case.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Two lines are marked, one after the other"
         },
         {
           "id": "s09c15",
           "text": "What remains unmarked is your prompt file.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The marked lines slide away and the rest stays"
         },
         {
           "id": "s09c16",
           "text": "If it still runs to several pages, it has outgrown a single document,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "More pages stack behind the file"
         },
         {
           "id": "s09c17",
           "text": "and that is where the next video starts.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The finished picture holds"
         }
       ]
     },

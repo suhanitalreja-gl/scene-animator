@@ -63,7 +63,7 @@ Publishing a Skill, running the ten cases and mapping a real process are done in
 
 | # | Title | Job | LOs | Scenes | Est. minutes |
 |---|---|---|---|---|---|
-| 1 | Beyond the Single Prompt | Show why a tested prompt solves one case, and what must stay the same for a process to repeat <- topic 1 | 1 | 10 | 9.5 |
+| 1 | Beyond a Single Prompt | Show why a tested prompt solves one case, and what must stay the same for a process to repeat <- topic 1 | 1 | 10 | 9.5 |
 | 2 | Prompts as Files | Turn a good prompt into a file that people can run, review and improve <- topic 2 | 2 | 9 | 8.5 |
 | 3 | Inside a Skill | Explain what a Skill contains, how it loads, and when to choose one <- topic 3 | 3 | 10 | 9.5 |
 | 4 | Writing Down Know-How | Choose what goes into a Skill and turn unwritten expert judgment into rules <- topic 4 | 4 | 11 | 10.5 |
@@ -78,7 +78,7 @@ Total: 81 scenes, about 77.5 minutes of narration, before intros and outros.
 
 | # | Segment plan | Scenes, estimated length |
 |---|---|---|
-| 1 | [Beyond the Single Prompt](segment_plans/segment1.md) | 10 scenes, 9.5 min |
+| 1 | [Beyond a Single Prompt](segment_plans/segment1.md) | 10 scenes, 9.5 min |
 | 2 | [Prompts as Files](segment_plans/segment2.md) | 9 scenes, 8.5 min |
 | 3 | [Inside a Skill](segment_plans/segment3.md) | 10 scenes, 9.5 min |
 | 4 | [Writing Down Know-How](segment_plans/segment4.md) | 11 scenes, 10.5 min |

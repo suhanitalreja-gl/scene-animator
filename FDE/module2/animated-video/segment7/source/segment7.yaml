@@ -72,14 +72,16 @@ slides:
     idea: A contract passes four signs in turn and each lights as it is met.
     labels: [Clear input and output, Known steps, Judgment written down, A person reviews]
     narration: >
-      A Skill can attempt any process that finishes in one run, and four signs tell us whether it should. The first is
-      a clear input and a clear output, because the agent cannot supply information that is missing from the input, and a reviewer cannot judge an output if nobody agreed what it should contain. The second is
-      known steps, so the instructions can state what to do and a reviewer can tell what the run missed. The third is
-      expert judgment that the team can write down, because a rule that stays in an expert’s head never reaches the model. The
-      fourth is a person who reviews the result, because a model will sometimes be wrong and someone has to own the
-      decision. Consider an in-house legal team that checks supplier contracts against a standard of twenty-five
-      clauses. A contract goes in and a list of deviations comes out. The lawyers follow known steps, and they can write down, as rules, which contract terms they will accept. A lawyer reads every draft before anyone acts on
-      it, so all four signs hold. The first three signs make the draft useful, and the fourth makes it safe to use.
+      A Skill can attempt any process that finishes in one run, and four signs tell us whether it should.
+      The first is a clear input and a clear output, because the agent cannot supply information that is missing from the input, and a reviewer cannot judge an output if nobody agrees what it should contain.
+      The second is known steps, so the instructions can state what to do and a reviewer can tell what the run missed.
+      The third is expert judgment that the team can write down, because a rule that stays in an expert’s head never reaches the model.
+      The fourth is a person who reviews the result, because a model will sometimes be wrong and someone has to own the decision.
+      Consider an in-house legal team that checks supplier contracts against a standard of twenty-five clauses.
+      A contract goes in and a list of deviations comes out.
+      The lawyers follow known steps, and they can write down, as rules, which contract terms they will accept.
+      A lawyer reads every draft before anyone acts on it, so all four signs hold.
+      The first three signs make the draft useful, and the fourth makes it safe to use.
     sources:
       - claim: "Clear inputs and outputs, documented judgment and a human reviewer mark a good fit (passages: start with high-frequency, playbook-driven; Skills suit repeated judgment tasks where)"
         refs: [research-brief-gemini, research-brief-claude]

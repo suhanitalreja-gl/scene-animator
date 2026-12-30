@@ -15,7 +15,7 @@ unknown: Any repeated task
 pronounce: {}
 
 cues:
-  - text: An agent Skill is a folder of know-how for one kind of task.
+  - text: An Agent Skill is a folder of know-how for one kind of task.
     show: p1
   - text: Its description says what it does and when to use it,
     show: p2

@@ -2,7 +2,7 @@
 
 Module: Context and Process Mapping. This file holds everything the segment's worker needs. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: Beyond the Single Prompt. It closes on: write down the prompt you retyped most often this month; a file is the first place to keep it.
+Previous segment: Beyond a Single Prompt. It closes on: write down the prompt you retyped most often this month; a file is the first place to keep it.
 Next segment: Inside a Skill. It opens on: a prompt file has outgrown itself: rules, reference tables and a calculation compete for one page.
 Refer to other segments by content or title, never by number. In narration, titles and taglines say "video", never "segment", and never mention weeks or stages.
 

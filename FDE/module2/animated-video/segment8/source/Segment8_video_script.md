@@ -19,7 +19,7 @@ Pronunciation map (applied to the spoken text only):
 
 ### Intro (the built-in voice)
 
-Hi everyone. A team can deliver a system that works exactly as specified while the client's process stays as slow as it was. That is an expensive result, and it follows when nobody has measured where the time goes. In this video, we map a process as it runs today, separate working time from waiting time, and turn a complaint into a target that a client can sign. The worked example is an electricity network company and its requests for new connections.
+Hello everyone. A team can deliver a system that works exactly as specified while the client's process stays as slow as it was. That is an expensive result, and it follows when nobody has measured where the time goes. In this video, we map a process as it runs today, separate working time from waiting time, and turn a complaint into a target that a client can sign. The worked example is an electricity network company and its requests for new connections.
 
 ### Scene 1: Measure Before You Build
 

@@ -13,8 +13,8 @@
       "cues": [
         {
           "id": "introc1",
-          "text": "Hi everyone.",
-          "dur": 1.2,
+          "text": "Hello again, everyone.",
+          "dur": 1.6,
           "beat": "Title holds"
         },
         {
@@ -55,8 +55,8 @@
         },
         {
           "id": "introc8",
-          "text": "We then work out the cost per task for a legal team",
-          "dur": 5.3,
+          "text": "We then work out the cost per task for an example of a legal team",
+          "dur": 6.6,
           "beat": "Title holds"
         },
         {
@@ -391,7 +391,7 @@
         },
         {
           "id": "s04c6",
-          "text": "if nobody agreed what it should contain.",
+          "text": "if nobody agrees what it should contain.",
           "dur": 3.3,
           "beat": ""
         },

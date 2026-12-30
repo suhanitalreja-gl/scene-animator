@@ -84,97 +84,97 @@
           "id": "s01c1",
           "text": "A Skill can pass every demonstration its author gives",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The author sends a request to an agent and the answer comes back with a check"
         },
         {
           "id": "s01c2",
           "text": "and still do nothing for the colleague who needs it.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A colleague appears beside the author"
         },
         {
           "id": "s01c3",
           "text": "A Skill is a folder of instructions and supporting files",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A Skill folder appears under the agent with its files"
         },
         {
           "id": "s01c4",
           "text": "that an agent loads when a request matches its description,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A page slides out of the folder up into the agent"
         },
         {
           "id": "s01c5",
           "text": "so the agent decides something before it writes any answer:",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A ring pulses round the agent"
         },
         {
           "id": "s01c6",
           "text": "open the Skill, or carry on without it.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Two choices light in turn: open, carry on"
         },
         {
           "id": "s01c7",
           "text": "When it stays closed, the agent still replies, fluently,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The colleague’s request travels to the agent, the folder stays shut, a reply returns"
         },
         {
           "id": "s01c8",
           "text": "from general knowledge, and nobody sees an error.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The label Never loads stands under the reply"
         },
         {
           "id": "s01c9",
           "text": "Skill evaluation tests that whole sequence:",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The scene gives way to three checkpoints in a row"
         },
         {
           "id": "s01c10",
           "text": "whether the Skill loads, whether the agent follows its steps,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A marker travels to Loads, then to Steps"
         },
         {
           "id": "s01c11",
           "text": "and whether the results hold across cases and people.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The marker reaches Holds up"
         },
         {
           "id": "s01c12",
           "text": "A demonstration covers one request,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "One request card stands alone"
         },
         {
           "id": "s01c13",
           "text": "and its author also wrote the description,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The description card appears, written by the same author"
         },
         {
           "id": "s01c14",
           "text": "so the request is likely to match the description and open the Skill.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The matching words light and the folder opens"
         },
         {
           "id": "s01c15",
           "text": "So how do we test a Skill before other people depend on it,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Ten empty case cards line up"
         },
         {
           "id": "s01c16",
           "text": "and how far can we believe the score?",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A score card with a question mark fills in"
         }
       ]
     },
@@ -189,61 +189,61 @@
           "id": "s02c1",
           "text": "A score means something only when we know what the test covered,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Numbered chips start to appear"
         },
         {
           "id": "s02c2",
           "text": "so we settle the terms and the cases before we read any result.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The rest of the numbered chips appear"
         },
         {
           "id": "s02c3",
           "text": "We define two terms, the rubric and the should-not-load case.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Item one with its two term pills"
         },
         {
           "id": "s02c4",
           "text": "We test whether a Skill loads, whether the agent follows its steps,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Item two appears"
         },
         {
           "id": "s02c5",
           "text": "and whether results stay consistent.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Item two stays lit"
         },
         {
           "id": "s02c6",
           "text": "We build a test set of ten cases.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Item three appears"
         },
         {
           "id": "s02c7",
           "text": "We run it with and without the Skill,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Ten small case squares appear beside item three"
         },
         {
           "id": "s02c8",
           "text": "and read what ten cases can prove.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Item four appears"
         },
         {
           "id": "s02c9",
           "text": "Then we trace a failure to the file that caused it,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Item five appears"
         },
         {
           "id": "s02c10",
           "text": "and look at what the score leaves out once other people use the Skill.",
           "dur": 6.2,
-          "beat": ""
+          "beat": "All items light"
         }
       ]
     },
@@ -258,139 +258,139 @@
           "id": "s03c1",
           "text": "Every check we apply to a model’s answer still applies",
           "dur": 4.5,
-          "beat": ""
+          "beat": "An answer card sits inside a ring labelled Answer checks"
         },
         {
           "id": "s03c2",
           "text": "when a Skill produces that answer.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A Skill folder sends the answer into the card"
         },
         {
           "id": "s03c3",
           "text": "A gold test set supplies inputs",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The Gold test set pill appears on the ring"
         },
         {
           "id": "s03c4",
           "text": "whose correct outputs an expert has already settled.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A settled answer travels to the answer card"
         },
         {
           "id": "s03c5",
           "text": "Precision and recall, counted fact by fact, show two errors:",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Precision and recall pill; three facts fill the answer"
         },
         {
           "id": "s03c6",
           "text": "invented facts lower precision, and missing facts lower recall.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "An invented fact turns red; one fact goes missing"
         },
         {
           "id": "s03c7",
           "text": "A hallucination check traces each claim back to the input.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A marker travels from a fact back to the input"
         },
         {
           "id": "s03c8",
           "text": "All three inspect the finished answer.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "All three pills light"
         },
         {
           "id": "s03c9",
           "text": "A Skill can go wrong before that,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A closed Skill folder appears outside the ring"
         },
         {
           "id": "s03c10",
           "text": "for example by never loading, so we add two tools.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The folder takes a stop mark"
         },
         {
           "id": "s03c11",
           "text": "The first is a rubric:",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A rubric card appears"
         },
         {
           "id": "s03c12",
           "text": "a written list of criteria, each marked pass or fail.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Criteria rows take pass or fail marks"
         },
         {
           "id": "s03c13",
           "text": "It can cover how the agent did the work as well as the answer it gave.",
           "dur": 7.0,
-          "beat": ""
+          "beat": "Two row groups light: the work, the answer"
         },
         {
           "id": "s03c14",
           "text": "The second is the should-not-load case:",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A second card appears: should-not-load case"
         },
         {
           "id": "s03c15",
           "text": "a request outside the Skill’s job,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A request from outside travels toward the folder"
         },
         {
           "id": "s03c16",
           "text": "where the correct behaviour is to stay closed.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The folder stays closed and takes a check"
         },
         {
           "id": "s03c17",
           "text": "Consider a freight broker whose agent uses a Skill",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The scene clears to an agent with its Skill folder"
         },
         {
           "id": "s03c18",
           "text": "to propose a six-digit customs code, called a Harmonised System code",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Six code boxes fill in one by one"
         },
         {
           "id": "s03c19",
           "text": "or HS code, for each item on an invoice.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A highlight steps down the invoice items"
         },
         {
           "id": "s03c20",
           "text": "A licensed broker reviews every proposal.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The code travels to a licensed broker"
         },
         {
           "id": "s03c21",
           "text": "The answer checks tell us whether the code is right.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The code takes a check mark"
         },
         {
           "id": "s03c22",
           "text": "They cannot tell us whether the Skill took part at all,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A question mark appears on the Skill folder"
         },
         {
           "id": "s03c23",
           "text": "and we have to establish that first.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The folder is ringed"
         }
       ]
     },
@@ -405,121 +405,121 @@
           "id": "s04c1",
           "text": "We ask three questions before we judge any single answer.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "An invoice, three gates and an answer appear"
         },
         {
           "id": "s04c2",
           "text": "If the Skill fails one of them,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "One gate turns red"
         },
         {
           "id": "s04c3",
           "text": "even a correct answer tells us little about it.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The answer at the end shows a check, then greys"
         },
         {
           "id": "s04c4",
           "text": "The first is whether the Skill loaded.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The invoice travels to the first gate"
         },
         {
           "id": "s04c5",
           "text": "The agent decides that from the name and description,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A name and description tag appears under gate one"
         },
         {
           "id": "s04c6",
           "text": "so a request in different words can leave the right Skill closed.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A reworded request bounces off a closed folder"
         },
         {
           "id": "s04c7",
           "text": "The second is whether the agent followed the required steps.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The invoice travels to the second gate"
         },
         {
           "id": "s04c8",
           "text": "If the agent skipped a check and was still correct, that was luck,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Three steps, one skipped"
         },
         {
           "id": "s04c9",
           "text": "and the next answer may be wrong.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The next answer turns to a warning"
         },
         {
           "id": "s04c10",
           "text": "The third is whether the Skill holds up across different cases,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The invoice travels to the third gate"
         },
         {
           "id": "s04c11",
           "text": "repeated runs and different people,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Three runs by different people appear"
         },
         {
           "id": "s04c12",
           "text": "since model output varies and so does the way people ask.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The three outputs differ"
         },
         {
           "id": "s04c13",
           "text": "Take one invoice at the freight broker.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The invoice jumps back to the start"
         },
         {
           "id": "s04c14",
           "text": "The Skill opens.",
           "dur": 1.6,
-          "beat": ""
+          "beat": "Gate one lifts and the folder opens"
         },
         {
           "id": "s04c15",
           "text": "The agent applies the classification rules",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The invoice travels through gate two"
         },
         {
           "id": "s04c16",
           "text": "and flags a lithium battery as hazardous.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A battery takes a warning flag"
         },
         {
           "id": "s04c17",
           "text": "Then a second clerk sends the same invoice with a looser request,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A second clerk sends a copy of the invoice"
         },
         {
           "id": "s04c18",
           "text": "and we look for the same code.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Two code boxes are compared"
         },
         {
           "id": "s04c19",
           "text": "One correct code cannot answer all three questions,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The three gates show question marks"
         },
         {
           "id": "s04c20",
           "text": "so we need a set of cases chosen on purpose.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A stack of case cards builds"
         }
       ]
     },
@@ -534,127 +534,127 @@
           "id": "s05c1",
           "text": "Even a small test set needs three kinds of cases,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Ten case cards appear in a row"
         },
         {
           "id": "s05c2",
           "text": "because each kind catches a failure that the other two miss.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Three colour tabs mark the cards"
         },
         {
           "id": "s05c3",
           "text": "Typical cases show whether the Skill does its everyday job.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Five cards slide into the typical group"
         },
         {
           "id": "s05c4",
           "text": "Edge cases bring missing fields,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Three cards slide into the edge group; one shows a gap"
         },
         {
           "id": "s05c5",
           "text": "conflicting details and unusual combinations,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The other two edge cards show a clash and a mix"
         },
         {
           "id": "s05c6",
           "text": "which the written instructions often do not cover.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The edge group is ringed"
         },
         {
           "id": "s05c7",
           "text": "The should-not-load cases catch the opposite problem:",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The last two cards slide into their group over a folder"
         },
         {
           "id": "s05c8",
           "text": "a Skill that opens for every request",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The folder swings open for any card"
         },
         {
           "id": "s05c9",
           "text": "and interferes with unrelated work.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A stop mark appears on the open folder"
         },
         {
           "id": "s05c10",
           "text": "Ten is a starting size, small enough to rerun after each change",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A marker runs a loop round all ten cards"
         },
         {
           "id": "s05c11",
           "text": "and large enough to expose an obvious failure.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One card turns red"
         },
         {
           "id": "s05c12",
           "text": "We can split it into five typical, three edge and two should-not-load.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The counts five, three and two light in turn"
         },
         {
           "id": "s05c13",
           "text": "One pass may be chance, so we run each case three times,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "One case runs three times"
         },
         {
           "id": "s05c14",
           "text": "and a case passes only when all three runs do.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Three checks combine into one pass"
         },
         {
           "id": "s05c15",
           "text": "For the freight broker,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The run panel clears and the folder closes"
         },
         {
           "id": "s05c16",
           "text": "five ordinary invoices list electronics and textiles.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The typical cards are labelled electronics and textiles"
         },
         {
           "id": "s05c17",
           "text": "The three edge cases are a kit with several components,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The first edge card is labelled kit"
         },
         {
           "id": "s05c18",
           "text": "a device with a lithium battery, and an invoice in mixed currencies.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Labels: lithium battery, mixed currencies"
         },
         {
           "id": "s05c19",
           "text": "The last two requests concern warehouse staffing",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Label: warehouse staffing"
         },
         {
           "id": "s05c20",
           "text": "and fleet maintenance, and the Skill should stay closed for both.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Label: fleet maintenance; the folder stays closed"
         },
         {
           "id": "s05c21",
           "text": "With the cases chosen, we can decide what counts as a pass.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "All ten cards light"
         }
       ]
     },
@@ -669,157 +669,157 @@
           "id": "s06c1",
           "text": "A pass has to mean the same thing whoever marks it,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Two markers look at one answer"
         },
         {
           "id": "s06c2",
           "text": "so each criterion in the rubric names something observable.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A criterion card appears"
         },
         {
           "id": "s06c3",
           "text": "Anyone can answer yes or no to “the code has six digits”.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Six boxes are counted and take a yes"
         },
         {
           "id": "s06c4",
           "text": "Reviewers can disagree about “good classification”,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A vague criterion; two reviewers mark it differently"
         },
         {
           "id": "s06c5",
           "text": "because it does not say what to check.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A question mark sits on the vague criterion"
         },
         {
           "id": "s06c6",
           "text": "A script settles the mechanical criteria,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A script marks the first criterion"
         },
         {
           "id": "s06c7",
           "text": "and an expert judges the rest.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "An expert marks the second"
         },
         {
           "id": "s06c8",
           "text": "A model can grade too,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A model grader appears"
         },
         {
           "id": "s06c9",
           "text": "but one from the agent’s own model family may miss the same mistakes,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The agent and the grader share one blind spot"
         },
         {
           "id": "s06c10",
           "text": "so an expert checks a sample of its marks.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The expert moves along the marks and stops at a sample"
         },
         {
           "id": "s06c11",
           "text": "The total means little alone,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A total score stands alone with a question mark"
         },
         {
           "id": "s06c12",
           "text": "because the agent can pass some cases without the Skill.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Some squares already pass"
         },
         {
           "id": "s06c13",
           "text": "So we run the same ten without it,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The ten squares copy across to the other side"
         },
         {
           "id": "s06c14",
           "text": "and the difference shows what the Skill adds.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A two-way link joins the two sets"
         },
         {
           "id": "s06c15",
           "text": "In SkillsBench, a benchmark of eighty-seven tasks published",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The SkillsBench chart appears"
         },
         {
           "id": "s06c16",
           "text": "in February twenty twenty-six,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "Its date appears"
         },
         {
           "id": "s06c17",
           "text": "curated Skills raised the average pass rate",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The bar without Skills grows"
         },
         {
           "id": "s06c18",
           "text": "from thirty-three point nine percent to fifty point five.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The bar with Skills grows higher"
         },
         {
           "id": "s06c19",
           "text": "A single Skill may do better or worse than that average,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A marker moves above and below the higher bar"
         },
         {
           "id": "s06c20",
           "text": "so we measure our own.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The marker settles on a question mark"
         },
         {
           "id": "s06c21",
           "text": "Suppose the freight broker’s agent passes five cases alone",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Left squares turn pass or fail one by one: five pass"
         },
         {
           "id": "s06c22",
           "text": "and eight with the Skill.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Right squares turn pass or fail: eight pass"
         },
         {
           "id": "s06c23",
           "text": "Four failed cases now pass, and one that passed now fails,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Four gains are ringed, then one loss"
         },
         {
           "id": "s06c24",
           "text": "because the Skill wrongly opened for the fleet maintenance question.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The fleet maintenance square is labelled"
         },
         {
           "id": "s06c25",
           "text": "The total hides that loss,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The totals dim"
         },
         {
           "id": "s06c26",
           "text": "so we compare case by case before asking how far to trust the eight.",
           "dur": 6.2,
-          "beat": ""
+          "beat": "A scan bar moves across the case pairs"
         }
       ]
     },
@@ -834,133 +834,133 @@
           "id": "s07c1",
           "text": "Eight out of ten sounds like eighty percent reliable,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Eight of ten, and a marker runs to eighty percent"
         },
         {
           "id": "s07c2",
           "text": "and ten cases cannot support that reading.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A stop mark lands on the eighty"
         },
         {
           "id": "s07c3",
           "text": "In a sample this small, chance moves the score a long way.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The marker swings left and right"
         },
         {
           "id": "s07c4",
           "text": "Across all its work,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The marker fades"
         },
         {
           "id": "s07c5",
           "text": "the Skill has a true pass rate that we cannot see.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A hidden marker with a question mark slides along"
         },
         {
           "id": "s07c6",
           "text": "Eight passes tell us, with ninety-five percent confidence, only",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A band starts to widen from eighty"
         },
         {
           "id": "s07c7",
           "text": "that it lies between about forty-four and about ninety-seven percent.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The band reaches forty-four and ninety-seven"
         },
         {
           "id": "s07c8",
           "text": "The Skill could be failing more than half its work,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The hidden marker moves below fifty"
         },
         {
           "id": "s07c9",
           "text": "or almost none of it.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The hidden marker moves to the top of the band"
         },
         {
           "id": "s07c10",
           "text": "Even a perfect score leaves doubt:",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A second scale: ten of ten"
         },
         {
           "id": "s07c11",
           "text": "a Skill that passes ten out of ten could still have a true pass rate",
           "dur": 6.6,
-          "beat": ""
+          "beat": "Its band grows down from one hundred"
         },
         {
           "id": "s07c12",
           "text": "as low as sixty-nine percent.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The band stops at sixty-nine"
         },
         {
           "id": "s07c13",
           "text": "The gain from five to eight is a promising sign,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A marker moves from five of ten to eight of ten"
         },
         {
           "id": "s07c14",
           "text": "and it needs more cases to confirm it.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Empty case squares appear"
         },
         {
           "id": "s07c15",
           "text": "The arithmetic also assumes cases drawn at random from real work.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Squares are drawn from a pool"
         },
         {
           "id": "s07c16",
           "text": "We chose ours by hand, so even that range is a rough guide.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The band turns dashed"
         },
         {
           "id": "s07c17",
           "text": "So ten cases can expose a Skill that is badly broken,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A broken Skill takes a check: can expose"
         },
         {
           "id": "s07c18",
           "text": "and they cannot establish that one is reliable.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A reliable claim takes a stop: cannot prove"
         },
         {
           "id": "s07c19",
           "text": "We tell the client the count, eight of ten cases,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The count travels to the client"
         },
         {
           "id": "s07c20",
           "text": "and leave the percentage out, because it sounds too certain.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The percentage is struck out"
         },
         {
           "id": "s07c21",
           "text": "The two failures are worth more than the total,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Two failed cases come forward"
         },
         {
           "id": "s07c22",
           "text": "because each one leads to something we can fix.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Each failed case travels to a fix"
         }
       ]
     },
@@ -975,139 +975,139 @@
           "id": "s08c1",
           "text": "The symptom of a failure tells us",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A failed case appears"
         },
         {
           "id": "s08c2",
           "text": "which part of the Skill to open first.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Four Skill files appear"
         },
         {
           "id": "s08c3",
           "text": "When a Skill stays closed or opens for the wrong request,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The failed case travels to the description"
         },
         {
           "id": "s08c4",
           "text": "we read the description, since the agent uses it to decide.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The description lights"
         },
         {
           "id": "s08c5",
           "text": "When a step goes missing, we read the instructions,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The case travels to the instructions"
         },
         {
           "id": "s08c6",
           "text": "where the step may be lost in a long paragraph.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "One line lights inside a long paragraph"
         },
         {
           "id": "s08c7",
           "text": "A wrong fact leads to the reference files,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The case travels to the reference files"
         },
         {
           "id": "s08c8",
           "text": "which may be out of date or contradict each other.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Two reference values clash"
         },
         {
           "id": "s08c9",
           "text": "A wrong format leads to the examples,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The case travels to the examples"
         },
         {
           "id": "s08c10",
           "text": "because the agent copies the format it sees there.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "An example shape copies into an output"
         },
         {
           "id": "s08c11",
           "text": "These are only the first places to look,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The case travels back"
         },
         {
           "id": "s08c12",
           "text": "because a failure can have more than one cause.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Two files light at once"
         },
         {
           "id": "s08c13",
           "text": "We make one change at a time, then rerun all ten cases,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "One file changes and a marker sweeps ten squares"
         },
         {
           "id": "s08c14",
           "text": "because a change that repairs one case can break another.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "One square turns green, another red"
         },
         {
           "id": "s08c15",
           "text": "At the freight broker, the kit failed",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The failed case is the kit"
         },
         {
           "id": "s08c16",
           "text": "when the agent gave every component its own code,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Three separate codes drop from the kit"
         },
         {
           "id": "s08c17",
           "text": "and the reference files had no rule for kits.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The case travels to the reference files; an empty slot"
         },
         {
           "id": "s08c18",
           "text": "We add the rule and run all ten.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A kit rule drops in and the sweep runs"
         },
         {
           "id": "s08c19",
           "text": "The fleet maintenance failure leads to the description,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The fleet case travels to the description"
         },
         {
           "id": "s08c20",
           "text": "which offered help with “anything in freight”.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The broad wording appears"
         },
         {
           "id": "s08c21",
           "text": "We narrow it to customs codes and run all ten again.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The wording swaps and the sweep runs"
         },
         {
           "id": "s08c22",
           "text": "The full rerun shows whether a fix broke a case that used to pass.",
           "dur": 6.2,
-          "beat": ""
+          "beat": "All ten squares take checks"
         },
         {
           "id": "s08c23",
           "text": "It tells us nothing about a request that nobody thought to include.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A dashed case outside the set"
         }
       ]
     },
@@ -1122,151 +1122,151 @@
           "id": "s09c1",
           "text": "Once colleagues have the Skill,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Ten visible test cases and the author"
         },
         {
           "id": "s09c2",
           "text": "most of its runs happen where its author cannot see them.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Closed boxes fill the other side"
         },
         {
           "id": "s09c3",
           "text": "The author does not know how often people use it,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "More boxes stack up; how often"
         },
         {
           "id": "s09c4",
           "text": "which requests failed to open it,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "One box is marked missed"
         },
         {
           "id": "s09c5",
           "text": "or how heavily people edit what it returns.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One box is marked edited"
         },
         {
           "id": "s09c6",
           "text": "A model update can also change its behaviour without raising an error.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A model update sweeps the boxes silently"
         },
         {
           "id": "s09c7",
           "text": "Observability would show this by logging every run,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A log sheet would collect from every box"
         },
         {
           "id": "s09c8",
           "text": "and a shared folder does not provide it.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The log is crossed out on a shared folder"
         },
         {
           "id": "s09c9",
           "text": "Until that logging exists, two habits supply partial evidence.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Two habit pills appear"
         },
         {
           "id": "s09c10",
           "text": "The first is regular feedback on when the Skill stayed closed",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A note travels from a box to the author"
         },
         {
           "id": "s09c11",
           "text": "and what people had to correct.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "That box opens"
         },
         {
           "id": "s09c12",
           "text": "The second is the spot check:",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A marker sets out to the boxes"
         },
         {
           "id": "s09c13",
           "text": "the author asks colleagues for a few real runs on a schedule,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "It opens one box, then another"
         },
         {
           "id": "s09c14",
           "text": "including runs nobody complained about,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A quiet box opens"
         },
         {
           "id": "s09c15",
           "text": "since people often repair a poor result and move on.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The quiet box shows a repaired result"
         },
         {
           "id": "s09c16",
           "text": "Suppose a spot check at the freight broker finds a clerk",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A clerk appears beside an opened box"
         },
         {
           "id": "s09c17",
           "text": "who asks for a “tariff line”.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The clerk’s words: tariff line"
         },
         {
           "id": "s09c18",
           "text": "Every case meant to open the Skill said “customs code”,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The test cases say customs code"
         },
         {
           "id": "s09c19",
           "text": "so the test never showed that the Skill stays closed",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The folder stays shut for the clerk"
         },
         {
           "id": "s09c20",
           "text": "when someone says “tariff line”.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Tariff line is ringed"
         },
         {
           "id": "s09c21",
           "text": "That wording joins the test set, with an invented invoice,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A new case travels into the test set"
         },
         {
           "id": "s09c22",
           "text": "because client data stays out of test files.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The client invoice stays outside; an invented one goes in"
         },
         {
           "id": "s09c23",
           "text": "The rubric score is an indicator of how the Skill performs",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A gauge between the test set and real use"
         },
         {
           "id": "s09c24",
           "text": "in real use, and each case we add",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Another case travels into the test set"
         },
         {
           "id": "s09c25",
           "text": "from real use brings the test set closer to what people ask.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The gauge marker moves closer to real use"
         }
       ]
     },
@@ -1281,85 +1281,85 @@
           "id": "s10c1",
           "text": "Loading comes first, because an answer given",
           "dur": 3.3,
-          "beat": ""
+          "beat": "First point appears"
         },
         {
           "id": "s10c2",
           "text": "while the Skill stays closed tells us nothing about the Skill.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The folder by the list stays shut"
         },
         {
           "id": "s10c3",
           "text": "Ten cases of three kinds cover everyday work,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Second point appears"
         },
         {
           "id": "s10c4",
           "text": "awkward inputs and the requests to ignore.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Ten small squares in three groups"
         },
         {
           "id": "s10c5",
           "text": "Running them with and without the Skill shows what it adds.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Third point appears"
         },
         {
           "id": "s10c6",
           "text": "The score is an indicator:",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Fourth point appears"
         },
         {
           "id": "s10c7",
           "text": "a low score can show that a Skill is broken,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Fourth point stays"
         },
         {
           "id": "s10c8",
           "text": "and a high score does not prove that it is reliable.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Fourth point stays"
         },
         {
           "id": "s10c9",
           "text": "After a failure, we fix the file behind it and rerun all ten.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Fifth point appears"
         },
         {
           "id": "s10c10",
           "text": "Before you write the eight cases where your Skill should work,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Eight squares wait"
         },
         {
           "id": "s10c11",
           "text": "write the two where it should stay closed.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Two squares light first"
         },
         {
           "id": "s10c12",
           "text": "They force you to decide where its job ends.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A boundary line separates the two"
         },
         {
           "id": "s10c13",
           "text": "The same boundary matters when a client lists the processes they want",
           "dur": 5.3,
-          "beat": ""
+          "beat": "All points light"
         },
         {
           "id": "s10c14",
           "text": "to automate, because only some of that work fits a Skill.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "All points stay lit"
         }
       ]
     },

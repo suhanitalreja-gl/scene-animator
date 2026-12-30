@@ -7,6 +7,9 @@ Voice notes for TTS:
 - "Skill" is plain English. "Claude Sonnet 5.6" is read "Claude Sonnet five point six"; Sonnet is the ordinary word.
 - Amounts of money and numbers are written in words. The date is "December twenty twenty-six".
 
+Pronunciation map (applied to the spoken text only):
+- Sonnet 5.6 -> Sonnet five point six
+
 ---
 
 ## Segment 7: Work That Fits Skills

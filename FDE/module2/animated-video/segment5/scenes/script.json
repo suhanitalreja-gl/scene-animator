@@ -78,91 +78,91 @@
           "id": "s01c1",
           "text": "A working Skill often leaves its author",
           "dur": 3.3,
-          "beat": ""
+          "beat": "A zipped Skill appears inside a chat message"
         },
         {
           "id": "s01c2",
           "text": "as a zip file in a chat message.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The zip file lifts out of the message"
         },
         {
           "id": "s01c3",
           "text": "Three colleagues extract it,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "Three colleagues appear and a copy travels to each"
         },
         {
           "id": "s01c4",
           "text": "and each one may edit a line inside to suit their own work.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "One line lights and changes in every copy"
         },
         {
           "id": "s01c5",
           "text": "One of them shortens a step and drops a check in the process.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The middle copy loses one check"
         },
         {
           "id": "s01c6",
           "text": "All three copies keep the same name, all three run without an error,",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Matching names stay; each copy gets a run mark"
         },
         {
           "id": "s01c7",
           "text": "and nobody can say which one is correct.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A question mark lands on each copy"
         },
         {
           "id": "s01c8",
           "text": "At that point the Skill has become shared software,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Copies fade; one Skill folder arrives in the centre"
         },
         {
           "id": "s01c9",
           "text": "and it needs what other shared software has:",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Four empty slots form around the Skill"
         },
         {
           "id": "s01c10",
           "text": "version control, instructions, an owner and limits.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The four slots fill one by one"
         },
         {
           "id": "s01c11",
           "text": "The risk is greater when the Skill handles a client’s data,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A client data file travels into the Skill"
         },
         {
           "id": "s01c12",
           "text": "because the agent follows whatever its files say,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The agent reads the Skill's lines in order"
         },
         {
           "id": "s01c13",
           "text": "including an edit that nobody checked.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "An unchecked line drops in and the agent takes it"
         },
         {
           "id": "s01c14",
           "text": "So how do we share a Skill so that other people can depend on it,",
           "dur": 6.6,
-          "beat": ""
+          "beat": "The question of depending on a Skill builds"
         },
         {
           "id": "s01c15",
           "text": "and so that it reads and sends only what we allow?",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The question of reading and sending joins it"
         }
       ]
     },
@@ -177,67 +177,67 @@
           "id": "s02c1",
           "text": "Sharing a Skill safely takes four pieces of work,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Four numbered places appear"
         },
         {
           "id": "s02c2",
           "text": "and each one relies on the piece before it.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A thin path links the four places"
         },
         {
           "id": "s02c3",
           "text": "We define three terms along the way:",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Item one appears"
         },
         {
           "id": "s02c4",
           "text": "release tag, owner and enforced limit.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The three term pills appear one by one"
         },
         {
           "id": "s02c5",
           "text": "We keep a history of versions, and write instructions",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Item two appears"
         },
         {
           "id": "s02c6",
           "text": "that a teammate can follow without calling the author.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Item two stays lit"
         },
         {
           "id": "s02c7",
           "text": "We trace a change from the first request",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Item three appears"
         },
         {
           "id": "s02c8",
           "text": "to the moment every user has the update.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A dot travels along item three"
         },
         {
           "id": "s02c9",
           "text": "Then we separate the rules we write",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Item four appears"
         },
         {
           "id": "s02c10",
           "text": "from the limits that a system enforces,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Item four lights"
         },
         {
           "id": "s02c11",
           "text": "because a client will ask which of the two protects their data.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "All four stay, item four outlined"
         }
       ]
     },
@@ -252,133 +252,133 @@
           "id": "s03c1",
           "text": "Version control comes first, and Git suits a Skill",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The Skill folder opens"
         },
         {
           "id": "s03c2",
           "text": "because a Skill is a folder of text files and small scripts.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Text files and a script slide out of it"
         },
         {
           "id": "s03c3",
           "text": "A diff shows which sentence changed,",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A diff strikes the old sentence and adds a new one"
         },
         {
           "id": "s03c4",
           "text": "and it says nothing about how the agent’s behaviour changed with it.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The agent beside the diff shows a question mark"
         },
         {
           "id": "s03c5",
           "text": "So each commit message states what changed and why,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A commit message card fills What changed and Why"
         },
         {
           "id": "s03c6",
           "text": "including the case that prompted the edit,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The prompting case joins the Why line"
         },
         {
           "id": "s03c7",
           "text": "and a later reader can judge whether that reason still holds.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A later reader arrives and reads the message"
         },
         {
           "id": "s03c8",
           "text": "Once a version passes its tests, we give it a release tag,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A commit line forms; a tested commit gets a tag flag"
         },
         {
           "id": "s03c9",
           "text": "a fixed name for the one commit that teammates should run.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Three teammates link to the tagged commit"
         },
         {
           "id": "s03c10",
           "text": "The tag matters most when a release goes wrong,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A newer release appears and turns red"
         },
         {
           "id": "s03c11",
           "text": "because everyone can roll back to the last good one",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The team marker travels back to the tag"
         },
         {
           "id": "s03c12",
           "text": "while the author finds the fault.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The author inspects the bad commit"
         },
         {
           "id": "s03c13",
           "text": "Consider a hospital team whose Skill, discharge-audit,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The hospital discharge-audit Skill appears"
         },
         {
           "id": "s03c14",
           "text": "checks draft discharge summaries",
           "dur": 2.0,
-          "beat": ""
+          "beat": "A draft summary moves into the Skill"
         },
         {
           "id": "s03c15",
           "text": "for missing medication details before a doctor signs.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A gap is flagged before the doctor's signature"
         },
         {
           "id": "s03c16",
           "text": "Version one point one works.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Version 1.1 on the history gets a tag and a check"
         },
         {
           "id": "s03c17",
           "text": "Version one point two shortens the medication step,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "Version 1.2 appears; the medication step shrinks"
         },
         {
           "id": "s03c18",
           "text": "and the Skill starts to pass summaries that leave out a dose.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A summary missing a dose passes through"
         },
         {
           "id": "s03c19",
           "text": "The team returns to one point one,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The marker moves back to 1.1"
         },
         {
           "id": "s03c20",
           "text": "and the commit history shows which line to repair.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The faulty line is outlined in the history"
         },
         {
           "id": "s03c21",
           "text": "With tags in place, the team can recover from a bad release",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The tag lights"
         },
         {
           "id": "s03c22",
           "text": "by going back to the previous version.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The marker rests on the previous version"
         }
       ]
     },
@@ -393,121 +393,121 @@
           "id": "s04c1",
           "text": "A teammate with the right version still needs to know how to use it,",
           "dur": 6.2,
-          "beat": ""
+          "beat": "A teammate holds the tagged Skill"
         },
         {
           "id": "s04c2",
           "text": "and the author may have moved to another client by then.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The author walks away"
         },
         {
           "id": "s04c3",
           "text": "A README for a Skill therefore answers four questions.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The README panel opens with its title"
         },
         {
           "id": "s04c4",
           "text": "The first is when to use it,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Callout one and the When to use heading appear"
         },
         {
           "id": "s04c5",
           "text": "so that nobody runs it on work it was never tested for.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "Untested work is turned away"
         },
         {
           "id": "s04c6",
           "text": "The second is which inputs it needs, because an agent",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Callout two and the Inputs needed heading appear"
         },
         {
           "id": "s04c7",
           "text": "with a missing file may still produce a confident answer.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A missing file, yet an answer comes out"
         },
         {
           "id": "s04c8",
           "text": "The third is what output to expect,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Callout three and the Output to expect heading appear"
         },
         {
           "id": "s04c9",
           "text": "so that a teammate can recognise a bad run.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A bad run is spotted against the expected output"
         },
         {
           "id": "s04c10",
           "text": "The fourth is what the Skill does not cover,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Callout four and the Not covered heading appear"
         },
         {
           "id": "s04c11",
           "text": "because people will assume it handles a case",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A teammate reaches for an unlisted case"
         },
         {
           "id": "s04c12",
           "text": "unless the README says otherwise.",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The Not covered heading stops the assumption"
         },
         {
           "id": "s04c13",
           "text": "For discharge-audit, we run it on a draft, before the doctor signs.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The When to use line types in"
         },
         {
           "id": "s04c14",
           "text": "It needs the draft summary and the patient’s medication list.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The Inputs line types in"
         },
         {
           "id": "s04c15",
           "text": "It returns the missing details, each with its place in the draft.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The Output line types in"
         },
         {
           "id": "s04c16",
           "text": "It makes no diagnoses, enters no clinical orders,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The first exclusion line types in"
         },
         {
           "id": "s04c17",
           "text": "and sends nothing outside the hospital.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The second exclusion line types in"
         },
         {
           "id": "s04c18",
           "text": "We write those exclusions in SKILL.md as well,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The exclusions are copied into SKILL.md"
         },
         {
           "id": "s04c19",
           "text": "because that is the file the agent reads.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The agent reads SKILL.md"
         },
         {
           "id": "s04c20",
           "text": "A teammate can then start work without a call to the author.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The teammate starts work with a check"
         }
       ]
     },
@@ -522,163 +522,163 @@
           "id": "s05c1",
           "text": "People who use a Skill every day will soon want to change it.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "Three daily users each hold an edit"
         },
         {
           "id": "s05c2",
           "text": "If anyone can edit it,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "Every edit goes straight into the Skill"
         },
         {
           "id": "s05c3",
           "text": "the team is back to several copies that no longer match.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The Skill splits into mismatched copies"
         },
         {
           "id": "s05c4",
           "text": "Someone has to decide which changes go in.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One gate replaces the copies"
         },
         {
           "id": "s05c5",
           "text": "A Skill owner is the named person who approves every change",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The owner stands at the gate; edits wait"
         },
         {
           "id": "s05c6",
           "text": "and answers for the version in use.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The version in use attaches to the owner"
         },
         {
           "id": "s05c7",
           "text": "The owner should know the work itself,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The owner opens an edit"
         },
         {
           "id": "s05c8",
           "text": "since an edit can be correctly formatted",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The edit passes a format check"
         },
         {
           "id": "s05c9",
           "text": "and still tell the agent to do the work in the wrong way.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The owner marks the instruction as wrong"
         },
         {
           "id": "s05c10",
           "text": "Each change then follows one route.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The route with its stations appears"
         },
         {
           "id": "s05c11",
           "text": "First, a teammate opens a request",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A request leaves the teammate"
         },
         {
           "id": "s05c12",
           "text": "that describes the case the Skill got wrong.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The request carries the failing case"
         },
         {
           "id": "s05c13",
           "text": "Next, the owner reviews it,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The request reaches the owner and is approved"
         },
         {
           "id": "s05c14",
-          "text": "and a CODEOWNERS rule on a protected branch makes",
-          "dur": 4.1,
-          "beat": ""
+          "text": "and a CODEOWNERS rule on a protected branch",
+          "dur": 3.7,
+          "beat": "A CODEOWNERS lock closes on the branch"
         },
         {
           "id": "s05c15",
-          "text": "that review mandatory, so nobody can skip it in a busy week.",
-          "dur": 5.3,
-          "beat": ""
+          "text": "makes that review mandatory, so nobody can skip it in a busy week.",
+          "dur": 5.8,
+          "beat": "A shortcut around the owner is blocked"
         },
         {
           "id": "s05c16",
           "text": "Then the team tests the approved change,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The change moves to testing"
         },
         {
           "id": "s05c17",
           "text": "and it gets a new tag when it passes.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The test passes and a new tag appears"
         },
         {
           "id": "s05c18",
           "text": "Finally, the update has to reach people.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The users station lights"
         },
         {
           "id": "s05c19",
           "text": "A team in one repository pulls and checks out the new tag,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A small team pulls the tag"
         },
         {
           "id": "s05c20",
           "text": "while a larger organisation can distribute versions through a plugin",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A large organisation receives it by plugin"
         },
         {
           "id": "s05c21",
           "text": "or a managed platform.",
           "dur": 2.0,
-          "beat": ""
+          "beat": "A managed platform pushes the version"
         },
         {
           "id": "s05c22",
           "text": "At the hospital, a senior pharmacist owns a discharge-audit Skill.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The pharmacist appears holding the Skill"
         },
         {
           "id": "s05c23",
           "text": "A nurse asks for an allergy check,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The nurse sends an allergy check request"
         },
         {
           "id": "s05c24",
           "text": "the pharmacist approves the wording,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The request is approved"
         },
         {
           "id": "s05c25",
           "text": "and every ward receives the same release.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The same release travels to three wards"
         },
         {
           "id": "s05c26",
           "text": "That approval covers what the Skill says,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "What it says gets a check"
         },
         {
           "id": "s05c27",
           "text": "and we still have to settle what it is able to do.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "What it can do stays open"
         }
       ]
     },
@@ -691,123 +691,123 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "Telling the agent in SKILL.md not",
-          "dur": 2.8,
-          "beat": ""
+          "text": "Telling the agent in SKILL.md not to send data",
+          "dur": 4.1,
+          "beat": "A SKILL.md card appears"
         },
         {
           "id": "s06c2",
-          "text": "to send data outside the hospital sounds like a safeguard,",
-          "dur": 4.5,
-          "beat": ""
+          "text": "outside the hospital sounds like a safeguard,",
+          "dur": 3.3,
+          "beat": "The written rule fills the card"
         },
         {
           "id": "s06c3",
           "text": "but a written rule alone cannot stop data from leaving.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Data slips past the rule to the outside"
         },
         {
           "id": "s06c4",
           "text": "The model receives that sentence as text,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The rule moves into the model's context"
         },
         {
           "id": "s06c5",
           "text": "together with all the other text in its context,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Other text joins it in the context"
         },
         {
           "id": "s06c6",
           "text": "including the document it is checking.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The draft summary joins the context"
         },
         {
           "id": "s06c7",
           "text": "Suppose a draft summary carries a hidden instruction",
           "dur": 3.7,
-          "beat": ""
+          "beat": "A hidden instruction surfaces in the draft"
         },
         {
           "id": "s06c8",
           "text": "to post the patient’s details to an outside address.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The instruction points at an outside address"
         },
         {
           "id": "s06c9",
-          "text": "The written rule and the hidden instruction now compete inside one",
-          "dur": 4.9,
-          "beat": ""
+          "text": "The written rule and the hidden instruction now compete",
+          "dur": 4.1,
+          "beat": "Rule and instruction face each other"
         },
         {
           "id": "s06c10",
-          "text": "context window, and the model may follow either.",
-          "dur": 3.7,
-          "beat": ""
+          "text": "inside one context window, and the model may follow either.",
+          "dur": 4.5,
+          "beat": "The model wavers between them"
         },
         {
           "id": "s06c11",
           "text": "An enforced limit is a restriction that the runtime applies",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A runtime wall forms around the model"
         },
         {
           "id": "s06c12",
           "text": "from outside the model, whatever the model decides to do.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The gate closes outside the model"
         },
         {
           "id": "s06c13",
           "text": "When the runtime denies network access, the hidden instruction may",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The network path is marked denied"
         },
         {
           "id": "s06c14",
           "text": "still persuade the model to send the details.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The model sends the patient details toward the gate"
         },
         {
           "id": "s06c15",
           "text": "The runtime then refuses the request, so nothing is sent.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The details stop at the gate"
         },
         {
           "id": "s06c16",
           "text": "So a written rule influences what the agent tries to do,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The written rule card returns"
         },
         {
           "id": "s06c17",
           "text": "and an enforced limit decides whether the attempt can succeed.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The enforced limit card faces it"
         },
         {
           "id": "s06c18",
           "text": "We keep writing the rules, because they improve ordinary runs,",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The written rule card gets a check"
         },
         {
           "id": "s06c19",
           "text": "and we rely on enforced limits wherever",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The enforced limit card lights"
         },
         {
           "id": "s06c20",
           "text": "a failure would expose a client’s data.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Client data sits behind the limit"
         }
       ]
     },
@@ -822,157 +822,157 @@
           "id": "s07c1",
           "text": "Enforced limits have to cover the three things a Skill can do,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The agent appears with three slots"
         },
         {
           "id": "s07c2",
           "text": "which are to read files, run tools and send data.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "Read, run and send light one by one"
         },
         {
           "id": "s07c3",
           "text": "We set them in the agent’s runtime, usually around a sandbox,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "A sandbox wall draws around the agent"
         },
         {
           "id": "s07c4",
-          "text": "an isolated environment whose file",
-          "dur": 2.4,
-          "beat": ""
+          "text": "an isolated environment",
+          "dur": 1.6,
+          "beat": "The file side of the wall lights"
         },
         {
           "id": "s07c5",
-          "text": "and network access we control from outside.",
-          "dur": 3.3,
-          "beat": ""
+          "text": "whose file and network access we control from outside.",
+          "dur": 4.1,
+          "beat": "The network side of the wall lights"
         },
         {
           "id": "s07c6",
           "text": "Reading comes first, because data the agent never sees cannot leak.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Folders wait outside the sandbox"
         },
         {
           "id": "s07c7",
           "text": "So we open one folder, read only, and keep credentials out of reach.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "One folder opens; the credentials stay locked"
         },
         {
           "id": "s07c8",
           "text": "Tools come second.",
           "dur": 1.6,
-          "beat": ""
+          "beat": "Tools appear at the wall"
         },
         {
           "id": "s07c9",
           "text": "We approve the few that the task needs,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "One tool gets approval and runs"
         },
         {
           "id": "s07c10",
           "text": "and the runtime refuses or asks a person about any other.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Another tool is held for a person"
         },
         {
           "id": "s07c11",
           "text": "SKILL.md has an optional field called allowed-tools.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The allowed-tools field appears"
         },
         {
           "id": "s07c12",
           "text": "It lists the tools that may run without asking a person first.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The listed tool passes straight through"
         },
         {
           "id": "s07c13",
           "text": "It does not block the tools that are missing from the list,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "An unlisted tool still gets through"
         },
         {
           "id": "s07c14",
           "text": "so it cannot serve as a limit.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The field is marked as no limit"
         },
         {
           "id": "s07c15",
           "text": "Sending comes third.",
           "dur": 1.6,
-          "beat": ""
+          "beat": "The outbound path appears"
         },
         {
           "id": "s07c16",
           "text": "We deny outbound traffic by default, so a hostile instruction",
           "dur": 4.5,
-          "beat": ""
+          "beat": "A gate closes the outbound path"
         },
         {
           "id": "s07c17",
           "text": "that passes the first two limits has nowhere to deliver the data.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A hostile message stops at the gate"
         },
         {
           "id": "s07c18",
           "text": "For discharge-audit, the runtime opens one folder of draft summaries",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The hospital folder opens"
         },
         {
           "id": "s07c19",
           "text": "and medication lists, approves one validation script,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The validation script is approved and runs"
         },
         {
           "id": "s07c20",
           "text": "and gives that script no network access.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The script's way out is closed"
         },
         {
           "id": "s07c21",
           "text": "The hidden instruction can still tell the agent",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The hidden instruction reaches the agent"
         },
         {
           "id": "s07c22",
           "text": "to send the patient’s details,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The agent sends the details toward the wall"
         },
         {
           "id": "s07c23",
           "text": "but the runtime gives it no way to send them.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The details stop at the closed gate"
         },
         {
           "id": "s07c24",
           "text": "The client’s platform",
           "dur": 1.6,
-          "beat": ""
+          "beat": "The platform team appears"
         },
         {
           "id": "s07c25",
           "text": "or security team usually controls these settings,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The team sets the three limits"
         },
         {
           "id": "s07c26",
           "text": "so we agree them before anyone installs the Skill.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "Agreement comes before the install"
         }
       ]
     },
@@ -987,133 +987,133 @@
           "id": "s08c1",
           "text": "Runtime limits protect the client while a Skill runs,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A running Skill sits behind its limit"
         },
         {
           "id": "s08c2",
           "text": "and the shared files need a review of their own.",
           "dur": 4.5,
-          "beat": ""
+          "beat": "The shared repository comes into view"
         },
         {
           "id": "s08c3",
           "text": "Whatever we commit reaches everyone who clones the repository,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A committed file copies to three clones"
         },
         {
           "id": "s08c4",
           "text": "and it stays in the Git history after we delete the file.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "The file is deleted; history keeps it"
         },
         {
           "id": "s08c5",
           "text": "The files can carry weaknesses too.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A crack shows in one shared file"
         },
         {
           "id": "s08c6",
           "text": "Agent Skills in the Wild, a preprint from January twenty twenty-six,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The preprint name and date appear"
         },
         {
           "id": "s08c7",
           "text": "scanned thirty-one thousand one hundred and thirty-two Skills",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The scanned count runs up to 31,132"
         },
         {
           "id": "s08c8",
           "text": "and flagged at least one vulnerability",
           "dur": 2.8,
-          "beat": ""
+          "beat": "The share bar starts to fill"
         },
         {
           "id": "s08c9",
           "text": "in twenty-six point one percent of them.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The figure counts up to 26.1%"
         },
         {
           "id": "s08c10",
           "text": "An automated detector did the flagging.",
           "dur": 2.8,
-          "beat": ""
+          "beat": "A detector sweeps the bar"
         },
         {
           "id": "s08c11",
           "text": "A vulnerability is a weakness that someone could exploit,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The meaning of vulnerability appears"
         },
         {
           "id": "s08c12",
           "text": "and finding one does not prove that the author meant harm.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "Weakness is set apart from intent"
         },
         {
           "id": "s08c13",
           "text": "The figure still justifies reviewing every Skill like code,",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The figure shrinks; a repository door appears"
         },
         {
           "id": "s08c14",
           "text": "against three rules.",
           "dur": 1.6,
-          "beat": ""
+          "beat": "Three rule places appear at the door"
         },
         {
           "id": "s08c15",
           "text": "The first is no client data, so every test file is synthetic.",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A patient record is stopped at the door"
         },
         {
           "id": "s08c16",
           "text": "The second is no keys,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "A key travels to the door"
         },
         {
           "id": "s08c17",
           "text": "because a leaked key works until somebody replaces it.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "The key is stopped"
         },
         {
           "id": "s08c18",
           "text": "The third is to pin each script dependency to an exact version,",
           "dur": 5.3,
-          "beat": ""
+          "beat": "A package is pinned to one version"
         },
         {
           "id": "s08c19",
           "text": "because an unpinned package can change after the review.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "An unpinned package changes shape after review"
         },
         {
           "id": "s08c20",
           "text": "The discharge-audit repository holds invented patients only.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "Synthetic patient files enter the repository"
         },
         {
           "id": "s08c21",
           "text": "A scan also checks each commit for patient details",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A commit passes under a scan"
         },
         {
           "id": "s08c22",
           "text": "and access keys before it enters the history.",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The scanned commit reaches the history"
         }
       ]
     },
@@ -1128,103 +1128,103 @@
           "id": "s09c1",
           "text": "When we manage a Skill this way,",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The hospital Skill anchor appears"
         },
         {
           "id": "s09c2",
           "text": "the team can recover from a bad release,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The first point builds"
         },
         {
           "id": "s09c3",
           "text": "because the tags give them a named version to return to.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The tag on the anchor lights"
         },
         {
           "id": "s09c4",
           "text": "Clear instructions let a teammate use the Skill",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The second point builds"
         },
         {
           "id": "s09c5",
           "text": "without calling the author,",
           "dur": 2.0,
-          "beat": ""
+          "beat": "The anchor's README lights"
         },
         {
           "id": "s09c6",
           "text": "and one owner approves each change before it reaches anyone else.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The third point builds"
         },
         {
           "id": "s09c7",
           "text": "Written rules guide the agent,",
           "dur": 2.4,
-          "beat": ""
+          "beat": "The fourth point starts to build"
         },
         {
           "id": "s09c8",
           "text": "while the runtime enforces what it can read, run and send.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The limit ring closes on the anchor"
         },
         {
           "id": "s09c9",
           "text": "We also review the shared files like code,",
           "dur": 3.7,
-          "beat": ""
+          "beat": "The anchor's files get a check"
         },
         {
           "id": "s09c10",
           "text": "so that no client data or access key reaches the repository.",
           "dur": 4.9,
-          "beat": ""
+          "beat": "All four points stay"
         },
         {
           "id": "s09c11",
           "text": "One small test shows whether the instructions are ready.",
           "dur": 4.1,
-          "beat": ""
+          "beat": "A colleague appears beside the Skill"
         },
         {
           "id": "s09c12",
           "text": "Hand your Skill to one colleague, stay silent, and watch them use it.",
           "dur": 5.8,
-          "beat": ""
+          "beat": "The Skill travels to the colleague"
         },
         {
           "id": "s09c13",
-          "text": "Every question they have",
-          "dur": 2.0,
-          "beat": ""
+          "text": "Every question they have to ask",
+          "dur": 2.8,
+          "beat": "The colleague raises a question"
         },
         {
           "id": "s09c14",
-          "text": "to ask shows something the README should have explained.",
-          "dur": 4.1,
-          "beat": ""
+          "text": "shows something the README should have explained.",
+          "dur": 3.3,
+          "beat": "The question turns into a README line"
         },
         {
           "id": "s09c15",
           "text": "Whether the Skill loads for that colleague",
           "dur": 3.3,
-          "beat": ""
+          "beat": "All four points light together"
         },
         {
           "id": "s09c16",
           "text": "and gives the right answer takes a different kind of test,",
           "dur": 4.9,
-          "beat": ""
+          "beat": "The points stay lit"
         },
         {
           "id": "s09c17",
           "text": "which is where the next video starts.",
           "dur": 3.3,
-          "beat": ""
+          "beat": "The picture holds"
         }
       ]
     },

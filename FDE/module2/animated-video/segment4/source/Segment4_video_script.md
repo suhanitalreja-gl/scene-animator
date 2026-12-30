@@ -10,6 +10,7 @@ Voice notes for TTS:
 
 Pronunciation map (applied to the spoken text only):
 - GCS -> G C S
+- Chroma -> Kroma
 
 ---
 

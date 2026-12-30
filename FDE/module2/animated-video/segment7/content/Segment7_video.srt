@@ -1,0 +1,799 @@
+1
+00:00:00,500 --> 00:00:02,412
+Hello again, everyone.
+
+2
+00:00:02,762 --> 00:00:06,846
+Clients often arrive with a list of processes to automate,
+
+3
+00:00:07,026 --> 00:00:10,178
+and a language model will attempt every one of them.
+
+4
+00:00:10,528 --> 00:00:14,903
+Pick the wrong process and its errors go out with nobody checking.
+
+5
+00:00:15,253 --> 00:00:16,698
+Pick a suitable one
+
+6
+00:00:16,758 --> 00:00:20,605
+and the review can still cost more than the work it replaced.
+
+7
+00:00:20,955 --> 00:00:25,649
+This video covers how to recognise a process that suits a Skill.
+
+8
+00:00:25,999 --> 00:00:30,027
+We then work out the cost per task for an example of a legal team
+
+9
+00:00:30,087 --> 00:00:32,526
+that reviews supplier contracts.
+
+10
+00:00:34,026 --> 00:00:39,119
+A client asks for AI across a long list of business processes,
+
+11
+00:00:39,299 --> 00:00:42,743
+and treats all of them as equal candidates.
+
+12
+00:00:43,093 --> 00:00:45,552
+Some of them suit an agent Skill,
+
+13
+00:00:45,732 --> 00:00:50,593
+the folder of instructions an agent loads for one kind of task.
+
+14
+00:00:50,943 --> 00:00:53,526
+Others need a workflow written in code.
+
+15
+00:00:53,876 --> 00:00:57,737
+The property that separates them is one-shot execution,
+
+16
+00:00:57,917 --> 00:01:01,598
+which asks whether a single run can carry the work to its end.
+
+17
+00:01:01,948 --> 00:01:06,087
+A wrong choice is expensive in both directions.
+
+18
+00:01:06,437 --> 00:01:11,131
+A Skill placed on the wrong process makes errors that nobody catches,
+
+19
+00:01:11,311 --> 00:01:14,450
+and a workflow built for a simple drafting task
+
+20
+00:01:14,510 --> 00:01:18,913
+takes engineering time the task may never repay.
+
+21
+00:01:19,263 --> 00:01:21,443
+Even a process that suits a Skill
+
+22
+00:01:21,503 --> 00:01:24,656
+can cost more to review than it saves.
+
+23
+00:01:25,006 --> 00:01:27,395
+So which of them belong in a Skill,
+
+24
+00:01:27,575 --> 00:01:31,184
+and how do we show the client that each one pays?
+
+25
+00:01:32,684 --> 00:01:37,624
+We settle fit before cost, because the price of a run means little
+
+26
+00:01:37,684 --> 00:01:40,906
+if the process should never have been a Skill.
+
+27
+00:01:41,256 --> 00:01:44,617
+First, we define one-shot execution
+
+28
+00:01:44,677 --> 00:01:48,261
+and separate it from a prompting term with a similar name.
+
+29
+00:01:48,611 --> 00:01:51,763
+Next, we check the four signs of a good fit.
+
+30
+00:01:52,113 --> 00:01:56,072
+Then we compare three pieces of work, on claims,
+
+31
+00:01:56,252 --> 00:02:00,266
+contracts and proposals, that all follow the same pattern.
+
+32
+00:02:00,616 --> 00:02:04,574
+After that, we look at the three signs of a poor fit,
+
+33
+00:02:04,754 --> 00:02:08,101
+and at what to use for that work when a Skill is unsuitable.
+
+34
+00:02:08,451 --> 00:02:11,673
+Finally, we weigh building against buying,
+
+35
+00:02:11,853 --> 00:02:15,462
+and work out the cost per task against doing the work by hand.
+
+36
+00:02:16,962 --> 00:02:21,235
+One-shot prompting describes what goes into a prompt,
+
+37
+00:02:21,415 --> 00:02:25,415
+which is exactly one worked example for the model to imitate.
+
+38
+00:02:25,765 --> 00:02:29,418
+One-shot execution describes how the work flows.
+
+39
+00:02:29,768 --> 00:02:33,060
+A single run takes the input to a finished output,
+
+40
+00:02:33,240 --> 00:02:38,031
+with no approval partway through and no waiting on another system.
+
+41
+00:02:38,381 --> 00:02:42,243
+That run may still contain several model calls.
+
+42
+00:02:42,593 --> 00:02:46,759
+The agent can load the Skill, read a reference file, run a script
+
+43
+00:02:46,819 --> 00:02:50,750
+and draft the result, and all of it counts as one run, because
+
+44
+00:02:50,810 --> 00:02:54,851
+nobody has to step in and nothing further has to arrive.
+
+45
+00:02:55,201 --> 00:02:59,549
+One-shot execution matters because a run that stops partway,
+
+46
+00:02:59,729 --> 00:03:04,159
+for an approval or a reply, needs other software to manage it.
+
+47
+00:03:04,509 --> 00:03:09,509
+That software has to store the progress so far, resume the run later,
+
+48
+00:03:09,689 --> 00:03:12,231
+and deal with a reply that never comes.
+
+49
+00:03:12,581 --> 00:03:15,192
+A Skill is a folder of instructions,
+
+50
+00:03:15,372 --> 00:03:17,553
+so it can do none of those things.
+
+51
+00:03:17,903 --> 00:03:20,250
+So the first check on any process is
+
+52
+00:03:20,310 --> 00:03:24,754
+whether everything the run needs is available when it starts.
+
+53
+00:03:26,254 --> 00:03:30,847
+A Skill can attempt any process that finishes in one run,
+
+54
+00:03:31,027 --> 00:03:33,596
+and four signs tell us whether it should.
+
+55
+00:03:33,946 --> 00:03:38,599
+The first is a clear input and a clear output, because the agent
+
+56
+00:03:38,659 --> 00:03:40,992
+cannot supply information that is missing
+
+57
+00:03:41,052 --> 00:03:44,997
+from the input, and a reviewer cannot judge an output
+
+58
+00:03:45,057 --> 00:03:47,793
+if nobody agrees what it should contain.
+
+59
+00:03:48,143 --> 00:03:52,990
+The second is known steps, so the instructions can state what to do
+
+60
+00:03:53,050 --> 00:03:55,564
+and a reviewer can tell what the run missed.
+
+61
+00:03:55,914 --> 00:03:59,872
+The third is expert judgment that the team can write down, because
+
+62
+00:03:59,932 --> 00:04:04,349
+a rule that stays in an expert’s head never reaches the model.
+
+63
+00:04:04,699 --> 00:04:08,449
+The fourth is a person who reviews the result, because a model
+
+64
+00:04:08,509 --> 00:04:10,328
+will sometimes be wrong
+
+65
+00:04:10,388 --> 00:04:12,833
+and someone has to own the decision.
+
+66
+00:04:13,183 --> 00:04:17,197
+Consider an in-house legal team that checks supplier contracts
+
+67
+00:04:17,257 --> 00:04:20,354
+against a standard of twenty-five clauses.
+
+68
+00:04:20,704 --> 00:04:25,246
+A contract goes in and a list of deviations comes out.
+
+69
+00:04:25,596 --> 00:04:30,346
+The lawyers follow known steps, and they can write down, as rules,
+
+70
+00:04:30,526 --> 00:04:33,053
+which contract terms they will accept.
+
+71
+00:04:33,403 --> 00:04:37,237
+A lawyer reads every draft before anyone acts on it,
+
+72
+00:04:37,417 --> 00:04:39,445
+so all four signs hold.
+
+73
+00:04:39,795 --> 00:04:42,989
+The first three signs make the draft useful,
+
+74
+00:04:43,169 --> 00:04:45,532
+and the fourth makes it safe to use.
+
+75
+00:04:47,032 --> 00:04:50,486
+The same pattern appears in many industries, because
+
+76
+00:04:50,546 --> 00:04:52,296
+much professional work starts
+
+77
+00:04:52,356 --> 00:04:55,745
+with comparing one document with a known reference.
+
+78
+00:04:56,095 --> 00:05:00,261
+The document and the reference are both available at the start,
+
+79
+00:05:00,441 --> 00:05:04,941
+so a single run can finish the comparison and return a draft.
+
+80
+00:05:05,291 --> 00:05:07,430
+What changes is the document,
+
+81
+00:05:07,610 --> 00:05:10,694
+the reference and the person who decides.
+
+82
+00:05:11,044 --> 00:05:14,724
+In insurance, the run reads a claim against a checklist
+
+83
+00:05:14,784 --> 00:05:16,923
+and returns a summary showing
+
+84
+00:05:16,983 --> 00:05:19,594
+which items are met and which are missing.
+
+85
+00:05:19,944 --> 00:05:22,750
+An adjuster decides what happens to the claim.
+
+86
+00:05:23,100 --> 00:05:24,364
+In our legal team,
+
+87
+00:05:24,544 --> 00:05:27,683
+the run reads a contract against the clause standard
+
+88
+00:05:27,743 --> 00:05:31,590
+and returns the deviations, each with its page.
+
+89
+00:05:31,940 --> 00:05:34,509
+A lawyer decides what to negotiate.
+
+90
+00:05:34,859 --> 00:05:38,623
+In sales, the run reads a buyer’s requirements
+
+91
+00:05:38,683 --> 00:05:43,350
+against approved past proposals and returns a first draft.
+
+92
+00:05:43,700 --> 00:05:47,408
+An account lead corrects it and decides what to promise.
+
+93
+00:05:47,758 --> 00:05:50,828
+Every one of these runs ends at a draft.
+
+94
+00:05:51,178 --> 00:05:54,191
+Paying the claim, signing the contract
+
+95
+00:05:54,251 --> 00:05:57,696
+or submitting the proposal is a separate step,
+
+96
+00:05:57,876 --> 00:05:59,592
+and it stays with a person.
+
+97
+00:06:01,092 --> 00:06:04,282
+A process is a poor fit when it needs a guarantee
+
+98
+00:06:04,342 --> 00:06:09,161
+that a model run cannot give, and three signs show it.
+
+99
+00:06:09,511 --> 00:06:12,470
+The first is an output nobody checks.
+
+100
+00:06:12,820 --> 00:06:17,611
+A model can make an error even when it handles only a few tasks,
+
+101
+00:06:17,791 --> 00:06:20,500
+and without a reviewer that error gets through.
+
+102
+00:06:20,850 --> 00:06:24,739
+So a process with no reviewer should not become a Skill,
+
+103
+00:06:24,919 --> 00:06:29,252
+and the more tasks it handles, the more damage the errors do.
+
+104
+00:06:29,602 --> 00:06:34,116
+The second sign is steps that must run identically every time.
+
+105
+00:06:34,466 --> 00:06:38,105
+A model interprets its instructions on each run,
+
+106
+00:06:38,285 --> 00:06:42,035
+so a step that allows no variation belongs in code.
+
+107
+00:06:42,385 --> 00:06:47,065
+The third is work that spans many systems, because any update
+
+108
+00:06:47,125 --> 00:06:48,861
+can fail halfway
+
+109
+00:06:48,921 --> 00:06:52,435
+and something has to retry it or undo it.
+
+110
+00:06:52,785 --> 00:06:55,883
+Such work belongs in a deterministic workflow,
+
+111
+00:06:56,063 --> 00:07:01,035
+where code fixes the order of the steps and enforces the checks.
+
+112
+00:07:01,385 --> 00:07:05,829
+Suppose the legal team’s Skill also approved each contract
+
+113
+00:07:05,889 --> 00:07:08,070
+and updated the payment system.
+
+114
+00:07:08,420 --> 00:07:12,184
+No lawyer would see the draft before it became a commitment,
+
+115
+00:07:12,364 --> 00:07:15,475
+and a failed update could leave a signed contract
+
+116
+00:07:15,535 --> 00:07:18,104
+that finance has no trace of.
+
+117
+00:07:18,454 --> 00:07:21,010
+The review still fits a Skill.
+
+118
+00:07:21,360 --> 00:07:24,026
+The approval goes back to a lawyer,
+
+119
+00:07:24,206 --> 00:07:26,842
+and the updates move to a workflow.
+
+120
+00:07:28,342 --> 00:07:30,532
+Once a process fits a Skill,
+
+121
+00:07:30,712 --> 00:07:34,281
+we still have to ask whether a product already does the job.
+
+122
+00:07:34,631 --> 00:07:38,701
+That is the build versus buy decision, a choice between paying
+
+123
+00:07:38,761 --> 00:07:42,428
+for a ready product and making something for this client.
+
+124
+00:07:42,778 --> 00:07:45,347
+Buying suits a standard need,
+
+125
+00:07:45,527 --> 00:07:50,013
+one that many organisations meet in much the same way, because
+
+126
+00:07:50,073 --> 00:07:52,156
+the vendor spreads the engineering
+
+127
+00:07:52,216 --> 00:07:55,369
+and the upkeep across everyone who uses it.
+
+128
+00:07:55,719 --> 00:07:59,678
+Building suits work that depends on the client’s own rules, because
+
+129
+00:07:59,738 --> 00:08:02,835
+a general product does not contain them.
+
+130
+00:08:03,185 --> 00:08:06,351
+Both choices can sit in one solution.
+
+131
+00:08:06,701 --> 00:08:10,521
+The legal team can buy a product to store its contracts
+
+132
+00:08:10,581 --> 00:08:12,595
+and extract their text.
+
+133
+00:08:12,945 --> 00:08:16,556
+Its clause standard and the terms it will accept are its own,
+
+134
+00:08:16,736 --> 00:08:19,055
+and no general product contains them,
+
+135
+00:08:19,235 --> 00:08:22,083
+so the team builds the review as a Skill.
+
+136
+00:08:22,433 --> 00:08:27,002
+The client should own its rules and its test cases in either case,
+
+137
+00:08:27,182 --> 00:08:30,224
+including when a vendor runs the software.
+
+138
+00:08:30,574 --> 00:08:34,657
+With those in hand, the client can test what the vendor delivers,
+
+139
+00:08:34,837 --> 00:08:38,738
+and can change vendors without writing its standard again.
+
+140
+00:08:40,238 --> 00:08:43,497
+Whatever we build has to pay for itself,
+
+141
+00:08:43,677 --> 00:08:45,844
+and the measure is cost per task,
+
+142
+00:08:46,024 --> 00:08:49,232
+which is everything spent to get one approved output.
+
+143
+00:08:49,582 --> 00:08:51,166
+Four costs go into it.
+
+144
+00:08:51,516 --> 00:08:56,252
+The model’s share covers every call in the run, retries included.
+
+145
+00:08:56,602 --> 00:09:01,505
+Review is the time a person spends checking and correcting the draft.
+
+146
+00:09:01,855 --> 00:09:06,369
+We divide the build cost across all the tasks the Skill will serve,
+
+147
+00:09:06,549 --> 00:09:09,646
+and the upkeep across each month’s tasks.
+
+148
+00:09:09,996 --> 00:09:14,149
+An estimate that counts only the model will always look cheap.
+
+149
+00:09:14,499 --> 00:09:17,637
+Take illustrative figures for the legal team,
+
+150
+00:09:17,817 --> 00:09:19,873
+at sixty dollars an hour.
+
+151
+00:09:20,223 --> 00:09:25,348
+By hand, a contract takes forty minutes, so it costs forty dollars.
+
+152
+00:09:25,698 --> 00:09:30,337
+With the Skill, review takes twelve minutes, or twelve dollars.
+
+153
+00:09:30,687 --> 00:09:33,506
+The build costs nine thousand dollars.
+
+154
+00:09:33,856 --> 00:09:36,662
+Spread over eighteen hundred contracts,
+
+155
+00:09:36,842 --> 00:09:39,314
+that adds five dollars to each one.
+
+156
+00:09:39,664 --> 00:09:42,747
+Upkeep costs three hundred dollars a month.
+
+157
+00:09:43,097 --> 00:09:45,764
+Spread over a hundred and fifty contracts,
+
+158
+00:09:45,944 --> 00:09:48,375
+that adds two dollars to each.
+
+159
+00:09:48,725 --> 00:09:51,322
+The model adds about nine cents.
+
+160
+00:09:51,672 --> 00:09:57,172
+That assumes five calls for each contract and ten percent retries,
+
+161
+00:09:57,352 --> 00:10:02,032
+at the December twenty twenty-six list price of Claude Sonnet 5.6.
+
+162
+00:10:02,382 --> 00:10:05,632
+The total is about nineteen dollars a contract,
+
+163
+00:10:05,812 --> 00:10:08,160
+against forty dollars by hand,
+
+164
+00:10:08,340 --> 00:10:11,252
+and the model is the smallest part of it.
+
+165
+00:10:12,752 --> 00:10:16,873
+The reviewer makes the Skill safe to use, and the time they spend
+
+166
+00:10:16,933 --> 00:10:20,766
+on each draft decides whether the Skill saves money.
+
+167
+00:10:21,116 --> 00:10:25,088
+Every minute of review adds a dollar, while the model,
+
+168
+00:10:25,268 --> 00:10:29,685
+the build and the upkeep stay at about seven dollars a contract.
+
+169
+00:10:30,035 --> 00:10:34,313
+With twelve minutes of review, we save about twenty-one dollars.
+
+170
+00:10:34,663 --> 00:10:37,732
+With twenty minutes, we save about thirteen.
+
+171
+00:10:38,082 --> 00:10:41,318
+At about thirty-three minutes, the Skill costs as much
+
+172
+00:10:41,378 --> 00:10:45,100
+as doing the work by hand, so the saving is gone.
+
+173
+00:10:45,450 --> 00:10:49,423
+The lawyer is still faster than the forty minutes it took by hand,
+
+174
+00:10:49,603 --> 00:10:53,172
+but the seven dollars of other costs use up the difference.
+
+175
+00:10:53,522 --> 00:10:58,022
+Reviews grow that long when the lawyer cannot trust the draft
+
+176
+00:10:58,082 --> 00:11:01,138
+and reads the whole contract again to check it.
+
+177
+00:11:01,488 --> 00:11:04,390
+A cheaper model can save at most nine cents,
+
+178
+00:11:04,570 --> 00:11:08,002
+and one minute less review saves a dollar.
+
+179
+00:11:09,502 --> 00:11:11,525
+A process suits a Skill
+
+180
+00:11:11,585 --> 00:11:15,849
+when one run can finish it without stopping for anyone.
+
+181
+00:11:16,199 --> 00:11:20,769
+The four signs then show whether its draft will be useful and safe.
+
+182
+00:11:21,119 --> 00:11:25,299
+Of those four, the reviewer is the one we never give up, because
+
+183
+00:11:25,359 --> 00:11:29,109
+unchecked errors grow with every extra task.
+
+184
+00:11:29,459 --> 00:11:31,695
+We buy where the need is standard,
+
+185
+00:11:31,875 --> 00:11:35,153
+and build where the rules belong to the client.
+
+186
+00:11:35,503 --> 00:11:39,309
+The saving then depends mostly on how long the review takes.
+
+187
+00:11:39,659 --> 00:11:41,631
+So before you price anything else,
+
+188
+00:11:41,811 --> 00:11:45,991
+give one draft to the person who will review it, and time them.
+
+189
+00:11:46,341 --> 00:11:50,536
+That time decides most of what the Skill saves on each task.
+
+190
+00:11:50,886 --> 00:11:54,803
+Whether the task was slowing the process down in the first place
+
+191
+00:11:54,863 --> 00:11:58,860
+is a separate measurement, and the next video starts there.
+
+192
+00:12:00,360 --> 00:12:05,772
+A process suits a Skill when a single run can finish it,
+
+193
+00:12:05,952 --> 00:12:09,758
+and when a person reviews every draft it produces.
+
+194
+00:12:10,108 --> 00:12:12,261
+We buy a product for the standard need,
+
+195
+00:12:12,441 --> 00:12:15,718
+and build where the work depends on the client’s own rules.
+
+196
+00:12:16,068 --> 00:12:19,874
+In the cost per task, we count the review time first,
+
+197
+00:12:20,054 --> 00:12:22,304
+because it is the largest part.
+
+198
+00:12:22,654 --> 00:12:25,682
+Supplier contracts gave us the figures,
+
+199
+00:12:25,862 --> 00:12:29,806
+and the same checks apply to any client process.
+
+200
+00:12:30,156 --> 00:12:34,112
+We can now say which ones fit and what each would save.

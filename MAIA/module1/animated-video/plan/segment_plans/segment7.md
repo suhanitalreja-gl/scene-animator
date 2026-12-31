@@ -1,62 +1,74 @@
-# Segment 7: Instructions and Examples
+# Segment 7: A Simple Harness
 
-Module: Foundations and Prompting for Agents. Written for the worker of this segment alone: everything the segment needs is in this file. The module-level plan is `../segment-plan.md`; do not read it for this segment.
+> Complete for this segment's worker. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: Knowing When to Stop. It closes on: the stop restated as a line we can check, and a hand-off to the standing instructions the agent reads on every turn.
-Next segment: Prompts as Code. It opens on: Friday's prompt fix that broke Monday's cases.
+Module: Foundations and Prompting for Agents. Profile `maia`. Estimated length: 10 scenes, about 9.1 minutes (1540 words).
+
+Previous segment: Prompts for Agents. It closes on: a prompt asks, so something else has to enforce, and that is the harness.
+Next segment: Testing an Agent. It opens on a driving test.
 Refer to other segments by content or title, never by number.
 
 ## Learning outcomes this segment serves
 
 | LO | After this module, a learner can |
 |---|---|
-| 4 | Write a complete G/T C S prompt for their own work, adding a stopping condition and/or a hand-back trigger when it is a goal, and keep an agent's system prompt as a versioned file recording why each change was made; and tell TCR (for task-oriented work) from GCS (for true goal-oriented agentic work). |
+| 7 | Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs |
 
 ## Topic and coverage
 
 | Topic (inputs' wording) | Subtopics | This segment's scenes |
 |---|---|---|
-| 6. Prompt engineering for agents: system prompts; instructions and examples; prompts kept as versioned code | system prompts; instructions and examples | 7: 3 to 10 |
+| A simple harness, and when you need one | where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs | where a prompt alone is enough: scene 4; the tools an agent may use: 5; limits on steps, time and cost: 6; checks on inputs and outputs: 7, with all of them in code in 8 |
 
 ## Terms this segment defines
 
-system prompt, instructions, examples.
+harness (scene 3); allowed tools (5); step, time and cost limits (6); input check, output check (7).
 
 ## The experience it opens on
 
-a one-line prompt and an agent guessing the rest.
+A new colleague gets a company card, and the card has a limit.
 
 ## The segment
 
-LOs: 4. Topic 6, subtopics system prompts and instructions and examples. Job: define the system prompt, instructions and examples, show what a system prompt holds, write instructions with reasons, show literal following, choose examples, separate voice from accuracy, keep stable context stable, and show that a prompt is not always the fix. Opens on: a one-line prompt and an agent guessing the rest. Closes on: show the prompt to a colleague with little context before shipping it, and a hand-off to the template and the versioned file. Folded in: XML tags as structure (scene 4 narration). Running example: the shipment agent's system prompt.
+LOs: 7. Topic 7, all subtopics. Job: say when a prompt is enough, then build the smallest set of controls an unwatched agent needs. Opens on: the company card with a limit. Closes on: set the limit before the first unwatched run. Hand-off: limits contain a bad run, and a test tells us how often one happens. Folded in: a fixed workflow when the steps are known (scene 4); a refused tool call leaves the run going (scene 5); limits come from observed runs (scene 6). Worked example: the expense-claim agent: read-only tools, eight steps, sixty seconds, fifty cents (scenes 5 to 8).
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
-| 1 | experience | a one-line prompt | `cover` | A prompt box reading "You are a helpful assistant." sits alone; three replies drift out of it, one chatty, one terse, one off topic, and the question "What does an agent need to be told, and how?" lands under them | One-line prompt ; Drifting replies ; Told how? | O "A common mistake is vague or contradictory prompts..."; C "Setting a role in the system prompt focuses Claude's behavior..." | C, O |
-| 2 | agenda | segment agenda | `agenda` | Five numbered chips appear one per spoken item; the first chip shows three term pills | Define system prompt, instructions, examples ; What a system prompt holds ; Instructions with the reason behind each ; Three to five examples for the edges ; When the prompt is the wrong fix | this plan | none |
-| 3 | teaching | terms defined | `definition` | Three small term pills, each with its own example: a bot reads a standing doc on every call (system prompt), a line of direction with its reason (instructions), a worked input and output pair (examples); each term appears as the voice names it | System prompt ; Instructions ; Examples ; Standing instructions ; Direction with reason ; Worked cases | C "The system prompt is the standing brief..." (spoken as "standing instructions"); G "An agent's system prompt is the standing operating manual..."; O "A **system prompt** (or metaprompt) provides high-level instructions..." | all briefs |
-| 4 | mechanism | what a system prompt holds | `excerpt` | The shipment agent's system prompt as a panel of about ten lines in four groups, role, rules, tool guidance, stop and hand-back rules, each group getting one callout as it is spoken; apart from the panel, a small card holds the user's message | Role ; Rules ; Tool guidance ; Stop rules ; User message | C "role, rules, tools guidance and stop rules"; G "Mechanistically, provider APIs separate standing instructions from dynamic user inputs..."; G "wrap instructions, context, examples, and inputs in XML tags..." | C, G |
-| 5 | mechanism | instructions with reasons | `comparison` | Two cards face each other: the weak line "Do not use markdown." on the left, the strong line "Write in plain prose paragraphs, because the reply goes into a customer email." on the right; on the comparing line both light and the reason clause glows | Weak ; Strong ; Reason added | S "Phrase constraints positively..."; S "Models respond best to clear, direct instructions... because they generalize from the reason."; G "explain the motivation behind rules..." | S, G |
-| 6 | mechanism | literal following | `comparison` | Two requests each send a doc to a bot: "Can you suggest changes?" returns a list of suggestions, "Change this function" returns the edited function; both light on the line that says the model follows literally | Suggest ; Change ; Literal following | S "Current models follow instructions literally, so 'can you suggest changes' gets suggestions..." | S |
-| 7 | mechanism, worked example | examples | `process` | A code-review bot takes in three worked review docs one at a time, each marked as an edge case; its test pass rate is then compared before the change merges | Three examples ; Edge cases ; Pass rate ; Merge | C "Include 3..."; C "Engineering: a code-review agent's prompt adds three worked review examples..."; O "Finally, ensure examples are up-to-date..." | C, O, G |
-| 8 | mechanism | voice is not accuracy | `comparison` | A bot wearing a role badge: a voice bar rises with the role while the accuracy bar stays flat or dips, so a separate fact check sits beside it | Voice ; Accuracy ; Role set ; Check facts separately | S "Giving the model a role helps set tone and framing. It does not raise factual accuracy..."; S "Show the prompt to a colleague..."; G "write clear, direct instructions that pass the 'colleague test'..." | S, G |
-| 9 | mechanism | stable context, cheaper calls | `number` | The figure 90% counts up with a block of system prompt, tools and examples fixed at the front of a request; cached reads shrink to a tenth of fresh input; MONITOR caption on cache pricing | 90% ; Cached reads ; Fresh input ; MONITOR cache pricing | G "Keeping stable content..."; S "Prompt caching softens this (cache reads cost a tenth..."; G "Conversely, mutating the system prompt or prepending tools mid-conversation invalidates the cache prefix..." | G, S; MONITOR |
-| 10 | click | the prompt is not always the fix | `process` | A loop of patching: an edge case is added to the prompt, a different test case turns red, another edge case is added, and the loop keeps turning (whack-a-mole); a tile quotes Anthropic: "Not every success criterion or failing eval is best solved by prompt engineering." | Add edge case ; Another case breaks ; Whack-a-mole ; Anthropic | G "Stuffing every edge case into a sprawling system prompt causes 'whack-a-mole' regressions..."; C "Anthropic notes 'Not every success criterion..." | C, G |
-| 11 | summary, landing (beat) | recap | `summary` | The five points build one per line in the order taught, with the shipment agent's prompt doc as a small anchor, then all light | System prompt carries role, rules, tools, stops ; Say what to do, with the reason ; Ask for exactly what we want ; Examples cover edges, role sets voice ; One fix among several, stable prompts cost less | scenes 3 to 10 | none |
+| 1 | experience | a card with a limit | `cover` | A new colleague receives a company card, and a small limit is printed on its corner. | New colleague; Card limit | claude "This section supports LO7"; gemini "If the model is the brain" | all briefs |
+| 2 | agenda | segment agenda | `agenda` (5) | numbered chips appear as each item is spoken; the definitions item lists its terms as pills | Define harness; Decide where a prompt alone is enough; Choose the tools an agent may use; Set limits on steps, time and cost; Add checks on inputs and outputs | this plan | none |
+| 3 | teaching | term: harness | `definition` | A model sits still until a frame closes around it, bringing the loop, the tools, the limits and the log. | Harness; Loop; Limits; Log | claude "Anthropic defines an agent harness"; gemini "If the model is the brain"; openai "A *harness* is the code" | all briefs |
+| 4 | mechanism | a prompt alone, or a harness | `comparison` | On one card a pasted table goes in and a person reads the summary; on the other an agent looks things up while the chair beside it is empty. | Prompt alone; Agent in harness | claude "Four questions sort most work", "**Finance (constructed).** A prompt is enough"; gemini "If the model is the brain" | all briefs |
+| 5 | mechanism | the tools an agent may use | `process` | The agent reaches along a rack of tools: the two reading tools unlock, and the payment tool stays behind a bar. | Get claim; Check policy; Pay claim | claude "Support for each limit varies"; gemini "Mechanically, a simple harness enforces" | claude and gemini |
+| 6 | mechanism | limits on steps, time and cost | `process` | A run moves forward while three meters fill, and the first to reach its mark stops it. | 8 steps; 60 seconds; $0.50 | claude "\| Steps \|", "Runs without good stopping rules"; gemini "Minimal Python code excerpt (pure-Python harness gate" | all briefs for the idea; the values are illustrative, from one brief |
+| 7 | mechanism | checks on inputs and outputs | `process` | A claim with no number is turned back at the way in, and a decision with no policy rule is turned back at the way out. | Input check; Output check | claude "Anthropic defines an agent harness"; gemini "Mechanically, a simple harness enforces"; openai "The harness runs the agent loop" | all briefs |
+| 8 | mechanism, worked example | the gate in code | `excerpt` | Ten lines of Python; callouts light the step and time test, the budget test, the tool list and the hand-back. | Steps and time; Budget; Allowed tools; Hand back | gemini "def guarded_step(step, started", "Line 3 restricts execution" | one brief for the code; the pattern is in all |
+| 9 | mechanism | what more harness costs | `comparison` | Two builds of the same small game: a cheap quick one that does not respond, and a slow costly one that plays. | 20 minutes, $9; 6 hours, $200 | claude "A fuller harness can produce better work", "Limits contain damage" | one brief; one run of each; MONITOR |
+| 10 | summary, landing (beat) | recap | `summary` (5) | the points build one per line, then all stay lit | Read it yourself, and a prompt is enough; Allow only the tools it needs; Cap steps, time and cost; Check what goes in and out; Add controls the job needs | scenes 3 to 9 | none |
 
-MONITOR flags: cached input pricing, a tenth of fresh input (scene 9).
-Pronunciations: XML (X M L); markdown (mark down).
+MONITOR flags: 20 minutes and $9 against six hours and $200, March 2026, one run of each, superseded model (scene 9).
+Pronunciations: Prithvi Rajasekaran only if named, with his affiliation: an engineer at Anthropic.
+
+Scene 8 adapts the gemini gate to this case: allowed tools are `get_claim` and `check_policy`, and a claim above 500 returns hand_back. Check the spend before each model call, so the last call cannot pass the budget.
+
+The picture follows the voice: when the narration moves to a new example or claim, the scene shows that one.
+
+## The worked example, shared facts
+
+The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+
+- A finance team handles 2,000 expense claims a month.
+- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
+- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
+- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
+- Claim 219: conference fee, $640. Above $500, so hand back to a person.
+- Claim 999: no such claim in the file.
+- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
+- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+
+It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 
 ## Deferred: no scene, no narration
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
-
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent

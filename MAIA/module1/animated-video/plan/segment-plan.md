@@ -1,145 +1,128 @@
 # Segment plan: Foundations and Prompting for Agents
 
-Profile: `maia`. Unit folder: `module1`, Week 1. Inputs: `module1/module-inputs.md` (written by hand; topic 1 removed at gate 1; intake check clean). Briefs read: `module1/research/research-brief-claude.md` (C), `module1/research/research-brief-openai.md` (O), `module1/research/research-brief-gemini.md` (G), plus seed material `module-animator/profiles/maia/prompt-template-seed.md` (S). Reconciliation: `module1/animated-video/plan/reconciliation.md`.
-Audience: a mixed cohort that builds agents for real work: functional professionals (operations, finance, HR, sales, support) automating team workflows; developers, data analysts and data scientists; technical leads, architects, technical PMs and delivery managers. All have used chat models. Most have not built an agent loop, written a harness or run an eval, and the functional professionals do not write code day to day.
+> Module-level plan. The segment blocks live in `segment_plans/segment{M}.md`; this file never holds them.
 
-Revision 4 (visual style and file layout): every scene is now one visual idea in the style of `ainp-video` (`references/scene-kinds.md`): a kind (cover, agenda, list, definition, comparison, process, number, excerpt, summary, close, landing), the one picture that builds, and its labels of one to four words, in place of the slide layouts and their phase-by-phase text. The spine, scene counts, beats, passages and provenance are unchanged. This file is now the module-level plan only; each segment has its own complete plan in `segment_plans/segment{M}.md`, and a segment's worker reads only that file.
+Profile: `maia`. Unit folder: `MAIA/module2`, Week 1. Inputs: `MAIA/module2/module-inputs.md` (written by hand; the profile has no master sheet). Briefs read: `research-brief-claude`, `research-brief-gemini`, `research-brief-openai`, plus the seed `prompt-template-seed`. Reconciliation: `MAIA/module2/animated-video/plan/reconciliation.md`.
 
-Revision 3 (voice and narration style): the voice now runs at its natural pace, `+0%`, instead of `-10%`, so the profile plans at 170 words a minute (a measured 187 to 204 spoken, less the pauses) and not 150. Content scenes grow from 150 to 165 words to 170 to 190, so each still lasts about a minute. The narration follows `references/narration-style.md`: every content scene opens on the task or the situation, builds its example in versions, shows the failure before it says where a technique works and where it does not, names the term after the example, and asks and answers a question or two. The spine, the scenes and their order are unchanged from revision 2.
+Audience: technical professionals who judge AI through a business lens; they know the industry well enough to decide which AI companies, products and projects deserve investment. They are a mixed cohort that builds agents for real work. It includes functional professionals in operations, finance, HR, sales and support who automate team workflows; developers, data analysts and data scientists; and technical leads, architects, technical PMs and delivery managers. All have used chat models. Most have not built an agent loop, written a harness or run an eval, and the functional professionals do not write code day to day.
 
-Revision 2, after gate 1 notes: (1) the old segment 1 (topic 1, what an agent is) is removed, and its essentials are folded in: the agent definition, chat against fixed workflow against agent, and why a fluent answer can be wrong open "The Agent Loop"; task against goal opens "Prompts as Code"; the fluent-answer point returns in "Knowing When to Stop". (2) Twelve videos of 10 to 12 minutes each. The profile's limits now read `segment_minutes: [10, 12]` and `content_scenes_max: 9`. Four topics are split in two, each half titled by its content: tools, prompt engineering, choosing models, evals.
+The module is planned from the week's learning outcomes and conceptual topics, one segment per topic. Each segment defines its terms on screen before it uses them, builds the concept before the example, and gives every subtopic a scene. Every segment runs on the frame cover, agenda, content, summary. Length follows the content: agenda and summary scenes at most 60 seconds, content scenes up to about 190 words, at most nine content scenes per segment with the cover counted. Each scene is one visual idea, built in one to three phases.
 
-The module is planned from the unit's learning outcomes and conceptual topics and teaches each topic formally: terms are defined on screen before use, the concept is built before the example, and every subtopic has a scene. Every segment runs on the frame cover, agenda, content, summary. Agenda and summary scenes run 20 to 60 seconds; content scenes 170 to 190 words; at most 9 content scenes per segment, cover included. Each scene is one visual idea, built in one to three phases.
-
-Runtime arithmetic at 170 words a minute: nine content scenes at about 175 words (1,575), an agenda (about 95) and a summary (about 120) come to about 1,790 words, 10.5 minutes. The final segment carries eight content scenes plus the module close (about 130) and the landing (about 50): about 1,795 words, 10.6 minutes. The profile's window of 10 to 12 minutes is 1,700 to 2,040 words, so a segment has room for about 250 more words before it nears the cap.
-
-Illustrative scenarios: narration introduces a brief's illustrative example as a case to picture, never as a reported event. Named studies and vendor figures are told as fact, with their date.
-
-Example rule for this module: the deferred exercises are a refund decision agent, a leave request agent and an invoice status query agent. No worked example in any segment uses a refund decision, a leave request or a supplier invoice-status lookup, so no scene reads as the deferred work. The running example is an operations agent that explains late shipments.
-
-Material note for the auditor: twelve videos of this length draw about 21,500 words of narration from briefs and seed totalling about 38,000 words. Every scene below names its passages; workers add depth from the named passages (the lead's decision, a second example for another reader, the line-by-line reading of on-screen code), never from outside them.
+Illustrative scenarios: narration introduces an illustrative example as a case to picture, never as a reported event. Named studies and vendor figures are told as fact.
 
 ## Learning outcomes
 
-| LO | After this module, a learner can                                                                                                                                                                                                                                                                              | Taught in segments               |
-| -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| 1  | Explain to a colleague why a fluent AI answer can still be wrong.                                                                                                                                                                                                                                             | 1 (scene 5); 6 (scene 9)         |
-| 2  | Explain what an agent is (a model in a loop with tools and memory), tell a one-off prompt from a prompt for long-running delegated work or a fixed workflow, and label each a task or a goal.                                                                                                                 | 1 (scenes 4, 6); 8 (scenes 3, 4) |
-| 3  | Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop.                                                                                                                                                                                                    | 1                                |
-| 4  | Write a complete G/T C S prompt for their own work, adding a stopping condition and/or a hand-back trigger when it is a goal, and keep an agent's system prompt as a versioned file recording why each change was made; and tell TCR (for task-oriented work) from GCS (for true goal-oriented agentic work). | 7; 8; 6                          |
-| 5  | Set up a project for a piece of their own work, state what each tool in it can read, do and remember, and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour, and structured output a script can check.                                                                 | 2; 3; 4                          |
-| 6  | Wrap an agent in a simple harness with step and cost limits and checks on inputs and outputs.                                                                                                                                                                                                                 | 5; 6                             |
-| 7  | Pick a model tier, effort level and token surface for a prompt or agent, and justify the choice on accuracy, cost and speed.                                                                                                                                                                                  | 9; 10                            |
-| 8  | Write a short, concrete success criteria list to check an output in a few minutes, as well as a test set of at least 20 cases before adding features, run the agent against it and save the runs.                                                                                                             | 11; 12; 4                        |
-| 9  | Grade an output against their own criteria and, when it fails, fix the right thing: add context, raise effort, update the prompt or harness, or start a new conversation.                                                                                                                                     | 12                               |
+| LO | After this module, a learner can | Taught in segments |
+|---|---|---|
+| 1 | Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed | 1 |
+| 2 | Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow | 2 |
+| 3 | Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop | 3 |
+| 4 | Understand how tools let an agent act, and specify a tool by what it can read, do and remember, its inputs and outputs, how it fails, and a structured output that a script can check | 4 |
+| 5 | Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success) | 5 |
+| 6 | Write a GCS prompt for a piece of your own work, with a clear goal, constraints, sources, a definition of success, and a stopping condition or hand-back trigger, and keep it as a versioned file that records why each change was made | 6 (the pattern is defined in 5) |
+| 7 | Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs | 7 (labelling is taught in 5) |
+| 8 | Obtain your first understanding of how to evaluate an agent, using written success criteria and a test set of at least 20 cases built before adding features, but also recognise that the test set covers only part of the problem, and so learn how to catch and fix failures outside it (add context, raise effort, update the prompt or harness, or start a new conversation) | 8 |
 
-LOs 4, 5 and 8 have verbs done in the deferred work ("write a complete G/T C S prompt for their own work", "set up a project", "write a test set"). The video teaches the concepts they rest on: the three blocks and why each exists, the task and goal forms, what a tool definition and a read, do and remember statement contain, what makes a criterion checkable, and why twenty cases come before the first feature.
+Outcomes 6 and 7 ask learners to work on their own material, which happens in the deferred work. The videos teach what that rests on: the pattern built block by block, and the questions that sort work into a prompt or a harness.
 
 ## Topic coverage
 
-| Topic (inputs' wording)                                                                                                          | Subtopics                                                                                  | Segment, scenes                                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. The agent loop in code: reason; call a tool; read the result; decide the next step; stop                                      | reason; call a tool; read the result; decide the next step; stop                           | 1: 7 (who does what), 8 (the five steps traced), 9 (the loop in code), 10 (loops fail in new ways). Folded in: 4 to 6 (agent definition, fluent answers, when an agent is worth it) |
-| 2. Tools: tool definitions; input schemas; tool results; what happens when a tool fails                                          | tool definitions; input schemas                                                            | 2: 3 to 10                                                                                                                                                                          |
-|                                                                                                                                  | tool results; what happens when a tool fails                                               | 3: 3 to 10                                                                                                                                                                          |
-| 3. Structured outputs: schemas the next step can check; handling malformed output                                                | schemas the next step can check; handling malformed output                                 | 4: 3 to 6 (schemas), 7 to 8 (malformed output), 9 to 10 (limits of a schema)                                                                                                        |
-| 4. A simple harness: the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs                   | the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs  | 5: 4 (allowed tools), 5 and 6 (limits), 7 (checks), 8 to 10 (rules, trade-offs)                                                                                                     |
-| 5. Stop conditions: done; give up; hand back to a person                                                                         | done; give up; hand back to a person                                                       | 6: 4 (done), 5 (give up), 6 (hand back), 7 to 10                                                                                                                                    |
-| 6. Prompt engineering for agents: system prompts; instructions and examples; prompts kept as versioned code                      | system prompts; instructions and examples                                                  | 7: 3 to 10                                                                                                                                                                          |
-|                                                                                                                                  | prompts kept as versioned code (with G/T C S, task and goal, TCR and GCS from LO2 and LO4) | 8: 3 to 10                                                                                                                                                                          |
-| 7. Choosing models: capability, cost and speed; when a smaller model is enough                                                   | capability, cost and speed; when a smaller model is enough                                 | 9: 3 to 10                                                                                                                                                                          |
-|                                                                                                                                  | effort level and token surface (from LO7)                                                  | 10: 3 to 10                                                                                                                                                                         |
-| 8. Evals and guardrails for this week: a first test set before features; saved runs (traces); checking runs against the test set | a first test set before features (with success criteria from LO8)                          | 11: 3 to 10                                                                                                                                                                         |
-|                                                                                                                                  | saved runs (traces); checking runs against the test set (with the fixes from LO9)          | 12: 3 to 9                                                                                                                                                                          |
+| Topic (inputs' wording) | Subtopics | Segment, scenes |
+|---|---|---|
+| 1. How LLMs behave, and choosing a model | context windows; reasoning effort; non-determinism; token cost; capability against cost and speed; when a smaller model is enough | 1: 4; 5; 6 and 7; 8; 9; 10 |
+| 2. What an agent is | a model in a loop with tools and memory; chat against fixed workflow against agent | 2: 3, 4 and 5; 6, 7 and 8 |
+| 3. The agent loop in code | reason, call a tool, read the result, decide the next step, stop; the three ways a run ends | 3: 3 to 6; 7 to 9 |
+| 4. Tools and structured outputs | tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output | 4: 3, 4 and 5; 6; 7 and 9; 8 |
+| 5. Task against goal | one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other | 5: 3 and 4; 5, 6 and 8; 7 |
+| 6. Prompt engineering for agents | the GCS pattern; system prompts, instructions and examples; stopping conditions and hand-back triggers; prompts kept as versioned code | 6: 4 and 5; 3 and 6; 7; 8 and 9 |
+| 7. A simple harness, and when you need one | where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs | 7: 4; 5; 6 and 9; 7, with all in code in 8 |
+| 8. Evals and guardrails for this week | success criteria you can check in a few minutes; a first test set before features; saved runs (traces); what a test set cannot tell you; matching the fix to the failure | 8: 4; 5; 3 and 6; 7 and 8; 9 |
 
 ## Shape sheet
 
-| Signal                      | Reading from the briefs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework cardinality       | Loop: five steps; three parts (model, our code, messages list); three designs (chat, fixed workflow, agent). Tools: three parts of a definition; three questions per tool (read, do, remember); five parts of a tool spec. Tool results: three terms (result, error result, retry limit). Structured outputs: three failures removed; three malformed cases. Harness: four jobs. Stop: three exits. Prompts: three blocks (G/T C S); two forms (TCR, GCS); two kinds of work (task, goal). Models: four tiers; three settings (tier, effort, token surface); two strategies. Evals: four terms; three grader kinds; four fixes.                                                                                                                                                                                                                                                                                |
-| Terms to define             | 1: chat, fixed workflow, agent, memory, tool call, tool result, messages list. 2: tool definition, input schema, tool call. 3: tool result, error result, retry limit. 4: structured output, schema, malformed output. 5: harness, allowed tools, limit, input and output check. 6: done, give up, hand back. 7: system prompt, instructions, examples. 8: task, goal, G/T C S, TCR, GCS, versioned prompt file. 9: model tier, list price, latency. 10: effort level, thinking tokens, token surface. 11: success criteria, test case, test set, eval. 12: trace, grader, trial.                                                                                                                                                                                                                                                                                                                              |
-| Chronology                  | None earns a timeline. One dated moment: OpenAI's hosted prompt objects shut down on 30 November 2026 (segment 8, a caption and a clause).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Binaries                    | Likeliest words against ground truth (1). Narrow against broad tools (2). Raw dump against high-signal result; empty success against instructive error; client against hosted tools (3). Asking in words against structured mode; shape against truth (4). Prompt instruction against harness rule; tight against loose (5). Reversible and local against hard to reverse and shared; over- against under-escalation (6). Weak against strong instruction; voice against accuracy (7). Task against goal; TCR against GCS (8). Start small against start strong (9). Raise against lower effort (10). Weak against checkable criteria (11). Transcript against outcome (12).                                                                                                                                                                                                                                   |
-| Worked example              | Running: an operations agent explaining why order 8812 missed its delivery promise (`get_order`, then `get_supplier_eta`, then stop; G), which becomes the shipment-delay agent that may read the carrier system and draft emails but not send them, stopping at 8 steps or $0.50 a case (C). Data: an analyst's SQL agent that reads a missing-column error and corrects its query (C, G); 25 SQL questions graded by exact match (C); 50,000 archived PDFs on batch pricing (G). Engineering: `run_tests` returning counts and the first failing assertion (C); a CI triage harness (C, G); a code-review prompt with three worked examples (C). Delivery decisions: 10,000 tickets priced per tier (G); CORE-Bench 42% to 95% (C). Seed: the weak criteria list and its rewrite; "process the 500 most recent shipments, then stop and report how many remain"; the five task and five goal examples. |
-| Tensions and costs          | Costs are a topic of their own in segments 9 and 10, and a scene in 5 (a limit's unit). Elsewhere a cost sentence on each lead's decision.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| Reversal (click candidate)  | One per segment, scene 10 (scene 9 in the final segment); reconciliation section 6, extended for the split segments (see each block).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| Experience (opening)        | 1 a confident answer about a company rule that turned out to be invented. 2 a lookup called with an order number nobody gave. 3 a timeout reported as "no such order". 4 a "here is your JSON" reply that broke the import. 5 a capable contractor who still gets a badge and a spending card. 6 delegating to a junior analyst. 7 a one-line prompt and an agent guessing the rest. 8 Friday's prompt fix that broke Monday's cases. 9 sorting mail with a senior trial attorney. 10 a two-line answer that cost more than a page. 11 "it worked on the three things we tried". 12 case 14 failed, and nobody saved the run.                                                                                                                                                                                                                                                                                  |
-| Audience vocabulary ceiling | Taught then used: agent, tool, tool call, tool result, schema, JSON (named as "a description of the fields the next step expects"), structured output, harness, trace, eval, test set, grader, system prompt, effort, tier, token, G/T C S, TCR, GCS. Code on screen: five to fifteen lines; narration says what the lines do. Kept out: decoding grammars, tokenizer internals, OpenTelemetry, MCP as a term, SDK class names in narration (they may appear in on-screen code), "context rot" as a term, sampling. "Assistant" only for plain chat.                                                                                                                                                                                                                                                                                                                                                           |
+| Signal | Reading from the briefs |
+|---|---|
+| Framework cardinality | 1: four behaviours. 2: three parts and one test. 3: five moves, three endings plus one outside stop. 4: three parts of a tool, three ways to specify it. 5: two kinds of work, three blocks each. 6: three blocks. 7: three limits, two checks, one tool list. 8: five fixes |
+| Terms to define | 1: large language model, token, context window, reasoning effort, non-determinism, model tier. 2: agent, loop, tool, memory, chat, fixed workflow. 3: run, step, stop reason, step limit. 4: tool definition, input schema, tool result, structured output. 5: task, goal, TCR, GCS, stopping condition, hand-back trigger. 6: system prompt, instruction, example, version note. 7: harness, input check, output check. 8: eval, test set, trace, guardrail |
+| Chronology | None earns a timeline |
+| Binaries | small and top tier; chat and fixed workflow; within a run and across runs; agent stops and limit stops it; blank and useful error; right shape and wrong amount; task and goal; prompt alone and harness; eval and guardrail |
+| Worked example | One shared case: a finance team's expense claims, 2,000 a month, a three-line policy and four named claims. It mirrors the Refund Decision Agent, the Leave Request Agent and the invoice case study in shape, and differs from each in function, policy, file and amounts |
+| Tensions and costs | Cost carries scenes in 1 (history, tier), 2 (four times the tokens) and 7 (limits, $9 against $200) |
+| Reversal (click candidate) | 1: 80 answers at temperature 0. 3: ended is not solved. 4: valid is not true. 5: a goal needs more said. 6: one line cost 3%. 8: what 18 of 20 shows. None in 2 and 7 |
+| Experience (opening) | 1: one question, two answers. 2: asking against handing over. 3: cooking by tasting. 4: a badly filled form. 5: two notes on a desk. 6: a leave handover note. 7: a company card with a limit. 8: a driving test |
+| Audience vocabulary ceiling | Taught then used: every term above, plus JSON and schema with a plain gloss. The industry's working vocabulary is used in every scene, glossed once at first use (the list per segment is in `register-revision.md`). Kept out: research-depth terms such as batch invariance, constrained decoding and pass@k, and SDK class names |
 
 ## Spine
 
-12 segments, in the inputs' order; four topics split by content. Every segment: cover, agenda, content, summary.
+Eight segments, one per conceptual topic, in the inputs' order. Every segment: cover, agenda, content, summary.
 
-| Title                     | #  | Job                                                                                                                                                                                | LOs     | Scenes | Est. minutes |
-| ------------------------- | -- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------ | ------------ |
-| The Agent Loop            | 1  | introduction and process walkthrough <- topic 1, with the folded agent definition, Kalai et al. on fluent errors, the order 8812 trace, the loop excerpt, ReAct's failure analysis | 1, 2, 3 | 11     | 10.5         |
-| Defining a Tool           | 2  | definition and mechanism <- topic 2, first half: tool definitions, descriptions, schemas, read, do and remember, tool specs, Anthropic's time on tools                             | 5       | 11     | 10.5         |
-| When Tools Fail           | 3  | mechanism and costs <- topic 2, second half: tool results, high-signal results, error results, retries, untrusted text, hosted tools, the AT-AT result                             | 5       | 11     | 10.5         |
-| Answers as Data           | 4  | mechanism <- topic 3: structured output, schema in code, malformed cases, shape against truth, reason then format                                                                  | 5, 8    | 11     | 10.5         |
-| Building the Harness      | 5  | framework and decision <- topic 4: four jobs, allowed tools, limits in code, units, checks, rules in code, trade-offs, CORE-Bench                                                  | 6       | 11     | 10.5         |
-| Knowing When to Stop      | 6  | framework and decision <- topic 5: done, give up, hand back, the reversible rule, escalation balance, the booked flight                                                            | 4, 6, 1 | 11     | 10.5         |
-| Instructions and Examples | 7  | deep dive <- topic 6, first half: system prompts, instructions with reasons, literal following, examples, role and the colleague test, context and caching, whack-a-mole           | 4       | 11     | 10.5         |
-| Prompts as Code           | 8  | framework and worked example <- topic 6, second half: task and goal, G/T C S, TCR and GCS, stop and hand-back lines, versioned prompt files, the task that becomes a goal          | 2, 4    | 11     | 10.5         |
-| Tiers and Prices          | 9  | decision and costs <- topic 7, first half: capability, cost and speed; four tiers; 10,000 tickets; cost per completed task; strategies; routing; the jagged frontier               | 7       | 11     | 10.5         |
-| Effort and Tokens         | 10 | decision and costs <- topic 7, second half: effort, thinking tokens, the resent conversation, when to raise or lower effort, cheap-first reruns, length limits, overthinking       | 7       | 11     | 10.5         |
-| Criteria and Test Sets    | 11 | framework <- topic 8, first half: success criteria, their rules, the self-check, twenty cases before features, what a case holds, building before launch                           | 8       | 11     | 10.5         |
-| Traces and Fixes          | 12 | synthesis <- topic 8, second half: saved runs, graders, variance, the four fixes, a fresh conversation, the wrong grader; module close                                             | 8, 9    | 12     | 10.6         |
+| # | Title | Job | LOs | Scenes | Est. minutes |
+|---|---|---|---|---|---|
+| 1 | How Models Behave | decision <- topic 1: four behaviours, the temperature 0 experiment, December 2026 prices | 1 | 11 | 9.6 |
+| 2 | What an Agent Is | definition <- topic 2: the parts of an agent and the test of who picks the next step | 2 | 9 | 8.1 |
+| 3 | The Agent Loop | process walkthrough <- topic 3: twelve lines of code, one traced claim, how runs end | 3 | 10 | 9.1 |
+| 4 | Tools and Checkable Output | mechanism <- topic 4: the job card for a tool, useful errors, a record a script can check | 4 | 10 | 9.1 |
+| 5 | Task or Goal | framework <- topic 5: the seed's one question, TCR and GCS | 5 | 9 | 8.1 |
+| 6 | Prompts for Agents | worked example <- topic 6: one GCS prompt built and versioned | 6 | 10 | 9.1 |
+| 7 | A Simple Harness | decision and mechanism <- topic 7: when a prompt is enough, then the limits and checks | 7 | 10 | 9.1 |
+| 8 | Testing an Agent | first eval and synthesis <- topic 8: criteria, twenty cases, traces, the matching fix | 8 | 12 | 10.2 |
 
-Total: 133 scenes, about 126 minutes of narration.
+Total: 81 scenes, about 72 minutes of narration at 170 words a minute, planned at about 165 words a content scene. The cap is 12 minutes a segment.
 
 ## Segment plans
 
-One file per segment in `segment_plans/`, each complete for its own segment. A segment's worker reads its file and nothing else from this plan. This file holds the module-level plan only.
+One file per segment in `segment_plans/`. A segment's worker reads its file and nothing else from this plan.
 
-| #  | Segment plan                                          | Scenes, estimated length |
-| -- | ----------------------------------------------------- | ------------------------ |
-| 1  | [The Agent Loop](segment_plans/segment1.md)            | 11 scenes, 10.5 min      |
-| 2  | [Defining a Tool](segment_plans/segment2.md)           | 11 scenes, 10.5 min      |
-| 3  | [When Tools Fail](segment_plans/segment3.md)           | 11 scenes, 10.5 min      |
-| 4  | [Answers as Data](segment_plans/segment4.md)           | 11 scenes, 10.5 min      |
-| 5  | [Building the Harness](segment_plans/segment5.md)      | 11 scenes, 10.5 min      |
-| 6  | [Knowing When to Stop](segment_plans/segment6.md)      | 11 scenes, 10.5 min      |
-| 7  | [Instructions and Examples](segment_plans/segment7.md) | 11 scenes, 10.5 min      |
-| 8  | [Prompts as Code](segment_plans/segment8.md)           | 11 scenes, 10.5 min      |
-| 9  | [Tiers and Prices](segment_plans/segment9.md)          | 11 scenes, 10.5 min      |
-| 10 | [Effort and Tokens](segment_plans/segment10.md)        | 11 scenes, 10.5 min      |
-| 11 | [Criteria and Test Sets](segment_plans/segment11.md)   | 11 scenes, 10.5 min      |
-| 12 | [Traces and Fixes](segment_plans/segment12.md)         | 12 scenes, 10.6 min      |
+| # | Segment plan | Scenes, estimated length |
+|---|---|---|
+| 1 | [How Models Behave](segment_plans/segment1.md) | 11 scenes, 9.6 min |
+| 2 | [What an Agent Is](segment_plans/segment2.md) | 9 scenes, 8.1 min |
+| 3 | [The Agent Loop](segment_plans/segment3.md) | 10 scenes, 9.1 min |
+| 4 | [Tools and Checkable Output](segment_plans/segment4.md) | 10 scenes, 9.1 min |
+| 5 | [Task or Goal](segment_plans/segment5.md) | 9 scenes, 8.1 min |
+| 6 | [Prompts for Agents](segment_plans/segment6.md) | 10 scenes, 9.1 min |
+| 7 | [A Simple Harness](segment_plans/segment7.md) | 10 scenes, 9.1 min |
+| 8 | [Testing an Agent](segment_plans/segment8.md) | 12 scenes, 10.2 min |
 
 ## Deferred
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent
+- Seed passages that are learner exercises: "I have written the goal or task and the context" (the success criteria planner) and "I have a piece of knowledge work" (the prompt planner)
+- Set-up of VS Code, Claude Code or Codex, and the Python starter repository. The inputs list them as tools and no topic teaches them. The repository was not supplied to any brief
 
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+None of these gets a scene or narration.
 
 ## Module close (final segment only)
 
-- Big idea, stated once: An agent is a model in a loop that our code bounds, and we trust it as far as its saved test runs show.
-- After this module, a functional professional can, in their team's workflow: write a goal with a stopping condition and a hand-back trigger, and a criteria list they can check in minutes.
-- After this module, a developer, analyst or data scientist can, in code: write the loop, a strict tool, a schema check and a harness with step and cost limits, and run it against twenty saved cases.
-- After this module, a technical lead or delivery manager can decide: which work gets an agent, on which tier and effort, with which hand-back line, from the cost per completed task in saved runs.
-- Landing line: Before the next feature, run the twenty cases again. It takes less time than explaining afterwards why nobody did.
+- Big idea, stated once: An agent is a model we give a goal, tools and limits, and our job is to say what done looks like and check that it got there.
+- After this module, a functional professional can, in their team's workflow: label a piece of work as a task or a goal, and write the prompt that fits it, stop and hand-back included.
+- After this module, a developer, analyst or data scientist can, in code: read and trace an agent loop, define a tool, and check its output before the next step uses it.
+- After this module, a technical lead or delivery manager can decide: which model tier to pay for, whether the work needs a harness, and what the first twenty cases should cover.
+- Landing line: Pick one small job this week and write down how you would know it was done. If that takes longer than doing the job, you have found the part worth writing.
+
+## Decisions for the person approving this plan
+
+1. **Unit number.** The folder is `module2` and the inputs say Week 1. The plan follows the inputs. Nothing on screen or in narration states a week number.
+2. **How a run ends.** The inputs name three ways. Both briefs with sources add a fourth, the stop imposed by a limit or an error. "The Agent Loop" teaches the three as the endings an agent chooses, then the outside stop in its own scene.
+3. **What TCR stands for.** The inputs say Task-Context-Result; the seed template calls its third block Success Criteria for tasks and goals alike. The plan uses the inputs' wording and teaches Result as the exact output with its checks.
+4. **Prices on screen.** "How Models Behave" shows a monthly bill worked out from December 2026 list prices. It dates quickly; the alternative is to show only the ratio of 80 to 1.
 
 ## Checks run before presenting this plan
 
-- [X] every conceptual topic has a segment, in the inputs' order; four topics are split by content, titled by content, and no segment carries two topics
-- [X] every subtopic has a scene (topic coverage table); every learning outcome has a segment
-- [X] every segment has a cover, an agenda as scene 2, at most 9 content scenes including the cover, and a summary (segment 1: cover, objectives and seven teaching scenes make nine; segment 12: eight)
-- [X] every agenda's definitions item names its terms
-- [X] every scene names a kind, one visual idea and its labels (one to four words; up to eight for the agenda, list, summary and close lines); every segment has its own file in `segment_plans/`
-- [X] no scene breaks a rule in the profile's `writing.md` (no course label; agent and assistant per the vocabulary rule; framework names exact; TCR and GCS not expanded)
-- [X] segment 1 scene 1 names an experience, not a product; segment 1 carries the module objectives scene
-- [X] every scene names a brief passage by its first words, not a heading (agenda, objectives, summary, close and landing excepted)
-- [X] one `landing` scene, on the module's last scene
-- [X] every MONITOR claim on a scene is marked here
-- [X] each segment within the profile's runtime limits (10 to 12 minutes) by the runtime arithmetic
-- [X] every deferred item is listed under "Deferred"; no scene and no narration carries one
+Checked by script: all 250 cited passages were found in the brief or seed they name; labels and list items are within length; every segment is within nine content scenes with the cover counted; no dashes. The rest was checked by reading.
+
+- [x] every conceptual topic has a segment, in the inputs' order, and no segment carries two topics
+- [x] every subtopic has a scene; every learning outcome has a segment
+- [x] every segment has a cover, an agenda as scene 2, at most nine content scenes including the cover, and a summary
+- [x] every agenda's definitions item names its terms
+- [x] every content scene names one visual idea and its labels, each one to four words
+- [x] no scene breaks a rule in the profile's `writing.md`
+- [x] segment 1 scene 1 names an experience; segment 1 carries the module objectives scene
+- [x] every segment has its own file in `segment_plans/`, complete for that segment alone
+- [x] every scene names a brief passage by its first words (agenda, objectives, summary and close excepted)
+- [x] one `landing`, on the module's last scene
+- [x] every MONITOR claim on a scene is marked in its segment plan
+- [x] each segment is within the 12-minute cap by the runtime arithmetic
+- [x] every deferred item is listed under "Deferred"; no scene and no narration carries one

@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Code around the model", "The harness sets the tools, the steps, the time and the money."], ["Tools follow risk", "Reading sits low on risk, and sending sits high."], ["Cost in dollars", "A turn limit alone never caps spending, so cost gets its own limit."], ["Checks live in code", "A model can skip a note in a prompt, and a locked gate holds."]], "known": "The delay agent", "unknown": "Any agent we deploy", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [4, 0.0], "unknown": [5, 0.0], "output": [6, 0.0]}};
+  const CFG = {"points": [["Classify the work first", "A task has known steps, and a goal has an open route."], ["TCR for a task", "Specify the task, the context and the result."], ["GCS for a goal", "Specify the goal, context and success, with a stop and a hand-back."], ["State the requirements", "Write down every requirement the model can’t infer."]], "known": "Expense claims", "unknown": "Any delegated workflow", "q": {"p1": [1, 0.0], "p2": [2, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

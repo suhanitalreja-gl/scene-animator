@@ -1,77 +1,79 @@
-# Module inputs: Week 1, Foundations and Prompting for Agents
+# Module inputs: Week 2, Research and Reporting Agents
 
-Profile: maia. This file is the source of truth for the run: the plan follows it, never the sheet or the briefs.
+Profile: maia. Written by hand from the MAIA Week 2 outline. Check with `python .claude/skills/module-animator/scripts/intake.py check --profile maia MAIA/module2/module-inputs.md`.
+
+This file is the source of truth for the run. The plan follows it, never the briefs. When a gate decision changes an outcome or a topic, the skill proposes the edit to this file and makes it once approved.
 
 ## Week
 
-1
+2
 
 ## Week name
 
-Foundations and Prompting for Agents
+Research and Reporting Agents
 
 ## Level
 
-Level 1: Single Agent in a Harness
+Level 2: Grounded Research Agents
 
 ## Learning outcomes
 
 After this week, a learner can:
 
-1 - Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed
-2 - Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow
-3 - Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop
-4 - Understand how tools let an agent act, and specify a tool by what it can read, do and remember, its inputs and outputs, how it fails, and a structured output that a script can check
-5 - Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success)
-6 - Write a GCS prompt for a piece of your own work, with a clear goal, constraints, sources, a definition of success, and a stopping condition or hand-back trigger, and keep it as a versioned file that records why each change was made
-7 - Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs
-8 - Obtain your first understanding of how to evaluate an agent, using written success criteria and a test set of at least 20 cases built before adding features, but also recognise that the test set covers only part of the problem, and so learn how to catch and fix failures outside it (add context, raise effort, update the prompt or harness, or start a new conversation)
+1 - Explain how a research agent works (plan the question, retrieve, read, cite), and how it extends the Week 1 agent loop
+2 - Understand why an agent needs your own documents to give a grounded answer, and build one that answers from them using retrieval-augmented generation (RAG)
+3 - Understand how chunking (chunk size, overlap, document structure) decides what the agent can find, and choose an approach for a document set by comparing what each one retrieves
+4 - Explain what embeddings and reranking each add (finding passages by meaning, then putting the most relevant first), and check whether retrieval returned the right passages before judging the answer
+5 - Identify examples of research questions where giving the documents directly to the model is enough, and where RAG or a web search is required
+6 - Understand how a research brief turns an open question into a scoped web search, and write one that sets the question, source authority, time window and exclusions
+7 - Write up findings for a named reader, with every claim cited, and understand why a citation is not proof until someone has opened the source and confirmed the claim
+8 - Build a checker that opens each cited source and confirms the claim before the report goes out, and measure how many planted wrong citations it catches on saved runs, but also recognise that planted errors show only the failures you thought of, and so decide what happens to claims it cannot confirm
 
 ## Conceptual topics
 
-1 - How LLMs behave, and choosing a model: context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough
-2 - What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent
-3 - The agent loop in code: reason, call a tool, read the result, decide the next step, stop; the three ways a run ends (done, give up, hand back to a person)
-4 - Tools and structured outputs: tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output
-5 - Task against goal: one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other
-6 - Prompt engineering for agents: the GCS pattern; system prompts, instructions and examples; stopping conditions and hand-back triggers; prompts kept as versioned code
-7 - A simple harness, and when you need one: where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs
-8 - Evals and guardrails for this week: success criteria you can check in a few minutes; a first test set before features; saved runs (traces); what a test set cannot tell you; matching the fix to the failure
+1 - Research agents: how an agent plans a question, retrieves, reads and cites; what changes from the Week 1 loop
+2 - Retrieval-augmented generation (RAG), explained simply: why an agent needs your own documents; the path from question to retrieved passage to grounded answer
+3 - Chunking: chunk size and overlap; splitting by document structure; comparing what each approach retrieves
+4 - Embeddings, vector search and reranking: finding passages by meaning, not keywords; putting the most relevant passages first; telling a retrieval failure from an answer failure
+5 - Choosing the approach: documents in the prompt, RAG or web search; what the size of the document set and how often it changes tell you
+6 - Extending to the web: the research brief (question, source authority, time window, exclusions); collecting and checking the right pages first, then reusing the same steps
+7 - Writing for a named reader: what the reader needs to decide; a citation for every claim; what a citation does and does not prove
+8 - Evals and guardrails for this week: a checker that opens each source and confirms the claim; testing it on saved runs with planted wrong citations; removing, flagging or handing back claims it cannot confirm
 
 ## Tools
 
-VS Code, Claude Code or Codex, Python starter repository
+VS Code, Claude Code or Codex, Python starter repository (RAG scripts), Web search and page fetch tools
 
 ## Hands-on exercises
 
-1. Refund Decision Agent
-Function: Customer Operations
-P: An online retailer's support team handles refund requests by hand. Most are clear-cut cases the refund policy already settles, and the hard ones wait behind them.
-D: A refund policy, an orders file with order dates, amounts and delivery status, and 20 refund requests with the expected decision for each.
-A: Direct the coding agent to build an agent with two tools: look up an order, and check a request against the policy. Set a stop condition: approve, refuse, or escalate to a person when the policy does not settle the case or the amount is above a set limit. Have the agent return each decision as structured output with the policy clause behind it, and keep the system prompt in its own versioned file. Run all 20 requests, save each run, and compare the decisions with the expected ones.
-O: A working refund agent in the starter repository, its versioned prompt file, saved runs for all 20 requests, and a results table marking each decision correct, wrong or escalated.
+1. Policy Q&A Agent over Internal Documents
+Function: Finance Operations
+P: Staff ask the finance team the same expense and travel policy questions every week, and answers given from memory are often out of date.
+D: A folder of 12 internal policy documents (expenses, travel, procurement, corporate cards) and 25 staff questions with the correct answer and source section for each.
+A: Direct the coding agent to build a RAG pipeline from the starter scripts: chunk the documents, embed the chunks, then retrieve and rerank passages for each question. Run the 25 questions with two chunk sizes and compare which retrieves the right section more often. Have the agent answer only from the retrieved passages, cite the document and section, and say it does not know when the passages do not cover the question.
+O: A working policy Q&A agent, a retrieval comparison table for the two chunk sizes, and 25 cited answers checked against the expected sources.
 
-2. Harness Stress Test
-Function: Customer Operations
-P: The refund agent works on clean requests, but a real queue holds requests with missing order numbers, duplicate claims and customers who argue with the policy.
-D: The Refund Decision Agent from Exercise 1, plus 8 awkward requests: missing order IDs, a duplicate refund, an order that does not exist, and a request that tries to override the policy.
-A: Run the 8 requests with no harness changes and record what breaks. Then have the coding agent add a step limit, a cost limit, an input check that rejects requests without an order ID, and an output check that refuses any decision without a cited policy clause. Change one line of the prompt, record the reason in the prompt file's version notes, and rerun all 28 requests to confirm nothing that passed before now fails.
-O: The updated harness, a before-and-after table for the 8 awkward requests, the prompt version notes, and a regression run across all 28 requests.
+2. Market Signal Research Agent
+Function: Commercial Finance
+P: An internal memo assumes Asia-to-Europe container rates will ease 8 to 10% from Q2 levels, and commercial finance needs to know whether current evidence supports it before the budget is locked.
+D: The internal memo and two internal freight forwarder notes, plus public web sources found during the run.
+A: Write a research brief naming the claim, source authority, time window and exclusions. Have the coding agent extend the Exercise 1 pipeline so the agent reads the internal documents first, then collects and checks web pages and runs them through the same retrieval steps. Add a checker that opens each cited source, confirms the claim it supports, and drops or flags any claim it cannot confirm.
+O: A one-page report for the Head of Commercial Finance stating whether the memo's assumption holds, with every claim cited, plus the checker's log of confirmed, flagged and dropped claims.
 
 ## Mentored Learning Session (MLS) Case Studies
 
-1. Choosing the Model for an Invoice Query Agent
-Function: Accounts Payable
-P: An accounts payable team answers supplier questions about invoice status all day, and the team lead wants an agent that handles the routine ones without running up model costs.
-D: An invoice ledger file, a log of 30 supplier questions with expected answers, and the team's response-time target.
-A: Build a one-tool agent live that looks up invoice status and answers in a fixed structure. Run the 30 questions on a larger and a smaller model, compare accuracy, cost and speed from the saved runs, and decide which model the agent should use. Discuss where the smaller model fails and whether a harness check would catch it.
-O: A working invoice query agent, a model comparison table across the 30 questions, and a one-paragraph model choice with its reasoning.
+1. Competitor Pricing Brief with a Claim Checker
+Function: Product Marketing
+P: A product marketing manager needs a brief on how three competitors changed their pricing in the last six months, ahead of Friday's pricing review.
+D: No supplied dataset. The research runs on the live web from a research brief.
+A: Write the research brief live, run the research agent and inspect what it retrieved. Plant three wrong citations in a saved run and test whether the checker catches them. Discuss where the checker failed and how to tighten it.
+O: A cited one-page pricing brief, the research brief that produced it, and the checker's results on the planted wrong citations.
 
 ## Take-home
 
-1. Leave Request Agent
-Function: Human Resources
-P: An HR operations team approves annual leave by hand against a policy with carry-over rules, blackout dates and team cover limits.
-D: A leave policy, a leave balances file, a team calendar with blackout dates, and 20 leave requests with expected decisions.
-A: Direct the coding agent to build an agent with at least two tools, structured output and a stop condition that escalates any request the policy does not settle. Keep the system prompt as a versioned file, and write the 20-case test set before adding any feature. Run the test set, save the runs, fix one failure through the prompt or the harness, and rerun.
-O: The repository with the agent, prompt file and saved runs, and one PDF holding the test results before and after the fix and a note on what changed and why. 5 marks: 3 for the working agent and harness, 2 for the test set and results.
+1. Supplier Risk Research Agent
+Function: Procurement
+P: A procurement lead has to decide whether to renew a contract with a key packaging supplier and needs evidence on its financial health, delivery record and recent disruptions.
+D: Two years of internal supplier scorecards and incident notes, plus public web sources found during the run.
+A: Build a research agent that reads the internal documents with RAG first, then searches the web under a written brief. Add a checker that confirms each claim against its source. Test the checker on at least three saved runs with planted wrong citations and record its catch rate.
+O: The repository with the agent and saved runs, and one PDF holding the research brief, a one-page renewal brief for the procurement lead with every claim cited, and the checker's catch rate. 5 marks: 3 for the agent and report, 2 for the checker test.

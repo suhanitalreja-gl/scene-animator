@@ -1,62 +1,73 @@
-# Segment 5: Building the Harness
+# Segment 5: Task or Goal
 
-Module: Foundations and Prompting for Agents. Written for the worker of this segment alone: everything the segment needs is in this file. The module-level plan is `../segment-plan.md`; do not read it for this segment.
+> Complete for this segment's worker. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: Answers as Data. It closes on: open one output and ask whether every field could have been invented, and a hand-off to the code around the model that decides what it may do and spend.
-Next segment: Knowing When to Stop. It opens on: delegating to a junior analyst.
+Module: Foundations and Prompting for Agents. Profile `maia`. Estimated length: 9 scenes, about 8.1 minutes (1375 words).
+
+Previous segment: Tools and Checkable Output. It closes on: the tools are ready, so what we ask for comes next.
+Next segment: Prompts for Agents. It opens on a handover note left for someone covering your job.
 Refer to other segments by content or title, never by number.
 
 ## Learning outcomes this segment serves
 
 | LO | After this module, a learner can |
 |---|---|
-| 6 | Wrap an agent in a simple harness with step and cost limits and checks on inputs and outputs. |
+| 5 | Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success) |
 
 ## Topic and coverage
 
 | Topic (inputs' wording) | Subtopics | This segment's scenes |
 |---|---|---|
-| 4. A simple harness: the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs | the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs | 5: 4 (allowed tools), 5 and 6 (limits), 7 (checks), 8 to 10 (rules, trade-offs) |
+| Task against goal | one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other | one-off prompts against long-running delegated work: scenes 3 and 4; TCR for tasks and GCS for goals: scenes 5 and 6; labelling your own work: scene 7 |
 
 ## Terms this segment defines
 
-harness, allowed tools, limit, input and output check.
+task, goal (scene 3); TCR (5); GCS, stopping condition, hand-back trigger (6).
 
 ## The experience it opens on
 
-a capable contractor who still gets a badge and a spending card.
+Two notes left for a colleague: one says print this file, the other says get the team ready for Monday.
 
 ## The segment
 
-LOs: 6. Topic 4, all subtopics. Job: define the harness by its four jobs, take each job in turn with the shipment agent, show why a limit needs its unit and why rules live in code, weigh guardrail depth, and show the cost of over-constraint. Opens on: a capable contractor who still gets a badge and a spending card. Closes on: write the cost limit in dollars next to the step limit, and a hand-off to the three ways a run ends. Folded in: multi-agent hand-offs skipping guardrails (scene 8 narration). Running example: the shipment-delay agent.
+LOs: 5. Topic 5, all subtopics. Job: separate a task from a goal, match each to its prompt pattern, and give the learner one question for labelling their own work. Opens on: two notes left on a desk. Closes on: label three things on this week's list before writing any prompt. Hand-off: a goal needs a careful note, and writing one comes next. Folded in: the line between the two is a spectrum (scene 7); a vague wish is no goal (scene 8). Worked example: the expense claims: one table as a task, the month's claims as a goal (scenes 3 to 6).
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
-| 1 | experience | the contractor's badge | `cover` | A contractor person object stands with a badge, a spending card marked with a daily cap and an approved list appearing beside it; the question "What stops an agent, and who decides what it may touch?" settles beneath | Contractor ; Badge ; Spending card ; Approved list | G "In plain language for functional professionals, if the model is a capable contractor..."; O "We set a maximum number of steps or tokens so the agent can't loop forever..." | G, O |
-| 2 | agenda | segment agenda | `agenda` | Five numbered chips appear one per spoken item; the first chip carries four small pills for the four terms it defines | Allowed tools, step limit, time-cost limits, input-output checks ; Choose which tools the agent may use ; Set limits in code, each with its unit ; Check what comes in and goes out ; Weigh tight limits against loose ones | this plan | none |
-| 3 | teaching | terms defined | `definition` | A bot sits inside a ring, the harness; three gates on the ring light in turn, each with its pill and a tiny example: a tool list for allowed tools, a turn counter and a dollars meter for limits, a screen on the way in and out for input and output checks | Harness ; Allowed tools ; Limits ; Input and output checks | C "A harness is the code around the model..."; C "A harness does four jobs..."; G "An agent harness (also called a scaffold)..." | all briefs |
-| 4 | mechanism | allowed tools | `comparison` | Two cards for the shipment agent: Allowed holds "Read carrier system" tagged low and "Draft customer email" tagged medium, Not allowed holds "Send email" and "Issue a credit" both tagged high; the one sentence "Risk follows from access, reversibility and money, so the list follows from risk." lands last | Allowed ; Not allowed ; Read carrier system ; Draft customer email ; Send email ; Issue credit | C "Operations: a shipment-delay agent may read the carrier API and draft emails but not send them."; G "gates every tool through allow/deny lists, risk tiers (low, medium, or high..."; O "If you forget to restrict tools, the agent might use anything by default..." | C, G, O |
-| 5 | mechanism, worked example | limits in code | `excerpt` | A code panel of about ten lines: MAX_STEPS, MAX_COST, MAX_SECONDS = 8, 0.50, 120, then ALLOWED = {...}, the cost tally per call, and hand back on any limit; one callout per line group, ending on the shipment agent stopping at 8 steps or $0.50 a case | The limits ; The allowed list ; Cost tally ; Hand back | C the harness excerpt; C "The constants are the limits, `ALLOWED` filters the toolset..."; O "Set a deadline and a maximum number of function calls..." | C, O |
-| 6 | mechanism | a limit needs its unit | `comparison` | Two meters side by side while the bot loops: the turn limit counts steps and stops at 8 whatever it spends, the cost limit multiplies tokens by list price ($2 in, $10 out per million on Claude Sonnet 5.5) and checks every step; the one sentence "A turn limit alone does not cap cost." lands last; MONITOR caption on the price | Turn limit ; Cost limit ; Steps ; Dollars | C "A limit is only as good as its unit..."; C "the loop charges each call at list price..."; G "for multi-step production runs, teams check cumulative spend inside per-step hooks..." | C, G; MONITOR price |
-| 7 | mechanism | input and output checks | `process` | A request doc moves along a dotted path through an input check (length, relevance, injection), the agent loop, then an output check (schema, personal data, secrets); a CI triage example turns away an input over 20,000 characters and blocks an output holding a secret | Input check ; Agent loop ; Output check ; 20,000 characters | G "Before the first model call, input guardrails screen for relevance..."; C "Engineering: a CI triage agent runs in a container..."; G "OpenAI's Practical Guide to Building Agents likewise emphasizes layered defense..." | C, G |
-| 8 | mechanism | rules live in code | `process` | A bot walks a dotted path to an action: a prompt instruction is a note on the path that the bot steps around, then a harness rule is a locked gate on the same path that the bot cannot pass; the quote "Memory is context, not law. A hook is law." appears with its speaker Kevin Welter | Prompt note ; Locked gate ; Stepped around ; Blocked | G "Production engineering evidence underscores why deterministic harnesses..."; G "Harnesses break down when teams treat instructions inside a system prompt..." | G |
-| 9 | mechanism | guardrail depth | `comparison` | Two cards: rule-based checks (length, patterns, allowed lists, turn caps) show a near-zero latency and cost tag, model-based checks (relevance, safety classifiers) show a flexible tag and a second model call added in a separate step | Rule-based checks ; Model-based checks ; Near-zero cost ; Extra model call | G "A technical lead must weigh guardrail depth against latency, cost, and user friction..."; C "The input check matters because tool content can carry indirect prompt injection." | G, C |
-| 10 | click | over-constraint hides capability | `number` | One figure counts up: the CORE-Bench score for Opus 4.5 rises from 42% with the tight scaffold to 95% after a less constrained scaffold and grading fixes; the sentence "Limits protect the budget, and limits set too tight hide what the model can do." lands last; MONITOR caption on the benchmark | Tight scaffold ; Looser scaffold | C "It also reports that a less constrained scaffold plus grading fixes moved Opus 4.5..."; C "Choose tight or loose limits..."; G "Overly tight turn or budget caps prematurely abort valid multi-step work..." | C (one brief); MONITOR |
-| 11 | summary, landing (beat) | recap | `summary` | Five takeaway lines build in the order taught, then all light; the ringed bot from scene 3 sits small beside them as the anchor | The harness sets tools, steps, time and money ; The allowed list follows from risk ; Cost gets its own limit in dollars ; Checks live in code, not prompts ; Set limits by testing, not guessing | scenes 3 to 10 | none |
+| 1 | experience | two notes | `cover` | Two notes land on a desk; the reader acts on the first at once and stops to think over the second. | Print this; Get us ready | seed "The first block is named"; claude "A task says what to produce" | all briefs |
+| 2 | agenda | segment agenda | `agenda` (4) | numbered chips appear as each item is spoken; the definitions item lists its terms as pills | Define task and goal; Compare watched work with delegated work; Build a TCR prompt and a GCS prompt; Label work with one question | this plan | none |
+| 3 | teaching | terms: task, goal | `comparison` | On one card a claims list becomes a table by a known route; on the other a month of claims must reach a finished state by a route nobody has drawn. | Task; Goal; Known steps; Open route | seed "A task is a bounded piece of work", "A goal is an outcome you want"; claude "A task says what to produce" | all briefs and seed |
+| 4 | mechanism | one-off against delegated | `process` | A short job runs under a person's eye and ends; a long one runs on past the point where the person has left the room. | Watched; Unwatched; Who checks | claude "Someone writes the outcome", "The closest published pattern"; gemini "Mechanically, the framing dictates" | claude and gemini |
+| 5 | mechanism, worked example | TCR for a task | `excerpt` | A three-block prompt for one table of claims; callouts light Task, Context and Result. | Task; Context; Result | seed "When you write a task, state the output"; claude "**Finance (constructed).** As TCR" | seed and the inputs; not supported outside the course |
+| 6 | mechanism, worked example | GCS for a goal | `excerpt` | A three-block prompt for the month's claims; callouts light Goal, the stop, the hand-back, Context and Success. | Goal; Stop; Hand back; Context; Success | seed "A goal prompt needs two additions", "What the AI should accomplish"; claude "The closest published pattern" | seed and the inputs; not supported outside the course |
+| 7 | mechanism | labelling your own work | `process` | Everyday jobs arrive one at a time at a signpost with a single question and turn off to one side or the other. | Can I write steps?; Task; Goal | seed "Ask one question: could I write the steps", "The line is not sharp" | seed |
+| 8 | click | a goal needs more said | `number` | A ring of requirements nobody wrote down fills to only 41 percent. | Unstated requirements; 41% met | claude "Research does show the cost of leaving", "'Give a goal' is often"; gemini "This framework breaks down when teams confuse" | the figure: one brief; older models; MONITOR |
+| 9 | summary, landing (beat) | recap | `summary` (4) | the points build one per line, then all stay lit | A task has known steps; A goal has an open route; TCR for tasks, GCS for goals; Say what nobody would guess | scenes 3 to 8 | none |
 
-MONITOR flags: Claude Sonnet 5.5 price $2 / $10 per million (scene 6); CORE-Bench 42% to 95% (scene 10).
-Pronunciations: Claude (clawd); Sonnet (the ordinary word); Opus (oh pus); CORE-Bench (core bench); Kevin Welter; CI (C I).
+MONITOR flags: 41.1% of unstated requirements met, 2025, older models and single prompts (scene 8).
+Pronunciations: TCR and GCS are said as letters.
+
+Expand TCR as Task, Context, Result and GCS as Goal, Context, Success at first use. In the GCS prompt the stop and the hand-back sit in the Goal block and return as a check under Success, as in the seed template.
+
+The picture follows the voice: when the narration moves to a new example or claim, the scene shows that one.
+
+## The worked example, shared facts
+
+The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+
+- A finance team handles 2,000 expense claims a month.
+- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
+- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
+- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
+- Claim 219: conference fee, $640. Above $500, so hand back to a person.
+- Claim 999: no such claim in the file.
+- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
+- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+
+It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 
 ## Deferred: no scene, no narration
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
-
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent

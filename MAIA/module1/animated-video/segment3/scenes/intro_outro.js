@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Every call gets a result", "Even a failed call returns a result that carries the call's ID."], ["Errors say what to do", "An error message tells the model which step to try instead."], ["No empty successes", "An empty result after a timeout is a false answer."], ["Cap every retry", "Retries stop at a limit, and text from outside stays data."]], "known": "The order timeout", "unknown": "Any tool that fails", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [4, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["Every step has a cost", "Each iteration is another inference call on a longer history."], ["The runtime executes", "The model requests a tool call, and the runtime carries it out."], ["Cap every run", "A step limit and a token budget contain a runaway run."], ["Check task success", "A run can terminate normally and still return a wrong answer."]], "known": "One hotel claim", "unknown": "Any agent's trace", "q": {"p1": [1, 0.0], "p2": [2, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

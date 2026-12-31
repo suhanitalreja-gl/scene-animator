@@ -1,63 +1,72 @@
-# Segment 4: Answers as Data
+# Segment 4: Tools and Checkable Output
 
-Module: Foundations and Prompting for Agents. Written for the worker of this segment alone: everything the segment needs is in this file. The module-level plan is `../segment-plan.md`; do not read it for this segment.
+> Complete for this segment's worker. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: When Tools Fail. It closes on: read one error message as the model would and ask what it should do next, and a hand-off to answers the next step can check.
-Next segment: Building the Harness. It opens on: a capable contractor who still gets a badge and a spending card.
+Module: Foundations and Prompting for Agents. Profile `maia`. Estimated length: 10 scenes, about 9.1 minutes (1540 words).
+
+Previous segment: The Agent Loop. It closes on: a run is only as good as what its tools send back.
+Next segment: Task or Goal. It opens on two notes left for a colleague.
 Refer to other segments by content or title, never by number.
 
 ## Learning outcomes this segment serves
 
 | LO | After this module, a learner can |
 |---|---|
-| 5 | Set up a project for a piece of their own work, state what each tool in it can read, do and remember, and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour, and structured output a script can check. |
-| 8 | Write a short, concrete success criteria list to check an output in a few minutes, as well as a test set of at least 20 cases before adding features, run the agent against it and save the runs. |
+| 4 | Understand how tools let an agent act, and specify a tool by what it can read, do and remember, its inputs and outputs, how it fails, and a structured output that a script can check |
 
 ## Topic and coverage
 
 | Topic (inputs' wording) | Subtopics | This segment's scenes |
 |---|---|---|
-| 3. Structured outputs: schemas the next step can check; handling malformed output | schemas the next step can check; handling malformed output | 4: 3 to 6 (schemas), 7 to 8 (malformed output), 9 to 10 (limits of a schema) |
+| Tools and structured outputs | tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output | tool definitions, input schemas and tool results: scenes 3, 4 and 5; what happens when a tool fails: 6; schemas the next step can check: 7; handling malformed output: 8, with the limit of a schema in 9 |
 
 ## Terms this segment defines
 
-structured output, schema, malformed output.
+tool definition, input schema, tool result (scene 3); structured output (7); malformed output (8).
 
 ## The experience it opens on
 
-a "here is your JSON" reply that broke the import.
+A form comes back to you with a box left blank, or with the date written where the amount should be.
 
 ## The segment
 
-LOs: 5, 8. Topic 3, all subtopics. Job: define structured output, show the difference from asking in words, read a schema in code, list what it removes and what our code still checks, handle malformed output, and show what a schema cannot promise. Opens on: a "Sure, here is your JSON" reply that broke the overnight import. Closes on: open one output and ask whether every field could have been invented, and a hand-off to the code around the model that decides what it may do and spend. Folded in: keep schemas flat (scene 10 narration). Running example: a support ticket triage step whose output a script routes.
+LOs: 4. Topic 4, all subtopics. Job: specify a tool so the model can use it well, and shape the output so the next step can check it. Opens on: the badly filled form. Closes on: after the shape check, compare one value with a record you trust. Hand-off: the tools are ready, so what we ask for comes next. Folded in: fewer, clearer tools (scene 4); allow an empty value so the model has no reason to invent one (scene 8); the vendor-run tools exception (left out). Worked example: the claim look-up tool and the decision record for claim 204 (scenes 4 to 9).
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
-| 1 | experience | free text breaks the next step | `cover` | A reply document labelled "Sure! Here is the JSON you asked for:" slides toward an importer server; its data block is followed by a trailing note, the server turns red, and the question "How does the next step know the answer is usable?" settles beneath | Reply ; Importer ; Trailing note ; Usable? | G "When an agent hands work to downstream software..."; O "Without these, the agent might output text that looks right but can't be reliably parsed..." | G, O |
-| 2 | agenda | segment agenda | `agenda` | Five numbered chips appear one per spoken item; the first chip carries three small pills for the terms it defines | Define structured output, schema, malformed output ; Compare JSON in words with structured output ; Read a schema the next step can check ; Handle refused, cut-off or invalid output ; What a schema checks, what it cannot | this plan | none |
-| 3 | teaching | terms defined | `definition` | Three pills, each with its own example object: structured output as a doc whose data sits in a fixed shape, schema as a form listing fields, types and required marks, malformed output as a doc with a broken bracket, a missing field and a wrong type; each term appears after its example | Structured output ; Schema ; Malformed output | C "Structured output means the model's answer arrives as data..."; C "Anthropic lists the failures structured outputs remove..." | all briefs |
-| 4 | mechanism | asking in words against structured mode | `comparison` | Two cards face each other: on the left an email request for invoice details whose reply adds a note or skips a field, on the right a locked web form that refuses a total typed as words; on the comparing line both light with the tag "Structured Outputs, not JSON mode" on the form | Asking in words ; Structured output ; Email request ; Locked form | G "For a functional professional, the gap between asking a model for JSON..."; O "As OpenAI docs warn, 'structured outputs vs JSON mode..." | G, O |
-| 5 | mechanism | a schema in code | `excerpt` | A code panel of about ten lines shows the Triage schema (category, priority, needs_human), the parse call, a range check on priority in our code and a return of nothing on failure; callouts appear per line group as the voice reaches it; MONITOR caption on the model ID claude-haiku-5-5 | The contract ; The model fills it ; Our own check ; Hand to a person | C the `Triage` excerpt and "`Triage` is the contract..."; G the `TriageResult` excerpt | C, G; MONITOR model ID |
-| 6 | mechanism | what it removes, what we still check | `comparison` | Two cards: the left lists what structured output removes (invalid syntax, missing required fields, wrong types) as three struck-through failures, the right shows a minimum value stripped from the schema sent to the model with our code taking over that check | Removed ; Still ours ; Invalid syntax ; Missing fields ; Wrong types ; Minimum value | C "Anthropic lists the failures structured outputs remove..."; C "The SDK removes unsupported constraints such as `minimum`..."; C "Sales: a lead-qualification step outputs..." | C |
-| 7 | mechanism | malformed output | `process` | A reply doc travels a dotted path to a router; three outputs arrive in turn, a refusal that is its own item, a cut-off with no closing brace, and an invalid priority 7 on a scale of 1 to 4; each one retries once, then goes to a person | Refused ; Cut off ; Invalid ; Retry once ; Hand to a person | C "Native strict modes buy reliable parsing, but you still pay for code that handles refusals and truncated responses..."; C "OpenAI's Responses API puts the schema in `text.format`..."; G "handles edge-case failures..." | C, G |
-| 8 | mechanism, worked example | extraction at volume | `process` | A stack of PDFs moves along a dotted path into a validator server in our code, which passes rows that match the schema and sends out-of-range values to a review queue | PDFs ; Schema rows ; Validator ; Review queue | C "Data: an extraction step turns PDFs into rows..."; C "Choose native structured output, tool-based output, or prompt-only JSON..."; G "In Data Engineering (technical example), a log-extraction pipeline..." | C, G |
-| 9 | mechanism | shape is not truth | `comparison` | Left card shows what the schema checks (the total is a number, every required field is present) with two green ticks; right card shows what it cannot (the number matches the invoice, a missing start date gets invented), with the field switched to optional so the model returns null | Checks ; Cannot check ; Valid shape ; Optional field ; Null | G "Structured outputs break down when teams equate syntactic validity..."; G "In HR Operations (functional example), a recruiting screening assistant..."; C "'Valid JSON' is not 'correct content'..." | C, G |
-| 10 | click | strict formats can cost reasoning | `process` | A single box labelled "Reason and format" shows a dimmed reasoning bar; it splits into three boxes along a dotted path, reason in free text, then format, then check, and the bar recovers; the one sentence "Strict formats belong at the hand-off, after the thinking is done." lands last, with a source tag Tam et al. 2024 | Reason freely ; Format ; Check ; Reasoning bar ; Tam et al. 2024 | G "Evidence highlights a real trade-off between strict formatting and reasoning performance..."; S "Rigid structure imposed while the model is still reasoning degrades the reasoning."; G "Keeping schemas flat with few optional fields..." | G, S |
-| 11 | summary, landing (beat) | recap | `summary` | Five takeaway lines build in the order taught, then all light; the reply doc from scene 1 sits small beside them as the anchor | Structured output gives the next step checkable data ; Words ask, structured output is a form ; Our code checks what the schema cannot ; Refused or invalid: retry once, then a person ; A schema checks shape, never truth | scenes 3 to 10 | none |
+| 1 | experience | a badly filled form | `cover` | A form slides across a desk with one box empty and one box holding the wrong thing, and the reader stops. | Blank box; Wrong box | claude "This section supports LO4"; gemini "Tools are ordinary software functions" | all briefs |
+| 2 | agenda | segment agenda | `agenda` (5) | numbered chips appear as each item is spoken; the definitions item lists its terms as pills | Define tool definition, input schema and tool result; Specify what a tool reads, does and remembers; Handle a tool that fails; Build an output a script can check; Handle output that breaks the form | this plan | none |
+| 3 | teaching | terms: tool definition, input schema, tool result | `definition` | A job card names a tool, a slip with set boxes goes in, and a result slip comes out. | Tool definition; Input schema; Tool result | claude "Your code sends the model a list"; gemini "Mechanically, each client tool definition" | all briefs |
+| 4 | mechanism | a definition, line by line | `excerpt` | A short tool definition for looking up a claim; callouts light the name, the description, the input field and the required line. | Name; Description; Input; Required | claude "Your code sends the model a list"; gemini "LOOKUP_TOOL = {" | all briefs; MONITOR on field names |
+| 5 | mechanism | what a tool reads, does and remembers | `process` | The claim tool passes three gates: it reads one record, changes nothing, and leaves its notes in a cabinet the software owns. | Reads; Does; Remembers | claude "The week's phrase"; gemini "This layer breaks down when teams"; openai "Each tool must specify" | partly supported (reconciliation 7, LO 4) |
+| 6 | mechanism | a tool fails | `comparison` | One card returns a blank error and the model stalls; the other returns a clear message and the model tries the right next step. | Blank error; Useful error | claude "Your code sends the model a list", "**Finance (constructed).** An agent sorts supplier"; gemini "Mechanically, each client tool definition" | all briefs |
+| 7 | mechanism | term: structured output | `excerpt` | The decision for claim 204 as a four-field record; a script's tick lands on each field in turn. | Claim ID; Amount; Decision; Policy rule | claude "class Triage(BaseModel)", "For the final answer, both vendors"; gemini "class InvoiceCheck(BaseModel)" | all briefs |
+| 8 | mechanism | handling malformed output | `process` | A broken record reaches a gate, is discarded and tried again, and on the second failure goes to a person. | Discard; Retry; Hand back | claude "For the final answer, both vendors", "\| T4d \|"; gemini "This layer breaks down when teams" | claude and gemini |
+| 9 | click | valid is not true | `comparison` | Two records with the same perfect shape face each other: one says $380, the other $3,800, and only the claims file tells them apart. | Right shape; Wrong amount; Claims file | claude "**Finance (constructed).** An agent sorts supplier", "The week's phrase"; gemini "Research from 2024 to 2026 clarifies" | claude and gemini |
+| 10 | summary, landing (beat) | recap | `summary` (5) | the points build one per line, then all stay lit | Describe the tool like a job card; Return errors the model can use; Fix the shape of the answer; Discard, retry, hand back; Check values against a record | scenes 3 to 9 | none |
 
-MONITOR flags: model ID `claude-haiku-5-5` in on-screen code (scene 5).
-Pronunciations: JSON (jay son); Pydantic (pie dantic); Tam.
+MONITOR flags: field names in the excerpts (scenes 4 and 7).
+Pronunciations: JSON is said jay-son; `get_claim`, get claim; `claim_id`, claim I D.
+
+The picture follows the voice: when the narration moves to a new example or claim, the scene shows that one.
+
+## The worked example, shared facts
+
+The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+
+- A finance team handles 2,000 expense claims a month.
+- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
+- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
+- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
+- Claim 219: conference fee, $640. Above $500, so hand back to a person.
+- Claim 999: no such claim in the file.
+- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
+- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+
+It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 
 ## Deferred: no scene, no narration
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
-
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent

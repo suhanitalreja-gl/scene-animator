@@ -1,5 +1,5 @@
 {
-  "title": "Foundations and Prompting for Agents: The Agent Loop",
+  "title": "Foundations and Prompting for Agents: How Models Behave",
   "module": "Foundations and Prompting for Agents",
   "segment": 1,
   "profile": "maia",
@@ -15,1435 +15,1514 @@
     },
     {
       "id": "s01",
-      "title": "The Agent Loop",
-      "tagline": "A confident answer about a rule nobody wrote",
+      "title": "How Models Behave",
+      "tagline": "One prompt, two confident answers",
       "bg": "bg.png",
       "layout": "cover",
       "cues": [
         {
           "id": "s01c1",
-          "text": "Consider a finance lead who asks a chat assistant",
-          "dur": 4.1,
-          "beat": "A person icon appears with the label Finance lead"
+          "text": "Let’s start with a vendor demo",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c2",
-          "text": "what the travel policy allows for a client dinner.",
-          "dur": 4.1,
-          "beat": "A question bubble from the person appears; the pill Travel policy appears above it"
+          "text": "where an AI product answers a question well,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s01c3",
-          "text": "The reply arrives in a second, fluent and confident:",
-          "dur": 4.1,
-          "beat": "A bot appears and a reply bubble opens beside it"
+          "text": "and then someone in the room asks the same question again.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s01c4",
-          "text": "up to one hundred and fifty dollars a head,",
-          "dur": 4.1,
-          "beat": "The first line of the reply appears: Up to $150 a head"
+          "text": "The second answer is different,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s01c5",
-          "text": "under clause four point three.",
-          "dur": 2.4,
-          "beat": "A chip Clause 4.3 appears in the reply"
+          "text": "and it sounds just as certain as the first.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s01c6",
-          "text": "It even names the clause.",
-          "dur": 2.4,
-          "beat": "The chip lights blue and the label Clause number appears"
+          "text": "For the large language models behind chat assistants,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s01c7",
-          "text": "So she pastes the figure into an expense note and sends it on.",
-          "dur": 5.8,
-          "beat": "An expense note appears and a small figure tile travels to it"
+          "text": "that’s ordinary behavior, however unwelcome.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s01c8",
-          "text": "Then a colleague opens the policy to check,",
-          "dur": 3.7,
-          "beat": "The policy document appears with clauses 4.1, 4.2, 4.4 and 4.5"
+          "text": "It’s one of four characteristics",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s01c9",
-          "text": "and there is no clause four point three.",
+          "text": "that shape every product built on these models.",
           "dur": 3.7,
-          "beat": "A dashed empty slot appears between 4.2 and 4.4"
+          "beat": ""
         },
         {
           "id": "s01c10",
-          "text": "The model made the limit up, and nothing in the wording gave it away.",
-          "dur": 6.2,
-          "beat": "A red outline lands on the clause chip, a red stop badge appears and the label No such clause\nappears"
+          "text": "The context window caps how much a model can take in per request.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s01c11",
-          "text": "A confident tone and a made-up fact arrived together,",
-          "dur": 4.1,
-          "beat": "The reply bubble takes a soft blue glow beside the red outline"
+          "text": "Reasoning effort trades speed for depth.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c12",
-          "text": "and the tone was all she could see.",
-          "dur": 3.7,
-          "beat": "The glow brightens and the red outline pulses once"
+          "text": "Output varies from run to run.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c13",
-          "text": "That should worry anyone who plans to hand real work to a model.",
-          "dur": 5.8,
-          "beat": "A yellow warning badge appears on the expense note"
+          "text": "And usage is priced by the token, the unit of text a model processes.",
+          "dur": 6.2,
+          "beat": ""
         },
         {
           "id": "s01c14",
-          "text": "If a model can write a convincing answer about a rule it never read,",
-          "dur": 6.2,
-          "beat": "The first picture fades out completely; a single bot fades in"
+          "text": "Between them, they set the reliability",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c15",
-          "text": "what happens when it can go and look the rule up,",
-          "dur": 4.9,
-          "beat": "A server appears, a dotted path draws to it, and the question text fades in at the top"
+          "text": "and the unit economics of whatever we build on top.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s01c16",
-          "text": "and what does that cost us?",
-          "dur": 2.8,
-          "beat": "A pill What it costs appears beside the path"
+          "text": "So what does each one do to cost, how far can we rely on an output,",
+          "dur": 7.0,
+          "beat": ""
         },
         {
           "id": "s01c17",
-          "text": "That is the question this segment answers,",
+          "text": "and which model belongs on which workload?",
           "dur": 3.3,
-          "beat": "The question text and the pill stay lit; the path glows"
-        },
-        {
-          "id": "s01c18",
-          "text": "by following one concrete run of a model that looks things up,",
-          "dur": 5.3,
-          "beat": "A marker travels along the path from the bot to the server"
-        },
-        {
-          "id": "s01c19",
-          "text": "from the first question to the last answer.",
-          "dur": 3.7,
-          "beat": "The marker returns and a result document appears beside the bot"
+          "beat": ""
         }
       ]
     },
     {
       "id": "s02",
-      "title": "What this segment covers",
-      "tagline": "Five parts, in the order the questions arise",
+      "title": "What this video covers",
+      "tagline": "Define the terms, trace the cost, then choose a tier",
       "bg": "bg.png",
       "layout": "agenda",
       "cues": [
         {
           "id": "s02c1",
-          "text": "That one question breaks into five parts,",
-          "dur": 3.3,
-          "beat": "Five numbered chips appear, empty, one under another"
+          "text": "Those four characteristics have precise definitions,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s02c2",
-          "text": "and we will take them in the order a careful reader would ask them.",
-          "dur": 6.2,
-          "beat": "A thin line joins the five numbers"
+          "text": "and the cost argument depends on them, so we’ll start there.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "First we define a chat, a fixed workflow and an agent,",
+          "text": "We’ll define a large language model, a token, a context window,",
           "dur": 4.9,
-          "beat": "Chip 1 text appears; the pills Chat, Fixed workflow and Agent appear under it"
+          "beat": ""
         },
         {
           "id": "s02c4",
-          "text": "along with the word memory, since the rest depends on them.",
-          "dur": 4.9,
-          "beat": "The pill Memory appears and the four pills glow once"
+          "text": "reasoning effort and non-determinism.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s02c5",
-          "text": "Then we look at why a fluent answer can go wrong,",
-          "dur": 4.9,
-          "beat": "Chip 2 text appears"
+          "text": "Then we’ll test whether temperature zero,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s02c6",
-          "text": "and when it pays to give a model tools to check.",
-          "dur": 4.9,
-          "beat": "Chip 2 stays lit and its number pulses"
+          "text": "the setting that should remove randomness, makes output repeatable.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s02c7",
-          "text": "After that come three more terms:",
-          "dur": 2.8,
-          "beat": "Chip 3 text appears"
+          "text": "From there we’ll trace inference cost, the price of running a model,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s02c8",
-          "text": "the tool call, the tool result and the messages list.",
-          "dur": 4.5,
-          "beat": "Three pills appear under chip 3"
+          "text": "and why it compounds over a conversation.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s02c9",
-          "text": "With those in hand we follow one run from first thought to stop,",
-          "dur": 5.8,
-          "beat": "Chip 4 text appears"
+          "text": "With the cost structure clear,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s02c10",
-          "text": "read the same loop as code,",
+          "text": "we’ll compare model tiers on capability,",
           "dur": 2.8,
-          "beat": "Chip 5 text appears"
+          "beat": ""
         },
         {
           "id": "s02c11",
-          "text": "and end with how loops fail in new ways.",
-          "dur": 4.1,
-          "beat": "All five chips light together"
+          "text": "price and latency, which is response time.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c12",
+          "text": "And last, we’ll decide when a smaller model is enough for production.",
+          "dur": 5.3,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s03",
-      "title": "Where the module is heading",
-      "tagline": "Six outcomes, and this segment opens the first two",
+      "title": "What you will be able to do",
+      "tagline": "Six capabilities, starting with model selection",
       "bg": "bg.png",
       "layout": "list",
       "cues": [
         {
           "id": "s03c1",
-          "text": "Before the detail, it helps to see where the whole module is heading,",
-          "dur": 5.8,
-          "beat": "A small bot appears beside an empty list frame"
+          "text": "Model selection is the first of six things you’ll be able",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c2",
-          "text": "since each part builds on the one before.",
+          "text": "to do by the end of this module.",
           "dur": 3.7,
-          "beat": "A thin line draws down the list frame"
+          "beat": ""
         },
         {
           "id": "s03c3",
-          "text": "We start with what an agent is and why a fluent answer can be wrong,",
-          "dur": 6.6,
-          "beat": "List line 1 appears and is marked as this segment's"
+          "text": "You’ll also distinguish an agent, a model in a loop with tools",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s03c4",
-          "text": "then we trace one run of the loop.",
+          "text": "and memory that chooses its own next step,",
           "dur": 3.7,
-          "beat": "List line 2 appears and is marked as this segment's"
+          "beat": ""
         },
         {
           "id": "s03c5",
-          "text": "After that we specify tools and outputs that a script can check,",
-          "dur": 5.3,
-          "beat": "List line 3 appears"
+          "text": "from a chat or a fixed workflow.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s03c6",
-          "text": "and wrap an agent in limits on steps and cost.",
-          "dur": 4.5,
-          "beat": "List line 4 appears"
+          "text": "You’ll trace one run of the agent loop.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s03c7",
-          "text": "Prompts that state a goal and when to stop come next,",
-          "dur": 4.9,
-          "beat": "List line 5 appears"
+          "text": "You’ll specify tools,",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s03c8",
-          "text": "along with model settings.",
-          "dur": 2.0,
-          "beat": "List line 5 lights"
+          "text": "with structured output that a script can validate.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s03c9",
-          "text": "We finish by testing on twenty saved cases,",
-          "dur": 3.7,
-          "beat": "List line 6 appears"
+          "text": "You’ll write and version a GCS prompt,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s03c10",
-          "text": "so fixing a failure means changing the right thing.",
+          "text": "short for Goal, Context, Success.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "And you’ll set limits on an agent and evaluate it against a test set.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "All six rest on how the underlying model behaves.",
           "dur": 4.1,
-          "beat": "All six lines stay lit; the first two keep their marker"
+          "beat": ""
         }
       ]
     },
     {
       "id": "s04",
-      "title": "Chat, workflow, agent",
-      "tagline": "Three ways to use a model, and the memory an agent carries",
+      "title": "Tokens and the context window",
+      "tagline": "Window size is capacity, and accuracy is separate",
       "bg": "bg.png",
       "layout": "definition",
       "cues": [
         {
           "id": "s04c1",
-          "text": "Before any of that, we need names for three ways of using a model,",
-          "dur": 6.2,
-          "beat": "Three faint slots appear for the three examples"
+          "text": "That underlying model is a large language model, or LLM,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s04c2",
-          "text": "and a support team meets all three in a day.",
-          "dur": 4.5,
-          "beat": "A small pill Support team appears above the slots"
+          "text": "a deep neural network trained to generate text",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c3",
-          "text": "Someone pastes notes into a chat assistant",
-          "dur": 3.3,
-          "beat": "A person and a bot appear in the first slot"
+          "text": "by predicting what comes next.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s04c4",
-          "text": "and asks for an apology email.",
-          "dur": 2.8,
-          "beat": "A prompt document travels from the person to the bot"
+          "text": "Inference means running it to get an output.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c5",
-          "text": "One prompt goes in, one reply comes out,",
-          "dur": 3.7,
-          "beat": "A reply document travels back to the person"
+          "text": "It processes text as tokens,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s04c6",
-          "text": "and the person judges the result.",
-          "dur": 2.8,
-          "beat": "A green tick appears by the person"
+          "text": "units of about three quarters of an English word,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c7",
-          "text": "We call that chat.",
-          "dur": 2.0,
-          "beat": "The pill Chat appears under the first example"
+          "text": "and vendors price by the token too.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c8",
-          "text": "Next, a script asks a model to label each ticket",
-          "dur": 4.5,
-          "beat": "Three boxes on a track appear in the second slot with a Code tag above"
+          "text": "The context window is the maximum one request can hold: instructions,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s04c9",
-          "text": "billing, shipping or technical,",
-          "dur": 2.0,
-          "beat": "The middle box lights as the model slot"
+          "text": "conversation history, documents and the output being generated.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c10",
-          "text": "then sends it down a track to a queue.",
-          "dur": 4.1,
-          "beat": "A marker travels the track through the three boxes"
+          "text": "Current models from Anthropic and OpenAI list about a million tokens.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s04c11",
-          "text": "Code decides every step; the model fills a slot.",
-          "dur": 4.1,
-          "beat": "The Code tag lights; the middle box pulses"
+          "text": "Does a bigger window mean better answers?",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c12",
-          "text": "That is a fixed workflow.",
+          "text": "Capacity and accuracy are separate,",
           "dur": 2.4,
-          "beat": "The pill Fixed workflow appears under the second example"
+          "beat": ""
         },
         {
           "id": "s04c13",
-          "text": "Then a customer asks for a refund.",
+          "text": "because irrelevant text dilutes the model’s attention,",
           "dur": 3.3,
-          "beat": "A request document appears in the third slot"
+          "beat": ""
         },
         {
           "id": "s04c14",
-          "text": "Nobody can write those steps in advance,",
-          "dur": 3.3,
-          "beat": "A bot appears beside the request"
+          "text": "a decline known as context rot or context degradation.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c15",
-          "text": "since the model must look up the order,",
-          "dur": 3.7,
-          "beat": "The bot reaches out with a dotted line to the order lookup"
+          "text": "Researchers at Chroma tested eighteen models in July twenty",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "check the policy and decide,",
-          "dur": 2.4,
-          "beat": "A second dotted line reaches out to the policy"
+          "text": "twenty-five, and accuracy was clearly better on focused inputs",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "so we hand it a goal and let it choose its next move.",
+          "text": "of about three hundred tokens than on full inputs of about a hundred",
           "dur": 5.8,
-          "beat": "A loop arrow closes around the bot and a doc, and a marker circles once"
+          "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "That is an agent,",
-          "dur": 2.0,
-          "beat": "The pill Agent appears under the third example"
+          "text": "and thirteen thousand.",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s04c19",
-          "text": "and it carries memory,",
-          "dur": 2.0,
-          "beat": "The doc inside the loop glows and the pill Memory appears"
+          "text": "That’s the case for context engineering,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s04c20",
-          "text": "the notes of what it has asked so far.",
-          "dur": 4.1,
-          "beat": "The doc gains two lines of notes"
+          "text": "which means deciding what goes into the window.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c21",
-          "text": "In engineering, a script that summarises every code change",
-          "dur": 4.1,
-          "beat": "The caption Summarise every change appears under the second example"
+          "text": "So when a product advertises its window size,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c22",
-          "text": "is a fixed workflow, and fixing a failing test is an agent’s job.",
-          "dur": 5.8,
-          "beat": "The caption Fix a failing test appears under the third example"
-        },
-        {
-          "id": "s04c23",
-          "text": "The software developer Simon Willison wrote that",
-          "dur": 3.3,
-          "beat": "The quote tile frame appears with the speaker's name"
-        },
-        {
-          "id": "s04c24",
-          "text": "an LLM agent runs tools in a loop",
-          "dur": 3.7,
-          "beat": "The first half of the quote appears"
-        },
-        {
-          "id": "s04c25",
-          "text": "to achieve a goal.",
-          "dur": 2.0,
-          "beat": "The quote completes and the agent example glows"
+          "text": "ask how accuracy holds up as the window fills.",
+          "dur": 4.1,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s05",
-      "title": "Why fluent answers go wrong",
-      "tagline": "Likeliest words, or an answer read from a server",
+      "title": "Reasoning effort",
+      "tagline": "More reasoning tokens, more cost, more latency",
       "bg": "bg.png",
-      "layout": "comparison",
+      "layout": "definition",
       "cues": [
         {
           "id": "s05c1",
-          "text": "Back to the travel policy, because an invented clause has a cause,",
-          "dur": 5.3,
-          "beat": "Two empty cards appear facing each other"
+          "text": "Context is the first lever we control,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s05c2",
-          "text": "and researchers at OpenAI and Georgia Tech spelled it out",
-          "dur": 4.5,
-          "beat": "A paper tag appears above the cards"
+          "text": "and reasoning effort is the second.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c3",
-          "text": "in September twenty twenty-five.",
-          "dur": 2.0,
-          "beat": "The paper tag shows its date"
+          "text": "Before it answers, a model can generate reasoning tokens,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s05c4",
-          "text": "A model learns to write the likeliest next words.",
-          "dur": 4.1,
-          "beat": "In the first card: a bot appears and three word chips; the pill Likeliest words appears"
+          "text": "intermediate steps where it plans,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s05c5",
-          "text": "For common facts, the likeliest words are true ones.",
-          "dur": 4.1,
-          "beat": "Green ticks appear on the word chips"
+          "text": "tests an approach and corrects itself, mostly hidden from the user.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c6",
-          "text": "But some facts appear once, such as one person’s birthday,",
-          "dur": 4.5,
-          "beat": "A Birthday chip appears with the label Seen once"
+          "text": "Reasoning effort is the parameter that sets how much of that it does.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s05c7",
-          "text": "and a single sighting leaves no pattern to learn.",
-          "dur": 4.1,
-          "beat": "A yellow question mark appears on the chip"
+          "text": "Higher effort adds capability on multi-step problems,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s05c8",
-          "text": "Adam Kalai, one of the OpenAI researchers behind the paper,",
-          "dur": 4.5,
-          "beat": "The paper tag lights"
+          "text": "such as debugging or analyzing a financial statement.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s05c9",
-          "text": "gives the arithmetic: if twenty percent of birthday facts",
-          "dur": 4.1,
-          "beat": "An empty bar track appears beside the chip"
+          "text": "But it also comes with two costs.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s05c10",
-          "text": "appear once in training, the model should get",
-          "dur": 3.7,
-          "beat": "The bar fills toward twenty percent"
+          "text": "The first is financial cost,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s05c11",
-          "text": "at least twenty percent of them wrong.",
-          "dur": 3.3,
-          "beat": "The bar stops at 20% with its value"
+          "text": "because vendors bill reasoning tokens as output tokens too,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s05c12",
-          "text": "Testing adds a second push.",
-          "dur": 2.4,
-          "beat": "Two small tiles I don't know and Wrong answer appear"
+          "text": "so a one-line answer can carry far more hidden output tokens",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c13",
-          "text": "Grading that counts only accuracy scores an honest",
-          "dur": 3.7,
-          "beat": "The tile I don't know lights"
+          "text": "than visible ones.",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s05c14",
-          "text": "“I don’t know” the same zero as a wrong answer,",
+          "text": "The second is latency, because the user has to wait",
           "dur": 4.5,
-          "beat": "A pill 0 appears on each tile"
+          "beat": ""
         },
         {
           "id": "s05c15",
-          "text": "like an exam with no penalty for guessing,",
-          "dur": 3.7,
-          "beat": "A small Guess tag appears on the bot"
+          "text": "while the model generates reasoning tokens:",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c16",
-          "text": "so the model learns to guess.",
-          "dur": 2.8,
-          "beat": "The guess tag pulses"
+          "text": "the model has to complete its reasoning",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s05c17",
-          "text": "OpenAI says this is avoidable,",
-          "dur": 2.4,
-          "beat": "An Abstain tag appears beside the tiles"
+          "text": "before the first actual output token is visible to the user.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c18",
-          "text": "since a model can abstain when it is uncertain.",
-          "dur": 4.1,
-          "beat": "The tag lights green"
+          "text": "So is higher effort always better?",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c19",
-          "text": "Would a better prompt fix it?",
-          "dur": 2.8,
-          "beat": "A prompt tile appears and moves toward the birthday chip"
+          "text": "A twenty twenty-five study says no, because its authors built tasks",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c20",
-          "text": "A prompt cannot add a pattern the model never saw.",
-          "dur": 4.5,
-          "beat": "The prompt tile stops short and a red stop badge appears"
+          "text": "where longer reasoning lowered accuracy.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s05c21",
-          "text": "So we give the model something to ask,",
+          "text": "Classification and extraction usually need very little reasoning.",
           "dur": 3.7,
-          "beat": "In the second card: a bot and a server appear with a dotted path; the pill Ask a tool appears"
+          "beat": ""
         },
         {
           "id": "s05c22",
-          "text": "since an agent needs ground truth from its environment,",
-          "dur": 4.1,
-          "beat": "A request marker travels to the server and a result document returns"
+          "text": "What’s recommended is raising effort only when the model skips steps.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c23",
-          "text": "such as a tool result, at each step.",
+          "text": "When it lacks a fact, fix the context first,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c24",
+          "text": "because more reasoning can’t supply facts,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c25",
+          "text": "and may produce a hallucination, a confident invention.",
           "dur": 3.7,
-          "beat": "The label Ground truth appears; both cards light and a thin line joins them"
+          "beat": ""
+        },
+        {
+          "id": "s05c26",
+          "text": "At production volume, effort is a margin decision,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c27",
+          "text": "so we set it per workload.",
+          "dur": 2.8,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s06",
-      "title": "When an agent is worth it",
-      "tagline": "Each rung adds cost and latency",
+      "title": "Why outputs vary",
+      "tagline": "One sampled token can redirect the whole output",
       "bg": "bg.png",
-      "layout": "process",
+      "layout": "definition",
       "cues": [
         {
           "id": "s06c1",
-          "text": "Looking things up fixes one problem and adds a bill,",
-          "dur": 4.5,
-          "beat": "Three empty steps of a staircase and an empty cost bar appear"
+          "text": "Neither of those levers guarantees a repeatable answer though,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c2",
-          "text": "so the next question is when the extra machinery pays for itself.",
-          "dur": 5.3,
-          "beat": "The cost bar pulses once"
+          "text": "because LLMs are non-deterministic,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s06c3",
-          "text": "Picture a lead choosing between three designs.",
-          "dur": 3.3,
-          "beat": "A person appears beside the staircase"
+          "text": "meaning the same input can produce different outputs.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s06c4",
-          "text": "A single call costs a fraction of a cent, answers in seconds",
-          "dur": 5.3,
-          "beat": "Step 1 lights with the label Single call; the cost bar rises a little"
+          "text": "The cause is sampling.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s06c5",
-          "text": "and has little that can go wrong, though it cannot read anything live.",
-          "dur": 5.8,
-          "beat": "A small tag No live data appears on step 1"
+          "text": "For each token, the model computes a probability distribution over",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s06c6",
-          "text": "A fixed workflow adds predictability:",
-          "dur": 2.4,
-          "beat": "Step 2 lights with the label Fixed workflow"
+          "text": "the candidates, then draws one of them.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c7",
-          "text": "bounded delay and controlled spend for work that repeats,",
-          "dur": 4.1,
-          "beat": "The cost bar rises to its second level"
+          "text": "A high-probability token usually wins,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s06c8",
-          "text": "at the price of upkeep whenever new edge cases appear.",
-          "dur": 4.5,
-          "beat": "A small Upkeep tag appears on step 2"
+          "text": "and occasionally a less likely one does.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c9",
-          "text": "An agent handles the messy, open work where fixed rules break down.",
-          "dur": 5.3,
-          "beat": "Step 3 lights with the label Agent; the cost bar rises"
+          "text": "Why does a single token matter?",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s06c10",
-          "text": "Anthropic says agentic systems trade latency and cost",
-          "dur": 3.7,
-          "beat": "The label Cost and latency appears on the bar"
+          "text": "Because generation is sequential",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s06c11",
-          "text": "for better task performance,",
-          "dur": 2.0,
-          "beat": "The bar reaches full height"
+          "text": "and each token becomes input to the next,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s06c12",
-          "text": "and warns of higher costs and the potential for compounding errors.",
-          "dur": 4.9,
-          "beat": "A yellow warning badge appears on step 3"
+          "text": "so an early divergence carries through to the rest of the output.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s06c13",
-          "text": "So its advice is to start simple,",
-          "dur": 3.3,
-          "beat": "Step 1 glows and a Start marker appears on it"
+          "text": "Take an answer that begins with “this expense is”.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c14",
-          "text": "since tuning a call with retrieval and examples is usually enough.",
-          "dur": 4.9,
-          "beat": "Step 1 keeps its glow"
+          "text": "The likeliest next token might be “allowed”,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c15",
-          "text": "The common mistake goes the other way:",
-          "dur": 3.3,
-          "beat": "A marker leaves the base and jumps toward step 3"
+          "text": "and a less likely “excluded” reverses the decision.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s06c16",
-          "text": "a team wraps a plain workflow in an agent loop",
-          "dur": 4.5,
-          "beat": "The marker lands on step 3 and a red stop badge appears"
+          "text": "Both versions read fluently,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s06c17",
-          "text": "and gets more delay, less predictability and a larger token bill,",
-          "dur": 4.9,
-          "beat": "The cost bar pulses and rises"
+          "text": "so a confident tone carries no information about reliability.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c18",
-          "text": "with no gain in accuracy.",
-          "dur": 2.4,
-          "beat": "A flat tag Same accuracy appears"
+          "text": "That makes one good demo weak evidence, and the question to ask is how",
+          "dur": 6.2,
+          "beat": ""
         },
         {
           "id": "s06c19",
-          "text": "So we climb a rung only when the one below fails a test.",
-          "dur": 5.8,
-          "beat": "The sentence about climbing a rung fades in under the staircase"
+          "text": "often the product gets the same case right across repeated runs.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "We can narrow the variation with temperature,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "the main parameter that controls the spread of that distribution.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "Lower values favor the likeliest token,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "and the lowest value the temperature parameter can take, is zero.",
+          "dur": 4.9,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s07",
-      "title": "Who does what in the loop",
-      "tagline": "The model asks, our code acts, the messages list remembers",
+      "title": "Temperature zero still varies",
+      "tagline": "One prompt, sent a thousand times",
       "bg": "bg.png",
-      "layout": "process",
+      "layout": "number",
       "cues": [
         {
           "id": "s07c1",
-          "text": "Once a model may look things up, somebody has to do the looking,",
-          "dur": 5.8,
-          "beat": "A bot labelled Model, a server and an empty doc labelled Messages list appear"
+          "text": "At temperature zero,",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s07c2",
-          "text": "and that somebody is ordinary code.",
-          "dur": 2.8,
-          "beat": "The server lights and takes the label Our code"
+          "text": "the model should select the highest-probability token every time,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s07c3",
-          "text": "The model never runs anything itself.",
-          "dur": 2.8,
-          "beat": "Two dotted paths draw between the bot and the server"
+          "text": "so identical requests should ideally return identical outputs.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c4",
-          "text": "Say a support lead asks where order eight eight one two is.",
-          "dur": 5.3,
-          "beat": "The first line of the messages list appears: the question"
+          "text": "However, Horace He and colleagues at Thinking Machines Lab tested",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s07c5",
-          "text": "The model replies with a request,",
-          "dur": 2.8,
-          "beat": "A request marker leaves the bot along the upper path"
+          "text": "that in September twenty twenty-five.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c6",
-          "text": "which we call a tool call:",
-          "dur": 2.8,
-          "beat": "The label Tool call appears on the marker"
+          "text": "They sent one open model the same prompt a thousand times",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s07c7",
-          "text": "it names a lookup and the order number to use.",
+          "text": "at that setting, and they still got eighty different outputs.",
           "dur": 4.5,
-          "beat": "The marker shows the lookup name and 8812"
+          "beat": ""
         },
         {
           "id": "s07c8",
-          "text": "Our code reads that request and runs the lookup",
-          "dur": 4.1,
-          "beat": "The marker arrives and the server pulses"
+          "text": "So sampling is only one source of non-determinism.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c9",
-          "text": "against the order system,",
-          "dur": 2.0,
-          "beat": "A small system tag appears beside the server"
+          "text": "The other source is the serving infrastructure.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s07c10",
-          "text": "and packages whatever comes back as a tool result.",
+          "text": "Providers use batching, which processes many users’ requests together",
           "dur": 4.1,
-          "beat": "A result marker forms at the server and the label Tool result appears"
+          "beat": ""
         },
         {
           "id": "s07c11",
-          "text": "That result goes to the model as the next message.",
-          "dur": 4.5,
-          "beat": "The result marker travels the lower path to the bot"
+          "text": "to raise throughput, the volume a system can handle.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "So where does the model keep all this?",
-          "dur": 3.7,
-          "beat": "The messages list pulses"
+          "text": "Batch size shifts with load,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "In the messages list, a plain list that holds the question,",
-          "dur": 4.9,
-          "beat": "The list label lights and its first line glows"
+          "text": "which introduces small numerical differences,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c14",
-          "text": "every request and every result, in order.",
-          "dur": 3.3,
-          "beat": "The list shows three lines: question, request, result"
+          "text": "and a small difference can select a different token.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s07c15",
-          "text": "Each trip adds a line to it,",
-          "dur": 3.3,
-          "beat": "A new line pulses at the bottom of the list"
+          "text": "When the team rebuilt the serving code to remove that effect,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s07c16",
-          "text": "and the whole list travels with every call,",
-          "dur": 3.7,
-          "beat": "A copy of the list travels to the bot"
+          "text": "all thousand outputs matched.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s07c17",
-          "text": "since the model keeps nothing between calls.",
-          "dur": 3.3,
-          "beat": "The bot shows an empty tag Keeps nothing"
+          "text": "But on a hosted API, that fix belongs to the provider.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s07c18",
-          "text": "That makes the list the agent’s memory.",
-          "dur": 3.3,
-          "beat": "The pill Memory attaches to the list"
+          "text": "So repeatability depends on the whole serving stack,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c19",
-          "text": "If an office picture helps, the model is a remote analyst,",
-          "dur": 4.9,
-          "beat": "The caption Remote analyst appears under the bot"
+          "text": "and temperature alone can’t promise it.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s07c20",
-          "text": "our code is the clerk with access to the systems,",
-          "dur": 4.5,
-          "beat": "The caption Clerk appears under the server"
+          "text": "When a vendor claims deterministic output,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s07c21",
-          "text": "and the list is the paper trail between them.",
-          "dur": 4.1,
-          "beat": "The caption Paper trail appears under the list"
+          "text": "ask how they serve the model.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "And in production,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "we need to validate an output before a downstream system relies on it.",
+          "dur": 5.8,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s08",
-      "title": "One run, traced",
-      "tagline": "Order 8812, three turns, one answer",
+      "title": "Where inference cost compounds",
+      "tagline": "Every call resends the full conversation history",
       "bg": "bg.png",
       "layout": "process",
       "cues": [
         {
           "id": "s08c1",
-          "text": "Now we can follow one complete run, as a case to picture.",
-          "dur": 5.3,
-          "beat": "A loop of four stops appears with a separate Stop beside Decide"
+          "text": "Each of those LLM outputs has an inference cost,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s08c2",
-          "text": "An operations manager asks why a warehouse missed",
-          "dur": 3.7,
-          "beat": "The tile Order 8812 appears in the middle of the loop"
+          "text": "and it splits into input tokens and output tokens.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s08c3",
-          "text": "its delivery deadline on order eight eight one two.",
-          "dur": 4.1,
-          "beat": "A marker appears at Reason"
+          "text": "Input covers everything in the context window.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s08c4",
-          "text": "On the first turn the model reasons that it needs the order,",
-          "dur": 5.3,
-          "beat": "A turn label Turn 1 appears; Reason pulses"
+          "text": "Output covers everything the model generates,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s08c5",
-          "text": "calls the order lookup,",
-          "dur": 2.0,
-          "beat": "The marker moves to Call a tool; the tile get_order(8812) appears"
+          "text": "reasoning tokens included, and over the last year,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c6",
-          "text": "and reads back that SKU forty-two is on backorder.",
-          "dur": 4.1,
-          "beat": "The marker moves to Read the result; the tile SKU-42 backordered appears"
+          "text": "Anthropic and OpenAI models have generally priced output",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c7",
-          "text": "That was a thought, a request and a result,",
-          "dur": 4.1,
-          "beat": "The marker moves to Decide"
+          "text": "tokens at five times the input rate.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s08c8",
-          "text": "and the loop goes round again.",
-          "dur": 2.8,
-          "beat": "The marker returns to Reason"
+          "text": "The less obvious driver of cost is the conversation history.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s08c9",
-          "text": "On the second turn, with a stock problem in hand,",
-          "dur": 4.5,
-          "beat": "The label changes to Turn 2; Reason pulses"
+          "text": "The model is stateless,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s08c10",
-          "text": "the model reasons that a delay needs a cause,",
-          "dur": 4.1,
-          "beat": "The first turn's tiles dim"
+          "text": "meaning it keeps nothing between different calls,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s08c11",
-          "text": "asks the supplier lookup about that SKU,",
-          "dur": 3.3,
-          "beat": "The marker moves to Call a tool; the tile get_supplier_eta(SKU-42) appears"
+          "text": "so the application has to resend the full history each time.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s08c12",
-          "text": "and reads a forty-eight hour customs delay.",
-          "dur": 3.3,
-          "beat": "The marker moves to Read the result; the tile 48-hour customs delay appears"
+          "text": "By the tenth turn we’re paying for the previous nine turns again,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s08c13",
-          "text": "On the third turn it holds both facts and sees nothing more it needs,",
-          "dur": 6.2,
-          "beat": "The label changes to Turn 3; both result tiles light; the marker moves to Decide"
+          "text": "and input cost compounds.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s08c14",
-          "text": "so it writes a short note on the root cause.",
+          "text": "Prompt Caching is the feature provided to soften this problem:",
           "dur": 4.5,
-          "beat": "The marker moves to Stop and a Root-cause note tile appears"
+          "beat": ""
         },
         {
           "id": "s08c15",
-          "text": "It asked for no tool, and that is how it stopped.",
-          "dur": 4.9,
-          "beat": "The Stop pill lights green"
+          "text": "vendors provide discounts on text they’ve recently processed,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c16",
-          "text": "Reason, call a tool, read the result, decide the next step, stop:",
-          "dur": 5.3,
-          "beat": "The five stops light one after another"
+          "text": "but cached tokens still occupy the context window.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c17",
-          "text": "those five steps repeat until the answer comes.",
-          "dur": 3.7,
-          "beat": "The loop arrow glows once"
+          "text": "Picture a finance team that runs two thousand expense claims a month",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "Three turns, two tool calls, one answer.",
-          "dur": 3.3,
-          "beat": "Three chips appear: 3 turns, 2 tool calls, 1 answer"
+          "text": "through a model, classifying each one against policy.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c19",
-          "text": "A run ends when the model answers without asking for a tool.",
-          "dur": 5.3,
-          "beat": "The sentence about stopping fades in under the loop"
+          "text": "In a single long conversation,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "every new claim resends all the earlier ones.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "With a separate call per claim, input is the policy plus that claim,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "and the cost per claim stays flat.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "So application design shapes unit economics.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c24",
+          "text": "When a product’s cost per user climbs with session length,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c25",
+          "text": "look at the resent history first.",
+          "dur": 2.8,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s09",
-      "title": "The loop in code",
-      "tagline": "Fifteen lines carry the whole run",
+      "title": "Small tier and frontier tier",
+      "tagline": "The same workload at two very different rates",
       "bg": "bg.png",
-      "layout": "excerpt",
+      "layout": "comparison",
       "cues": [
         {
           "id": "s09c1",
-          "text": "That same run fits in about fifteen lines of Python.",
-          "dur": 4.5,
-          "beat": "The code panel appears with every line dimmed"
+          "text": "Token volume is of course, only one half of inference cost.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s09c2",
-          "text": "The first thing to read is the step limit,",
-          "dur": 4.1,
-          "beat": "The for line lights; the callout Step limit appears"
+          "text": "The other half is the rate, which depends on the model tier.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s09c3",
-          "text": "the for statement, which caps the run at ten turns",
-          "dur": 4.5,
-          "beat": "The step limit group stays lit"
+          "text": "A tier is a vendor’s grade of model, priced by capability.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s09c4",
-          "text": "so that a loop that never settles still ends.",
-          "dur": 4.1,
-          "beat": "The for line stays lit"
+          "text": "Frontier models, the top tier,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s09c5",
-          "text": "Inside it, the model call sends the messages list",
-          "dur": 4.1,
-          "beat": "The model call lines light; the callout Model's turn appears"
+          "text": "handle the hardest reasoning and long-running work.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c6",
-          "text": "with the tool catalogue,",
-          "dur": 2.0,
-          "beat": "The model call group stays lit"
+          "text": "Smaller models suit high-throughput workloads,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s09c7",
-          "text": "and the reply joins the list straight away.",
+          "text": "and they usually respond with lower response quality",
           "dur": 3.7,
-          "beat": "The append line lights"
+          "beat": ""
         },
         {
           "id": "s09c8",
-          "text": "Then comes the stop decision:",
-          "dur": 2.4,
-          "beat": "The stop check lines light; the callout Stop decision appears"
+          "text": "but also with lower latency, so that’s the model tier tradeoff.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s09c9",
-          "text": "when the stop reason is anything other than a tool request,",
-          "dur": 4.9,
-          "beat": "The stop check group stays lit"
+          "text": "The price gap between these model tiers is quite wide at scale.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s09c10",
-          "text": "the model has answered and the loop breaks.",
-          "dur": 3.7,
-          "beat": "The break line lights"
+          "text": "Take our example of two thousand claims,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c11",
-          "text": "Otherwise our code walks through each requested tool and runs it.",
-          "dur": 4.9,
-          "beat": "The inner loop lines light; the callout Our code runs it appears"
+          "text": "and assume four thousand input tokens",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c12",
-          "text": "If a tool throws an exception,",
-          "dur": 2.8,
-          "beat": "The except line lights"
+          "text": "and five hundred output tokens for each.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c13",
-          "text": "we turn it into an error result,",
-          "dur": 3.3,
-          "beat": "The error handling lines stay lit"
+          "text": "At December twenty twenty-six list prices,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c14",
-          "text": "so the model can read what went wrong.",
+          "text": "a small model such as Claude Haiku 5.5",
           "dur": 3.7,
-          "beat": "The error handling lines stay lit"
+          "beat": ""
         },
         {
           "id": "s09c15",
-          "text": "An analyst’s SQL agent does this when a query names a missing column:",
-          "dur": 5.8,
-          "beat": "A small tile Missing column error appears under the panel"
+          "text": "or GPT-6 Luna processes the month for a dollar thirty.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s09c16",
-          "text": "it reads the error, asks for the table layout,",
-          "dur": 4.1,
-          "beat": "A second tile Ask for table layout appears"
+          "text": "A frontier model such as Claude Fable 5.2",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s09c17",
-          "text": "and tries again.",
-          "dur": 1.6,
-          "beat": "A third tile Query again appears"
+          "text": "or GPT-6.3 Astra costs a hundred",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c18",
-          "text": "Last, the results go back as the next message,",
-          "dur": 4.1,
-          "beat": "The last append line lights; the callout Result goes back appears"
+          "text": "and four dollars, eighty times as much.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c19",
-          "text": "and the loop goes round.",
-          "dur": 2.4,
-          "beat": "A loop arrow returns from the last line to the for line"
+          "text": "These token prices are subject to change,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c20",
-          "text": "Should we write this ourselves or use an SDK?",
-          "dur": 4.1,
-          "beat": "The three small tiles fade out; two options appear: Write the loop and Use an SDK"
+          "text": "so remember the ratio more than the figures.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s09c21",
-          "text": "Anthropic suggests starting with direct API calls,",
-          "dur": 3.3,
-          "beat": "The option Write the loop lights with a Start here tag"
+          "text": "But a low rate can still produce an expensive result,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s09c22",
-          "text": "since frameworks can obscure the underlying prompts and responses,",
-          "dur": 4.1,
-          "beat": "The tag stays lit"
+          "text": "because somebody has to rerun or correct a wrong output.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s09c23",
-          "text": "while SDK loops bring turn limits and tracing built in.",
+          "text": "So the metric to compare is cost per successful task,",
           "dur": 4.5,
-          "beat": "The option Use an SDK lights with two tags: Turn limits and Tracing"
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "the total spend divided by the results that pass.",
+          "dur": 4.1,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s10",
-      "title": "How loops fail",
-      "tagline": "Grounding trades invented facts for repeated steps",
+      "title": "When a smaller model is enough",
+      "tagline": "Set a baseline, then step down while the check passes",
       "bg": "bg.png",
-      "layout": "comparison",
+      "layout": "process",
       "cues": [
         {
           "id": "s10c1",
-          "text": "Grounding fixes the invented facts, so we might ship it and move on.",
-          "dur": 5.8,
-          "beat": "Two empty cards appear facing each other"
+          "text": "Cost per successful task tells us when a smaller model is enough,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s10c2",
-          "text": "Why hold back?",
-          "dur": 1.6,
-          "beat": "The cards pulse once"
+          "text": "which is when its outputs pass the same quality check",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s10c3",
-          "text": "Because the same loop fails in new ways,",
-          "dur": 3.7,
-          "beat": "The card headings Reasoning alone and ReAct appear"
+          "text": "as the larger model’s.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s10c4",
-          "text": "and one well-known study counted them.",
-          "dur": 2.8,
-          "beat": "The headings pulse once"
+          "text": "First, set a baseline on a strong model,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c5",
-          "text": "Researchers at Princeton and Google Research, led by Shunyu Yao,",
-          "dur": 4.5,
-          "beat": "A paper tag appears above the cards with the names Yao et al. and ICLR 2023 and HotpotQA"
+          "text": "because it shows what good output looks like.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c6",
-          "text": "presented ReAct at the ICLR conference in twenty twenty-three.",
-          "dur": 4.1,
-          "beat": "The tag glows"
+          "text": "Next, write that standard down as a check you can run.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c7",
-          "text": "They tested multi-hop question answering on HotpotQA,",
-          "dur": 3.3,
-          "beat": "Two empty bot slots appear in the cards"
+          "text": "Then step down, one tier or one effort level at a time,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s10c8",
-          "text": "comparing a model that reasons alone",
-          "dur": 2.8,
-          "beat": "A small bot with a thought bubble appears in the first card"
+          "text": "and stop at the last configuration that passes.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c9",
-          "text": "with one that mixes reasoning and Wikipedia searches.",
-          "dur": 3.7,
-          "beat": "A small bot with a search icon appears in the second card"
+          "text": "Model routing goes further",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s10c10",
-          "text": "Among the failures of reasoning alone,",
-          "dur": 2.8,
-          "beat": "The row label Hallucination appears in both cards"
+          "text": "and sends each request to the model that suits it.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s10c11",
-          "text": "fifty-six percent came from hallucinated facts.",
-          "dur": 2.8,
-          "beat": "The first card's bar grows to 56%"
+          "text": "In one form, the cascade, the small model goes first",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s10c12",
-          "text": "Among the failures of ReAct, none did.",
-          "dur": 3.3,
-          "beat": "The second card's bar stays at 0% and a green badge appears"
+          "text": "and only outputs that fail validation escalate to a larger one.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c13",
-          "text": "That is the gain.",
-          "dur": 2.0,
-          "beat": "The row glows once"
+          "text": "Does quality hold?",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s10c14",
-          "text": "But the gap filled with something else.",
-          "dur": 3.3,
-          "beat": "The row label Reasoning errors appears in both cards"
+          "text": "On a twenty twenty-six benchmark of school math questions, a cascade",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c15",
-          "text": "Reasoning errors, including repeated steps,",
-          "dur": 2.4,
-          "beat": "The bars begin to grow"
+          "text": "matched the larger model’s accuracy at less than half the cost.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c16",
-          "text": "grew from sixteen percent of failures to forty-seven percent,",
-          "dur": 4.1,
-          "beat": "Bars settle at 16% and 47%; a yellow warning badge appears on the second"
+          "text": "That’s one benchmark, so it’s a hint.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c17",
-          "text": "and twenty-three percent of ReAct’s failures were searches",
-          "dur": 3.7,
-          "beat": "The row label Empty results appears in both cards"
+          "text": "Now picture the small model approving claim two thirty-one,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s10c18",
-          "text": "that returned nothing useful, a failure reasoning alone never had.",
-          "dur": 4.5,
-          "beat": "Bars settle at 0% and 23%"
+          "text": "a sixty-dollar taxi ride with no receipt.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c19",
-          "text": "So grounding removes invented facts",
-          "dur": 2.4,
-          "beat": "The takeaway tile fades in"
+          "text": "Policy requires a receipt above twenty-five dollars,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c20",
-          "text": "and adds loops that repeat or read nothing useful.",
-          "dur": 4.1,
-          "beat": "The tile stays lit"
+          "text": "so validation fails and the claim escalates.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c21",
-          "text": "That is one benchmark, so a strong hint about the pattern,",
-          "dur": 4.9,
-          "beat": "The tile stays; the cards dim a little"
+          "text": "The saving is only as good as the check,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s10c22",
-          "text": "and the remedy is practical: a cap on turns,",
-          "dur": 4.1,
-          "beat": "A chip Cap the turns appears beside the tile"
-        },
-        {
-          "id": "s10c23",
-          "text": "and a habit of counting the turns in a saved run.",
-          "dur": 4.9,
-          "beat": "A chip Count the turns appears beside it"
+          "text": "so ask any team running small models how they detect a wrong output.",
+          "dur": 5.8,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s11",
-      "title": "What we established",
-      "tagline": "Five points, in the order we met them",
+      "title": "Four characteristics, one decision",
+      "tagline": "What each one means for cost and reliability",
       "bg": "bg.png",
       "layout": "summary",
       "cues": [
         {
           "id": "s11c1",
-          "text": "Let’s recap what we covered, starting with three designs.",
-          "dur": 4.1,
-          "beat": "The anchor doc appears"
+          "text": "So where does that leave a model decision?",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s11c2",
-          "text": "A chat answers once, a fixed workflow follows steps we wrote,",
-          "dur": 4.9,
-          "beat": "Point 1 appears"
+          "text": "The context window is finite, so we engineer what goes into it.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s11c3",
-          "text": "and an agent chooses its own next move.",
-          "dur": 3.7,
-          "beat": "Point 1 lights"
+          "text": "Reasoning effort adds capability,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s11c4",
-          "text": "A fluent answer is the likeliest words,",
-          "dur": 3.3,
-          "beat": "Point 2 appears"
+          "text": "and we pay for it in output tokens and latency.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s11c5",
-          "text": "which makes it a guess until something checks it.",
-          "dur": 4.1,
-          "beat": "Point 2 lights"
+          "text": "Outputs vary, even at temperature zero, so we validate them.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s11c6",
-          "text": "The simplest design that passes a test is the one to use,",
-          "dur": 5.3,
-          "beat": "Point 3 appears"
+          "text": "The model is stateless, so resent history compounds input cost,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s11c7",
-          "text": "as every rung adds time and money.",
-          "dur": 3.3,
-          "beat": "Point 3 lights"
+          "text": "and separate jobs get separate conversations.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s11c8",
-          "text": "Inside the loop, the model asks, our code acts,",
-          "dur": 4.1,
-          "beat": "Point 4 appears"
+          "text": "And on model tier, we start strong,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s11c9",
-          "text": "and the messages list carries what happened from turn to turn.",
-          "dur": 4.9,
-          "beat": "Point 4 lights"
+          "text": "then step down while the check still passes.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s11c10",
-          "text": "Grounded loops invent less, and they need a cap,",
-          "dur": 4.1,
-          "beat": "Point 5 appears"
+          "text": "This week, take one workload with a check you can run in a minute,",
+          "dur": 6.2,
+          "beat": ""
         },
         {
           "id": "s11c11",
-          "text": "since they can repeat or read nothing useful.",
-          "dur": 3.7,
-          "beat": "Point 5 lights"
+          "text": "and test it one tier below the model you use now.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s11c12",
-          "text": "One habit follows from all that:",
-          "dur": 2.8,
-          "beat": "All five points stay lit"
+          "text": "All of this assumes a vanilla Large Language Model",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s11c13",
-          "text": "count the turns in one saved run before trusting its answer.",
-          "dur": 4.9,
-          "beat": "A turn counter chip appears on the anchor doc"
+          "text": "that only generates text.",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s11c14",
-          "text": "And what the model is told about each tool decides how well it asks,",
-          "dur": 6.2,
-          "beat": "A dotted arrow leaves the doc toward a Tool definition tile"
+          "text": "Once it can call tools and choose its own next step, the cost",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s11c15",
-          "text": "which is where the next segment begins.",
-          "dur": 3.3,
-          "beat": "The tile lights"
+          "text": "and the risk both change, which is where the next video starts.",
+          "dur": 5.3,
+          "beat": ""
         }
       ]
     },
     {
       "id": "outro",
       "title": "Key principles",
-      "tagline": "The Agent Loop",
+      "tagline": "How Models Behave",
       "bg": "bg.png",
       "layout": "numbered_list",
       "cues": [
         {
           "id": "outroc1",
-          "text": "A chat answers once, a workflow follows our steps,",
+          "text": "A model performs best on a focused context window,",
+          "dur": 4.1,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "with reasoning effort matched to the workload.",
+          "dur": 3.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "Its outputs vary between runs, even at temperature zero,",
           "dur": 4.1,
           "beat": "Holds the finished picture"
         },
         {
-          "id": "outroc2",
-          "text": "and an agent picks its own next move.",
-          "dur": 3.7,
-          "beat": "Principle card 1 rises in"
-        },
-        {
-          "id": "outroc3",
-          "text": "A fluent answer is still a guess until something checks it.",
-          "dur": 4.9,
-          "beat": "Principle card 2 rises in"
-        },
-        {
           "id": "outroc4",
-          "text": "The model asks for a tool, our code runs it,",
+          "text": "so we validate them before anything downstream relies on them.",
           "dur": 4.5,
           "beat": "Principle card 3 rises in"
         },
         {
           "id": "outroc5",
-          "text": "and the messages list carries every result back.",
-          "dur": 3.7,
+          "text": "For model selection, we set a baseline on a strong tier,",
+          "dur": 4.9,
           "beat": "Holds the finished picture"
         },
         {
           "id": "outroc6",
-          "text": "Every loop also gets a cap on its turns.",
+          "text": "then step down while the quality check still passes.",
           "dur": 4.1,
           "beat": "Principle card 4 rises in"
         },
         {
           "id": "outroc7",
-          "text": "We traced one run on a single order lookup,",
+          "text": "We applied that to a finance team’s expense claims,",
           "dur": 4.1,
-          "beat": "The known card (One order lookup) appears top right"
+          "beat": "The known card (Expense claims) appears top right"
         },
         {
           "id": "outroc8",
-          "text": "and the same loop runs inside any agent we build.",
-          "dur": 4.5,
-          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent we build"
+          "text": "and it holds for any workload with a check we can run.",
+          "dur": 5.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any checkable workload"
         },
         {
           "id": "outroc9",
-          "text": "Count the turns in a saved run before trusting its answer.",
-          "dur": 4.9,
+          "text": "Now we can defend a model choice on cost, latency and reliability.",
+          "dur": 5.3,
           "beat": "All cards get a blue outline and a green check lands on the stack"
         }
       ]
     }
   ],
   "voice_notes": [
-    "Conversational pace, a host thinking aloud. Plain sentences, no rush.",
-    "\"Kalai\" is read \"kah lie\", \"Yao\" is read \"yow\", \"ReAct\" is read \"ree act\", \"HotpotQA\" is read\n\"hot pot Q A\", \"SKU\" is read \"skew\", \"LLM\" is read \"L L M\", \"ICLR\" is read \"I C L R\".\n\"Anthropic\", \"Willison\" and \"Georgia Tech\" are plain English.\n",
-    "Order numbers are read digit by digit (\"order eight eight one two\"). Percentages in words\n(\"fifty-six percent\"). Dates as \"September twenty twenty-five\".\n"
+    "Conversational pace, an expert teaching working professionals. Clear sentences, no rush.",
+    "LLM is said as letters, \"L L M\". GCS is said as letters, \"G C S\".",
+    "\"Claude Haiku 5.5\" is read \"Claude Haiku five point five\". \"Claude Fable 5.2\" is read \"Claude Fable five point two\". Haiku and Fable are plain English words.",
+    "\"GPT-6 Luna\" is read \"G P T six Luna\". \"GPT-6.3 Astra\" is read \"G P T six point three Astra\".",
+    "Money and years in spoken form, \"a dollar thirty\", \"twenty twenty-six\". Claim 231 is read \"claim two thirty-one\"."
   ],
   "pronounce": {
-    "Kalai": "kah lie",
-    "Yao": "yow",
-    "ReAct": "ree act",
-    "HotpotQA": "hot pot Q A",
-    "SKU": "skew",
     "LLM": "L L M",
-    "ICLR": "I C L R",
-    "OpenAI": "Open A I",
-    "SQL": "sequel",
-    "API": "A P I",
-    "SDK": "S D K",
-    "Wikipedia": "Wikipedia"
+    "GCS": "G C S",
+    "Claude Haiku 5.5": "Claude Haiku five point five",
+    "Claude Fable 5.2": "Claude Fable five point two",
+    "GPT-6 Luna": "G P T six Luna",
+    "GPT-6.3 Astra": "G P T six point three Astra"
   },
-  "motif": "loop",
   "edge_voice": "en-US-AndrewMultilingualNeural",
   "edge_rate": "+0%"
 }

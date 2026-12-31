@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Task or goal", "A task has steps we can write, and a goal needs a stop."], ["Instruction, reasons, checks", "Every prompt runs instruction first, reasons second, checks last."], ["TCR, then GCS", "TCR names the output exactly, and GCS adds the stop and hand back."], ["A file with reasons", "Each change is saved with its reason, and every test runs again."]], "known": "The Friday edit", "unknown": "Any prompt we ship", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["Binary success criteria", "Two independent reviewers should reach the same verdict."], ["Baseline before features", "A fixed test set exposes regressions after every change."], ["Root cause in the trace", "The trace shows the first step that failed."], ["Guardrails in production", "A live check can stop failures that the eval missed."]], "known": "Expense-claim agent", "unknown": "Any production agent", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [4, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

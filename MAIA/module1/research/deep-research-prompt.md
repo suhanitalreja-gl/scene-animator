@@ -5,32 +5,30 @@ Produce a research brief that gives a curriculum team the evidence to teach the 
 CONTEXT
 
 Week under research (the only block that changes per run):
-- Week: 1 Foundations and Prompting for Agents
-- Level: Level 1: Single Agent in a Harness
+- Week: Foundations and Prompting for Agents
+- Level: Level 1, Single Agent in a Harness
 - Learning outcomes:
-1 - Explain to a colleague why a fluent AI answer can still be wrong.
-2 - Explain what an agent is (a model in a loop with tools and memory), tell a one-off prompt from a prompt for long-running delegated work or a fixed workflow, and label each a task or a goal.
-3 - Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop.
-4 - Write a complete G/T C S prompt for their own work, adding a stopping condition and/or a hand-back trigger when it is a goal, and keep an agent's system prompt as a versioned file recording why each change was made; and tell TCR (for task-oriented work) from GCS (for true goal-oriented agentic work).
-5 - Set up a project for a piece of their own work, state what each tool in it can read, do and remember, and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour, and structured output a script can check.
-6 - Wrap an agent in a simple harness with step and cost limits and checks on inputs and outputs.
-7 - Pick a model tier, effort level and token surface for a prompt or agent, and justify the choice on accuracy, cost and speed.
-8 - Write a short, concrete success criteria list to check an output in a few minutes, as well as a test set of at least 20 cases before adding features, run the agent against it and save the runs.
-9 - Grade an output against their own criteria and, when it fails, fix the right thing: add context, raise effort, update the prompt or harness, or start a new conversation.
+  1. Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed
+  2. Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow
+  3. Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop
+  4. Understand how tools let an agent act, and specify a tool by what it can read, do and remember, its inputs and outputs, how it fails, and a structured output that a script can check
+  5. Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success)
+  6. Write a GCS prompt for a piece of your own work, with a clear goal, constraints, sources, a definition of success, and a stopping condition or hand-back trigger, and keep it as a versioned file that records why each change was made
+  7. Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs
+  8. Obtain your first understanding of how to evaluate an agent, using written success criteria and a test set of at least 20 cases built before adding features, but also recognise that the test set covers only part of the problem, and so learn how to catch and fix failures outside it (add context, raise effort, update the prompt or harness, or start a new conversation)
 - Conceptual topics:
-1 - What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent
-2 - The agent loop in code: reason; call a tool; read the result; decide the next step; stop
-3 - Tools: tool definitions; input schemas; tool results; what happens when a tool fails
-4 - Structured outputs: schemas the next step can check; handling malformed output
-5 - A simple harness: the tools the agent may use; limits on steps, time and cost; checks on inputs and outputs
-6 - Stop conditions: done; give up; hand back to a person
-7 - Prompt engineering for agents: system prompts; instructions and examples; prompts kept as versioned code
-8 - Choosing models: capability, cost and speed; when a smaller model is enough
-9 - Evals and guardrails for this week: a first test set before features; saved runs (traces); checking runs against the test set
-- Tools used this week: VS Code, Claude Code or Codex, Python starter repository (keep every concept vendor-neutral; these are the tools learners use to build, not the only providers to cover)
-- Seed material: prompt-template-seed.md (the course G/T C S prompt template, with the settings guide, success-criteria planner and prompt planner), attached
-- Today: 2026-12-15
-- Product window: 3 months
+  1. How LLMs behave, and choosing a model: context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough
+  2. What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent
+  3. The agent loop in code: reason, call a tool, read the result, decide the next step, stop; the three ways a run ends (done, give up, hand back to a person)
+  4. Tools and structured outputs: tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output
+  5. Task against goal: one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other
+  6. Prompt engineering for agents: the GCS pattern; system prompts, instructions and examples; stopping conditions and hand-back triggers; prompts kept as versioned code
+  7. A simple harness, and when you need one: where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs
+  8. Evals and guardrails for this week: success criteria you can check in a few minutes; a first test set before features; saved runs (traces); what a test set cannot tell you; matching the fix to the failure
+- Tools used this week: VS Code; Claude Code or Codex; Python starter repository
+- Seed material: prompt-template-seed.md (attached), the course's G/T C S prompt template
+- Today: 2026-12-28
+- Product window: 6 months
 
 Audience: a curriculum team and the automated build step that follows this brief. They turn it into animated videos and teaching notes for the week, and they need material they can lift directly, with a source beside every claim.
 

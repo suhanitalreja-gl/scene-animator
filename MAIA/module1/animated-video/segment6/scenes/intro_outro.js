@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Three exits", "Every run ends as done, given up or handed back to a person."], ["Code confirms done", "The model signals done, and our code checks before we believe it."], ["Hard to undo waits", "Work we can undo runs on, and anything hard to undo waits."], ["A stop we can check", "Each stop is a line we can test, with the count of what remains."]], "known": "The courier review", "unknown": "Any delegated task", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["Goal, then context", "State the outcome, then ground the agent in named sources."], ["Pass or fail criteria", "Two reviewers reach the same verdict on every success criterion."], ["A stop and a hand-back", "The prompt says when a run ends and which cases escalate."], ["Version every change", "Each version has a reason and passes a regression test."]], "known": "Expense-claim agent", "unknown": "Any delegated workflow", "q": {"p1": [0, 0.0], "p2": [2, 0.0], "p3": [3, 0.0], "p4": [4, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

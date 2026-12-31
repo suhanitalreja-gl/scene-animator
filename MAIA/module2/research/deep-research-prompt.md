@@ -5,29 +5,30 @@ Produce a research brief that gives a curriculum team the evidence to teach the 
 CONTEXT
 
 Week under research (the only block that changes per run):
-- Week: Foundations and Prompting for Agents
-- Level: Level 1, Single Agent in a Harness
+- Week: Research and Reporting Agents
+- Level: Level 2, Grounded Research Agents
 - Learning outcomes:
-  1. Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed
-  2. Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow
-  3. Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop
-  4. Understand how tools let an agent act, and specify a tool by what it can read, do and remember, its inputs and outputs, how it fails, and a structured output that a script can check
-  5. Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success)
-  6. Write a GCS prompt for a piece of your own work, with a clear goal, constraints, sources, a definition of success, and a stopping condition or hand-back trigger, and keep it as a versioned file that records why each change was made
-  7. Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs
-  8. Obtain your first understanding of how to evaluate an agent, using written success criteria and a test set of at least 20 cases built before adding features, but also recognise that the test set covers only part of the problem, and so learn how to catch and fix failures outside it (add context, raise effort, update the prompt or harness, or start a new conversation)
+  1. Explain how a research agent works (plan the question, retrieve, read, cite), and how it extends the Week 1 agent loop
+  2. Understand why an agent needs your own documents to give a grounded answer, and build one that answers from them using retrieval-augmented generation (RAG)
+  3. Understand how chunking (chunk size, overlap, document structure) decides what the agent can find, and choose an approach for a document set by comparing what each one retrieves
+  4. Explain what embeddings and reranking each add (finding passages by meaning, then putting the most relevant first), and check whether retrieval returned the right passages before judging the answer
+  5. Identify examples of research questions where giving the documents directly to the model is enough, and where RAG or a web search is required
+  6. Understand how a research brief turns an open question into a scoped web search, and write one that sets the question, source authority, time window and exclusions
+  7. Write up findings for a named reader, with every claim cited, and understand why a citation is not proof until someone has opened the source and confirmed the claim
+  8. Build a checker that opens each cited source and confirms the claim before the report goes out, and measure how many planted wrong citations it catches on saved runs, but also recognise that planted errors show only the failures you thought of, and so decide what happens to claims it cannot confirm
 - Conceptual topics:
-  1. How LLMs behave, and choosing a model: context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough
-  2. What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent
-  3. The agent loop in code: reason, call a tool, read the result, decide the next step, stop; the three ways a run ends (done, give up, hand back to a person)
-  4. Tools and structured outputs: tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output
-  5. Task against goal: one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other
-  6. Prompt engineering for agents: the GCS pattern; system prompts, instructions and examples; stopping conditions and hand-back triggers; prompts kept as versioned code
-  7. A simple harness, and when you need one: where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs
-  8. Evals and guardrails for this week: success criteria you can check in a few minutes; a first test set before features; saved runs (traces); what a test set cannot tell you; matching the fix to the failure
-- Tools used this week: VS Code; Claude Code or Codex; Python starter repository
-- Seed material: prompt-template-seed.md (attached), the course's G/T C S prompt template
-- Today: 2026-12-28
+  1. Research agents: how an agent plans a question, retrieves, reads and cites; what changes from the Week 1 loop
+  2. Retrieval-augmented generation (RAG), explained simply: why an agent needs your own documents; the path from question to retrieved passage to grounded answer
+  3. Chunking: chunk size and overlap; splitting by document structure; comparing what each approach retrieves
+  4. Embeddings, vector search and reranking: finding passages by meaning, not keywords; putting the most relevant passages first; telling a retrieval failure from an answer failure
+  5. Choosing the approach: documents in the prompt, RAG or web search; what the size of the document set and how often it changes tell you
+  6. Extending to the web: the research brief (question, source authority, time window, exclusions); collecting and checking the right pages first, then reusing the same steps
+  7. Writing for a named reader: what the reader needs to decide; a citation for every claim; what a citation does and does not prove
+  8. Evals and guardrails for this week: a checker that opens each source and confirms the claim; testing it on saved runs with planted wrong citations; removing, flagging or handing back claims it cannot confirm
+- Tools used this week: VS Code; Claude Code or Codex; Python starter repository (RAG scripts); web search and page fetch tools
+- Week 1 agent loop, as the course taught it: reason, call a tool, read the result, decide the next step, stop; a run ends in one of three ways (done, give up, hand back to a person)
+- Seed material: none
+- Today: 2026-12-31
 - Product window: 6 months
 
 Audience: a curriculum team and the automated build step that follows this brief. They turn it into animated videos and teaching notes for the week, and they need material they can lift directly, with a source beside every claim.

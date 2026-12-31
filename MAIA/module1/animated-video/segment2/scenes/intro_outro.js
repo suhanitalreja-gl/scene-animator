@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["A tool has three parts", "Each tool has a name, a description and a schema of fields."], ["Say when to leave it", "The description also says when the tool should stay unused."], ["The schema blocks guesses", "Required fields keep out values that nobody gave the model."], ["Keep each tool small", "Each tool states what it reads, what it does and what it remembers."]], "known": "The order lookup", "unknown": "Any tool we define", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["A model in a loop", "An agent iterates toward a goal until it meets a stopping condition."], ["The runtime executes", "The model requests a tool call, and the runtime enforces permissions."], ["Memory outside the model", "The model is stateless, so the runtime manages the state."], ["Model-led control flow", "The model picks each step, where a workflow follows fixed code."]], "known": "One expense claim", "unknown": "Any agentic product", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [4, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

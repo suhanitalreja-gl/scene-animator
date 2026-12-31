@@ -1,64 +1,77 @@
-# Segment 1: The Agent Loop
+# Segment 1: How Models Behave
 
-Module: Foundations and Prompting for Agents. Written for the worker of this segment alone: everything the segment needs is in this file. The module-level plan is `../segment-plan.md`; do not read it for this segment.
+> Complete for this segment's worker. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: none (the first segment).
-Next segment: Defining a Tool. It opens on: a lookup called with an order number nobody gave.
+Module: Foundations and Prompting for Agents. Profile `maia`. Estimated length: 11 scenes, about 9.6 minutes (1630 words).
+
+Previous segment: none (the first segment)
+Next segment: What an Agent Is. It opens on the difference between asking a colleague a question and handing them a job.
 Refer to other segments by content or title, never by number.
 
 ## Learning outcomes this segment serves
 
 | LO | After this module, a learner can |
 |---|---|
-| 1 | Explain to a colleague why a fluent AI answer can still be wrong. |
-| 2 | Explain what an agent is (a model in a loop with tools and memory), tell a one-off prompt from a prompt for long-running delegated work or a fixed workflow, and label each a task or a goal. |
-| 3 | Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop. |
+| 1 | Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed |
 
 ## Topic and coverage
 
 | Topic (inputs' wording) | Subtopics | This segment's scenes |
 |---|---|---|
-| 1. The agent loop in code: reason; call a tool; read the result; decide the next step; stop | reason; call a tool; read the result; decide the next step; stop | 1: 7 (who does what), 8 (the five steps traced), 9 (the loop in code), 10 (loops fail in new ways). Folded in: 4 to 6 (agent definition, fluent answers, when an agent is worth it) |
+| How LLMs behave, and choosing a model | context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough | context windows: scene 4; reasoning effort: 5; non-determinism: 6 and 7; token cost: 8; capability against cost and speed: 9; when a smaller model is enough: 10 |
 
 ## Terms this segment defines
 
-chat, fixed workflow, agent, memory, tool call, tool result, messages list.
+large language model, token, context window (scene 4); reasoning effort (5); non-determinism (6); model tier (9).
 
 ## The experience it opens on
 
-a confident answer about a company rule that turned out to be invented.
+You asked a chat assistant the same question twice and got two different answers, both sure of themselves.
 
 ## The segment
 
-LOs: 1, 2, 3. Topic 1, all subtopics, with the folded topic material. Job: define chat, fixed workflow and agent, explain why a fluent answer can be wrong and when an agent is worth its cost, then trace one run of the loop, read it in code, and show how loops fail. Opens on: a confident, wrong answer about a company rule (the module's shared experience). Closes on: count the turns in one saved run before trusting the answer, and a hand-off to what the model is told about each tool. Folded in: the engineering contrast (a CI script that summarises every diff is a fixed workflow; fixing a failing test is an agent) in scene 4; the SQL agent and write-the-loop-or-use-an-SDK in scene 9. Running example: order 8812.
+LOs: 1. Topic 1, all subtopics. Job: explain the four behaviours that decide what a model costs and how far to trust it, then use them to choose a tier and an effort level. Opens on: two different answers to one question. Closes on: try the cheaper model on a job you can check. Hand-off: a model that only answers is half the story, and what happens when it can act comes next. Folded in: prompt caching (one clause in scene 8); cost per completed task (scene 9). Worked example: the expense claims, as a sorting job for a model (scenes 8 to 10). Agents are undefined here, so say model.
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
-| 1 | experience | a fluent wrong answer | `cover` | A chat bubble asks the travel policy's limit on a client dinner; a fluent reply arrives with a clause number; the clause number gets a red outline because no such clause exists; then the question "What changes when the model can look things up?" | Travel policy ; Clause number ; No such clause | C "On why fluent answers fail (LO1)..."; G "A large language model (LLM)..."; S "AI citations often look right and fail..." | all briefs |
-| 2 | agenda | segment agenda | `agenda` | Five numbered chips appear one per voice line, the definitions chip carrying the segment's terms as small pills (chat, fixed workflow, agent, memory, tool call, tool result, messages list). | Define chat, fixed workflow, agent, memory ; Why a fluent answer can still be wrong ; Tool call, tool result, messages list ; Follow one run from reason to stop ; Read the loop in code, see failures | this plan | none |
-| 3 | module objectives | the module's outcomes | `list` | The module's six outcomes appear as short lines, one per voice line, with a small bot anchor beside the list. | Explain agents and why fluent answers fail ; Trace one run of the agent loop ; Specify tools and outputs a script can check ; Wrap an agent in a harness with limits ; Write G/T C S prompts, choose model settings ; Test on twenty saved cases, fix failures | inputs, learning outcomes | none |
-| 4 | teaching | terms defined | `definition` | Three pills build in turn, each with its own example object: a person sends one prompt and gets one reply (chat), three boxes sit on a fixed track with code calling the model (fixed workflow), a bot closes a loop arrow around a doc that stands for the conversation it carries (agent, with memory); a tile then shows Simon Willison's line, attributed. | Chat ; Fixed workflow ; Agent ; Memory | C "Chat is one prompt and one answer..."; C "Anthropic groups both under 'agentic systems'..."; G "In plain language, chat is a single turn..."; G "In Software Engineering (technical example), pasting a stack trace..."; G "As software developer Simon Willison wrote..." | all briefs; memory wording per reconciliation 4 |
-| 5 | mechanism | why fluent answers go wrong | `comparison` | Two cards face each other: on the left a bot writes the likeliest words, and a fact seen once in training, such as a birthday, has no pattern to learn; on the right a bot asks a server, reads what comes back, and answers from it. | Likeliest words ; Ground truth ; Seen once ; Ask a tool | C "On why fluent answers fail (LO1), Adam Tauman Kalai..."; G "During post-training and benchmarking, accuracy-only evaluations..."; C "During execution the agent needs 'ground truth'..."; C "OpenAI states that hallucinations are not inevitable..." | C, G; Kalai et al. 4 September 2025 |
-| 6 | mechanism | when an agent is worth it | `process` | Three rungs of a ladder light in turn, single call then fixed workflow then agent, with a cost bar growing at each rung; the footer reads "Climb a rung only when the one below fails a test." | Single call ; Fixed workflow ; Agent ; Cost and latency | C "The lead's decision. The options are a single call..."; G "A technical lead must choose among single-turn prompting..."; G "This concept breaks down in two common ways..." | C, G |
-| 7 | teaching | who does what in the loop | `process` | A bot, a server and a doc sit in a triangle; a marker carries a tool call from the bot to the code that runs the tool, the tool result returns along the dotted path, and the doc (the messages list) gains a line on each trip. | Model ; Our code ; Messages list ; Tool call ; Tool result | C "The model never runs code itself; the surrounding code does."; G "Step by step, the surrounding Python code maintains a messages list..."; G "For a functional professional, the loop works like a remote analyst..." | all briefs |
-| 8 | mechanism, worked example | the five steps traced | `process` | A marker travels a loop of five stops for order 8812: turn one calls get_order(8812) and reads "SKU-42 backordered", turn two calls get_supplier_eta("SKU-42") and reads "48-hour customs delay", turn three holds both facts and the loop stops with a root-cause note; the footer reads "The model stops by answering without asking for a tool." | Reason ; Call a tool ; Read the result ; Decide ; Stop | G "In Operations (functional example), an inventory triage agent starts..."; O "OpenAI's documentation describes the tool-calling flow in exactly these steps..." | G; O for the five steps |
-| 9 | mechanism | the loop in code | `excerpt` | About fifteen lines of the loop in a code panel, with one callout per line group: the for line that caps steps, the model call with tools, the reply appended, the stop check, each requested tool run with an exception turned into an error result, the results appended; MONITOR caption on the model ID claude-sonnet-5-5 in the code. | Step limit ; Model's turn ; Stop decision ; Our code runs it ; Result goes back | C the code excerpt and "The `for` line caps steps..."; C "Data: an analyst agent runs a SQL tool..."; C "Write the loop yourself or use a framework..." | C, G; MONITOR model ID |
-| 10 | click | loops fail in new ways | `comparison` | Two columns, reasoning alone against ReAct (Yao et al., ICLR 2023, HotpotQA), build row by row: hallucination among failures 56% against 0%, reasoning errors including repeated steps 16% against 47%, empty or unhelpful search results none against 23%; the tile reads "Grounding removes invented facts and adds loops that repeat or read nothing useful." | Reasoning alone ; ReAct ; Hallucination ; Reasoning errors ; Empty results | G "The foundational empirical evidence for interleaving reasoning with tool calls is ReAct..."; G "The agent loop commonly breaks down when developers omit an iteration cap..." | G (one brief; fixed 2022 result) |
-| 11 | summary, landing (beat) | recap | `summary` | Five points build one per line in the order taught, with the order 8812 doc as a small anchor, then all light for the hand-off. | Chat answers once, workflows follow steps, agents choose ; Fluent answers are likeliest words, not checked facts ; Use the simplest design that passes tests ; Model asks, our code acts, messages carry on ; Grounded loops invent less but need a cap | scenes 4 to 10 | none |
+| 1 | experience | one question, two answers | `cover` | A person sends the same question to a chat window twice, and two different answer cards come back. | Same question; Two answers | claude "This section supports LO1"; gemini "A large language model (LLM) does not retain" | all briefs |
+| 2 | agenda | segment agenda | `agenda` (5) | numbered chips appear as each item is spoken; the definitions item lists its terms as pills | Define model, token, context window, effort and non-determinism; Test whether zero randomness gives one answer; Trace where the tokens are billed; Compare model tiers on cost and speed; Decide when a smaller model is enough | this plan | none |
+| 3 | module objectives | learning outcomes | `list` (6) | six lines light up one at a time | Choose a model and an effort level; Tell an agent from a chat or workflow; Trace one run of the agent loop; Specify tools with checkable output; Write and version a GCS prompt; Limit an agent and test it | the inputs file, learning outcomes | none |
+| 4 | teaching | terms: LLM, token, context window | `definition` | A page of text breaks into small chips, and the chips slide into a tray of fixed size until it is nearly full. | Token; Context window; Focused input | claude "The context window holds the system prompt", "On window size, the vendors' own pages"; seed "A token is about four characters" | all briefs; the 300 against 113,000 result is one brief; MONITOR on window size |
+| 5 | teaching | term: reasoning effort | `definition` | A dial turns from low to high, and a stack of hidden working grows behind a short answer. | Reasoning effort; Hidden working; Short answer | claude "Effort is set per request", "On variation, Horace He"; seed "Know what the dial controls" | claude and gemini |
+| 6 | teaching | term: non-determinism | `definition` | A model picks the next word from several candidates, and two runs leave the same start on different paths. | Non-determinism; Next word; Two paths | gemini "A large language model (LLM) does not retain"; openai "When you send text to an LLM" | all briefs |
+| 7 | click | temperature 0 still varies | `number` | A counter runs through 1,000 identical requests while the pile of different answers climbs to 80. | 1,000 runs; 80 different answers | claude "On variation, Horace He"; gemini "Empirical evidence overturns three" | the cause: claude and gemini; the figure 80: one brief; contradicted by openai (reconciliation 4, row 1) |
+| 8 | mechanism | token cost grows with the conversation | `process` | A conversation is carried back to the model at every turn, and the bundle on its back gets thicker each trip. | Tokens in; Tokens out; Resent history | claude "The context window holds the system prompt"; seed "Every turn re-sends the whole conversation", "Output tokens cost several times more" | claude, gemini and seed |
+| 9 | mechanism | capability against cost and speed | `comparison` | Two model cards face each other, a small one and a top one, and the monthly bill for the same 2,000 claims rises beside each. | Small tier; Top tier; $1.30 a month; $104 a month | claude "\| Claude Haiku 5.5", "\| Claude Fable 5.2", "A workable order (inference)"; gemini "A technical lead choosing model tier" | claude and gemini for prices; the bill is calculated; MONITOR |
+| 10 | mechanism, worked example | when a smaller model is enough | `process` | Claims go to the small model first; a check passes most of them through and sends the few that fail up to a larger model. | Small model; Check; Larger model | claude "On variation, Horace He", "\| Small first, escalate"; seed "Run cheap first and re-run failures" | one brief and seed for the pattern; one benchmark; MONITOR |
+| 11 | summary, landing (beat) | recap | `summary` (5) | the points build one per line, then all stay lit | The window is limited; Effort buys more working; Answers vary; History is billed again; Start strong, then step down | scenes 4 to 10 | none |
 
-MONITOR flags: model ID `claude-sonnet-5-5` in on-screen code (scene 9).
-Pronunciations: Anthropic; Kalai (kah lie); Simon Willison; LLM (L L M); ReAct (ree act); SKU (skew); HotpotQA (hot pot Q A); Yao (yow).
+MONITOR flags: window sizes (scene 4); list prices and the monthly bill (9); the cascade result (10).
+Pronunciations: Claude Haiku 5.5, Claude Fable 5.2, GPT-6 Luna (G P T six Luna), GPT-6.3 Astra (G P T six point three Astra). LLM is said as letters.
+
+Arithmetic for scene 9: 2,000 claims, 4,000 tokens in and 500 out each, so 8 million in and 1 million out a month, no caching. Small tier ($0.10 and $0.50 per million): $0.80 + $0.50 = $1.30. Middle ($2 and $10): $26. Top ($8 and $40): $104. The top tier costs 80 times the small one. The token counts are assumed; say so in the caption.
+
+The cover's subtitle carries the module's shared idea: An agent is a model we give a goal, tools and limits.
+
+The picture follows the voice: when the narration moves to a new example or claim, the scene shows that one.
+
+## The worked example, shared facts
+
+The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+
+- A finance team handles 2,000 expense claims a month.
+- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
+- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
+- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
+- Claim 219: conference fee, $640. Above $500, so hand back to a person.
+- Claim 999: no such claim in the file.
+- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
+- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+
+It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 
 ## Deferred: no scene, no narration
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
-
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent

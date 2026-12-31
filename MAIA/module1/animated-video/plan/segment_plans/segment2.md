@@ -1,62 +1,71 @@
-# Segment 2: Defining a Tool
+# Segment 2: What an Agent Is
 
-Module: Foundations and Prompting for Agents. Written for the worker of this segment alone: everything the segment needs is in this file. The module-level plan is `../segment-plan.md`; do not read it for this segment.
+> Complete for this segment's worker. The module-level plan is `../segment-plan.md`; do not read it for this segment.
 
-Previous segment: The Agent Loop. It closes on: count the turns in one saved run before trusting the answer, and a hand-off to what the model is told about each tool.
-Next segment: When Tools Fail. It opens on: a timeout reported as "no such order".
+Module: Foundations and Prompting for Agents. Profile `maia`. Estimated length: 9 scenes, about 8.1 minutes (1375 words).
+
+Previous segment: How Models Behave. It closes on: a model that only answers is half the story.
+Next segment: The Agent Loop. It opens on following one claim through a run, step by step.
 Refer to other segments by content or title, never by number.
 
 ## Learning outcomes this segment serves
 
 | LO | After this module, a learner can |
 |---|---|
-| 5 | Set up a project for a piece of their own work, state what each tool in it can read, do and remember, and specify a tool for the coding agent to build with its inputs, outputs, failure behaviour, and structured output a script can check. |
+| 2 | Understand how agents extend the core capabilities of LLMs, and what an agent really is: a model in a loop with tools and memory, as distinct from a chat or a fixed workflow |
 
 ## Topic and coverage
 
 | Topic (inputs' wording) | Subtopics | This segment's scenes |
 |---|---|---|
-| 2. Tools: tool definitions; input schemas; tool results; what happens when a tool fails | tool definitions; input schemas | 2: 3 to 10 |
+| What an agent is | a model in a loop with tools and memory; chat against fixed workflow against agent | a model in a loop with tools and memory: scenes 3, 4 and 5; chat against fixed workflow against agent: scenes 6, 7 and 8 |
 
 ## Terms this segment defines
 
-tool definition, input schema, tool call.
+agent, loop, tool (scene 3); memory (5); chat, fixed workflow (6).
 
 ## The experience it opens on
 
-a lookup called with an order number nobody gave.
+Asking a colleague a question, and handing a colleague a job to sort out.
 
 ## The segment
 
-LOs: 5. Topic 2, subtopics tool definitions and input schemas. Job: define a tool, show what the model sees, build a description and a schema, state what each tool can read, do and remember, and write a tool spec a coding agent could build from. Opens on: a lookup called with an order number nobody gave. Closes on: read a tool's description aloud to a colleague who has never seen the system, and a hand-off to what comes back when the tool runs or fails. Folded in: namespacing tool names (scene 5 narration); strict mode's latency cost on many tools (scene 6 narration). Running example: the shipment agent's `get_order` and `draft_customer_email`.
+LOs: 2. Topic 2, all subtopics. Job: define an agent by its parts, then separate it from a chat and a fixed workflow with one test: who picks the next step. Opens on: a question asked against a job handed over. Closes on: before you say agent, ask who picks the next step. Hand-off: that choice happens inside a loop, and the loop is short enough to read. Folded in: the two vendors' different use of the word workflow (one sentence in scene 6); signs that an agent is worth it (scene 8). Worked example: claim 231, the taxi with no receipt (scene 7).
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
-| 1 | experience | a guessed parameter | `cover` | A person asks "Where is my order?" with no number; a bot calls get_order with an invented order number; the call goes through to the server; then the question "What does the model actually know about a tool?" | Where is my order? ; get_order ; Invented number ; Call goes through | G "Tool use breaks down when models guess unprovided parameters..." (moved from a weather lookup to an order lookup) | G |
-| 2 | agenda | segment agenda | `agenda` | Five numbered chips appear one per voice line, the definitions chip carrying tool definition, input schema and tool call as small pills. | Tool definition, input schema, tool call ; What the model receives about every tool ; Descriptions that say when not to use ; A schema that rejects invented fields ; What each tool can read, do, remember | this plan | none |
-| 3 | teaching | terms defined | `definition` | Three pills build in turn over one service-desk form that names itself, lists required fields and returns a receipt: the form's name and plain description (tool definition), its list of fields written in JSON (input schema), the bot's request to use it with our code deciding whether it runs (tool call). | Tool definition ; Input schema ; Tool call ; Service-desk form | C "A tool is a capability you hand the model..."; G "For a non-technical professional, a tool definition works like an internal service-desk form..." | all briefs |
-| 4 | mechanism | what the model receives | `comparison` | Two cards face each other: on the left a stack of input blocks where the tool block grows as tools are added, costing tokens each turn; on the right the things our code controls (whether the call runs, what the tool can touch, what comes back); the line "The model only asks." lights on both. | Model sees ; Our code controls ; Tokens each turn ; The model only asks | G "Mechanistically, every API call with tools enabled injects tool names, descriptions..."; C "The model only requests a call. Your code decides what the tool can read, do and remember." | C, G |
-| 5 | mechanism | the description | `excerpt` | A short text panel holds the description of get_order in four line groups, with one callout per group (what it does, when to use it, when not, with "Do not use for name searches; ask for the order number", and a caveat); the caption quotes Anthropic calling detailed descriptions "by far the most important factor in tool performance". | What it does ; When to use it ; When not to ; The caveat | G "Anthropic's tool-definition documentation identifies writing detailed descriptions..."; G the `crm_lookup_account` excerpt; C "Tool descriptions deserve 'just as much prompt engineering attention...'" | C, G; quote G only |
-| 6 | mechanism | the schema | `excerpt` | A code panel shows the get_order schema in four line groups: the required order_id field, its format, additionalProperties false, strict true, one callout each; the tile reads "A call can match the schema and still be the wrong call." | Required field ; Its format ; No invented fields ; Strict | C the schema excerpt ("Format INV- plus 6 digits", renamed to an order format); C "A schema-valid call can still be the wrong call..."; G "Enabling strict: true across many complex tools can hit grammar-compilation limits..." | C, G |
-| 7 | mechanism | read, do, remember | `comparison` | Three rows build for the shipment agent's tools against two columns: get_order reads one order record, changes nothing, remembers nothing; draft_customer_email writes a draft, cannot send, remembers nothing; lookup_policy reads only the policy library, remembers nothing; the tile reads "A read-only tool can be wrong, and it cannot do damage." | get_order ; draft_customer_email ; lookup_policy ; Can read and do ; Remembers | C "HR: a `lookup_policy(country, topic)` tool can read only the policy library..."; G "an accounts-payable agent receives two distinct tools: a read-only..."; C "Narrow, read-only tools reduce risk but add calls and latency." | C, G; read, do, remember framing stated as practice |
-| 8 | mechanism | few broad tools or many narrow ones | `comparison` | Two cards face each other: on the left many narrow tools, each safe and simple, with the token cost and the choice getting heavier as each is added; on the right one consolidated pull-request tool with an action field covering five actions, which lowers the chance of a wrong pick. | Many narrow tools ; Few broad tools ; Action field ; Wrong pick | G "A technical lead must decide how many tools to expose..."; G "In Software Engineering (technical example), a repository triage agent uses a consolidated github_pr..."; C "Choose between few broad tools and many narrow ones..." | C, G |
-| 9 | mechanism | a tool spec a coding agent can build | `process` | A doc for get_order fills with five parts in turn, each stamped as the voice names it, then travels along a dotted path to a bot labelled coding agent that can build from it. | Name and purpose ; Inputs ; Output ; Failure behaviour ; Read, do, remember | C "The idea (LO5). A tool is a capability..."; O "For each tool, we consider: input types, output types, permissions..."; G "a tool definition works like an internal service-desk form: it states the form's name..." | C, O, G |
-| 10 | click | the tool matters more than the prompt | `comparison` | Two time bars face each other, ours mostly prompt polishing and Anthropic's mostly tools; the tile reads that switching to absolute file paths made Anthropic's tool use "flawless". | Our time ; Anthropic's time ; Prompt ; Tools | C "Anthropic reports spending more time on tools than on the overall prompt..."; C, G "Poka-yoke your tools..." | C (one brief); poka-yoke C, G |
-| 11 | summary, landing (beat) | recap | `summary` | Five points build one per line in the order taught, with the get_order doc as a small anchor, then all light for the hand-off. | Tool: name, description, schema of accepted fields ; Every definition rides on every call ; The description says when not to use it ; Each tool states what it reads, does, remembers ; Time spent on tools pays back | scenes 3 to 10 | none |
+| 1 | experience | asking against delegating | `cover` | One person asks a colleague a question and gets an answer; then they hand over a folder and the colleague walks off with it. | Ask; Hand over | claude "This section supports LO2"; gemini "A bare chat model is like" | all briefs |
+| 2 | agenda | segment agenda | `agenda` (4) | numbered chips appear as each item is spoken; the definitions item lists its terms as pills | Define agent, loop, tool and memory; Show who runs the tool; Compare chat, fixed workflow and agent; Decide when an agent is worth it | this plan | none |
+| 3 | teaching | terms: agent, loop, tool | `definition` | A ring forms around a model, a path circles it, and a tool clips on to the ring. | Agent; Loop; Tool | claude "A run starts with a request", "Two traps matter for teaching"; gemini "A bare chat model is like" | all briefs |
+| 4 | mechanism | the model asks, the software acts | `process` | A request slip leaves the model, the software around it opens a records drawer, and the result travels back. | Model asks; Software runs; Result returns | claude "A run starts with a request"; gemini "Mechanically, each iteration divides work" | all briefs |
+| 5 | mechanism | term: memory, within a run and across runs | `comparison` | On one card a notepad fills during a run and is cleared; on the other a labelled file stays in the cabinet for next time. | Within a run; Across runs | claude "Memory needs care"; gemini "Mechanically, the architectural boundary" | claude and gemini; contradicted on the definition (reconciliation 4, row 9) |
+| 6 | mechanism | chat against fixed workflow | `comparison` | A person points to each next step on one card; on the other, a printed route decides every step in advance. | Chat; Fixed workflow; Who picks next | claude "\| Who picks the next step", "Two traps matter for teaching"; gemini "Mechanically, the architectural boundary" | claude and gemini |
+| 7 | mechanism, worked example | an agent picks its own next step | `process` | Claim 231 moves along a path the model draws as it goes: look up the claim, find no receipt, check the policy, return a refusal with the rule. | Claim 231; No receipt; Check policy; Refuse | claude "**HR (constructed, on the pattern", "This section supports LO2" | one brief for the pattern; the case is illustrative |
+| 8 | mechanism | what an agent costs, and when it is worth it | `number` | A token bar for a chat stands at one, and the agent's bar climbs to four times its height. | Chat; Agent; 4 times the tokens | claude "Agents also cost more", "Both vendors advise starting"; gemini "A technical lead choosing between chat" | the figure: one brief; the advice: claude and gemini; MONITOR |
+| 9 | summary, landing (beat) | recap | `summary` (4) | the points build one per line, then all stay lit | A model in a loop; Tools let it act; Memory lives outside the model; Who picks the next step | scenes 3 to 8 | none |
 
-MONITOR flags: none.
-Pronunciations: JSON (jay son); poka-yoke (poe kah yoh kay); SWE-bench (swee bench).
+MONITOR flags: four times the tokens of a chat, June 2025, one vendor's data (scene 8).
+Pronunciations: Anthropic; OpenAI (open A I).
+
+The picture follows the voice: when the narration moves to a new example or claim, the scene shows that one.
+
+## The worked example, shared facts
+
+The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+
+- A finance team handles 2,000 expense claims a month.
+- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
+- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
+- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
+- Claim 219: conference fee, $640. Above $500, so hand back to a person.
+- Claim 999: no such claim in the file.
+- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
+- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+
+It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 
 ## Deferred: no scene, no narration
 
-From `module1/module-inputs.md`. None gets a scene or narration; another process plans and builds them.
-
-- Hands-on exercises: 1. Refund Decision Agent. 2. Harness Stress Test.
-- Take-home: 1. Leave Request Agent.
-- Mentored Learning Session (MLS) Case Studies: 1. Choosing the Model for an Invoice Query Agent.
-
-Brief and seed passages that describe a learner exercise, also deferred:
-- C "For LO5, learners write a three-line card per tool (what it can read, do and remember), then hand the Section 3 tool spec to the coding agent to build." The video teaches what the card and the spec contain (segment 2, scenes 7 and 9), never the act of writing them.
-- C "Learners run both against the same eval set and compare accuracy, cost and latency."
-- S "Success Criteria Planner" (the paste-in planner) and S "Prompt Planner [OPTIONAL]" (the grilling prompt).
-- C "Anthropic also notes that product managers and salespeople 'can use Claude Code to contribute an eval task as a PR'" (tool setup, not taught here).
+- Hands-on exercises: Refund Decision Agent; Harness Stress Test
+- Mentored Learning Session (MLS) Case Studies: Choosing the Model for an Invoice Query Agent
+- Take-home: Leave Request Agent

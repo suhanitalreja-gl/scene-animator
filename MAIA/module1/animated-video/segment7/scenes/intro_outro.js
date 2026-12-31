@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["What the prompt holds", "Role, rules, tool guidance and stop rules all live there."], ["Give the reason", "Each instruction says what to do and why it matters."], ["Examples cover the edges", "A few examples show the cases the rules leave unclear."], ["Test it on a colleague", "Someone new to the job reads it, and we note where they get lost."]], "known": "The pallet agent", "unknown": "Any agent prompt", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [2, 0.0], "p4": [3, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
+  const CFG = {"points": [["Start with a prompt", "A prompt is enough when a person reviews every output."], ["Least privilege", "An allowlist grants only the tools the job requires."], ["Hard limits", "Caps on steps, time and cost stop a runaway run."], ["Validate both ends", "Schema checks keep malformed output out of downstream systems."]], "known": "Expense claims", "unknown": "Any unattended agent", "q": {"p1": [1, 0.0], "p2": [2, 0.0], "p3": [3, 0.0], "p4": [4, 0.0], "known": [5, 0.0], "unknown": [6, 0.0], "output": [7, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

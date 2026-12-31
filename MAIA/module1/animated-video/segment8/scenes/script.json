@@ -1,5 +1,5 @@
 {
-  "title": "Foundations and Prompting for Agents: Prompts as Code",
+  "title": "Foundations and Prompting for Agents: Testing an Agent",
   "module": "Foundations and Prompting for Agents",
   "segment": 8,
   "profile": "maia",
@@ -11,1475 +11,1486 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 31
+      "minDuration": 32
     },
     {
       "id": "s01",
-      "title": "Prompts as Code",
-      "tagline": "One Friday fix, three red cases on Monday",
+      "title": "Testing an Agent",
+      "tagline": "From one clean demo to a measured pass rate",
       "bg": "bg.png",
       "layout": "cover",
       "cues": [
         {
           "id": "s01c1",
-          "text": "Suppose an operations lead’s shipment agent keeps telling",
-          "dur": 3.7,
-          "beat": "The shipment prompt document appears"
+          "text": "Let’s start with a product review",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c2",
-          "text": "customers that late parcels are on time.",
+          "text": "for an agent that’s close to release.",
           "dur": 3.3,
-          "beat": "Grey text lines fill in the document"
+          "beat": ""
         },
         {
           "id": "s01c3",
-          "text": "On Friday afternoon she opens the agent’s prompt,",
-          "dur": 3.7,
-          "beat": "The Friday's edit pill appears above the document"
+          "text": "The demo ran cleanly, and then someone asks for the failure rate.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s01c4",
-          "text": "adds one short line telling it",
+          "text": "Nobody in the room has one.",
           "dur": 2.8,
-          "beat": "A blue new line slides into the document"
+          "beat": ""
         },
         {
           "id": "s01c5",
-          "text": "to quote the courier’s own delay notice, and the complaint clears.",
-          "dur": 4.9,
-          "beat": "A green tick lands on the document corner"
+          "text": "That number comes from evaluation, which means testing the agent",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s01c6",
-          "text": "She goes home pleased.",
-          "dur": 2.0,
-          "beat": "The tick pulses once"
+          "text": "systematically against defined success criteria.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s01c7",
-          "text": "On Monday the team runs its saved test cases,",
+          "text": "A demo shows that the agent can succeed once,",
           "dur": 4.1,
-          "beat": "The Monday's red cases pill appears on the right"
+          "beat": ""
         },
         {
           "id": "s01c8",
-          "text": "the fixed set of requests that every change has to pass,",
-          "dur": 4.9,
-          "beat": "Three case tiles appear one by one"
+          "text": "on an input somebody chose.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s01c9",
-          "text": "and three of them fail.",
-          "dur": 2.4,
-          "beat": "Each case tile gets a red outline and a stop badge"
+          "text": "The model is non-deterministic,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s01c10",
-          "text": "Nothing else changed over the weekend,",
-          "dur": 2.8,
-          "beat": "The new blue line gets a yellow outline"
+          "text": "so the same input can produce a different run tomorrow.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s01c11",
-          "text": "so the Friday line is the suspect.",
-          "dur": 3.3,
-          "beat": "A warning badge lands on the blue line"
+          "text": "Evaluation gives us a pass rate,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s01c12",
-          "text": "But is it the cause?",
-          "dur": 2.4,
-          "beat": "A navy question circle appears between document and cases"
+          "text": "the share of test cases the agent gets right.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s01c13",
-          "text": "Nobody can say, because someone edited the prompt in place",
-          "dur": 4.5,
-          "beat": "The older document lines start to fade"
+          "text": "Its limit is coverage, the share of real inputs the test represents,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s01c14",
-          "text": "and last week’s wording is gone.",
-          "dur": 2.8,
-          "beat": "The older lines fade to blank"
+          "text": "because production will send inputs that nobody tested.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s01c15",
-          "text": "Practitioners call this pattern whack-a-mole,",
-          "dur": 2.4,
-          "beat": "The three red cases bob up and down in turn"
+          "text": "So a release decision rests on a two-part question.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s01c16",
-          "text": "where fixing one case breaks another without warning,",
-          "dur": 3.7,
-          "beat": "One case turns blue as another turns red"
+          "text": "How do we build a first evaluation for an agent,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s01c17",
-          "text": "and it is most common in a sprawling prompt",
-          "dur": 4.1,
-          "beat": "Two more highlighted lines are stuffed into the document"
-        },
-        {
-          "id": "s01c18",
-          "text": "with an edge case stuffed in for every complaint.",
-          "dur": 4.1,
-          "beat": "The stuffed lines pulse"
-        },
-        {
-          "id": "s01c19",
-          "text": "We have all made a change like hers.",
-          "dur": 3.7,
-          "beat": "The whole picture fades out"
-        },
-        {
-          "id": "s01c20",
-          "text": "The cure is a record of what changed and why,",
-          "dur": 4.5,
-          "beat": "The large label What changed? appears"
-        },
-        {
-          "id": "s01c21",
-          "text": "kept beside the prompt itself.",
-          "dur": 2.4,
-          "beat": "The smaller label and why? appears under it"
-        },
-        {
-          "id": "s01c22",
-          "text": "So what does that record look like, and where do we keep it?",
-          "dur": 5.8,
-          "beat": "A record document appears under the question"
+          "text": "and how far can we trust the pass rate it gives us?",
+          "dur": 5.3,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s02",
-      "title": "What this segment covers",
-      "tagline": "Five questions, in the order we would need them",
+      "title": "What this video covers",
+      "tagline": "Build the eval, question the score, fix the cause",
       "bg": "bg.png",
       "layout": "agenda",
       "cues": [
         {
           "id": "s02c1",
-          "text": "That Friday fix raises five questions,",
-          "dur": 2.8,
-          "beat": "A dotted spine appears down the left"
+          "text": "We can’t judge a pass rate until we know what sits behind it,",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s02c2",
-          "text": "and we take them in the order we would need to answer them.",
-          "dur": 5.8,
-          "beat": "Five numbered circles appear one after another"
+          "text": "so we’ll build the evaluation first and question it afterwards.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "First we define task and goal,",
-          "dur": 2.8,
-          "beat": "The first chip text appears"
+          "text": "First, we’ll define eval, test set and trace.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s02c4",
-          "text": "and sort any piece of work with one question.",
-          "dur": 4.1,
-          "beat": "Two term pills, task and goal, appear beside it"
+          "text": "Next, we’ll write success criteria that take minutes to check,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s02c5",
-          "text": "Then we build a prompt from its three blocks, which we call G/T C S.",
-          "dur": 6.6,
-          "beat": "The second chip text and the G/T C S pill appear"
+          "text": "and build twenty test cases before the first feature.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s02c6",
-          "text": "Next we tell two shorthand forms apart, TCR and GCS,",
+          "text": "Then we’ll look at what the pass rate leaves out,",
           "dur": 4.5,
-          "beat": "The third chip text and the TCR and GCS pills appear"
+          "beat": ""
         },
         {
           "id": "s02c7",
-          "text": "one for each kind of work.",
+          "text": "including sample size and live traffic.",
           "dur": 2.8,
-          "beat": "The two term pills light up"
+          "beat": ""
         },
         {
           "id": "s02c8",
-          "text": "After that we keep the prompt in a versioned file",
+          "text": "And finally, we’ll match the fix to the failure mode,",
           "dur": 4.5,
-          "beat": "The fourth chip text appears"
+          "beat": ""
         },
         {
           "id": "s02c9",
-          "text": "that records the reason for each change.",
+          "text": "the specific way the agent went wrong,",
           "dur": 3.3,
-          "beat": "A small file document appears beside the chip"
+          "beat": ""
         },
         {
           "id": "s02c10",
-          "text": "And last we rerun every test case after every change,",
-          "dur": 4.5,
-          "beat": "The fifth chip text appears"
-        },
-        {
-          "id": "s02c11",
-          "text": "which is the step that would have caught Monday’s failures on Friday.",
-          "dur": 5.3,
-          "beat": "A green tick appears on the fifth chip"
+          "text": "because a mismatched fix adds cost and leaves the root cause in place.",
+          "dur": 5.8,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s03",
-      "title": "Task against goal",
-      "tagline": "A known output, or an outcome with an open route",
+      "title": "Eval, test set and trace",
+      "tagline": "Three terms that make an evaluation repeatable",
       "bg": "bg.png",
-      "layout": "comparison",
+      "layout": "definition",
       "cues": [
         {
           "id": "s03c1",
-          "text": "Consider two requests that land on the same finance desk in one week.",
-          "dur": 5.8,
-          "beat": "Two empty cards appear facing each other"
+          "text": "An evaluation only counts as evidence if we can repeat it,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c2",
-          "text": "The first says to convert the expense export",
-          "dur": 3.7,
-          "beat": "The expense request text appears in the left card"
+          "text": "and three terms make that possible.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s03c3",
-          "text": "into one summary line per cost centre.",
-          "dur": 3.3,
-          "beat": "The request text completes"
+          "text": "The first is the eval,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s03c4",
-          "text": "We know what the answer looks like, we could write the steps,",
-          "dur": 5.3,
-          "beat": "Three small numbered step circles appear in the left card"
+          "text": "a repeatable test that scores an agent against success criteria.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s03c5",
-          "text": "and we’d recognise a finished one at a glance.",
-          "dur": 4.1,
-          "beat": "A green tick appears on the left card"
+          "text": "We run it on every change to the model, the prompt or the tools,",
+          "dur": 6.2,
+          "beat": ""
         },
         {
           "id": "s03c6",
-          "text": "That is what we call a task:",
+          "text": "and compare the score with a baseline,",
           "dur": 3.3,
-          "beat": "The Task heading pill appears on the left card"
+          "beat": ""
         },
         {
           "id": "s03c7",
-          "text": "a bounded piece of work with a known output.",
-          "dur": 4.1,
-          "beat": "The Known output tag with a document icon appears"
+          "text": "the result from the version before.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s03c8",
-          "text": "The work itself is the boundary,",
-          "dur": 2.8,
-          "beat": "A solid blue outline closes around the left card content"
+          "text": "The second is the test set, a fixed collection of test cases,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s03c9",
-          "text": "so the prompt states the output exactly and needs no stopping rule.",
-          "dur": 5.3,
-          "beat": "The outline holds; the left card stays lit"
+          "text": "each pairing an input with its expected output.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s03c10",
-          "text": "The second request says to find out",
-          "dur": 3.3,
-          "beat": "The cost request text appears in the right card"
+          "text": "Why fixed?",
+          "dur": 1.2,
+          "beat": ""
         },
         {
           "id": "s03c11",
-          "text": "why operating costs came in above plan,",
+          "text": "Because if the cases change between versions,",
           "dur": 3.3,
-          "beat": "The request text continues"
+          "beat": ""
         },
         {
           "id": "s03c12",
-          "text": "using only the finance folder.",
-          "dur": 2.4,
-          "beat": "The request text completes"
+          "text": "a higher score could mean a better agent or an easier test.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s03c13",
-          "text": "Which files come first,",
-          "dur": 2.0,
-          "beat": "A question circle appears in the right card"
+          "text": "The third is the trace, the saved log of one run:",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c14",
-          "text": "what counts as a driver,",
-          "dur": 2.4,
-          "beat": "A second question circle appears"
+          "text": "the request, every tool call, every result and the final decision.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c15",
-          "text": "and when is the evidence enough?",
-          "dur": 2.8,
-          "beat": "A third question circle appears"
+          "text": "The score tells us that a case failed,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s03c16",
-          "text": "Nobody has written any of that down,",
-          "dur": 3.3,
-          "beat": "The question circles dim; a dotted open route draws in"
+          "text": "and the trace gives us observability, a view of each step.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c17",
-          "text": "and the agent will search, read and act along the way.",
-          "dur": 4.9,
-          "beat": "A small bot travels the dotted route"
+          "text": "Picture a finance team whose agent decides expense claims.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s03c18",
-          "text": "We call this a goal,",
-          "dur": 2.4,
-          "beat": "The Goal heading pill appears on the right card"
+          "text": "Its test set is a batch of claims with known outcomes,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c19",
-          "text": "an outcome we want reached where the route is open.",
-          "dur": 4.5,
-          "beat": "The right card outline lights"
+          "text": "and every run saves a trace.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s03c20",
-          "text": "A goal needs two additions that a task never does.",
-          "dur": 4.5,
-          "beat": "Two empty slots appear at the foot of the right card"
+          "text": "So there are three things to ask any agent vendor for:",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s03c21",
-          "text": "A stopping condition tells the agent",
-          "dur": 2.8,
-          "beat": "A red stop badge fills the first slot"
-        },
-        {
-          "id": "s03c22",
-          "text": "when it is finished or out of budget.",
-          "dur": 3.7,
-          "beat": "The Needs a stop label appears; the badge pulses"
-        },
-        {
-          "id": "s03c23",
-          "text": "A hand-back trigger names the judgement calls we keep for ourselves.",
-          "dur": 4.9,
-          "beat": "A hand-back arrow fills the second slot with its label"
+          "text": "its test set, its baseline and the trace of a failed run.",
+          "dur": 5.3,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s04",
-      "title": "One question sorts the work",
-      "tagline": "Could we write the steps ourselves?",
+      "title": "Success criteria a script can grade",
+      "tagline": "Binary, independent of the reviewer, checked in seconds",
       "bg": "bg.png",
-      "layout": "process",
+      "layout": "comparison",
       "cues": [
         {
           "id": "s04c1",
-          "text": "So how do we sort the next request without arguing about it?",
-          "dur": 5.3,
-          "beat": "The gate tile with the one question appears over a dotted gate"
+          "text": "Every score depends on the success criterion behind it,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c2",
-          "text": "One question settles most cases: could we write the steps ourselves,",
-          "dur": 4.9,
-          "beat": "The tile glows"
+          "text": "the testable statement that decides a pass.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c3",
-          "text": "and would we want the agent to follow them?",
-          "dur": 4.1,
-          "beat": "The tile glows stronger"
+          "text": "A good criterion is binary, so the answer is yes or no,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s04c4",
-          "text": "If the answer is yes, it is a task.",
-          "dur": 4.1,
-          "beat": "The Task zone and its dotted route appear"
+          "text": "and two reviewers grading independently would reach the same verdict.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s04c5",
-          "text": "Rewriting a launch email to fit a word limit passes that test,",
-          "dur": 5.3,
-          "beat": "The Rewrite email item flies through the gate to the Task zone"
+          "text": "If they’d disagree, the pass rate partly measures the reviewer,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s04c6",
-          "text": "and so does routing support tickets by a rule we already know.",
-          "dur": 5.3,
-          "beat": "The Route tickets item flies to the Task zone"
+          "text": "and we can’t compare it across releases.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c7",
-          "text": "Now take a review of the courier’s on-time performance",
-          "dur": 4.1,
-          "beat": "The Courier performance item appears at the start"
+          "text": "Each check should also take seconds,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s04c8",
-          "text": "for last quarter.",
-          "dur": 1.6,
-          "beat": "The item holds at the gate"
+          "text": "so the full set takes a few minutes,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c9",
-          "text": "Which late shipments matter, and how should we group them by cause?",
-          "dur": 5.3,
-          "beat": "A question circle appears on the item"
+          "text": "because teams skip a slow eval when a release is late.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s04c10",
-          "text": "The steps depend on what the agent finds in the shipment log,",
+          "text": "And we grade the outcome, never the agent’s own claim of success.",
           "dur": 5.3,
-          "beat": "A shipment log document appears under the item"
+          "beat": ""
         },
         {
           "id": "s04c11",
-          "text": "so we couldn’t write them in advance.",
-          "dur": 3.3,
-          "beat": "The question circle pulses"
+          "text": "An agent can state with confidence that it’s finished",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s04c12",
-          "text": "The answer is no, which makes it a goal,",
-          "dur": 4.1,
-          "beat": "The Goal zone appears and the item flies into it"
+          "text": "when the work is wrong.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s04c13",
-          "text": "and a goal needs a stop line before we send it.",
-          "dur": 4.9,
-          "beat": "A red stop badge appears on the item"
+          "text": "For our expense claims,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s04c14",
-          "text": "In everyday terms, a one-off prompt in a chat is usually a task,",
-          "dur": 5.8,
-          "beat": "The caption One-off prompt appears in the Task zone"
+          "text": "“handles claims well” is open to interpretation.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c15",
-          "text": "and long-running delegated work toward an outcome is usually a goal.",
-          "dur": 4.9,
-          "beat": "The caption Delegated work appears in the Goal zone"
+          "text": "“The decision matches the expected output” is testable,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "The question does the sorting, and it also tells us how much to write:",
-          "dur": 6.2,
-          "beat": "The gate tile glows again"
+          "text": "because the finance team labels each test claim in advance.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "an exact output for a task,",
-          "dur": 2.8,
-          "beat": "The caption Exact output appears under the Task zone"
+          "text": "Claim two oh four is a hotel,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "and an outcome with a stop and a hand-back for a goal.",
+          "text": "two nights for three hundred and eighty dollars, with a receipt.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "Policy allows two hundred a night, so the expected output is approve.",
           "dur": 5.3,
-          "beat": "The caption Stop and hand-back appears under the Goal zone"
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "Can a script act as the grader here?",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "Yes, because it only compares two values.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "That keeps the eval cheap enough to run on every change.",
+          "dur": 4.9,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s05",
-      "title": "Three blocks in every prompt",
-      "tagline": "Goal or task, context, success criteria",
+      "title": "Twenty test cases before features",
+      "tagline": "A baseline first, then failures extend the coverage",
       "bg": "bg.png",
-      "layout": "excerpt",
+      "layout": "process",
       "cues": [
         {
           "id": "s05c1",
-          "text": "With the work sorted, what does the prompt itself contain?",
-          "dur": 4.5,
-          "beat": "The prompt document frame appears with its file bar"
+          "text": "With criteria a script can grade, we build about twenty test cases,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s05c2",
-          "text": "For the shipment agent,",
-          "dur": 2.0,
-          "beat": "The frame holds; the shipment label appears"
+          "text": "and we do it before the first feature.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s05c3",
-          "text": "the first block says what the agent should accomplish,",
-          "dur": 4.1,
-          "beat": "The goal heading and its sentence appear; the first callout appears"
+          "text": "Why so early?",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s05c4",
-          "text": "in one or two sentences,",
-          "dur": 2.4,
-          "beat": "The first block is highlighted"
+          "text": "Because any change to a prompt,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c5",
-          "text": "since models respond best to clear, direct instructions.",
-          "dur": 3.7,
-          "beat": "The first callout subtext appears"
+          "text": "a tool or a model can cause a regression,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s05c6",
-          "text": "For a goal, the stop and the hand-back sit in this block too.",
-          "dur": 5.8,
-          "beat": "The stop and hand-back lines appear in the first block"
+          "text": "where something that worked stops working.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c7",
-          "text": "The second block gives the context,",
-          "dur": 2.8,
-          "beat": "The context heading appears and the second callout appears"
+          "text": "Without a baseline, users may find it first.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s05c8",
-          "text": "and it usually takes the most room.",
-          "dur": 3.3,
-          "beat": "The second block is highlighted"
+          "text": "Anthropic recommends starting with twenty to fifty cases,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s05c9",
-          "text": "Models generalise from the reason behind an instruction,",
+          "text": "since early changes tend to have large effects",
           "dur": 3.7,
-          "beat": "The first context line appears"
+          "beat": ""
         },
         {
           "id": "s05c10",
-          "text": "so we name the audience, say what happens with the result,",
-          "dur": 4.9,
-          "beat": "The second callout subtext appears"
+          "text": "that a small set can detect.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c11",
-          "text": "and list the exact files to rely on and nothing else.",
-          "dur": 4.9,
-          "beat": "The second context line appears"
+          "text": "Then we run the agent, read the failures and add what we missed.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s05c12",
-          "text": "The third block holds the success criteria, five to seven lines,",
-          "dur": 4.9,
-          "beat": "The criteria heading appears and the third callout appears"
+          "text": "Composition matters as much as size.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s05c13",
-          "text": "most important first, each one answerable yes or no in under a minute.",
-          "dur": 5.8,
-          "beat": "Criteria lines one to three appear in turn"
+          "text": "Routine cases alone inflate the pass rate, so we add edge cases,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s05c14",
-          "text": "Writing them forces us to decide what a good result looks like",
-          "dur": 5.3,
-          "beat": "The third block is highlighted"
+          "text": "which sit at the limits of the policy, and adversarial inputs,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s05c15",
-          "text": "before we send the prompt, and most people skip that step.",
-          "dur": 4.9,
-          "beat": "Criteria lines four and five appear"
+          "text": "which try to argue the agent out of its rules.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s05c16",
-          "text": "The same list later becomes the sheet we grade the output against.",
-          "dur": 5.3,
-          "beat": "Green ticks appear beside the criteria"
+          "text": "For the expense claims, that’s eight routine approvals,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s05c17",
-          "text": "Every prompt we write from here has these three blocks in this order.",
-          "dur": 5.8,
-          "beat": "All three blocks and callouts light together"
+          "text": "five outside policy, three with missing data,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s05c18",
-          "text": "We call the template G/T C S, for goal or task,",
+          "text": "two above the five hundred dollar limit that sends a claim",
           "dur": 4.9,
-          "beat": "The G/T C S pill appears"
+          "beat": ""
         },
         {
           "id": "s05c19",
-          "text": "context and success criteria.",
-          "dur": 2.0,
-          "beat": "The pill pulses over the three callouts"
+          "text": "to a person, and two adversarial.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "We run each case three times, because the model is non-deterministic,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "and it passes only when all three runs are correct.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "That triples the inference cost of the eval,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "and it tests for consistency.",
+          "dur": 2.4,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s06",
-      "title": "TCR against GCS",
-      "tagline": "One names the output, the other adds a stop and a hand-back",
+      "title": "Root cause in the trace",
+      "tagline": "Read the run in order, to the first step that failed",
       "bg": "bg.png",
-      "layout": "comparison",
+      "layout": "excerpt",
       "cues": [
         {
           "id": "s06c1",
-          "text": "Remember the two kinds of work, task and goal?",
-          "dur": 4.1,
-          "beat": "Two empty cards appear facing each other"
+          "text": "When a case fails, the trace leads us to the root cause,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s06c2",
-          "text": "Each gets its own shorthand for the same three blocks.",
-          "dur": 4.5,
-          "beat": "The captions Task form and Goal form appear"
+          "text": "the first step that went wrong.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s06c3",
-          "text": "For task-oriented work we use TCR.",
+          "text": "We read it in execution order,",
           "dur": 2.8,
-          "beat": "The TCR heading pill appears on the left card"
+          "beat": ""
         },
         {
           "id": "s06c4",
-          "text": "It states the output exactly and stops there,",
-          "dur": 3.7,
-          "beat": "An Exact output tile appears"
+          "text": "because an early error propagates through every step after it.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s06c5",
-          "text": "since current models follow instructions literally.",
-          "dur": 2.8,
-          "beat": "A thin end bar closes under the tile"
+          "text": "We check three things: what the agent retrieved,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s06c6",
-          "text": "A request that says can you suggest changes gets suggestions,",
-          "dur": 4.5,
-          "beat": "The first example row appears"
+          "text": "which step it skipped, and what it decided on that evidence.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s06c7",
-          "text": "while change this function gets changes, so we say which we want.",
+          "text": "Take claim two thirty-one, a taxi for sixty dollars with no receipt.",
           "dur": 5.3,
-          "beat": "The second example row appears"
+          "beat": ""
         },
         {
           "id": "s06c8",
-          "text": "For true goal-oriented agentic work we use GCS.",
-          "dur": 3.7,
-          "beat": "The GCS heading pill appears on the right card"
+          "text": "Policy requires a receipt above twenty-five dollars,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c9",
-          "text": "It states the outcome, then the stopping condition,",
-          "dur": 3.7,
-          "beat": "The Outcome and Stop tiles appear"
+          "text": "so the expected output is refuse, and the agent approved it.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s06c10",
-          "text": "then the hand-back trigger.",
-          "dur": 2.0,
-          "beat": "The Hand back tile appears"
+          "text": "In the trace, the look-up succeeded,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s06c11",
-          "text": "And here a general instruction usually beats a hand-written plan.",
-          "dur": 4.5,
-          "beat": "The General instruction tile and a faded Step plan tile appear"
+          "text": "and its result showed the missing receipt.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c12",
-          "text": "Why would that be?",
-          "dur": 2.0,
-          "beat": "A question circle appears"
+          "text": "The policy check never ran.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s06c13",
-          "text": "The route a model finds often turns out better",
-          "dur": 4.1,
-          "beat": "The General instruction tile lights"
+          "text": "So the data was there,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s06c14",
-          "text": "than the one we would have prescribed,",
-          "dur": 3.3,
-          "beat": "The Step plan tile dims further"
+          "text": "and the failure mode is a skipped verification step.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c15",
-          "text": "and a fixed plan can’t anticipate what the agent meets along the way.",
-          "dur": 5.8,
-          "beat": "A warning badge lands on the Step plan tile"
+          "text": "That diagnosis protects the budget, because nobody spends a sprint",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s06c16",
-          "text": "Picture a plan that says open the first file, then the second:",
-          "dur": 5.3,
-          "beat": "The Step plan tile shows two small file steps"
+          "text": "improving data retrieval that already worked.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s06c17",
-          "text": "one locked file derails every step after it.",
-          "dur": 3.7,
-          "beat": "A red stop badge lands on the Step plan tile"
+          "text": "Traces also create a liability.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s06c18",
-          "text": "So for a goal we describe what must be true at the end",
-          "dur": 5.8,
-          "beat": "A green tick lands on the General instruction tile"
+          "text": "They can store full inputs and outputs,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s06c19",
-          "text": "and let the agent choose the route.",
-          "dur": 3.3,
-          "beat": "The General instruction tile holds lit"
+          "text": "which here means employees’ names and what they spent.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c20",
-          "text": "A task prompt carries no stop line,",
-          "dur": 3.3,
-          "beat": "An empty stop slot is marked on the left card"
+          "text": "So we settle access control and data retention, meaning",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s06c21",
-          "text": "and a goal prompt carries three parts.",
-          "dur": 3.3,
-          "beat": "The three goal tiles light together"
+          "text": "who can read a trace and how long we keep it, before the first run.",
+          "dur": 6.6,
+          "beat": ""
         },
         {
           "id": "s06c22",
-          "text": "That is the whole difference between the two forms.",
-          "dur": 4.1,
-          "beat": "Both cards light and a thin line joins them"
+          "text": "Both are fair questions for any vendor that logs your runs.",
+          "dur": 4.9,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s07",
-      "title": "The stop and the hand-back",
-      "tagline": "Two lines a goal needs, each restated as a check",
+      "title": "What 18 out of 20 shows",
+      "tagline": "One pass rate and its confidence interval",
       "bg": "bg.png",
-      "layout": "excerpt",
+      "layout": "number",
       "cues": [
         {
           "id": "s07c1",
-          "text": "Let’s write the two extra lines for the shipment goal.",
-          "dur": 4.5,
-          "beat": "The prompt excerpt frame appears"
+          "text": "Once we’ve diagnosed the failures,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c2",
-          "text": "The first is a stopping condition:",
-          "dur": 2.8,
-          "beat": "The Stopping condition tag appears"
+          "text": "the pass rate needs the same scrutiny.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s07c3",
-          "text": "process the five hundred most recent shipments,",
-          "dur": 3.3,
-          "beat": "The first prompt line appears"
+          "text": "Say the agent passed eighteen of the twenty cases.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s07c4",
-          "text": "then stop and report how many remain.",
-          "dur": 3.3,
-          "beat": "The stop phrase is underlined"
+          "text": "That’s ninety percent,",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s07c5",
-          "text": "Without it, on a large log, the agent may run until the budget does.",
-          "dur": 6.2,
-          "beat": "The underline pulses"
+          "text": "and it’s the figure most of us would take to the release review.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s07c6",
-          "text": "The second is a hand-back trigger.",
-          "dur": 2.8,
-          "beat": "The Hand-back trigger tag appears"
+          "text": "But twenty is a small sample size, so the estimate is wide.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s07c7",
-          "text": "A marketing agent gets this one:",
-          "dur": 2.8,
-          "beat": "A Marketing agent chip appears"
+          "text": "Its ninety-five percent confidence interval,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c8",
-          "text": "stop and ask before recommending a cut of more than thirty percent",
-          "dur": 5.3,
-          "beat": "The second prompt line appears"
+          "text": "the range of true pass rates that fits the result,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s07c9",
-          "text": "to any single campaign.",
-          "dur": 2.0,
-          "beat": "The thirty percent phrase is underlined"
+          "text": "runs from about seventy percent to about ninety-seven.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c10",
-          "text": "Which actions deserve a trigger?",
-          "dur": 2.4,
-          "beat": "Two empty chips appear in the lower area"
+          "text": "And that assumes live claims resemble the test set.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s07c11",
-          "text": "Reversible, local actions can run to completion.",
-          "dur": 3.3,
-          "beat": "The Reversible, local chip fills with a green tick and Runs on"
+          "text": "What does the interval mean at two thousand claims a month?",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "Actions that are hard to undo,",
-          "dur": 2.8,
-          "beat": "The Hard to undo chip appears with a red stop badge"
+          "text": "Somewhere between about sixty wrong decisions and about six hundred,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "touch shared systems or are visible to others should wait for us.",
-          "dur": 5.3,
-          "beat": "The Waits for us tag appears"
+          "text": "and those are two very different operating costs.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c14",
-          "text": "But a stop written once is a hope.",
-          "dur": 3.7,
-          "beat": "The chips fade out and the Restated as checks pill appears"
+          "text": "Rare faults are harder still.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s07c15",
-          "text": "So we copy each line into the success criteria as a yes or no check:",
-          "dur": 6.6,
-          "beat": "An arrow runs from the first prompt line to a check line"
+          "text": "A fault in one claim out of a hundred has less",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s07c16",
-          "text": "did the agent stop at five hundred,",
-          "dur": 3.3,
-          "beat": "The first check line appears with an empty box"
+          "text": "than a one in five chance of appearing in twenty random cases.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s07c17",
-          "text": "and did it ask before any cut above thirty percent?",
-          "dur": 4.5,
-          "beat": "The second check line appears with an empty box"
+          "text": "So a small set earns its place by catching large regressions early,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s07c18",
-          "text": "And when a prompt carries more than five to seven hard constraints,",
-          "dur": 5.3,
-          "beat": "Everything fades out and a stuffed document appears labelled Too many rules"
+          "text": "and it can’t support a precise reliability claim.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s07c19",
-          "text": "we split it into two prompts.",
-          "dur": 2.8,
-          "beat": "The document splits in two"
+          "text": "When a product quotes a pass rate,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s07c20",
-          "text": "The first reasons in free text,",
-          "dur": 2.8,
-          "beat": "The first new document appears with its label"
-        },
-        {
-          "id": "s07c21",
-          "text": "and the second applies the format and carries any actions,",
-          "dur": 4.5,
-          "beat": "The second new document appears with its label"
-        },
-        {
-          "id": "s07c22",
-          "text": "since rigid structure imposed mid-reasoning degrades the reasoning.",
-          "dur": 3.7,
-          "beat": "An arrow joins the two documents in order"
+          "text": "ask how many cases sit behind it, and who chose them.",
+          "dur": 4.9,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s08",
-      "title": "A versioned prompt file",
-      "tagline": "Version three, and the reason it exists",
+      "title": "An eval and a guardrail",
+      "tagline": "One measures before release, one enforces in production",
       "bg": "bg.png",
-      "layout": "excerpt",
+      "layout": "comparison",
       "cues": [
         {
           "id": "s08c1",
-          "text": "Let’s replay Friday with the prompt kept as a file.",
-          "dur": 4.5,
-          "beat": "The file document frame appears"
+          "text": "Since the pass rate leaves that much uncertainty,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c2",
-          "text": "The shipment agent’s standing instructions live in a text file",
-          "dur": 4.5,
-          "beat": "Grey prompt lines fill in the file"
+          "text": "the agent needs a control in production too.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c3",
-          "text": "in the team’s repository, prompts/shipment_agent.md,",
-          "dur": 2.4,
-          "beat": "The file name appears in the file header"
+          "text": "That control is a guardrail, a check that runs on live work",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s08c4",
-          "text": "under version control.",
-          "dur": 1.6,
-          "beat": "The Version control tag appears under the file"
+          "text": "and can block an action before it executes.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c5",
-          "text": "That is what we call a versioned prompt file:",
-          "dur": 4.1,
-          "beat": "The Versioned prompt file pill appears over the file"
+          "text": "The eval runs before release,",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s08c6",
-          "text": "the prompt saved as a file where every change stays on record,",
-          "dur": 5.3,
-          "beat": "The Version 3 pill appears in the header"
+          "text": "and measures quality on the cases we selected.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s08c7",
-          "text": "dated and reversible,",
-          "dur": 1.6,
-          "beat": "The pill pulses"
+          "text": "The guardrail runs on every live case,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s08c8",
-          "text": "with the reason written beside it.",
-          "dur": 2.8,
-          "beat": "The empty Change log card appears"
+          "text": "including those outside our coverage, and enforces one specific rule.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s08c9",
-          "text": "Now the lead’s Friday line goes in as version three,",
-          "dur": 4.5,
-          "beat": "A new blue line appears in the file"
+          "text": "It says nothing about overall quality, and it has a price.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s08c10",
-          "text": "and its change-log entry says to hand back any customer legal threat,",
-          "dur": 5.3,
-          "beat": "The change-log line appears in the log card"
+          "text": "It can add latency, and it’ll produce some false positives,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s08c11",
-          "text": "since two test cases failed.",
-          "dur": 2.4,
-          "beat": "The Why line appears and two red case squares appear"
+          "text": "legitimate actions that it stops and a person has to review.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s08c12",
-          "text": "The reason takes one line to write,",
-          "dur": 3.3,
-          "beat": "The Why recorded tag lights the Why line"
+          "text": "So do we need both?",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s08c13",
-          "text": "and it is the line Monday’s reader needs.",
+          "text": "Yes, because the eval estimates the failure rate,",
           "dur": 3.7,
-          "beat": "The log card pulses"
+          "beat": ""
         },
         {
           "id": "s08c14",
-          "text": "Then the team reruns every test case,",
-          "dur": 3.3,
-          "beat": "The six case squares appear in a row"
+          "text": "and the guardrail limits the damage from failures the eval missed.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s08c15",
-          "text": "the two that failed and all the rest.",
-          "dur": 3.7,
-          "beat": "Four of the squares are green, two red"
+          "text": "Say a live claim arrives in a foreign currency,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s08c16",
-          "text": "Two cases now pass and none breaks, so version three ships.",
-          "dur": 4.9,
-          "beat": "The two red squares turn green; Two fixed and None broken appear"
+          "text": "an edge case outside our twenty.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s08c17",
-          "text": "Had one broken, the file would show what to undo.",
-          "dur": 4.5,
-          "beat": "The log card and the version pill pulse"
+          "text": "The guardrail has to compare every amount",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "Picture the same habit in HR.",
+          "text": "with the five hundred dollar limit.",
           "dur": 2.8,
-          "beat": "Everything fades out and the Benefits agent document appears"
+          "beat": ""
         },
         {
           "id": "s08c19",
-          "text": "A benefits-policy agent mixes up US and UK parental leave rules.",
-          "dur": 4.9,
-          "beat": "A warning tile Leave rules mixed appears"
+          "text": "It can’t do that here, so the claim goes to a person.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s08c20",
-          "text": "The HR lead adds a clarifying rule and two contrast examples,",
-          "dur": 4.9,
-          "beat": "The Version 2.1 log card appears"
+          "text": "An agent with a high score",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s08c21",
-          "text": "logs the ticket in the commit message,",
-          "dur": 3.3,
-          "beat": "The Ticket logged tag appears on the log card"
+          "text": "and no guardrails carries all of its untested risk into production,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s08c22",
-          "text": "and reruns the policy cases to confirm the US answers still pass.",
+          "text": "which is why we also keep monitoring live runs for new failures.",
           "dur": 5.3,
-          "beat": "A green tick tile US cases pass appears"
+          "beat": ""
         }
       ]
     },
     {
       "id": "s09",
-      "title": "Prompts as application code",
-      "tagline": "Edit, record why, rerun, review and release",
+      "title": "Match the fix to the failure mode",
+      "tagline": "Five failure modes, each with its own remediation",
       "bg": "bg.png",
       "layout": "process",
       "cues": [
         {
           "id": "s09c1",
-          "text": "The same habit has a name in OpenAI’s prompting guide,",
-          "dur": 4.5,
-          "beat": "A prompt file document appears at the start of the path"
+          "text": "Whether the eval or production monitoring finds a failure,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s09c2",
-          "text": "which says to treat prompts as application code.",
-          "dur": 3.7,
-          "beat": "The OpenAI quote tile appears"
+          "text": "the root cause decides the remediation,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c3",
-          "text": "It tells teams to keep every production prompt in versioned modules",
-          "dur": 4.9,
-          "beat": "The dotted route draws across"
+          "text": "and we’ll take five failure modes in turn.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s09c4",
-          "text": "and to ship and roll back edits the way they ship any other change,",
-          "dur": 6.2,
-          "beat": "The dotted return path draws underneath"
+          "text": "The first is missing information.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s09c5",
-          "text": "with history, review, release tags and automated tests.",
-          "dur": 3.7,
-          "beat": "The quote tile pulses"
+          "text": "If the agent never received the hotel limit, add context,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s09c6",
-          "text": "So the loop for our prompt file has four stops.",
+          "text": "because extra reasoning can’t recover a fact it doesn’t have.",
           "dur": 4.5,
-          "beat": "The four stop pills appear one after another"
+          "beat": ""
         },
         {
           "id": "s09c7",
-          "text": "We edit the file, record why, rerun the test cases,",
-          "dur": 4.5,
-          "beat": "The file travels through the first three stops"
+          "text": "The second is a skipped detail,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c8",
-          "text": "and only then does someone review the change and release it.",
-          "dur": 4.9,
-          "beat": "The file reaches the fourth stop"
+          "text": "like the policy check on the taxi claim.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s09c9",
-          "text": "Who decides at that last stop?",
-          "dur": 2.8,
-          "beat": "A person icon appears above the fourth stop"
+          "text": "Raise the reasoning effort, and budget for more tokens and latency.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s09c10",
-          "text": "The lead does, and a prompt change",
-          "dur": 3.3,
-          "beat": "The label Lead decides appears"
+          "text": "The third is an ambiguous instruction.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c11",
-          "text": "that skips review is a code change that skipped review.",
-          "dur": 4.5,
-          "beat": "The fourth stop glows"
+          "text": "If “approve reasonable claims” supports two readings,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c12",
-          "text": "One more piece of hygiene belongs in the loop.",
-          "dur": 4.1,
-          "beat": "The marker circles the loop once"
+          "text": "update the prompt.",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s09c13",
-          "text": "OpenAI recommends pinning production applications",
-          "dur": 2.4,
-          "beat": "The Pinned snapshot chip appears under the third stop"
+          "text": "The fourth is a violated rule that must always hold.",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s09c14",
-          "text": "to specific model snapshots, because even different snapshots",
-          "dur": 3.7,
-          "beat": "A second chip, Other snapshot, appears beside it"
+          "text": "Say the agent approved claim two nineteen,",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s09c15",
-          "text": "of models within the same family could produce different results.",
-          "dur": 4.5,
-          "beat": "A warning badge lands between the two chips"
+          "text": "a conference fee of six hundred",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s09c16",
-          "text": "So a model upgrade is a prompt change, and it earns the same rerun.",
-          "dur": 6.2,
-          "beat": "A dotted arrow runs from the chips to the third stop, which glows"
+          "text": "and forty dollars that policy sends to a person.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s09c17",
-          "text": "This is also where the hosted option ended.",
+          "text": "Update the harness, the code around the model,",
           "dur": 3.7,
-          "beat": "The chips fade out and the Hosted prompts chip appears"
+          "beat": ""
         },
         {
           "id": "s09c18",
-          "text": "OpenAI’s reusable hosted prompt objects shut down",
-          "dur": 3.3,
-          "beat": "A red stop badge lands on the Hosted prompts chip"
+          "text": "because a prompt guides behaviour and code enforces it.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s09c19",
-          "text": "on the thirtieth of November, twenty twenty-six,",
-          "dur": 3.3,
-          "beat": "The MONITOR caption lights"
+          "text": "The fifth is an error that survives two corrections.",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s09c20",
-          "text": "and its migration guide moves teams",
-          "dur": 2.8,
-          "beat": "An arrow starts from the Hosted prompts chip"
+          "text": "Start a new conversation,",
+          "dur": 2.0,
+          "beat": ""
         },
         {
           "id": "s09c21",
-          "text": "to versioned prompts in their own application code.",
-          "dur": 3.7,
-          "beat": "The arrow reaches the In your repository document"
+          "text": "because the failed attempts are still in the context window.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "Then rerun the full test set, since any fix can cause a regression.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "A mismatched fix costs twice:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "we pay for the change, and the failure stays in production.",
+          "dur": 4.9,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s10",
-      "title": "When a task becomes a goal",
-      "tagline": "The same words, more input, a new need for a stop",
+      "title": "What we can do now",
+      "tagline": "A first eval, and a clear view of its limits",
       "bg": "bg.png",
-      "layout": "comparison",
+      "layout": "summary",
       "cues": [
         {
           "id": "s10c1",
-          "text": "Everything so far assumed a clean split, and real work is less tidy.",
-          "dur": 5.8,
-          "beat": "The track with Task and Goal ends appears"
+          "text": "So we have a first eval, and we know its limits.",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c2",
-          "text": "Take a task like summarising one courier report,",
-          "dur": 3.7,
-          "beat": "The task token and a single document appear at the Task end"
+          "text": "It rests on binary success criteria,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s10c3",
-          "text": "with a known output and no stop line.",
-          "dur": 3.7,
-          "beat": "A green tick lands on the token"
+          "text": "so two reviewers reach the same verdict.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c4",
-          "text": "Now keep the words and hand the agent forty files.",
-          "dur": 4.5,
-          "beat": "The stack of documents grows and the Forty files label appears"
+          "text": "Twenty test cases, with edge cases and adversarial inputs among them,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s10c5",
-          "text": "Does the prompt still describe a task?",
-          "dur": 3.3,
-          "beat": "A question circle appears over the track"
+          "text": "give us a baseline before the first feature.",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c6",
-          "text": "The words are the same,",
-          "dur": 2.4,
-          "beat": "The threshold line labelled Past our checks appears"
+          "text": "When a case fails, the trace takes us to the root cause.",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s10c7",
-          "text": "but we can no longer check every result by eye,",
-          "dur": 4.5,
-          "beat": "The token slides toward the threshold"
+          "text": "The pass rate comes with a confidence interval,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c8",
-          "text": "so the work has grown into a goal and now needs a stopping condition.",
-          "dur": 6.2,
-          "beat": "The token lands at the Goal end with a stop badge and Needs a stop?"
+          "text": "and a guardrail covers the live work that the test set never sampled.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s10c9",
-          "text": "The same shift happens when the agent has to act on outside systems,",
-          "dur": 5.8,
-          "beat": "The Outside systems chip appears at the Goal end"
+          "text": "Then the failure mode decides the remediation.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c10",
-          "text": "such as posting or sending, because a mistake then leaves our desk.",
-          "dur": 5.3,
-          "beat": "A warning badge lands on the chip"
+          "text": "One practice keeps the eval honest.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s10c11",
-          "text": "So a task grows into a goal",
-          "dur": 3.3,
-          "beat": "The threshold line pulses"
+          "text": "The next time the agent fails in production,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c12",
-          "text": "when the input outruns what we can check by eye.",
-          "dur": 4.5,
-          "beat": "The stack and the token both light"
+          "text": "write down that input with its expected output,",
+          "dur": 3.7,
+          "beat": ""
         },
         {
           "id": "s10c13",
-          "text": "The reverse also happens.",
-          "dur": 2.0,
-          "beat": "A second token, One obvious route, appears at the Goal end"
+          "text": "and add it to the test set.",
+          "dur": 3.3,
+          "beat": ""
         },
         {
           "id": "s10c14",
-          "text": "A goal with one obvious route is a task with extra ceremony.",
-          "dur": 5.3,
-          "beat": "The second token slides to the Task end"
+          "text": "That’s case twenty-one,",
+          "dur": 1.6,
+          "beat": ""
         },
         {
           "id": "s10c15",
-          "text": "The distinction does one job well,",
-          "dur": 2.8,
-          "beat": "Both tokens fade out"
-        },
-        {
-          "id": "s10c16",
-          "text": "which is telling us whether to write a stop and a hand-back,",
-          "dur": 5.3,
-          "beat": "The Write a stop label appears at the threshold"
-        },
-        {
-          "id": "s10c17",
-          "text": "and it makes a poor filing system for every prompt we own.",
-          "dur": 5.3,
-          "beat": "The label dims to a grey caption"
-        },
-        {
-          "id": "s10c18",
-          "text": "So we ask the question again whenever the input grows,",
-          "dur": 4.5,
-          "beat": "A loop arrow circles the threshold"
-        },
-        {
-          "id": "s10c19",
-          "text": "and a new version of the file is the natural place",
-          "dur": 4.9,
-          "beat": "A New version document appears"
-        },
-        {
-          "id": "s10c20",
-          "text": "to record the answer.",
-          "dur": 2.0,
-          "beat": "The document pulses"
+          "text": "and production has already shown that it matters.",
+          "dur": 3.7,
+          "beat": ""
         }
       ]
     },
     {
       "id": "s11",
-      "title": "What we established",
-      "tagline": "Five points, in the order we met them",
+      "title": "What each of us takes away",
+      "tagline": "One idea, and one use of it for each reader",
       "bg": "bg.png",
-      "layout": "summary",
+      "layout": "close",
       "cues": [
         {
           "id": "s11c1",
-          "text": "So where have we got to with the shipment prompt?",
-          "dur": 4.5,
-          "beat": "The prompt file anchor appears"
+          "text": "An eval turns the central idea of this module",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s11c2",
-          "text": "A task has steps we could write and a known output,",
-          "dur": 4.9,
-          "beat": "The first summary tile appears"
+          "text": "into something we can measure.",
+          "dur": 2.4,
+          "beat": ""
         },
         {
           "id": "s11c3",
-          "text": "and a goal needs a stop and a hand-back.",
-          "dur": 4.1,
-          "beat": "The first tile lights"
+          "text": "An agent is a model we give a goal, tools and limits,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s11c4",
-          "text": "Every prompt puts the instruction first,",
-          "dur": 2.8,
-          "beat": "The second summary tile appears"
+          "text": "and our job is to say what done looks like",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s11c5",
-          "text": "the reasons second and the checks last.",
-          "dur": 3.3,
-          "beat": "The second tile lights"
+          "text": "and check that it got there.",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s11c6",
-          "text": "TCR names the output exactly, and GCS adds the stop and the hand-back.",
-          "dur": 5.8,
-          "beat": "The third summary tile appears"
+          "text": "If you own a business workflow,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
           "id": "s11c7",
-          "text": "The prompt lives in a versioned file",
-          "dur": 3.3,
-          "beat": "The fourth summary tile appears"
+          "text": "you can classify a piece of work as a task or a goal.",
+          "dur": 5.8,
+          "beat": ""
         },
         {
           "id": "s11c8",
-          "text": "that records the reason for each change,",
-          "dur": 3.3,
-          "beat": "The fourth tile lights"
+          "text": "You can also write the prompt that fits it,",
+          "dur": 4.1,
+          "beat": ""
         },
         {
           "id": "s11c9",
-          "text": "and every test case runs again after every edit.",
+          "text": "with the stopping condition and the hand-back trigger specified.",
           "dur": 4.1,
-          "beat": "The anchor shows a rerun tick"
+          "beat": ""
         },
         {
           "id": "s11c10",
-          "text": "A task that outgrows our checks becomes a goal.",
-          "dur": 4.1,
-          "beat": "The fifth summary tile appears"
+          "text": "If you’re a developer, an analyst or a data scientist,",
+          "dur": 4.5,
+          "beat": ""
         },
         {
           "id": "s11c11",
-          "text": "All of that reduces to one habit:",
-          "dur": 3.3,
-          "beat": "All five tiles stay lit"
+          "text": "you can trace an agent loop in code, define a tool,",
+          "dur": 4.9,
+          "beat": ""
         },
         {
           "id": "s11c12",
-          "text": "write the reason next to the change before saving it,",
+          "text": "and validate its output before the next step uses it.",
           "dur": 4.5,
-          "beat": "A Why line appears beside the anchor"
+          "beat": ""
         },
         {
           "id": "s11c13",
-          "text": "since the person puzzling over the prompt on Monday is often",
-          "dur": 4.9,
-          "beat": "The Why line holds"
+          "text": "And if you lead the technical work, you can make three decisions:",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s11c14",
-          "text": "the person who wrote it on Friday.",
-          "dur": 3.3,
-          "beat": "The anchor and the Why line pulse"
+          "text": "which model tier to pay for, whether the work justifies a harness,",
+          "dur": 5.3,
+          "beat": ""
         },
         {
           "id": "s11c15",
-          "text": "Which leaves the question of which model should read",
-          "dur": 4.1,
-          "beat": "A model chip appears"
+          "text": "and which risks the first twenty test cases should cover.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "One thing to keep",
+      "tagline": "Try it on one small workflow",
+      "bg": "bg.png",
+      "layout": "landing",
+      "cues": [
+        {
+          "id": "s12c1",
+          "text": "Pick one small workflow this week,",
+          "dur": 2.8,
+          "beat": ""
         },
         {
-          "id": "s11c16",
-          "text": "the prompt once it is in good order.",
+          "id": "s12c2",
+          "text": "and write the success criteria that would tell you it was done.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s12c3",
+          "text": "If that takes longer than running the workflow,",
           "dur": 3.7,
-          "beat": "A dotted arrow runs from the anchor to the model chip"
+          "beat": ""
+        },
+        {
+          "id": "s12c4",
+          "text": "you have found the part worth specifying.",
+          "dur": 3.3,
+          "beat": ""
         }
       ]
     },
     {
       "id": "outro",
       "title": "Key principles",
-      "tagline": "Prompts as Code",
+      "tagline": "Testing an Agent",
       "bg": "bg.png",
       "layout": "numbered_list",
       "cues": [
         {
           "id": "outroc1",
-          "text": "A task has steps we could write, and a goal needs a stop.",
-          "dur": 5.8,
+          "text": "A useful eval starts with binary success criteria,",
+          "dur": 3.7,
           "beat": "Principle card 1 rises in"
         },
         {
           "id": "outroc2",
-          "text": "Every prompt puts the instruction first, then reasons, then checks.",
-          "dur": 4.5,
-          "beat": "Principle card 2 rises in"
-        },
-        {
-          "id": "outroc3",
-          "text": "TCR names the output, and GCS adds the stop and the hand back.",
-          "dur": 5.8,
-          "beat": "Principle card 3 rises in"
-        },
-        {
-          "id": "outroc4",
-          "text": "The prompt lives in a versioned file, with a reason for each change,",
-          "dur": 5.8,
-          "beat": "Principle card 4 rises in"
-        },
-        {
-          "id": "outroc5",
-          "text": "and every test case runs again after every edit.",
-          "dur": 4.1,
+          "text": "so independent reviewers reach the same verdict.",
+          "dur": 3.3,
           "beat": "Holds the finished picture"
         },
         {
+          "id": "outroc3",
+          "text": "A fixed test set gives us a baseline before the first feature,",
+          "dur": 5.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and exposes regressions after every change.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "When a case fails, the trace leads us to the root cause,",
+          "dur": 5.3,
+          "beat": "Principle card 3 rises in"
+        },
+        {
           "id": "outroc6",
-          "text": "The Friday edit showed how it plays out,",
+          "text": "and guardrails can stop what the eval missed.",
           "dur": 3.7,
-          "beat": "The known card (The Friday edit) appears top right"
+          "beat": "Principle card 4 rises in"
         },
         {
           "id": "outroc7",
-          "text": "and so will any prompt we put in front of customers.",
-          "dur": 4.9,
-          "beat": "A dotted arrow leads down to a stack of cards labelled Any prompt we ship"
+          "text": "We applied this to an expense-claim agent,",
+          "dur": 3.3,
+          "beat": "The known card (Expense-claim agent) appears top right"
         },
         {
           "id": "outroc8",
-          "text": "Monday’s test run now points at the line that broke it.",
+          "text": "and the same method holds for any agent in production.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any production agent"
+        },
+        {
+          "id": "outroc9",
+          "text": "When someone asks about reliability, we can give a pass rate,",
           "dur": 4.9,
           "beat": "All cards get a blue outline and a green check lands on the stack"
+        },
+        {
+          "id": "outroc10",
+          "text": "and say how far to trust it.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
         }
       ]
     }
   ],
   "voice_notes": [
-    "Conversational pace, a host thinking aloud with the cohort. Plain sentences, no rush.",
-    "\"G/T C S\" is read \"G T C S\". \"TCR\" is read \"T C R\". \"GCS\" is read \"G C S\". \"OpenAI\" is read \"open A I\". \"US\" and \"UK\" are read as letters. The file name \"prompts/shipment_agent.md\" is read \"prompts slash shipment agent dot M D\".",
-    "Numbers in words (\"five hundred\", \"thirty percent\", \"forty files\"). The date is read \"the thirtieth of November, twenty twenty-six\". Version labels are read \"version three\"."
+    "Conversational pace, an expert teaching working professionals. Short sentences, no rush.",
+    "\"Eval\" is read \"ee-val\" and \"evals\" is read \"ee-vals\". \"Trace\" and \"harness\" are plain English words.",
+    "Numbers, amounts and percentages are read in words, \"eighteen out of twenty\", \"five hundred dollars\". Claim numbers are read as two parts, \"claim two thirty-one\"."
   ],
   "pronounce": {
-    "G/T C S": "G T C S",
-    "TCR": "T C R",
-    "GCS": "G C S",
-    "OpenAI": "open A I",
-    "OpenAI's": "open A I's",
-    "US": "U S",
-    "UK": "U K",
-    "prompts/shipment_agent.md": "prompts slash shipment agent dot M D"
+    "Eval": "ee-val",
+    "eval": "ee-val",
+    "Evals": "ee-vals",
+    "evals": "ee-vals"
   },
   "edge_voice": "en-US-AndrewMultilingualNeural",
   "edge_rate": "+0%"

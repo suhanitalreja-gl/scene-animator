@@ -25,7 +25,7 @@ Pick by what the idea *is*, never by position. Within a segment, vary the kind w
 
 | Kind | Use it when the idea is | The picture | Guard |
 |---|---|---|---|
-| `definition` | a term the segment is about to use | the term as a large label on the line that names it, a short definition label under it, then one example object that shows it working, once the definition has been spoken | one term per scene; a framing term may be drawn as a ring with up to three small terms inside it, each with its own example; four separate terms are two scenes |
+| `definition` | a term the segment is about to use | the term as a large label on the line that names it, a short definition label under it, then one example object that shows it working, once the definition has been spoken | one term per scene; a framing term may be drawn as a ring with up to three small terms inside it, each shown on the segment's worked example; four separate terms are two scenes |
 | `comparison` | a contrast between two things, or a before and after | two cards facing each other, the left built through its lines and then the right; on the comparing line both light; up to five short rows when the contrast has dimensions | more than two sides, or more than five rows, is two scenes |
 | `process` | steps in order, a loop, or a mechanism one link at a time | objects moving along a dotted path, one step per line; a loop closes and a marker circles once | five steps at most per picture; a longer process is two scenes |
 | `number` | one figure carries the idea | the figure large with its label under it, counting up on the line that says it; a bar or ring when it is a share | two competing figures make a `comparison` |

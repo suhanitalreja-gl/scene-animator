@@ -84,13 +84,15 @@ def check_intro(path):
         r.err("no 'SCRIPT (as spoken)' block; use assets/intro-template.txt")
         return r.done("intro")
     script = " ".join(m.group(1).split())
-    for part in ("Hello", "Why it matters", "The easy way through"):
+    if "The easy way through" in t:                       # the part's earlier name, in files already built
+        t = t.replace("The easy way through", "The approach")
+    for part in ("Hello", "Why it matters", "The approach"):
         if not re.search(rf"^\s*\d\.\s*{part}:", t, re.M):
             r.err(f"STRUCTURE is missing the part '{part}'")
     first = re.split(r"(?<=[.!?])\s+", script)
-    if not re.match(r"^(hi|hello|hey)\b", script, re.I):
+    if not re.match(r"^(hi|hello|hey|welcome|good to have you)\b", script, re.I):
         r.warn("the intro should open with a short greeting (Hello part)")
-    if len(first) > 1 and len(first[0].split()) > 6:
+    if len(first) > 1 and len(first[0].split()) > 8:
         r.warn("keep the greeting to one short sentence; the stakes come straight after it")
     lint_spoken(script, r, "intro")
     return r.done(f"intro {Path(path).name}")

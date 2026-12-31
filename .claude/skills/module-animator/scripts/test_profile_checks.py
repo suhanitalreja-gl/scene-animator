@@ -146,6 +146,52 @@ check("evergreen pack fires only when switched on", any("dates the recording" in
 sp["_profile"]["rule_packs"] = []
 e, _ = errors_of(sp)
 check("evergreen pack is off by default", not any("dates the recording" in x for x in e))
+sp = spec(good)
+sp["slides"][2]["narration"] = NAR + " We already covered this, and the research shows it, so this part is shorter on purpose."
+sp["_profile"]["rule_packs"] = ["fde_internal"]
+e, _ = errors_of(sp)
+check("fde_internal pack fires on internal commentary", sum("internal commentary reaches the learner" in x for x in e) >= 3)
+sp = spec(good)
+sp["slides"][2]["narration"] = NAR + " A reviewer checks each statement against its passage, and the scope stays narrow."
+sp["_profile"]["rule_packs"] = ["fde_internal"]
+e, _ = errors_of(sp)
+check("fde_internal pack passes taught words", not any("internal commentary" in x for x in e))
+import narrationrules  # noqa: E402
+from profile import KNOWN_PACKS  # noqa: E402
+check("profile knows every rule pack", KNOWN_PACKS == set(narrationrules.PACKS))
+
+# Register, attribution and one example per segment
+def narration_errors(extra):
+    sp = spec(good)
+    sp["slides"][2]["narration"] = NAR + extra
+    return errors_of(sp)[0]
+
+
+check("condescending phrasing is an error", any("talks down" in x for x in narration_errors(
+    " Let\u2019s start with something simple.")))
+check("technical register passes", not any("talks down" in x for x in narration_errors(
+    " The orchestrator validates each tool call against its schema.")))
+check("one company's guidance is an error", any("company's guidance" in x for x in narration_errors(
+    " Google\u2019s guidance advises stating the goal first.")))
+check("two companies that differ pass", not any("company's guidance" in x for x in narration_errors(
+    " Anthropic recommends numbered steps. OpenAI recommends stating the outcome.")))
+check("an owned figure passes", not any("company's guidance" in x for x in narration_errors(
+    " OpenAI\u2019s system card puts the rate at thirty-three percent.")))
+
+
+def example_errors(other_example, **mine):
+    with tempfile.TemporaryDirectory() as d:
+        for n, ex in ((1, other_example), (2, "claims triage")):
+            (Path(d) / f"segment{n}" / "source").mkdir(parents=True)
+            (Path(d) / f"segment{n}" / "source" / f"segment{n}.yaml").write_text(f"example: {ex}\n", encoding="utf-8")
+        e, w = [], []
+        C.example_checks({"example": "claims triage", **mine}, Path(d) / "segment2" / "source", e, w)
+        return e
+
+
+check("two segments sharing an example is an error", any("also the example" in x for x in example_errors("Claims  Triage")))
+check("distinct examples pass", not example_errors("KYC memo"))
+check("a stated reason allows reuse", not example_errors("claims triage", example_reuse="discovery continues the case"))
 
 # refs alias and provenance
 sp = spec(good, topic="A topic", learning_outcomes=["Do a thing (supported)"])

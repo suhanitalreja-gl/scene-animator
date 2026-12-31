@@ -60,21 +60,23 @@ def body_lines(text):
 # Narration never directs the eye
 # ---------------------------------------------------------------------------
 SLOT = r"(rails?|cards?|columns?|cells?|bands?|rows?|nodes?|panels?|quadrants?|corners?|arrows?|tables?|slides?|charts?|diagrams?|schematics?|callouts?|grids?)"
+# Tables, rows, columns and nodes also belong to the systems being taught, so they pass as the subject of a sentence.
+PART = r"(rails?|cards?|cells?|bands?|panels?|quadrants?|corners?|arrows?|slides?|charts?|diagrams?|schematics?|callouts?|grids?)"
 POS = r"(top|bottom|left|right|upper|lower|left-hand|right-hand|middle|centre|center)"
 EDGE = r"(top|bottom|left|right|upper|lower)"
 ORD = r"(first|second|third|fourth|fifth|sixth|seventh|last|other|next|previous)"
 MOD = r"(" + POS + "|" + ORD + r"|two|three|four|five|dashed|dotted|shaded|grey|gray|blue|red|white)"
 DIRECTIVE = r"(look at|glance at|read|start with|begin with|see|notice|watch|take|hold|find|follow|scan|check|compare|run down|go down|run across)"
 DISPLAY = r"(laid|lay|lays|laying|set|sets|setting|put|puts|putting|place|placed|places|show|shows|shown|showing|sit|sits|sitting|read|reads|reading|line|lined|lines)"
-FURNITURE = r"(slide|caption|note|table|footer|rail|card|column|row|cell|band|node|chart|diagram|schematic|callout|grid|list|line|arrow|dot|numeral)"
+FURNITURE = r"(slide|caption|note|footer|rail|card|cell|band|chart|diagram|schematic|callout|grid|list|arrow|dot|numeral)"
 META_VERB = r"(shows?|holds?|lists?|gives?|carries|carry|names?|says?|reads?|tells?|puts?|sets?|sums? up|captures?|lays?|walks?|follows?)"
 
 DEIXIS = [
-    (re.compile(r"\b" + DIRECTIVE + r" (the |this |that |each |both |those |these |all )?(" + MOD + r"[- ]?)*" + SLOT + r"\b"),
+    (re.compile(r"\b" + DIRECTIVE + r" (the |this |that |each |both |those |these |all )?(" + MOD + r"[- ]?)*" + PART + r"\b"),
      "directive plus a slide part (\"read the top rail\", \"look at the left card\")"),
     (re.compile(r"\bthe " + POS + r"(-hand)? (" + SLOT + r"|box|half|two|three|four|side of the (slide|screen|table|diagram|chart|deck))\b"),
      "positional slide part (\"the left card\", \"the bottom rail\")"),
-    (re.compile(r"\bthe " + ORD + r" " + SLOT + r" ((is|are|was|were) (where|what|how|the ones?|for)|" + META_VERB + r")\b"),
+    (re.compile(r"\bthe " + ORD + r" " + PART + r" ((is|are|was|were) (where|what|how|the ones?|for)|" + META_VERB + r")\b"),
      "ordinal slide part as subject (\"the third column is where\", \"the fourth cell shows\")"),
     (re.compile(r"(^|[.;:!?] *)(now |and |then |so |but )?(on|to|at|in|from) the " + EDGE + r"(-hand)?(,| (is|are|was|were|sits?|we|comes?|" + SLOT + r"|half|side of the (slide|screen|table|diagram|chart|deck)))\b"),
      "clause opens on a position (\"On the left,\", \"On the right is\")"),
@@ -154,7 +156,7 @@ def scan_self_correction(nar):
 # ---------------------------------------------------------------------------
 CONTRASTIVE = [
     (r"\bnot (just|only|merely|simply)\b", "not just / not only"),
-    (r"\b(isn'?t|is not|aren'?t|are not|wasn'?t|was not) (just |only |merely |simply )?(a |an |the )?[^.;:]{1,45}?[,;] (it'?s|it is|they'?re|they are|but)\b", "this isn't X, it's Y"),
+    (r"\b(isn'?t|is not|aren'?t|are not|wasn'?t|was not) (just |only |merely |simply )?(a |an |the )?(?!present\b|set\b|null\b|empty\b)[^.;:]{1,45}?[,;] (it'?s|it is|they'?re|they are|but)\b(?! set\b)", "this isn't X, it's Y"),
     (r"\brather than (just|simply|merely)\b", "rather than just"),
     (r"\bnot about\b[^.]{1,60}\b(but|it'?s about)\b", "not about X but Y"),
     (r"\bless about\b[^.]{1,60}\bmore about\b", "less about X, more about Y"),

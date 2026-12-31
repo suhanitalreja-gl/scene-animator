@@ -44,6 +44,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import build_scenes as B  # noqa: E402
@@ -83,6 +85,30 @@ def frame_checks(spec, errors):
     content = len(lays) - 2 - (2 if final else 0)      # the cover counts; agenda, summary, close and landing do not
     if content > cap:
         errors.append(f"frame: {content} content scenes (cover included); the cap is {cap}")
+
+
+def example_checks(spec, folder, errors, warnings):
+    """Each segment of a unit has its own worked example (references/narration.md, section 4)."""
+    def key(value):
+        return " ".join(str(value or "").lower().split())
+
+    mine = key(spec.get("example"))
+    if not mine:
+        warnings.append("spec has no `example` key: name the segment's worked example, so reuse across segments is caught")
+        return
+    if spec.get("example_reuse"):                        # the plan's reason for continuing an earlier piece of work
+        return
+    root = L_.root(folder).resolve()
+    for other in sorted(root.parent.glob("segment*")):
+        if other == root or not re.fullmatch(r"segment\d+", other.name):
+            continue
+        for path in (other / "source" / f"{other.name}.yaml", other / f"{other.name}.yaml"):
+            if path.is_file():
+                theirs = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+                if key(theirs.get("example")) == mine and not theirs.get("example_reuse"):
+                    errors.append(f"example '{spec['example']}' is also the example of {other.name}; give this segment its "
+                                  "own, or set `example_reuse` to the reason it continues that work")
+                break
 
 
 def narration_checks(spec, errors, warnings):
@@ -306,6 +332,7 @@ def main():
     proj = L_.root(folder) / "scenes"
     errors, warnings = [], []
     frame_checks(spec, errors)
+    example_checks(spec, folder, errors, warnings)
     words = narration_checks(spec, errors, warnings)
     if words_only:
         script = transcript_checks(spec, folder, proj, errors)

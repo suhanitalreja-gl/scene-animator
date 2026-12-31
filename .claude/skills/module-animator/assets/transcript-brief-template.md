@@ -30,7 +30,7 @@ References, read in this order, and rely on nothing else:
 5. The briefs: {absolute paths}. Read them in full; cite passages by their first words, never by heading.
 
 Outputs:
-- Spec: {OUT}/segment{M}/source/segment{M}.yaml (create the `source/` folder: it is how the scripts know where this segment's files go), with `profile: {profile}`, `topic`, `learning_outcomes`, `voice_notes`, and for every scene `layout`, `title`, `tagline`, `narration` and `sources`. No `cues` block: the animator adds it.
+- Spec: {OUT}/segment{M}/source/segment{M}.yaml (create the `source/` folder: it is how the scripts know where this segment's files go), with `profile: {profile}`, `example` (the worked example named in the plan), `example_reuse` (only when the plan gives a reason), `topic`, `learning_outcomes`, `voice_notes`, and for every scene `layout`, `title`, `tagline`, `narration` and `sources`. No `cues` block: the animator adds it.
 - Intro and outro (when the profile sets `intro_outro: true`): {OUT}/segment{M}/source/intro_outro/Segment{M}_intro.txt from {SKILL}/assets/intro-template.txt and {OUT}/segment{M}/source/intro_outro/outro.yaml from {SKILL}/assets/outro-example.yaml, complete with its `cues` and `show` targets. Rules: {SKILL}/references/intro-outro.md.
 - Generate and check from {REPO}. The first command writes the transcript (`source/Segment{M}_video_script.md`) and the provenance file:
 

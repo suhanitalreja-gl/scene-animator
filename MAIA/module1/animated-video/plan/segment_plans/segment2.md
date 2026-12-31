@@ -30,7 +30,7 @@ Asking a colleague a question, and handing a colleague a job to sort out.
 
 ## The segment
 
-LOs: 2. Topic 2, all subtopics. Job: define an agent by its parts, then separate it from a chat and a fixed workflow with one test: who picks the next step. Opens on: a question asked against a job handed over. Closes on: before you say agent, ask who picks the next step. Hand-off: that choice happens inside a loop, and the loop is short enough to read. Folded in: the two vendors' different use of the word workflow (one sentence in scene 6); signs that an agent is worth it (scene 8). Worked example: claim 231, the taxi with no receipt (scene 7).
+LOs: 2. Topic 2, all subtopics. Job: define an agent by its parts, then separate it from a chat and a fixed workflow with one test: who picks the next step. Opens on: a question asked against a job handed over. Closes on: before you say agent, ask who picks the next step. Hand-off: that choice happens inside a loop, and the loop is short enough to read. Folded in: the two vendors' different use of the word workflow (one sentence in scene 6); signs that an agent is worth it (scene 8). Worked example: access request 118, the contractor with no manager approval (scene 7).
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
@@ -40,7 +40,7 @@ LOs: 2. Topic 2, all subtopics. Job: define an agent by its parts, then separate
 | 4 | mechanism | the model asks, the software acts | `process` | A request slip leaves the model, the software around it opens a records drawer, and the result travels back. | Model asks; Software runs; Result returns | claude "A run starts with a request"; gemini "Mechanically, each iteration divides work" | all briefs |
 | 5 | mechanism | term: memory, within a run and across runs | `comparison` | On one card a notepad fills during a run and is cleared; on the other a labelled file stays in the cabinet for next time. | Within a run; Across runs | claude "Memory needs care"; gemini "Mechanically, the architectural boundary" | claude and gemini; contradicted on the definition (reconciliation 4, row 9) |
 | 6 | mechanism | chat against fixed workflow | `comparison` | A person points to each next step on one card; on the other, a printed route decides every step in advance. | Chat; Fixed workflow; Who picks next | claude "\| Who picks the next step", "Two traps matter for teaching"; gemini "Mechanically, the architectural boundary" | claude and gemini |
-| 7 | mechanism, worked example | an agent picks its own next step | `process` | Claim 231 moves along a path the model draws as it goes: look up the claim, find no receipt, check the policy, return a refusal with the rule. | Claim 231; No receipt; Check policy; Refuse | claude "**HR (constructed, on the pattern", "This section supports LO2" | one brief for the pattern; the case is illustrative |
+| 7 | mechanism, worked example | an agent picks its own next step | `process` | Request 118 moves along a path the model draws as it goes: look up the request, find no approval, check the policy, return a refusal with the rule. | Request 118; No approval; Check policy; Refuse | claude "**HR (constructed, on the pattern", "This section supports LO2" | one brief for the pattern; the case is illustrative |
 | 8 | mechanism | what an agent costs, and when it is worth it | `number` | A token bar for a chat stands at one, and the agent's bar climbs to four times its height. | Chat; Agent; 4 times the tokens | claude "Agents also cost more", "Both vendors advise starting"; gemini "A technical lead choosing between chat" | the figure: one brief; the advice: claude and gemini; MONITOR |
 | 9 | summary, landing (beat) | recap | `summary` (4) | the points build one per line, then all stay lit | A model in a loop; Tools let it act; Memory lives outside the model; Who picks the next step | scenes 3 to 8 | none |
 
@@ -51,16 +51,12 @@ The picture follows the voice: when the narration moves to a new example or clai
 
 ## The worked example, shared facts
 
-The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+This segment has its own illustrative case, used by no other segment, introduced as a case to consider and never as a reported event. Use these facts exactly as written:
 
-- A finance team handles 2,000 expense claims a month.
-- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
-- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
-- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
-- Claim 219: conference fee, $640. Above $500, so hand back to a person.
-- Claim 999: no such claim in the file.
-- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
-- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+- An IT team handles 900 system access requests a month.
+- The policy: manager approval for every contractor; any request for administrator rights goes to a person.
+- Request 118: a contractor asks for the customer database, no manager approval on file. Outside policy, so refuse and cite the rule.
+- The agent has two tools, both read-only: one retrieves a request, one checks the access policy. It never grants access.
 
 It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 

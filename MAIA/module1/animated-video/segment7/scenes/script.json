@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 33
+      "minDuration": 34
     },
     {
       "id": "s01",
@@ -286,7 +286,7 @@
         },
         {
           "id": "s03c14",
-          "text": "In a finance process, that log is also the audit trail.",
+          "text": "In a regulated process, that log is also the audit trail.",
           "dur": 4.9,
           "beat": ""
         },
@@ -415,48 +415,54 @@
         },
         {
           "id": "s04c15",
-          "text": "Consider a finance team that handles expense claims.",
-          "dur": 3.7,
+          "text": "Consider a sales operations team",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "A manager pastes in a table, asks for a five-line summary,",
-          "dur": 4.9,
+          "text": "that handles discount requests from its account managers.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c17",
+          "text": "A sales manager pastes in a table, asks for a five-line summary,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
           "text": "and reviews it, so a prompt is enough.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c18",
-          "text": "The team also processes two thousand claims a month,",
+          "id": "s04c19",
+          "text": "The team also decides three thousand requests a month,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c19",
+          "id": "s04c20",
           "text": "and each look-up depends on what the last one returned,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c20",
+          "id": "s04c21",
           "text": "so that work needs an agent in a harness.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c21",
+          "id": "s04c22",
           "text": "An agent proposal that meets none of those conditions is a prompt",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s04c22",
+          "id": "s04c23",
           "text": "or a workflow with a higher inference cost.",
           "dur": 3.7,
           "beat": ""
@@ -574,19 +580,19 @@
         },
         {
           "id": "s05c18",
-          "text": "Our expense agent has two tools, both read-only.",
+          "text": "Our discount agent has two tools, both read-only.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s05c19",
-          "text": "One retrieves a claim, and one checks an amount against policy.",
+          "text": "One retrieves a request, and one checks a discount against policy.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s05c20",
-          "text": "It cannot pay a claim,",
+          "text": "It cannot change a price,",
           "dur": 2.4,
           "beat": ""
         },
@@ -709,7 +715,7 @@
         },
         {
           "id": "s06c16",
-          "text": "For one expense claim, we might start with eight steps,",
+          "text": "For one discount request, we might start with eight steps,",
           "dur": 4.5,
           "beat": ""
         },
@@ -745,14 +751,14 @@
         },
         {
           "id": "s06c22",
-          "text": "At one run a claim,",
-          "dur": 2.4,
+          "text": "At one run a request, that holds three thousand requests",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s06c23",
-          "text": "that holds two thousand claims to about a thousand dollars a month.",
-          "dur": 5.3,
+          "text": "to about fifteen hundred dollars a month.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -844,14 +850,14 @@
         },
         {
           "id": "s07c14",
-          "text": "and a second check compares the values with the original claim.",
+          "text": "and a second check compares the values with the original record.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s07c15",
-          "text": "In our example, a claim arrives with no claim number,",
-          "dur": 4.5,
+          "text": "In our example, a discount request arrives with no account number,",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -862,8 +868,8 @@
         },
         {
           "id": "s07c17",
-          "text": "Then the agent approves claim two oh four with an empty policy rule.",
-          "dur": 5.8,
+          "text": "Then the agent approves request three ten with an empty policy rule.",
+          "dur": 5.3,
           "beat": ""
         },
         {
@@ -880,7 +886,7 @@
         },
         {
           "id": "s07c20",
-          "text": "Malformed output therefore never reaches the finance system.",
+          "text": "Malformed output therefore never reaches the pricing system.",
           "dur": 3.7,
           "beat": ""
         },
@@ -997,20 +1003,20 @@
         },
         {
           "id": "s08c16",
-          "text": "Policy sends any claim above five hundred dollars to a person,",
-          "dur": 4.9,
+          "text": "Policy sends any discount above thirty percent to a person,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s08c17",
-          "text": "so the gate hands back claim two nineteen,",
+          "text": "so the gate hands back request three twenty-six,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "a conference fee of six hundred and forty dollars.",
-          "dur": 4.1,
+          "text": "which asks for forty percent.",
+          "dur": 2.4,
           "beat": ""
         },
         {
@@ -1354,9 +1360,9 @@
         },
         {
           "id": "outroc6",
-          "text": "We built this for a finance team’s expense claims,",
+          "text": "We built this for a sales team’s discount requests,",
           "dur": 4.1,
-          "beat": "The known card (Expense claims) appears top right"
+          "beat": "The known card (Discount requests) appears top right"
         },
         {
           "id": "outroc7",
@@ -1376,7 +1382,7 @@
   "voice_notes": [
     "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"JSON\" is said as the name Jason. \"Schema\" is SKEE-muh. \"Python\" and \"Anthropic\" are read as plain English words.",
-    "Claim numbers are said digit by digit in pairs: \"two oh four\", \"two nineteen\". The tool names are spoken as words, \"get claim\" and \"check policy\".",
+    "Request numbers are read \"three ten\" and \"three twenty-six\". The tool names are spoken as words, \"get request\" and \"check policy\".",
     "Money, times and counts are in words, \"fifty cents\", \"sixty seconds\". The date is \"March twenty twenty-six\"."
   ],
   "pronounce": {

@@ -5,7 +5,7 @@ Delivery: direct and formal, a practitioner briefing colleagues.
 STRUCTURE
 1. Hello: Hi everyone.
 2. Why it matters: An agent can perform well in a demo and still fail at integration, because the system receiving its output needs the right fields and the right data types. When those break, someone checks and re-keys records by hand, and the cost saving shrinks.
-3. The approach: Most of the fix is interface design. We take one agent that reviews expense claims, specify its tool, give its output a schema, and decide in advance what happens when either one fails.
+3. The approach: Most of the fix is interface design. We take one agent that reviews freight quotes, specify its tool, give its output a schema, and decide in advance what happens when either one fails.
 
 SCRIPT (as spoken)
-Hi everyone. An agent can perform well in a demo and still fail at integration, because the system receiving its output needs the right fields and the right data types. When those break, someone checks and re-keys records by hand, and the cost saving shrinks. Most of the fix is interface design. We take one agent that reviews expense claims, specify its tool, give its output a schema, and decide in advance what happens when either one fails.
+Hi everyone. An agent can perform well in a demo and still fail at integration, because the system receiving its output needs the right fields and the right data types. When those break, someone checks and re-keys records by hand, and the cost saving shrinks. Most of the fix is interface design. We take one agent that reviews freight quotes, specify its tool, give its output a schema, and decide in advance what happens when either one fails.

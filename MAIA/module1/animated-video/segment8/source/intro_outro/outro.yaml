@@ -10,7 +10,7 @@ points:
     body: The trace shows the first step that failed.
   - head: Guardrails in production
     body: A live check can stop failures that the eval missed.
-known: Expense-claim agent
+known: Event permit agent
 unknown: Any production agent
 pronounce: {Eval: ee-val, eval: ee-val, Evals: ee-vals, evals: ee-vals}
 cues:
@@ -24,7 +24,7 @@ cues:
     show: p3
   - text: and guardrails can stop what the eval missed.
     show: p4
-  - text: We applied this to an expense-claim agent,
+  - text: We applied this to an event permit agent,
     show: known
   - text: and the same method holds for any agent in production.
     show: unknown

@@ -30,7 +30,7 @@ You asked a chat assistant the same question twice and got two different answers
 
 ## The segment
 
-LOs: 1. Topic 1, all subtopics. Job: explain the four behaviours that decide what a model costs and how far to trust it, then use them to choose a tier and an effort level. Opens on: two different answers to one question. Closes on: try the cheaper model on a job you can check. Hand-off: a model that only answers is half the story, and what happens when it can act comes next. Folded in: prompt caching (one clause in scene 8); cost per completed task (scene 9). Worked example: the expense claims, as a sorting job for a model (scenes 8 to 10). Agents are undefined here, so say model.
+LOs: 1. Topic 1, all subtopics. Job: explain the four behaviours that decide what a model costs and how far to trust it, then use them to choose a tier and an effort level. Opens on: two different answers to one question. Closes on: try the cheaper model on a job you can check. Hand-off: a model that only answers is half the story, and what happens when it can act comes next. Folded in: prompt caching (one clause in scene 8); cost per completed task (scene 9). Worked example: an online marketplace's product listings, as a sorting job for a model (scenes 8 to 10). Agents are undefined here, so say model.
 
 | Scene | Beat | Content signal | Kind | The one visual idea: what moves, what the learner sees | Labels | Narration draws from (brief, first words of passage) | Provenance |
 |---|---|---|---|---|---|---|---|
@@ -42,14 +42,14 @@ LOs: 1. Topic 1, all subtopics. Job: explain the four behaviours that decide wha
 | 6 | teaching | term: non-determinism | `definition` | A model picks the next word from several candidates, and two runs leave the same start on different paths. | Non-determinism; Next word; Two paths | gemini "A large language model (LLM) does not retain"; openai "When you send text to an LLM" | all briefs |
 | 7 | click | temperature 0 still varies | `number` | A counter runs through 1,000 identical requests while the pile of different answers climbs to 80. | 1,000 runs; 80 different answers | claude "On variation, Horace He"; gemini "Empirical evidence overturns three" | the cause: claude and gemini; the figure 80: one brief; contradicted by openai (reconciliation 4, row 1) |
 | 8 | mechanism | token cost grows with the conversation | `process` | A conversation is carried back to the model at every turn, and the bundle on its back gets thicker each trip. | Tokens in; Tokens out; Resent history | claude "The context window holds the system prompt"; seed "Every turn re-sends the whole conversation", "Output tokens cost several times more" | claude, gemini and seed |
-| 9 | mechanism | capability against cost and speed | `comparison` | Two model cards face each other, a small one and a top one, and the monthly bill for the same 2,000 claims rises beside each. | Small tier; Top tier; $1.30 a month; $104 a month | claude "\| Claude Haiku 5.5", "\| Claude Fable 5.2", "A workable order (inference)"; gemini "A technical lead choosing model tier" | claude and gemini for prices; the bill is calculated; MONITOR |
-| 10 | mechanism, worked example | when a smaller model is enough | `process` | Claims go to the small model first; a check passes most of them through and sends the few that fail up to a larger model. | Small model; Check; Larger model | claude "On variation, Horace He", "\| Small first, escalate"; seed "Run cheap first and re-run failures" | one brief and seed for the pattern; one benchmark; MONITOR |
+| 9 | mechanism | capability against cost and speed | `comparison` | Two model cards face each other, a small one and a top one, and the monthly bill for the same 2,000 listings rises beside each. | Small tier; Top tier; $1.30 a month; $104 a month | claude "\| Claude Haiku 5.5", "\| Claude Fable 5.2", "A workable order (inference)"; gemini "A technical lead choosing model tier" | claude and gemini for prices; the bill is calculated; MONITOR |
+| 10 | mechanism, worked example | when a smaller model is enough | `process` | Listings go to the small model first; a check passes most of them through and sends the few that fail up to a larger model. | Small model; Check; Larger model | claude "On variation, Horace He", "\| Small first, escalate"; seed "Run cheap first and re-run failures" | one brief and seed for the pattern; one benchmark; MONITOR |
 | 11 | summary, landing (beat) | recap | `summary` (5) | the points build one per line, then all stay lit | The window is limited; Effort buys more working; Answers vary; History is billed again; Start strong, then step down | scenes 4 to 10 | none |
 
 MONITOR flags: window sizes (scene 4); list prices and the monthly bill (9); the cascade result (10).
 Pronunciations: Claude Haiku 5.5, Claude Fable 5.2, GPT-6 Luna (G P T six Luna), GPT-6.3 Astra (G P T six point three Astra). LLM is said as letters.
 
-Arithmetic for scene 9: 2,000 claims, 4,000 tokens in and 500 out each, so 8 million in and 1 million out a month, no caching. Small tier ($0.10 and $0.50 per million): $0.80 + $0.50 = $1.30. Middle ($2 and $10): $26. Top ($8 and $40): $104. The top tier costs 80 times the small one. The token counts are assumed; say so in the caption.
+Arithmetic for scene 9: 2,000 listings, 4,000 tokens in and 500 out each, so 8 million in and 1 million out a month, no caching. Small tier ($0.10 and $0.50 per million): $0.80 + $0.50 = $1.30. Middle ($2 and $10): $26. Top ($8 and $40): $104. The top tier costs 80 times the small one. The token counts are assumed; say so in the caption.
 
 The cover's subtitle carries the module's shared idea: An agent is a model we give a goal, tools and limits.
 
@@ -57,16 +57,12 @@ The picture follows the voice: when the narration moves to a new example or clai
 
 ## The worked example, shared facts
 
-The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+This segment has its own illustrative case, used by no other segment, introduced as a case to consider and never as a reported event. Use these facts exactly as written:
 
-- A finance team handles 2,000 expense claims a month.
-- The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.
-- Claim 204: hotel, two nights, $380, receipt attached. Within policy ($190 a night), so approve.
-- Claim 231: taxi, $60, no receipt. Outside policy, so refuse.
-- Claim 219: conference fee, $640. Above $500, so hand back to a person.
-- Claim 999: no such claim in the file.
-- The agent has two tools, both read-only: `get_claim(claim_id)` and `check_policy(category, amount)`. It never pays anyone.
-- Its output has four fields: `claim_id`, `amount`, `decision` (approve, refuse or hand_back) and `policy_rule`.
+- An online marketplace screens 2,000 product listings a month, sorting each as allowed or prohibited.
+- The policy: a safety certificate for any electrical product.
+- Listing 417: a phone charger, no safety certificate. Outside policy, so the small model's approval fails the check and the listing escalates.
+- The monthly bill assumes 4,000 tokens in and 500 out per listing.
 
 It mirrors the Refund Decision Agent (a policy, a look-up tool, three possible decisions), the Leave Request Agent (a limit that sends a case to a person) and the invoice case study (a cost and model choice). It differs from each in function, policy, file, names and amounts, and the narration never mentions them.
 

@@ -1,6 +1,7 @@
 profile: maia
 module: Foundations and Prompting for Agents
 segment: 2
+example: system access requests
 title: What an Agent Is
 topic: "What an agent is: a model in a loop with tools and memory; chat against fixed workflow against agent"
 learning_outcomes:
@@ -9,7 +10,7 @@ description: Defines an agent by its components, then separates it from a chat a
 voice_notes:
   - Measured pace, a practitioner briefing peers. Direct and formal.
   - '"Anthropic" is read "an THROP ik". "OpenAI" is read "open A I".'
-  - Claim numbers are read in pairs, "claim two thirty-one". Amounts are in words, "sixty dollars". Dates in spoken form, "June twenty twenty-five".
+  - Request numbers are read as spoken, "request one eighteen". Dates in spoken form, "June twenty twenty-five".
 pronounce:
   Anthropic: Anthropic
   OpenAI: open A I
@@ -83,7 +84,7 @@ slides:
     labels: [Model requests, Runtime executes, Result returns]
     narration: >
       Giving a model tools sounds like giving it direct access to your systems, but the model never executes anything.
-      It emits a tool call, also known as a function call: a structured request that names the function and supplies its arguments, such as a claim number.
+      It emits a tool call, also known as a function call: a structured request that names the function and supplies its arguments, such as an employee number.
       The runtime, the application code around the model, receives that request.
       It executes the call against the system of record, the database the business treats as authoritative.
       Then it appends the result to the model’s context, and the model chooses its next action.
@@ -181,17 +182,17 @@ slides:
   - layout: process
     title: An agent selects its own next step
     tagline: The model controls the flow while the run is live
-    idea: Claim 231 moves along a path the model selects step by step, from the claim look-up to the missing receipt, the policy check and the refusal
-    labels: [Claim 231, No receipt, Check policy, Refuse]
+    idea: Request 118 moves along a path the model selects step by step, from the request look-up to the missing approval, the policy check and the refusal
+    labels: [Request 118, No approval, Check policy, Refuse]
     narration: >
       The third option gives control flow to the model, and that is the defining property of an agent.
       We supply a goal, a set of tools and some limits, and the model selects each step from the result of the last one.
       We accept less predictability because some processes branch on what they find, and nobody can list every path at design time.
-      Consider a finance team with two thousand expense claims a month, and an agent with two read-only tools: one retrieves a claim, and the other checks the policy.
-      On claim two thirty-one, the first call returns a taxi, sixty dollars and no receipt.
-      The missing receipt makes the policy the next thing to check, so the agent calls the second tool.
-      The policy requires a receipt above twenty-five dollars, so the agent stops and returns a refusal that cites the rule.
-      A claim above five hundred dollars would end in escalation to a person.
+      Consider an IT team with nine hundred system access requests a month, and an agent with two read-only tools: one retrieves a request, and the other checks the access policy.
+      On request one eighteen, the first call returns a contractor who wants the customer database, with no manager approval on file.
+      The missing approval makes the policy the next thing to check, so the agent calls the second tool.
+      The policy requires manager approval for every contractor, so the agent stops and returns a refusal that cites the rule.
+      A request for administrator rights would end in escalation to a person.
       The tradeoff is testing.
       The same input can produce different runs, so a single demo says little about reliability, and we need pass rates across many cases.
     sources:
@@ -199,7 +200,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
         url: https://www.anthropic.com/engineering/building-effective-agents
         date: 2026-12-28
-      - claim: "Illustrative case from the segment plan, invented for the module and told as a case to picture: 2,000 expense claims a month; claim 231 is a $60 taxi with no receipt; the policy asks for a receipt above $25 and sends any claim above $500 to a person"
+      - claim: "Illustrative case from the segment plan, invented for the module and told as a case to picture: 900 system access requests a month; request 118 is a contractor asking for the customer database with no manager approval; the policy asks for manager approval for every contractor and sends any request for administrator rights to a person"
         refs: [segment2]
       - claim: The same input can give different results, so an agent is tested over several trials and many cases
         refs: [research-brief-claude, research-brief-gemini]
@@ -220,7 +221,7 @@ slides:
       The first is complex judgment.
       The second is a rule set that has become too hard to maintain.
       The third is heavy reliance on unstructured data, such as emails and documents.
-      If every expense claim needed the same two checks in the same order, a fixed workflow would cost less.
+      If every access request needed the same two checks in the same order, a fixed workflow would cost less.
       Choose an agent when the path varies by case, and that flexibility is worth the inference cost.
     sources:
       - claim: Agents used about four times as many tokens as chats, in Anthropic's own data from June 2025

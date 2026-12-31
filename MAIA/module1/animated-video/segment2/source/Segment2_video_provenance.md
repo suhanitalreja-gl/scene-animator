@@ -22,7 +22,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 | 6 | Anthropic uses workflow as the alternative to an agent; OpenAI describes an agent as managing a workflow | research-brief-claude | 1 | https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/ 2026-12-28 | research-brief-claude: "for Anthropic it is the alternative to an agent, while OpenAI describes an agent as managing a workflow" |  | |
 | 6 | A fixed workflow has bounded, predictable cost and is easier to audit than an agent | research-brief-gemini | 1 | https://www.anthropic.com/research/building-effective-agents 2026-12-28 |  |  | |
 | 7 | In an agent the model decides the next step from what the last one returned, and the steps cannot be listed in advance | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://www.anthropic.com/engineering/building-effective-agents 2026-12-28 |  |  | |
-| 7 | Illustrative case from the segment plan, invented for the module and told as a case to picture: 2,000 expense claims a month; claim 231 is a $60 taxi with no receipt; the policy asks for a receipt above $25 and sends any claim above $500 to a person | segment2 | 1 | not cited in the document |  |  | |
+| 7 | Illustrative case from the segment plan, invented for the module and told as a case to picture: 900 system access requests a month; request 118 is a contractor asking for the customer database with no manager approval; the policy asks for manager approval for every contractor and sends any request for administrator rights to a person | segment2 | 1 | not cited in the document |  |  | |
 | 7 | The same input can give different results, so an agent is tested over several trials and many cases | research-brief-claude, research-brief-gemini | 2 | https://anthropic.com/engineering/demystifying-evals-for-ai-agents 2026-12-28 |  |  | |
 | 8 | Agents used about four times as many tokens as chats, in Anthropic's own data from June 2025 | research-brief-claude | 1 | https://www.anthropic.com/engineering/multi-agent-research-system 2025-06-13 |  | yes | |
 | 8 | The history is sent back to the model at each step, so early tokens are billed again | research-brief-claude, research-brief-gemini | 2 | https://openai.com/index/unrolling-the-codex-agent-loop/ 2026-01-23 |  |  | |
@@ -34,7 +34,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 
 - Scene 6: Anthropic uses workflow as the alternative to an agent; OpenAI describes an agent as managing a workflow (research-brief-claude)
 - Scene 6: A fixed workflow has bounded, predictable cost and is easier to audit than an agent (research-brief-gemini)
-- Scene 7: Illustrative case from the segment plan, invented for the module and told as a case to picture: 2,000 expense claims a month; claim 231 is a $60 taxi with no receipt; the policy asks for a receipt above $25 and sends any claim above $500 to a person (segment2)
+- Scene 7: Illustrative case from the segment plan, invented for the module and told as a case to picture: 900 system access requests a month; request 118 is a contractor asking for the customer database with no manager approval; the policy asks for manager approval for every contractor and sends any request for administrator rights to a person (segment2)
 - Scene 8: Agents used about four times as many tokens as chats, in Anthropic's own data from June 2025 (research-brief-claude)
 
 ## Contradictions and the side taken

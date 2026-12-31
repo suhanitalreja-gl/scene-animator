@@ -1,6 +1,7 @@
 profile: maia
 module: Foundations and Prompting for Agents
 segment: 1
+example: product listing screening
 title: How Models Behave
 topic: "How LLMs behave, and choosing a model: context windows, reasoning effort, non-determinism and token cost; capability against cost and speed; when a smaller model is enough"
 learning_outcomes:
@@ -11,7 +12,7 @@ voice_notes:
   - 'LLM is said as letters, "L L M". GCS is said as letters, "G C S".'
   - '"Claude Haiku 5.5" is read "Claude Haiku five point five". "Claude Fable 5.2" is read "Claude Fable five point two". Haiku and Fable are plain English words.'
   - '"GPT-6 Luna" is read "G P T six Luna". "GPT-6.3 Astra" is read "G P T six point three Astra".'
-  - Money and years in spoken form, "a dollar thirty", "twenty twenty-six". Claim 231 is read "claim two thirty-one".
+  - Money and years in spoken form, "a dollar thirty", "twenty twenty-six". Listing 417 is read "listing four seventeen".
 pronounce:
   LLM: L L M
   GCS: G C S
@@ -177,8 +178,8 @@ slides:
       A high-probability token usually wins, and occasionally a less likely one does.
       A single token matters because generation is sequential.
       Each token becomes input to the next, so an early divergence carries through to the rest of the output.
-      Consider an answer that begins with “this expense is”.
-      The likeliest next token might be “allowed”, and a less likely “excluded” reverses the decision.
+      Consider a model that screens product listings, whose answer begins with “this listing is”.
+      The likeliest next token might be “allowed”, and a less likely “prohibited” reverses the decision.
       Both versions read fluently, so a confident tone carries no information about reliability.
       One good demo is therefore weak evidence, and the useful measure is how often the product gets the same case right across repeated runs.
       We can narrow the variation with temperature, the main parameter that controls the spread of that distribution.
@@ -221,7 +222,7 @@ slides:
   - layout: process
     title: Where inference cost compounds
     tagline: Every call resends the full conversation history
-    idea: An application resends a conversation to a stateless model on every call, and the input stack grows with each turn; on the finance lines the stack is every earlier expense claim, then a single claim per call
+    idea: An application resends a conversation to a stateless model on every call, and the input stack grows with each turn; on the marketplace lines the stack is every earlier product listing, then a single listing per call
     labels: [Input tokens, Output tokens, Resent history]
     narration: >
       Each LLM output has an inference cost, which divides into input tokens and output tokens.
@@ -231,9 +232,9 @@ slides:
       The model is stateless: it keeps nothing between calls, so the application has to resend the full history each time.
       By the tenth turn we pay for the previous nine turns again, and input cost compounds.
       Prompt caching reduces this cost, because vendors discount text they have recently processed, although cached tokens still occupy the context window.
-      Consider a finance team that runs two thousand expense claims a month through a model, classifying each one against policy.
-      In a single long conversation, every new claim resends all the earlier ones.
-      With a separate call per claim, the input is the policy plus that claim, and the cost per claim stays flat.
+      Consider an online marketplace that runs two thousand product listings a month through a model, classifying each one against its listing policy.
+      In a single long conversation, every new listing resends all the earlier ones.
+      With a separate call per listing, the input is the policy plus that listing, and the cost per listing stays flat.
       Application design therefore shapes unit economics.
       When a product’s cost per user climbs with session length, examine the resent history first.
     sources:
@@ -250,12 +251,12 @@ slides:
         refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
         url: https://platform.claude.com/docs/en/build-with-claude/context-windows
         date: 2026-12-28
-      - claim: A finance team handles 2,000 expense claims a month (illustrative case from the segment plan, introduced as a case to picture)
+      - claim: An online marketplace screens 2,000 product listings a month (illustrative case from the segment plan, introduced as a case to picture)
         refs: [segment1]
   - layout: comparison
     title: Small tier and frontier tier
     tagline: The same workload at two very different rates
-    idea: "Two model cards face each other, a small one and a frontier one, and the monthly inference cost for the same 2,000 claims rises beside each. Caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per claim."
+    idea: "Two model cards face each other, a small one and a frontier one, and the monthly inference cost for the same 2,000 listings rises beside each. Caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per listing."
     labels: [Small tier, Frontier tier, $1.30 a month, $104 a month]
     narration: >
       Token volume is only one half of inference cost, and the other half is the rate, which depends on the model tier.
@@ -263,14 +264,14 @@ slides:
       Frontier models, the top tier, handle the hardest reasoning and long-running work.
       Smaller models suit high-throughput workloads: they usually respond with lower latency and lower response quality, and that is the tradeoff between tiers.
       The price gap between tiers is wide at scale.
-      Take the same two thousand claims, and assume four thousand input tokens and five hundred output tokens for each.
+      Take the same two thousand listings, and assume four thousand input tokens and five hundred output tokens for each.
       At December twenty twenty-six list prices, a small model such as Claude Haiku 5.5 or GPT-6 Luna processes the month for a dollar thirty.
       A frontier model such as Claude Fable 5.2 or GPT-6.3 Astra costs a hundred and four dollars, eighty times as much.
       Token prices change, so the ratio is more durable than the figures.
       A low rate can still produce an expensive result, because someone has to rerun or correct a wrong output.
       The metric to compare is cost per successful task, the total spend divided by the number of results that pass.
     sources:
-      - claim: "Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching"
+      - claim: "Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 listings at an assumed 4,000 tokens in and 500 out, no caching"
         refs: [research-brief-claude, research-brief-gemini]
         url: https://platform.claude.com/docs/en/about-claude/pricing
         date: 2026-12-28
@@ -294,7 +295,7 @@ slides:
   - layout: process
     title: When a smaller model is enough
     tagline: Set a baseline, then step down while the check passes
-    idea: "Claims go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school math questions."
+    idea: "Listings go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school math questions."
     labels: [Small model, Validation check, Larger model]
     narration: >
       Cost per successful task tells us when a smaller model is sufficient, which is when its outputs pass the same quality check as the larger model’s.
@@ -306,8 +307,8 @@ slides:
       In one form, the cascade, the small model goes first and only outputs that fail validation escalate to a larger one.
       On a twenty twenty-six benchmark of school math questions, a cascade matched the larger model’s accuracy at less than half the cost.
       That is a single benchmark, so treat it as an indication.
-      Suppose the small model approves claim two thirty-one, a sixty-dollar taxi ride with no receipt.
-      Policy requires a receipt above twenty-five dollars, so validation fails and the claim escalates.
+      Suppose the small model approves listing four seventeen, a phone charger with no safety certificate.
+      Policy requires a certificate for any electrical product, so validation fails and the listing escalates.
       The saving is only as reliable as the check, so ask any team running small models how they detect a wrong output.
     sources:
       - claim: Set the quality bar on a strong model, then step down while the check still passes
@@ -324,12 +325,12 @@ slides:
       - claim: When outputs can be checked, run cheap first and re-run only the failures
         refs: [research-brief-claude, prompt-template-seed]
         url: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
-      - claim: Claim 231, a $60 taxi with no receipt, against a policy that wants a receipt above $25 (illustrative case from the segment plan)
+      - claim: Listing 417, a phone charger with no safety certificate, against a policy that wants a certificate for any electrical product (illustrative case from the segment plan)
         refs: [segment1]
   - layout: summary
     title: Four characteristics, one decision
     tagline: What each one means for cost and reliability
-    idea: The five points build one per line, then all stay lit for the hand-off; an expense claim passing a validation check anchors the corner
+    idea: The five points build one per line, then all stay lit for the hand-off; a product listing passing a validation check anchors the corner
     labels: [The window is finite, Effort costs output tokens, Outputs vary, History compounds cost, "Start strong, then step down"]
     bullets:
       - The window is finite

@@ -1,6 +1,7 @@
 profile: maia
 module: Foundations and Prompting for Agents
 segment: 3
+example: expense claims
 title: The Agent Loop
 topic: "The agent loop in code: reason, call a tool, read the result, decide the next step, stop; the three ways a run ends (done, give up, hand back to a person)"
 learning_outcomes:
@@ -56,7 +57,7 @@ slides:
       After that, we trace one expense claim, claim two oh four, through a complete run.
       Finally, we compare the ways a run ends, because each ending needs a different response from the team that owns the agent.
     sources:
-      - claim: Claim 204 is the module's shared illustrative case, not a reported event
+      - claim: Claim 204 is this video's illustrative case, not a reported event
         refs: [segment3]
 
   - layout: definition

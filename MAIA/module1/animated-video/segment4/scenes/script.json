@@ -403,60 +403,66 @@
         },
         {
           "id": "s04c12",
-          "text": "Consider a finance team whose agent reviews expense claims.",
-          "dur": 4.1,
+          "text": "Consider a logistics team",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s04c13",
-          "text": "Its look-up tool is get_claim, with one required field, claim_id,",
-          "dur": 4.5,
+          "text": "whose agent reviews freight quotes from carriers.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s04c14",
+          "text": "Its look-up tool is get_quote, with one required field, quote_id,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
           "text": "typed as a string, which means text.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s04c15",
+          "id": "s04c16",
           "text": "The description says to call it before deciding,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c16",
-          "text": "and warns that it cannot search by employee name.",
+          "id": "s04c17",
+          "text": "and warns that it cannot search by carrier name.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c17",
+          "id": "s04c18",
           "text": "A larger tool set makes the agent more capable only up to a point.",
           "dur": 6.2,
           "beat": ""
         },
         {
-          "id": "s04c18",
+          "id": "s04c19",
           "text": "Every definition adds input tokens to each call,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c19",
+          "id": "s04c20",
           "text": "and gives the model another chance to select the wrong tool.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s04c20",
+          "id": "s04c21",
           "text": "A long list of integrations therefore carries a cost in tokens",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s04c21",
+          "id": "s04c22",
           "text": "and in reliability.",
           "dur": 1.6,
           "beat": ""
@@ -556,14 +562,14 @@
         },
         {
           "id": "s05c15",
-          "text": "For our finance team, get_claim reads one claim at a time.",
+          "text": "For our logistics team, get_quote reads one quote at a time.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s05c16",
-          "text": "It has no write access, so it cannot pay anyone,",
-          "dur": 4.5,
+          "text": "It has no write access, so it cannot book a shipment,",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -667,13 +673,13 @@
         },
         {
           "id": "s06c11",
-          "text": "Suppose the agent requests claim nine nine nine,",
+          "text": "Suppose the agent requests quote eight oh six,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c12",
-          "text": "which is not in the claims file.",
+          "text": "which is not in the quotes file.",
           "dur": 3.3,
           "beat": ""
         },
@@ -685,13 +691,13 @@
         },
         {
           "id": "s06c14",
-          "text": "An actionable one says no such claim exists,",
+          "text": "An actionable one says no such quote exists,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c15",
-          "text": "so check the number or ask the submitter.",
+          "text": "so check the number or ask the carrier.",
           "dur": 3.7,
           "beat": ""
         },
@@ -826,19 +832,19 @@
         },
         {
           "id": "s07c16",
-          "text": "Take claim two oh four, a hotel bill for two nights.",
+          "text": "Take quote five twelve, a carrier’s price to move four pallets.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s07c17",
-          "text": "The claim_id identifies it,",
+          "text": "The quote_id identifies it,",
           "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s07c18",
-          "text": "and the amount is three hundred and eighty dollars.",
+          "text": "and the amount is seven hundred and twenty dollars.",
           "dur": 4.1,
           "beat": ""
         },
@@ -862,8 +868,8 @@
         },
         {
           "id": "s07c22",
-          "text": "hotels up to two hundred dollars a night.",
-          "dur": 3.7,
+          "text": "pallets up to two hundred dollars each.",
+          "dur": 3.3,
           "beat": ""
         },
         {
@@ -1003,7 +1009,7 @@
         },
         {
           "id": "s08c20",
-          "text": "Claim nine nine nine has no amount,",
+          "text": "Quote eight oh six has no amount,",
           "dur": 3.3,
           "beat": ""
         },
@@ -1060,7 +1066,7 @@
         },
         {
           "id": "s09c5",
-          "text": "It never queried the claims file,",
+          "text": "It never queried the quotes file,",
           "dur": 2.8,
           "beat": ""
         },
@@ -1078,13 +1084,13 @@
         },
         {
           "id": "s09c8",
-          "text": "For claim two oh four, the agent could return three hundred",
-          "dur": 4.9,
+          "text": "For quote five twelve, the agent could return seven hundred",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s09c9",
-          "text": "and eighty dollars, or it could return three thousand eight hundred.",
+          "text": "and twenty dollars, or it could return seven thousand two hundred.",
           "dur": 4.9,
           "beat": ""
         },
@@ -1096,7 +1102,7 @@
         },
         {
           "id": "s09c11",
-          "text": "Only the claims file tells them apart,",
+          "text": "Only the quotes file tells them apart,",
           "dur": 3.3,
           "beat": ""
         },
@@ -1120,7 +1126,7 @@
         },
         {
           "id": "s09c15",
-          "text": "Here, it looks up the claim in the system of record",
+          "text": "Here, it looks up the quote in the system of record",
           "dur": 4.9,
           "beat": ""
         },
@@ -1306,9 +1312,9 @@
         },
         {
           "id": "outroc6",
-          "text": "We applied that to a finance team’s expense claims,",
+          "text": "We applied that to a logistics team’s freight quotes,",
           "dur": 4.1,
-          "beat": "The known card (Expense claims) appears top right"
+          "beat": "The known card (Freight quotes) appears top right"
         },
         {
           "id": "outroc7",
@@ -1327,14 +1333,14 @@
   ],
   "voice_notes": [
     "Measured pace, a practitioner briefing peers. Direct and formal.",
-    "\"JSON\" is said Jason. \"get_claim\" is said get claim. \"claim_id\" is said claim I D. \"policy_rule\" is said policy rule, and \"hand_back\" is said hand back.",
+    "\"JSON\" is said Jason. \"get_quote\" is said get quote. \"quote_id\" is said quote I D. \"policy_rule\" is said policy rule, and \"hand_back\" is said hand back.",
     "\"enum\" is said ee-num. \"API\" is said as letters, A P I. \"idempotent\" has its stress on the second syllable, eye-DEM-potent.",
-    "Claim numbers are said digit by digit, \"two oh four\" and \"nine nine nine\". Money is spoken in full, \"three hundred and eighty dollars\"."
+    "Quote numbers are said \"five twelve\" and \"eight oh six\". Money is spoken in full, \"seven hundred and twenty dollars\"."
   ],
   "pronounce": {
     "JSON": "Jason",
-    "get_claim": "get claim",
-    "claim_id": "claim I D",
+    "get_quote": "get quote",
+    "quote_id": "quote I D",
     "policy_rule": "policy rule",
     "hand_back": "hand back"
   },

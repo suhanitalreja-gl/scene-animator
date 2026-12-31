@@ -5,7 +5,7 @@ Delivery: direct and formal, a practitioner briefing colleagues.
 STRUCTURE
 1. Hello: Hi everyone.
 2. Why it matters: Every AI project reaches a model choice, and a vendor's lineup does not settle it. Too large a model lets inference cost erode the margin every month. Too small a model sends wrong outputs to the people who rely on them.
-3. The approach: Four characteristics explain most of that decision: the context window, reasoning effort, non-determinism and token cost. We define each one, then use all four to choose a model for a finance team's expense claims.
+3. The approach: Four characteristics explain most of that decision: the context window, reasoning effort, non-determinism and token cost. We define each one, then use all four to choose a model for an online marketplace's product listings.
 
 SCRIPT (as spoken)
-Hi everyone. Every AI project reaches a model choice, and a vendor's lineup does not settle it. Too large a model lets inference cost erode the margin every month. Too small a model sends wrong outputs to the people who rely on them. Four characteristics explain most of that decision: the context window, reasoning effort, non-determinism and token cost. We define each one, then use all four to choose a model for a finance team's expense claims.
+Hi everyone. Every AI project reaches a model choice, and a vendor's lineup does not settle it. Too large a model lets inference cost erode the margin every month. Too small a model sends wrong outputs to the people who rely on them. Four characteristics explain most of that decision: the context window, reasoning effort, non-determinism and token cost. We define each one, then use all four to choose a model for an online marketplace's product listings.

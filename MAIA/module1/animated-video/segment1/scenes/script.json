@@ -649,72 +649,78 @@
         },
         {
           "id": "s06c12",
-          "text": "Consider an answer that begins with “this expense is”.",
-          "dur": 4.1,
+          "text": "Consider a model that screens product listings,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s06c13",
-          "text": "The likeliest next token might be “allowed”,",
+          "text": "whose answer begins with “this listing is”.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s06c14",
-          "text": "and a less likely “excluded” reverses the decision.",
-          "dur": 3.7,
+          "text": "The likeliest next token might be “allowed”,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s06c15",
+          "text": "and a less likely “prohibited” reverses the decision.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
           "text": "Both versions read fluently,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s06c16",
+          "id": "s06c17",
           "text": "so a confident tone carries no information about reliability.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s06c17",
+          "id": "s06c18",
           "text": "One good demo is therefore weak evidence,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s06c18",
+          "id": "s06c19",
           "text": "and the useful measure is how often the product gets the same",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s06c19",
+          "id": "s06c20",
           "text": "case right across repeated runs.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c20",
+          "id": "s06c21",
           "text": "We can narrow the variation with temperature,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s06c21",
+          "id": "s06c22",
           "text": "the main parameter that controls the spread of that distribution.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s06c22",
+          "id": "s06c23",
           "text": "Lower values favor the likeliest token,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s06c23",
+          "id": "s06c24",
           "text": "and the lowest value the parameter can take is zero.",
           "dur": 4.5,
           "beat": ""
@@ -967,60 +973,66 @@
         },
         {
           "id": "s08c16",
-          "text": "Consider a finance team that runs two thousand expense claims a month",
-          "dur": 5.3,
+          "text": "Consider an online marketplace",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s08c17",
-          "text": "through a model, classifying each one against policy.",
-          "dur": 3.7,
+          "text": "that runs two thousand product listings a month through a model,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s08c18",
+          "text": "classifying each one against its listing policy.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
           "text": "In a single long conversation,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s08c19",
-          "text": "every new claim resends all the earlier ones.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
           "id": "s08c20",
-          "text": "With a separate call per claim,",
-          "dur": 2.8,
+          "text": "every new listing resends all the earlier ones.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c21",
-          "text": "the input is the policy plus that claim,",
-          "dur": 3.7,
+          "text": "With a separate call per listing,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s08c22",
-          "text": "and the cost per claim stays flat.",
-          "dur": 3.3,
+          "text": "the input is the policy plus that listing,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c23",
+          "text": "and the cost per listing stays flat.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c24",
           "text": "Application design therefore shapes unit economics.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c24",
+          "id": "s08c25",
           "text": "When a product’s cost per user climbs with session length,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s08c25",
+          "id": "s08c26",
           "text": "examine the resent history first.",
           "dur": 2.4,
           "beat": ""
@@ -1090,7 +1102,7 @@
         },
         {
           "id": "s09c10",
-          "text": "Take the same two thousand claims,",
+          "text": "Take the same two thousand listings,",
           "dur": 2.8,
           "beat": ""
         },
@@ -1279,25 +1291,25 @@
         },
         {
           "id": "s10c17",
-          "text": "Suppose the small model approves claim two thirty-one,",
+          "text": "Suppose the small model approves listing four seventeen,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s10c18",
-          "text": "a sixty-dollar taxi ride with no receipt.",
+          "text": "a phone charger with no safety certificate.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s10c19",
-          "text": "Policy requires a receipt above twenty-five dollars,",
-          "dur": 3.3,
+          "text": "Policy requires a certificate for any electrical product,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s10c20",
-          "text": "so validation fails and the claim escalates.",
+          "text": "so validation fails and the listing escalates.",
           "dur": 3.3,
           "beat": ""
         },
@@ -1465,9 +1477,9 @@
         },
         {
           "id": "outroc7",
-          "text": "We applied that to a finance team’s expense claims,",
-          "dur": 4.1,
-          "beat": "The known card (Expense claims) appears top right"
+          "text": "We applied that to a marketplace’s product listings,",
+          "dur": 3.7,
+          "beat": "The known card (Product listings) appears top right"
         },
         {
           "id": "outroc8",
@@ -1489,7 +1501,7 @@
     "LLM is said as letters, \"L L M\". GCS is said as letters, \"G C S\".",
     "\"Claude Haiku 5.5\" is read \"Claude Haiku five point five\". \"Claude Fable 5.2\" is read \"Claude Fable five point two\". Haiku and Fable are plain English words.",
     "\"GPT-6 Luna\" is read \"G P T six Luna\". \"GPT-6.3 Astra\" is read \"G P T six point three Astra\".",
-    "Money and years in spoken form, \"a dollar thirty\", \"twenty twenty-six\". Claim 231 is read \"claim two thirty-one\"."
+    "Money and years in spoken form, \"a dollar thirty\", \"twenty twenty-six\". Listing 417 is read \"listing four seventeen\"."
   ],
   "pronounce": {
     "LLM": "L L M",

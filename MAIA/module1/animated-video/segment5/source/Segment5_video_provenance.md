@@ -9,23 +9,23 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 |---|---|---|---|---|---|---|---|
 | 3 | A task is a bounded piece of work with a known output and steps you could describe; a goal is an outcome with an open route | prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai | 4 | https://www.anthropic.com/research/harness-design-long-running-apps 2026-12-28 | research-brief-openai: "a *goal* is a broader, ongoing mission (e.g. “Improve department efficiency”)" |  | |
 | 3 | An agent takes a step, reads what came back and decides the next step | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://www.anthropic.com/engineering/building-effective-agents 2026-12-28 |  |  | |
-| 3 | A finance team handles 2,000 expense claims a month (illustrative case, introduced with "picture") | segment5 | 1 | not cited in the document |  |  | |
+| 3 | A property management team handles 1,200 repair requests a month (illustrative case, introduced with "picture") | segment5 | 1 | not cited in the document |  |  | |
 | 3 | A single prompt has the lowest and most predictable cost; an agent's cost varies across turns | research-brief-gemini, research-brief-claude | 2 | https://www.anthropic.com/research/building-effective-agents 2026-12-28 |  |  | |
 | 4 | What divides the two is how long the work runs unwatched, and who checks it | research-brief-claude | 1 | https://code.claude.com/docs/en/best-practices 2026-12-28 |  |  | |
 | 4 | A task prompt runs in a single pass; a goal prompt in an agent loop tests each result against success criteria and stopping triggers | research-brief-gemini, research-brief-openai | 2 | https://www.honeyhive.ai/learn/prompt-engineering-techniques 2026-12-28 |  |  | |
 | 4 | Without a check it can run, the model has only its own impression that the work is complete | research-brief-claude | 1 | https://code.claude.com/docs/en/best-practices 2026-12-28 |  |  | |
 | 4 | "Claude stops when the work looks done." (Anthropic, Claude Code documentation) | research-brief-claude | 1 | https://code.claude.com/docs/en/best-practices 2026-12-28 |  |  | |
-| 4 | Two thousand decisions a month (illustrative case) | segment5 | 1 | not cited in the document |  |  | |
+| 4 | Twelve hundred decisions a month (illustrative case) | segment5 | 1 | not cited in the document |  |  | |
 | 4 | Before leaving a run alone, settle what counts as done, how the agent checks itself and who signs off the result | research-brief-claude | 1 | https://code.claude.com/docs/en/best-practices 2026-12-28 |  |  | |
 | 5 | TCR is Task, Context, Result | prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai | 4 | not cited in the document | prompt-template-seed names the third block "SUCCESS CRITERIA" for both kinds of prompt |  | |
 | 5 | The pattern is stated directly as practice | prompt-template-seed, research-brief-claude, research-brief-gemini | 3 | not cited in the document | research-brief-gemini: "neither TCR nor GCS is an external vendor or peer-reviewed prompting standard" |  | |
 | 5 | Models follow instructions literally, so "can you suggest changes" gets suggestions and "change this function" gets changes | prompt-template-seed | 1 | not cited in the document |  |  | |
 | 5 | A task prompt rarely needs a stopping condition, because the task is the boundary | prompt-template-seed, research-brief-gemini | 2 | not cited in the document | research-brief-claude: "vendors ask small tasks for a done condition as well" |  | |
-| 5 | Claims above $500 go to a person (illustrative policy) | segment5 | 1 | not cited in the document |  |  | |
+| 5 | Repairs estimated above $800 go to a person (illustrative policy) | segment5 | 1 | not cited in the document |  |  | |
 | 6 | GCS is Goal, Context, Success | prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai | 4 | https://learn.chatgpt.com/guides/best-practices 2026-12-28 | research-brief-claude: "No source tests or names GCS. Its ingredients are supported" |  | |
 | 6 | A goal prompt needs two additions, a stopping condition and a hand-back trigger, in the Goal block and repeated as checks under Success | prompt-template-seed, research-brief-gemini | 2 | not cited in the document | research-brief-claude: "put sources and constraints under Context, and stopping and hand-back rules under Success" |  | |
 | 6 | Success criteria are lines answerable yes or no | prompt-template-seed | 1 | not cited in the document |  |  | |
-| 6 | Claims above $500 go to a person; a conference fee of $640 (claim 219 in the plan) goes to a person; two read-only tools (illustrative case) | segment5 | 1 | not cited in the document |  |  | |
+| 6 | Repairs above $800 go to a person; a water heater replacement at $1,400 goes to a person; two read-only tools (illustrative case) | segment5 | 1 | not cited in the document |  |  | |
 | 7 | One question separates them, could I write the steps myself and would I want the AI to follow them | prompt-template-seed | 1 | not cited in the document |  |  | |
 | 7 | Listing commitments from a call transcript is a task; finding out why operating costs came in above plan is a goal | prompt-template-seed | 1 | not cited in the document |  |  | |
 | 7 | A task run as an agent loop wastes tokens and adds latency and variance; a goal forced into a step-by-step script breaks when live data deviates | research-brief-gemini, research-brief-openai | 2 | https://www.anthropic.com/research/building-effective-agents 2026-12-28 |  |  | |
@@ -36,16 +36,16 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 
 ## Single-source claims
 
-- Scene 3: A finance team handles 2,000 expense claims a month (illustrative case, introduced with "picture") (segment5)
+- Scene 3: A property management team handles 1,200 repair requests a month (illustrative case, introduced with "picture") (segment5)
 - Scene 4: What divides the two is how long the work runs unwatched, and who checks it (research-brief-claude)
 - Scene 4: Without a check it can run, the model has only its own impression that the work is complete (research-brief-claude)
 - Scene 4: "Claude stops when the work looks done." (Anthropic, Claude Code documentation) (research-brief-claude)
-- Scene 4: Two thousand decisions a month (illustrative case) (segment5)
+- Scene 4: Twelve hundred decisions a month (illustrative case) (segment5)
 - Scene 4: Before leaving a run alone, settle what counts as done, how the agent checks itself and who signs off the result (research-brief-claude)
 - Scene 5: Models follow instructions literally, so "can you suggest changes" gets suggestions and "change this function" gets changes (prompt-template-seed)
-- Scene 5: Claims above $500 go to a person (illustrative policy) (segment5)
+- Scene 5: Repairs estimated above $800 go to a person (illustrative policy) (segment5)
 - Scene 6: Success criteria are lines answerable yes or no (prompt-template-seed)
-- Scene 6: Claims above $500 go to a person; a conference fee of $640 (claim 219 in the plan) goes to a person; two read-only tools (illustrative case) (segment5)
+- Scene 6: Repairs above $800 go to a person; a water heater replacement at $1,400 goes to a person; two read-only tools (illustrative case) (segment5)
 - Scene 7: One question separates them, could I write the steps myself and would I want the AI to follow them (prompt-template-seed)
 - Scene 7: Listing commitments from a call transcript is a task; finding out why operating costs came in above plan is a goal (prompt-template-seed)
 - Scene 8: Models met 41.1% of requirements nobody had stated (Yang and colleagues, 2025; older models, single prompts, not agents) (research-brief-claude)

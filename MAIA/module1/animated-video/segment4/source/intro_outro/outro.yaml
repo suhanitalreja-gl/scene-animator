@@ -12,7 +12,7 @@ points:
   - head: Check against ground truth
     body: A semantic check compares values with the system of record.
 
-known: Expense claims
+known: Freight quotes
 unknown: Agents in production
 
 pronounce: {}
@@ -27,7 +27,7 @@ cues:
     show: p3
   - text: and a semantic check compares the values with ground truth.
     show: p4
-  - text: We applied that to a finance team’s expense claims,
+  - text: We applied that to a logistics team’s freight quotes,
     show: known
   - text: and the same contracts apply to any agent in production.
     show: unknown

@@ -1,6 +1,7 @@
 profile: maia
 module: Foundations and Prompting for Agents
 segment: 4
+example: freight quotes
 title: Tools and Checkable Output
 topic: "Tools and structured outputs: tool definitions, input schemas and tool results; what happens when a tool fails; schemas the next step can check; handling malformed output"
 learning_outcomes:
@@ -8,13 +9,13 @@ learning_outcomes:
 description: How to specify a tool for function calling, limit its access, handle its errors, and constrain an agent's output so a downstream system can validate it.
 voice_notes:
   - Measured pace, a practitioner briefing peers. Direct and formal.
-  - '"JSON" is said Jason. "get_claim" is said get claim. "claim_id" is said claim I D. "policy_rule" is said policy rule, and "hand_back" is said hand back.'
+  - '"JSON" is said Jason. "get_quote" is said get quote. "quote_id" is said quote I D. "policy_rule" is said policy rule, and "hand_back" is said hand back.'
   - '"enum" is said ee-num. "API" is said as letters, A P I. "idempotent" has its stress on the second syllable, eye-DEM-potent.'
-  - Claim numbers are said digit by digit, "two oh four" and "nine nine nine". Money is spoken in full, "three hundred and eighty dollars".
+  - Quote numbers are said "five twelve" and "eight oh six". Money is spoken in full, "seven hundred and twenty dollars".
 pronounce:
   JSON: "Jason"
-  get_claim: "get claim"
-  claim_id: "claim I D"
+  get_quote: "get quote"
+  quote_id: "quote I D"
   policy_rule: "policy rule"
   hand_back: "hand back"
 slides:
@@ -89,9 +90,9 @@ slides:
     title: A tool definition, part by part
     tagline: The model selects a tool from this specification
     idea: >
-      A short tool definition for looking up a claim; callouts light the name, the description, the input field and the required line.
-      Excerpt text: { "name": "get_claim", "description": "Returns one expense claim from the claims file. Call it before deciding on a claim. It cannot search by employee name. It changes nothing.",
-      "input_schema": { "type": "object", "properties": { "claim_id": { "type": "string" } }, "required": ["claim_id"] } }
+      A short tool definition for looking up a freight quote; callouts light the name, the description, the input field and the required line.
+      Excerpt text: { "name": "get_quote", "description": "Returns one freight quote from the quotes file. Call it before deciding on a quote. It cannot search by carrier name. It changes nothing.",
+      "input_schema": { "type": "object", "properties": { "quote_id": { "type": "string" } }, "required": ["quote_id"] } }
     labels: [Name, Description, Input, Required]
     narration: >
       A tool definition works like a prompt, because the model reads it on every call and picks its next action from it.
@@ -100,9 +101,9 @@ slides:
       The description states what the tool does, when to call it, and its limits.
       It has the largest influence on how well the model uses the tool, so it needs at least three or four sentences.
       The input schema gives each field a data type, and the required list names the fields a call cannot omit.
-      Consider a finance team whose agent reviews expense claims.
-      Its look-up tool is get_claim, with one required field, claim_id, typed as a string, which means text.
-      The description says to call it before deciding, and warns that it cannot search by employee name.
+      Consider a logistics team whose agent reviews freight quotes from carriers.
+      Its look-up tool is get_quote, with one required field, quote_id, typed as a string, which means text.
+      The description says to call it before deciding, and warns that it cannot search by carrier name.
       A larger tool set makes the agent more capable only up to a point.
       Every definition adds input tokens to each call, and gives the model another chance to select the wrong tool.
       A long list of integrations therefore carries a cost in tokens and in reliability.
@@ -120,7 +121,7 @@ slides:
         refs: [research-brief-gemini, research-brief-claude, research-brief-openai]
         url: https://www.databricks.com/blog/ai-harness
         date: 2026-12-28
-      - claim: The finance team, get_claim and claim_id are the module's illustrative case, introduced as a case to picture
+      - claim: The logistics team, get_quote and quote_id are this video's illustrative case, introduced as a case to picture
         refs: [segment-plan]
       - claim: Every tool definition is billed as input, and sending many tool schemas on each turn inflates input tokens
         refs: [research-brief-claude, research-brief-gemini]
@@ -129,7 +130,7 @@ slides:
   - layout: process
     title: What a tool can read, do and remember
     tagline: Access decides what a wrong call can cost
-    idea: The claim tool passes three gates; it reads one record, writes nothing, and leaves its state in a store the runtime owns
+    idea: The quote tool passes three gates; it reads one record, writes nothing, and leaves its state in a store the runtime owns
     labels: [Read access, Write access, Memory]
     narration: >
       A good definition helps the model make the right call, and access decides what a wrong call can cost.
@@ -141,8 +142,8 @@ slides:
       A retry can repeat the change, unless the tool is idempotent, meaning a duplicate call has no further effect.
       The third is memory.
       A tool definition has no field for it, so the runtime stores any state and returns it when the model asks.
-      For our finance team, get_claim reads one claim at a time.
-      It has no write access, so it cannot pay anyone, and a repeated call does no harm.
+      For our logistics team, get_quote reads one quote at a time.
+      It has no write access, so it cannot book a shipment, and a repeated call does no harm.
       The model needs those limits in the description, and the runtime has to enforce them.
       Access design sets an agent’s operational risk, and read-only is the lowest-risk way to start a pilot.
     sources:
@@ -156,7 +157,7 @@ slides:
         refs: [research-brief-claude]
         url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
         date: 2026-12-28
-      - claim: get_claim is read-only and the agent never pays anyone (illustrative case)
+      - claim: get_quote is read-only and the agent never books a shipment (illustrative case)
         refs: [segment-plan]
       - claim: Nothing in prompt text is enforced, so a rule that must always hold belongs in the application as well
         refs: [research-brief-claude, research-brief-gemini]
@@ -173,9 +174,9 @@ slides:
       An opaque error reports a failure and gives no cause.
       The model cannot tell a temporary fault from a bad input, so it may repeat the call and waste tokens, or cover the gap with a guess.
       An actionable error says what went wrong and what to try next, and we mark it as an error, so the model does not read it as data.
-      Suppose the agent requests claim nine nine nine, which is not in the claims file.
+      Suppose the agent requests quote eight oh six, which is not in the quotes file.
       An opaque error stalls the run.
-      An actionable one says no such claim exists, so check the number or ask the submitter.
+      An actionable one says no such quote exists, so check the number or ask the carrier.
       The agent can correct the input, or hand the case back.
       For a failure that never clears, the runtime needs its own limits: a cap on the number of calls, and a timeout for each one.
       Error handling affects both reliability and token cost, so when you assess an agent, ask to see a tool fail.
@@ -188,7 +189,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini]
         url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls
         date: 2026-12-28
-      - claim: Claim 999 does not exist in the claims file (illustrative case)
+      - claim: Quote 806 does not exist in the quotes file (illustrative case)
         refs: [segment-plan]
       - claim: OpenAI's guide recommends a cap on calls for the whole task and a timeout for each call
         refs: [research-brief-claude, research-brief-openai]
@@ -198,9 +199,9 @@ slides:
     title: Structured output
     tagline: A record that a downstream system can validate
     idea: >
-      The decision for claim 204 as a four-field record; a validation tick lands on each field in turn.
-      Excerpt text: { "claim_id": "204", "amount": 380, "decision": "approve", "policy_rule": "Hotels up to $200 a night" }
-    labels: [Claim ID, Amount, Decision, Policy rule]
+      The decision for quote 512 as a four-field record; a validation tick lands on each field in turn.
+      Excerpt text: { "quote_id": "512", "amount": 720, "decision": "approve", "policy_rule": "Pallets up to $200 each" }
+    labels: [Quote ID, Amount, Decision, Policy rule]
     narration: >
       Once its tool calls succeed, the agent reaches a decision, and a downstream system has to act on it.
       By default, a model returns prose.
@@ -209,10 +210,10 @@ slides:
       The schema makes validation possible, an automated check on every field.
       Code can confirm that required fields are present, that an amount is a number, and that a decision comes from an enum, a closed list of allowed values.
       Anthropic and OpenAI models both accept a schema with the request, and hold the reply to it.
-      Take claim two oh four, a hotel bill for two nights.
-      The claim_id identifies it, and the amount is three hundred and eighty dollars.
+      Take quote five twelve, a carrier’s price to move four pallets.
+      The quote_id identifies it, and the amount is seven hundred and twenty dollars.
       The decision is approve, from an enum of approve, refuse and hand_back.
-      The policy_rule cites the limit, hotels up to two hundred dollars a night.
+      The policy_rule cites the limit, pallets up to two hundred dollars each.
       The finance system can process that record with no re-keying, and an auditor can see which rule the agent applied.
     sources:
       - claim: Structured output is an answer in a fixed form described by a schema, and both Anthropic and OpenAI accept a schema and hold the reply to it
@@ -221,10 +222,10 @@ slides:
         date: 2026-12-28
         contradiction: "On whether a fixed format lowers accuracy, research-brief-claude reports \"simply asking for a format lowered accuracy on reasoning tasks by 3.9 points on average\" on open models; research-brief-gemini reports a study in which constrained decoding \"consistently matches or outperforms unconstrained decoding by up to 17.4%\"."
         side_taken: Neither. The segment says nothing about formats and accuracy, because the sources disagree and it is out of scope.
-      - claim: "Field names in the excerpt: claim_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back"
+      - claim: "Field names in the excerpt: quote_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back"
         refs: [segment-plan, research-brief-claude, research-brief-gemini]
         monitor: true
-      - claim: Claim 204 is a hotel bill for two nights, $380, within the policy of $200 a night, so approve (illustrative case)
+      - claim: Quote 512 is for four pallets, $720 or $180 a pallet, within the policy of $200 a pallet, so approve (illustrative case)
         refs: [segment-plan]
   - layout: process
     title: Handling malformed output
@@ -241,7 +242,7 @@ slides:
       Then we use a fallback, and hand the case to a person after the second failure.
       Two in a row suggest that the prompt and the schema conflict, and a third call will not fix that.
       Schema design also reduces hallucinated values: if a value may be missing, let the field accept an empty one.
-      Claim nine nine nine has no amount, and a schema that insists on a number pushes the model to invent one.
+      Quote eight oh six has no amount, and a schema that insists on a number pushes the model to invent one.
       Malformed output then becomes a cost we can plan for: one extra call, and occasionally a reviewer’s time.
     sources:
       - claim: Discard the reply, retry, check that the prompt and schema agree, then log it or pass it to a person
@@ -263,18 +264,18 @@ slides:
   - layout: comparison
     title: Valid structure, wrong value
     tagline: A schema checks structure, and accuracy needs ground truth
-    idea: Two records with the same valid structure face each other; one says $380, the other $3,800, and only the claims file tells them apart
-    labels: [Valid structure, Wrong amount, Claims file]
+    idea: Two records with the same valid structure face each other; one says $720, the other $7,200, and only the quotes file tells them apart
+    labels: [Valid structure, Wrong amount, Quotes file]
     narration: >
       A record that passes validation is easily mistaken for an accurate one.
       The schema tested structure alone: the required fields are present, and each data type is correct.
-      It never queried the claims file, so it cannot know whether the values are true.
+      It never queried the quotes file, so it cannot know whether the values are true.
       A record can match the schema exactly and still contain mistakes.
-      For claim two oh four, the agent could return three hundred and eighty dollars, or it could return three thousand eight hundred.
+      For quote five twelve, the agent could return seven hundred and twenty dollars, or it could return seven thousand two hundred.
       Both are numbers, both sit in the right field, and both pass.
-      Only the claims file tells them apart, because it holds the ground truth.
+      Only the quotes file tells them apart, because it holds the ground truth.
       Validation therefore needs a second stage, a semantic check, which tests whether a value is right.
-      Here, it looks up the claim in the system of record and compares the two amounts.
+      Here, it looks up the quote in the system of record and compares the two amounts.
       That is ordinary code, so it adds no inference cost.
       When a vendor quotes a schema compliance rate, that figure measures format.
       Ask how often the values are correct, and which ground truth the vendor used.
@@ -287,7 +288,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini]
         url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
         date: 2026-12-28
-      - claim: The amounts $380 and $3,800 for claim 204 (illustrative case)
+      - claim: The amounts $720 and $7,200 for quote 512 (illustrative case)
         refs: [segment-plan]
   - layout: summary
     title: Two interfaces, two contracts

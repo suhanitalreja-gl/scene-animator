@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 31
+      "minDuration": 32
     },
     {
       "id": "s01",
@@ -304,20 +304,20 @@
         },
         {
           "id": "s03c17",
-          "text": "Consider a finance team",
-          "dur": 2.0,
+          "text": "Consider a property management team",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s03c18",
-          "text": "that handles two thousand expense claims a month.",
+          "text": "that handles twelve hundred repair requests a month.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s03c19",
-          "text": "Converting a claims export into a table is a task,",
-          "dur": 4.5,
+          "text": "Converting an export of those requests into a table is a task,",
+          "dur": 5.3,
           "beat": ""
         },
         {
@@ -328,8 +328,8 @@
         },
         {
           "id": "s03c21",
-          "text": "Bringing every claim that month to a decision is a goal,",
-          "dur": 4.9,
+          "text": "Bringing every repair request that month to a decision is a goal,",
+          "dur": 5.3,
           "beat": ""
         },
         {
@@ -340,8 +340,8 @@
         },
         {
           "id": "s03c23",
-          "text": "One claim has no receipt, another exceeds a policy limit,",
-          "dur": 4.5,
+          "text": "One request has no unit number, another exceeds a cost limit,",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -445,13 +445,13 @@
         },
         {
           "id": "s04c15",
-          "text": "For our finance team, human review covers one table easily.",
+          "text": "For our property team, human review covers one table easily.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "Reviewing two thousand decisions line by line does not scale,",
+          "text": "Reviewing twelve hundred decisions line by line does not scale,",
           "dur": 4.5,
           "beat": ""
         },
@@ -568,14 +568,14 @@
         },
         {
           "id": "s05c13",
-          "text": "For the finance team, the task is to list every claim above five",
-          "dur": 5.8,
+          "text": "For the property team, the task is to list every repair estimated",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s05c14",
-          "text": "hundred dollars in this month’s file.",
-          "dur": 2.8,
+          "text": "above eight hundred dollars in this month’s file.",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -586,19 +586,19 @@
         },
         {
           "id": "s05c16",
-          "text": "and the manager who decides those claims.",
+          "text": "and the manager who decides those repairs.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s05c17",
-          "text": "The result is one row per claim, with claim number,",
+          "text": "The result is one row per repair, with request number,",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c18",
-          "text": "category and amount, and every amount matching the file.",
+          "text": "unit and estimate, and every estimate matching the file.",
           "dur": 4.1,
           "beat": ""
         },
@@ -697,49 +697,49 @@
         },
         {
           "id": "s06c13",
-          "text": "For the finance team, the goal is a decision on every claim:",
-          "dur": 5.3,
+          "text": "For the property team, the goal is a decision on every repair request:",
+          "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s06c14",
-          "text": "approve, refuse or hand back.",
+          "text": "approve, decline or hand back.",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s06c15",
-          "text": "The run stops when every claim has one,",
+          "text": "The run stops when every request has one,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c16",
-          "text": "and anything above five hundred dollars goes to a person,",
-          "dur": 4.5,
+          "text": "and any repair above eight hundred dollars goes to a person,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s06c17",
-          "text": "such as a conference fee of six hundred and forty.",
-          "dur": 4.5,
+          "text": "such as a water heater replacement at fourteen hundred.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s06c18",
-          "text": "The context is the expense policy,",
+          "text": "The context is the repair policy,",
           "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s06c19",
-          "text": "the claims file and two read-only tools.",
+          "text": "the requests file and two read-only tools.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s06c20",
-          "text": "Success is one decision per claim, with the policy rule behind it.",
+          "text": "Success is one decision per request, with the policy rule behind it.",
           "dur": 5.3,
           "beat": ""
         },
@@ -985,7 +985,7 @@
         },
         {
           "id": "s08c14",
-          "text": "as improve expense processing is therefore underspecified.",
+          "text": "as improve repair handling is therefore underspecified.",
           "dur": 3.3,
           "beat": ""
         },
@@ -1171,9 +1171,9 @@
         },
         {
           "id": "outroc7",
-          "text": "We specified both for a finance team’s expense claims,",
+          "text": "We specified both for a property team’s repair requests,",
           "dur": 4.1,
-          "beat": "The known card (Expense claims) appears top right"
+          "beat": "The known card (Repair requests) appears top right"
         },
         {
           "id": "outroc8",

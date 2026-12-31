@@ -5,7 +5,7 @@ SCENES.intro = { build(h) { return {}; }, update(h, s) { } };
  * black at 20% opacity = #CCCCCC on white, as in the slide template). The speaker's avatar PIP is laid over it later. */
 (function () {
   const C = GL.C;
-  const CFG = {"points": [["Engineer the context", "Models are more accurate on focused input than on a full window."], ["Match effort to the workload", "Reasoning tokens add capability, along with cost and latency."], ["Validate the output", "Outputs vary between runs, even at temperature zero."], ["Start strong, step down", "Move to a smaller tier while the quality check still passes."]], "known": "Expense claims", "unknown": "Any checkable workload", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
+  const CFG = {"points": [["Engineer the context", "Models are more accurate on focused input than on a full window."], ["Match effort to the workload", "Reasoning tokens add capability, along with cost and latency."], ["Validate the output", "Outputs vary between runs, even at temperature zero."], ["Start strong, step down", "Move to a smaller tier while the quality check still passes."]], "known": "Product listings", "unknown": "Any checkable workload", "q": {"p1": [0, 0.0], "p2": [1, 0.0], "p3": [3, 0.0], "p4": [5, 0.0], "known": [6, 0.0], "unknown": [7, 0.0], "output": [8, 0.0]}};
   const N = CFG.points.length;
   const ROW_X = 100, ROW_W = 1190, ROW_H = 140, GAP = 32;
   const ROW_Y0 = 225 + (4 - N) * (ROW_H + GAP) / 2;   // a three-card list sits centred on the same band

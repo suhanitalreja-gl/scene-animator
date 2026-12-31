@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 33
+      "minDuration": 34
     },
     {
       "id": "s01",
@@ -280,13 +280,13 @@
         },
         {
           "id": "s03c16",
-          "text": "Consider a finance team whose agent decides expense claims.",
-          "dur": 4.1,
+          "text": "Consider a city permits office whose agent decides event applications.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s03c17",
-          "text": "Its test set is a batch of claims with known outcomes,",
+          "text": "Its test set is a batch of applications with known outcomes,",
           "dur": 4.9,
           "beat": ""
         },
@@ -391,13 +391,13 @@
         },
         {
           "id": "s04c13",
-          "text": "For our expense claims,",
+          "text": "For our event permits,",
           "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s04c14",
-          "text": "“handles claims well” is open to interpretation.",
+          "text": "“handles applications well” is open to interpretation.",
           "dur": 3.3,
           "beat": ""
         },
@@ -409,25 +409,25 @@
         },
         {
           "id": "s04c16",
-          "text": "because the finance team labels each test claim in advance.",
+          "text": "because the permits office labels each test application in advance.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "Claim two oh four is a hotel,",
-          "dur": 3.3,
+          "text": "Application forty-one is a park concert for eighty guests,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "two nights for three hundred and eighty dollars, with a receipt.",
-          "dur": 4.9,
+          "text": "lasting four hours.",
+          "dur": 1.6,
           "beat": ""
         },
         {
           "id": "s04c19",
-          "text": "Policy allows two hundred a night, so the expected output is approve.",
+          "text": "Policy allows up to six hours, so the expected output is approve.",
           "dur": 5.3,
           "beat": ""
         },
@@ -556,7 +556,7 @@
         },
         {
           "id": "s05c17",
-          "text": "For the expense claims, the set holds eight routine approvals,",
+          "text": "For the event permits, the set holds eight routine approvals,",
           "dur": 4.5,
           "beat": ""
         },
@@ -568,14 +568,20 @@
         },
         {
           "id": "s05c19",
-          "text": "Two more sit above the five hundred dollar limit that sends a claim",
-          "dur": 5.8,
+          "text": "Two more sit above the five-hundred-guest limit",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s05c20",
-          "text": "to a person, and the last two are adversarial.",
-          "dur": 4.1,
+          "text": "that sends an application to a person,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "and the last two are adversarial.",
+          "dur": 2.8,
           "beat": ""
         }
       ]
@@ -625,96 +631,102 @@
         },
         {
           "id": "s06c7",
-          "text": "Take claim two thirty-one, a taxi for sixty dollars with no receipt.",
-          "dur": 5.3,
+          "text": "Take application fifty-three,",
+          "dur": 1.6,
           "beat": ""
         },
         {
           "id": "s06c8",
-          "text": "Policy requires a receipt above twenty-five dollars,",
-          "dur": 3.3,
+          "text": "a street market that closes a road and has no traffic plan.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s06c9",
+          "text": "Policy requires a traffic plan for any road closure,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
           "text": "so the expected output is refuse, and the agent approved it.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s06c10",
+          "id": "s06c11",
           "text": "In the trace, the look-up succeeded,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s06c11",
-          "text": "and its result showed the missing receipt.",
+          "id": "s06c12",
+          "text": "and its result showed the missing plan.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s06c12",
+          "id": "s06c13",
           "text": "The policy check never ran.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c13",
+          "id": "s06c14",
           "text": "The data was there,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s06c14",
+          "id": "s06c15",
           "text": "so the failure mode is a skipped verification step.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s06c15",
+          "id": "s06c16",
           "text": "That diagnosis protects the budget, because nobody spends a sprint",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s06c16",
+          "id": "s06c17",
           "text": "improving data retrieval that already worked.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s06c17",
+          "id": "s06c18",
           "text": "Traces also create a liability:",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c18",
+          "id": "s06c19",
           "text": "they can store full inputs and outputs,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s06c19",
-          "text": "which here means employees’ names and what they spent.",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
           "id": "s06c20",
-          "text": "We therefore settle who can read a trace,",
+          "text": "which here means organizers’ names and contact details.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c21",
+          "text": "We therefore settle who can read a trace,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
           "text": "and how long we keep it, before the first run.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s06c22",
+          "id": "s06c23",
           "text": "Both are fair questions for any vendor that logs your runs.",
           "dur": 4.9,
           "beat": ""
@@ -790,25 +802,25 @@
         },
         {
           "id": "s07c11",
-          "text": "That also assumes live claims resemble the test set.",
+          "text": "That also assumes live applications resemble the test set.",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "At two thousand claims a month,",
+          "text": "At a thousand applications a month,",
           "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "the interval means somewhere between about sixty wrong decisions",
+          "text": "the interval means somewhere between about thirty wrong decisions",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c14",
-          "text": "and about six hundred,",
+          "text": "and about three hundred,",
           "dur": 2.0,
           "beat": ""
         },
@@ -826,7 +838,7 @@
         },
         {
           "id": "s07c17",
-          "text": "A fault in one claim out of a hundred has less",
+          "text": "A fault in one application out of a hundred has less",
           "dur": 4.9,
           "beat": ""
         },
@@ -949,8 +961,8 @@
         },
         {
           "id": "s08c14",
-          "text": "Suppose a live claim arrives in a foreign currency,",
-          "dur": 4.1,
+          "text": "Suppose a live application gives its attendance as “several hundred”,",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -961,19 +973,19 @@
         },
         {
           "id": "s08c16",
-          "text": "The guardrail has to compare every amount",
-          "dur": 3.3,
+          "text": "The guardrail has to compare every attendance figure",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c17",
-          "text": "with the five hundred dollar limit, and it cannot do that here,",
-          "dur": 5.3,
+          "text": "with the five-hundred-guest limit, and it cannot do that here,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "so the claim goes to a person.",
+          "text": "so the application goes to a person.",
           "dur": 3.3,
           "beat": ""
         },
@@ -1030,7 +1042,7 @@
         },
         {
           "id": "s09c5",
-          "text": "If the agent never received the hotel limit, add context,",
+          "text": "If the agent never received the six-hour limit, add context,",
           "dur": 4.5,
           "beat": ""
         },
@@ -1048,7 +1060,7 @@
         },
         {
           "id": "s09c8",
-          "text": "like the policy check on the taxi claim.",
+          "text": "like the policy check on the street market.",
           "dur": 3.7,
           "beat": ""
         },
@@ -1066,7 +1078,7 @@
         },
         {
           "id": "s09c11",
-          "text": "If “approve reasonable claims” supports two readings,",
+          "text": "If “approve reasonable events” supports two readings,",
           "dur": 3.3,
           "beat": ""
         },
@@ -1084,14 +1096,14 @@
         },
         {
           "id": "s09c14",
-          "text": "such as approving claim two nineteen, a conference fee of six hundred",
-          "dur": 5.3,
+          "text": "such as approving application sixty-two, a music festival",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s09c15",
-          "text": "and forty dollars that policy sends to a person.",
-          "dur": 4.1,
+          "text": "for eight hundred guests that policy sends to a person.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -1426,9 +1438,9 @@
         },
         {
           "id": "outroc7",
-          "text": "We applied this to an expense-claim agent,",
-          "dur": 3.3,
-          "beat": "The known card (Expense-claim agent) appears top right"
+          "text": "We applied this to an event permit agent,",
+          "dur": 3.7,
+          "beat": "The known card (Event permit agent) appears top right"
         },
         {
           "id": "outroc8",
@@ -1454,7 +1466,7 @@
   "voice_notes": [
     "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"Eval\" is read \"ee-val\" and \"evals\" is read \"ee-vals\". \"Trace\" and \"harness\" are plain English words.",
-    "Numbers, amounts and percentages are read in words, \"eighteen out of twenty\", \"five hundred dollars\". Claim numbers are read as two parts, \"claim two thirty-one\"."
+    "Numbers, amounts and percentages are read in words, \"eighteen out of twenty\", \"five hundred guests\". Application numbers are read as plain numbers, \"application fifty-three\"."
   ],
   "pronounce": {
     "Eval": "ee-val",

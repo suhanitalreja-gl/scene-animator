@@ -5,7 +5,7 @@ Defines an agent by its components, then separates it from a chat and a fixed wo
 Voice notes for TTS:
 - Measured pace, a practitioner briefing peers. Direct and formal.
 - "Anthropic" is read "an THROP ik". "OpenAI" is read "open A I".
-- Claim numbers are read in pairs, "claim two thirty-one". Amounts are in words, "sixty dollars". Dates in spoken form, "June twenty twenty-five".
+- Request numbers are read as spoken, "request one eighteen". Dates in spoken form, "June twenty twenty-five".
 
 Pronunciation map (applied to the spoken text only):
 - Anthropic -> Anthropic
@@ -18,7 +18,7 @@ Pronunciation map (applied to the spoken text only):
 
 ### Intro (the speaker, on camera)
 
-Hi everyone. A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have. We cover the components of an agent, then follow one expense claim with no receipt to see what decides each step.
+Hi everyone. A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have. We cover the components of an agent, then follow one system access request with no approval to see what decides each step.
 
 ### Scene 1: What an Agent Is
 
@@ -42,7 +42,7 @@ A chat assistant and an agent can run on the same large language model, so the d
 
 *Every tool call passes through code you control*
 
-Giving a model tools sounds like giving it direct access to your systems, but the model never executes anything. It emits a tool call, also known as a function call: a structured request that names the function and supplies its arguments, such as a claim number. The runtime, the application code around the model, receives that request. It executes the call against the system of record, the database the business treats as authoritative. Then it appends the result to the model’s context, and the model chooses its next action. Every step therefore divides three ways: the model requests, the runtime executes, and the result returns. That separation puts a control point between the decision and the change in a live system. The runtime can enforce permissions, reject a call, or hold it at an approval gate until a person signs off. Those controls are deterministic, which means the same rule applies every time, whatever the model generates. When a product claims to be safe, ask which controls the runtime enforces. A rule that exists only in the prompt is a request, and the model can miss it.
+Giving a model tools sounds like giving it direct access to your systems, but the model never executes anything. It emits a tool call, also known as a function call: a structured request that names the function and supplies its arguments, such as an employee number. The runtime, the application code around the model, receives that request. It executes the call against the system of record, the database the business treats as authoritative. Then it appends the result to the model’s context, and the model chooses its next action. Every step therefore divides three ways: the model requests, the runtime executes, and the result returns. That separation puts a control point between the decision and the change in a live system. The runtime can enforce permissions, reject a call, or hold it at an approval gate until a person signs off. Those controls are deterministic, which means the same rule applies every time, whatever the model generates. When a product claims to be safe, ask which controls the runtime enforces. A rule that exists only in the prompt is a request, and the model can miss it.
 
 ### Scene 5: Stateless model, managed memory
 
@@ -60,13 +60,13 @@ A system can have every one of those components and still not be an agent, becau
 
 *The model controls the flow while the run is live*
 
-The third option gives control flow to the model, and that is the defining property of an agent. We supply a goal, a set of tools and some limits, and the model selects each step from the result of the last one. We accept less predictability because some processes branch on what they find, and nobody can list every path at design time. Consider a finance team with two thousand expense claims a month, and an agent with two read-only tools: one retrieves a claim, and the other checks the policy. On claim two thirty-one, the first call returns a taxi, sixty dollars and no receipt. The missing receipt makes the policy the next thing to check, so the agent calls the second tool. The policy requires a receipt above twenty-five dollars, so the agent stops and returns a refusal that cites the rule. A claim above five hundred dollars would end in escalation to a person. The tradeoff is testing. The same input can produce different runs, so a single demo says little about reliability, and we need pass rates across many cases.
+The third option gives control flow to the model, and that is the defining property of an agent. We supply a goal, a set of tools and some limits, and the model selects each step from the result of the last one. We accept less predictability because some processes branch on what they find, and nobody can list every path at design time. Consider an IT team with nine hundred system access requests a month, and an agent with two read-only tools: one retrieves a request, and the other checks the access policy. On request one eighteen, the first call returns a contractor who wants the customer database, with no manager approval on file. The missing approval makes the policy the next thing to check, so the agent calls the second tool. The policy requires manager approval for every contractor, so the agent stops and returns a refusal that cites the rule. A request for administrator rights would end in escalation to a person. The tradeoff is testing. The same input can produce different runs, so a single demo says little about reliability, and we need pass rates across many cases.
 
 ### Scene 8: The cost of autonomy
 
 *About four times the token consumption of a chat*
 
-Autonomy has a running cost, and the first part of it is token consumption. The runtime resends the history on every iteration, so input tokens compound as a run gets longer. In Anthropic’s own data from June twenty twenty-five, agents used about four times as many tokens as chats. That is one vendor’s internal data, so measure your own workload before you set a price or a margin. Reliability is the second cost, because errors compound: an early wrong result feeds every later step. We therefore start with the simplest design that works, and move to an agent when one of three signs appears. The first is complex judgment. The second is a rule set that has become too hard to maintain. The third is heavy reliance on unstructured data, such as emails and documents. If every expense claim needed the same two checks in the same order, a fixed workflow would cost less. Choose an agent when the path varies by case, and that flexibility is worth the inference cost.
+Autonomy has a running cost, and the first part of it is token consumption. The runtime resends the history on every iteration, so input tokens compound as a run gets longer. In Anthropic’s own data from June twenty twenty-five, agents used about four times as many tokens as chats. That is one vendor’s internal data, so measure your own workload before you set a price or a margin. Reliability is the second cost, because errors compound: an early wrong result feeds every later step. We therefore start with the simplest design that works, and move to an agent when one of three signs appears. The first is complex judgment. The second is a rule set that has become too hard to maintain. The third is heavy reliance on unstructured data, such as emails and documents. If every access request needed the same two checks in the same order, a fixed workflow would cost less. Choose an agent when the path varies by case, and that flexibility is worth the inference cost.
 
 ### Scene 9: What makes it an agent
 
@@ -81,8 +81,8 @@ We can now classify any product sold as an agent, and one question is enough onc
 - Memory outside the model: The model is stateless, so the runtime manages the state.
 - Model-led control flow: The model picks each step, where a workflow follows fixed code.
 
-Known: One expense claim. Unknown: Any agentic product.
+Known: One access request. Unknown: Any agentic product.
 
-An agent is a model in a loop, iterating toward a goal. The model requests each tool call, and the runtime executes it, so permissions and approvals sit in code. The model is stateless, so the runtime manages the memory. And in an agent, the model controls the flow. We saw that on one expense claim with no receipt, and it applies to any product sold as agentic. Once we know what picks the next step, we can estimate the cost and decide which controls the system needs.
+An agent is a model in a loop, iterating toward a goal. The model requests each tool call, and the runtime executes it, so permissions and approvals sit in code. The model is stateless, so the runtime manages the memory. And in an agent, the model controls the flow. We saw that on one access request with no approval, and it applies to any product sold as agentic. Once we know what picks the next step, we can estimate the cost and decide which controls the system needs.
 
 ---

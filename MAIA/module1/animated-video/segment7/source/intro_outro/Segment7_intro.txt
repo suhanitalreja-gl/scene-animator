@@ -1,11 +1,11 @@
 INTRO: A Simple Harness
-Format: speaker full screen, talking to camera. About 30 seconds (87 words).
+Format: speaker full screen, talking to camera. About 30 seconds (88 words).
 Delivery: direct and formal, a practitioner briefing colleagues.
 
 STRUCTURE
 1. Hello: Hi everyone.
-2. Why it matters: An agent goes live and processes expense claims unattended. One claim sends it into a loop, it repeats the same tool call overnight, and by morning it has spent the month's inference budget. The prompt told it to stop, but nothing enforced the prompt.
+2. Why it matters: An agent goes live and processes sales discount requests unattended. One request sends it into a loop, it repeats the same tool call overnight, and by morning it has spent the month's inference budget. The prompt told it to stop, but nothing enforced the prompt.
 3. The approach: A harness provides that enforcement. It is a thin layer of code around the model that controls the tools, caps steps, time and cost, and validates inputs and outputs. We build one for that agent, and establish which work needs none.
 
 SCRIPT (as spoken)
-Hi everyone. An agent goes live and processes expense claims unattended. One claim sends it into a loop, it repeats the same tool call overnight, and by morning it has spent the month's inference budget. The prompt told it to stop, but nothing enforced the prompt. A harness provides that enforcement. It is a thin layer of code around the model that controls the tools, caps steps, time and cost, and validates inputs and outputs. We build one for that agent, and establish which work needs none.
+Hi everyone. An agent goes live and processes sales discount requests unattended. One request sends it into a loop, it repeats the same tool call overnight, and by morning it has spent the month's inference budget. The prompt told it to stop, but nothing enforced the prompt. A harness provides that enforcement. It is a thin layer of code around the model that controls the tools, caps steps, time and cost, and validates inputs and outputs. We build one for that agent, and establish which work needs none.

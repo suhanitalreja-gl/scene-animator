@@ -1,6 +1,7 @@
 profile: maia
 module: Foundations and Prompting for Agents
 segment: 5
+example: property repair requests
 title: Task or Goal
 topic: "Task against goal: one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other"
 learning_outcomes:
@@ -51,7 +52,7 @@ slides:
   - layout: comparison
     title: "Task and goal, defined"
     tagline: "Known steps to a deliverable, or an open route to an outcome"
-    idea: On one card a claims list becomes a table by a known route; on the other a month of claims must reach a finished state by a route nobody has drawn.
+    idea: On one card a list of repair requests becomes a table by a known route; on the other a month of repair requests must reach a finished state by a route nobody has drawn.
     labels: [Task, Goal, Known steps, Open route]
     narration: >
       The dividing line between a task and a goal is how much of the work you can specify before it starts.
@@ -62,10 +63,10 @@ slides:
       You are granting it autonomy, the authority to make decisions during the run.
       The distinction reaches the budget as well.
       A task has a predictable cost per run, while a goal’s token consumption varies with the number of steps the agent decides to take.
-      Consider a finance team that handles two thousand expense claims a month.
-      Converting a claims export into a table is a task, because every row gets the same treatment.
-      Bringing every claim that month to a decision is a goal, because the exceptions set the path.
-      One claim has no receipt, another exceeds a policy limit, and the agent learns that only by looking each one up.
+      Consider a property management team that handles twelve hundred repair requests a month.
+      Converting an export of those requests into a table is a task, because every row gets the same treatment.
+      Bringing every repair request that month to a decision is a goal, because the exceptions set the path.
+      One request has no unit number, another exceeds a cost limit, and the agent learns that only by looking each one up.
     sources:
       - claim: A task is a bounded piece of work with a known output and steps you could describe; a goal is an outcome with an open route
         refs: [prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -77,7 +78,7 @@ slides:
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
         url: https://www.anthropic.com/engineering/building-effective-agents
         date: 2026-12-28
-      - claim: A finance team handles 2,000 expense claims a month (illustrative case, introduced with "picture")
+      - claim: A property management team handles 1,200 repair requests a month (illustrative case, introduced with "picture")
         refs: [segment5]
       - claim: A single prompt has the lowest and most predictable cost; an agent's cost varies across turns
         refs: [research-brief-gemini, research-brief-claude]
@@ -96,8 +97,8 @@ slides:
       A goal is delegated work, in which the agent calls tools and reads results over many steps, often unattended.
       The agent therefore has to check the output along the way, through self-verification: it tests its own work against criteria you supplied.
       Without those criteria, its only signal is its own impression that the work is complete, so it stops when the work looks done, whether or not the output is correct.
-      For our finance team, human review covers one table easily.
-      Reviewing two thousand decisions line by line does not scale, so each one needs a check the agent can run.
+      For our property team, human review covers one table easily.
+      Reviewing twelve hundred decisions line by line does not scale, so each one needs a check the agent can run.
       That puts reliability in the hands of whoever writes the criteria.
       When you assess an agent product, ask what the agent checks itself against, and who signs off the result.
     sources:
@@ -117,7 +118,7 @@ slides:
         refs: [research-brief-claude]
         url: https://code.claude.com/docs/en/best-practices
         date: 2026-12-28
-      - claim: Two thousand decisions a month (illustrative case)
+      - claim: Twelve hundred decisions a month (illustrative case)
         refs: [segment5]
       - claim: Before leaving a run alone, settle what counts as done, how the agent checks itself and who signs off the result
         refs: [research-brief-claude]
@@ -127,18 +128,18 @@ slides:
   - layout: excerpt
     title: "TCR, a prompt for a task"
     tagline: "Specify the deliverable so a reviewer can accept or reject it"
-    idea: A three-block prompt for one table of claims (its lines are in bullets); callouts light Task, Context and Result as each is spoken.
+    idea: A three-block prompt for one table of repair requests (its lines are in bullets); callouts light Task, Context and Result as each is spoken.
     labels: [Task, Context, Result]
     bullets:
       - TASK
-      - List every claim above $500 in this month’s claims file.
+      - List every repair estimated above $800 in this month’s requests file.
       - CONTEXT
-      - Use the claims file and nothing else.
-      - The table goes to the manager who decides these claims.
+      - Use the requests file and nothing else.
+      - The table goes to the manager who decides these repairs.
       - RESULT
-      - One table, with one row per claim.
-      - Columns for claim number, category and amount.
-      - Every amount matches the claims file.
+      - One table, with one row per repair.
+      - Columns for request number, unit and estimate.
+      - Every estimate matches the requests file.
     narration: >
       Human review works when we specify the deliverable precisely, and a task prompt exists to do that.
       TCR has three blocks.
@@ -147,9 +148,9 @@ slides:
       The context block supplies what the model cannot infer: the input file, the constraints, and who uses the output.
       The result block defines the deliverable and its acceptance criteria, the conditions it has to meet before sign-off.
       A task prompt rarely needs a stopping rule, because the run ends when the model returns the deliverable.
-      For the finance team, the task is to list every claim above five hundred dollars in this month’s file.
-      The context is that file alone, and the manager who decides those claims.
-      The result is one row per claim, with claim number, category and amount, and every amount matching the file.
+      For the property team, the task is to list every repair estimated above eight hundred dollars in this month’s file.
+      The context is that file alone, and the manager who decides those repairs.
+      The result is one row per repair, with request number, unit and estimate, and every estimate matching the file.
       TCR keeps the scope tight: one model call does the work, one person reviews it, and there is no agent to build or maintain.
     sources:
       - claim: TCR is Task, Context, Result
@@ -166,26 +167,26 @@ slides:
         refs: [prompt-template-seed, research-brief-gemini]
         contradiction: 'research-brief-claude: "vendors ask small tasks for a done condition as well"'
         side_taken: The seed's "rarely" is kept, and the Result block carries the checks that say when the output is right.
-      - claim: Claims above $500 go to a person (illustrative policy)
+      - claim: Repairs estimated above $800 go to a person (illustrative policy)
         refs: [segment5]
 
   - layout: excerpt
     title: "GCS, a prompt for a goal"
     tagline: "Specify the outcome, the stop and the escalation"
-    idea: A three-block prompt for the month's claims (its lines are in bullets); callouts light Goal, the stop, the hand-back, Context and Success as each is spoken.
+    idea: A three-block prompt for the month's repair requests (its lines are in bullets); callouts light Goal, the stop, the hand-back, Context and Success as each is spoken.
     labels: [Goal, Stop, Hand back, Context, Success]
     bullets:
       - GOAL
-      - "Every claim this month has a decision: approve, refuse or hand back."
-      - Stop when every claim has a decision.
-      - Hand back any claim above $500.
+      - "Every repair request this month has a decision: approve, decline or hand back."
+      - Stop when every request has a decision.
+      - Hand back any repair above $800.
       - CONTEXT
-      - Use the expense policy and the claims file.
-      - Two tools, both read-only. Never pay anyone.
+      - Use the repair policy and the requests file.
+      - Two tools, both read-only. Never book a contractor.
       - SUCCESS
-      - Each claim has one decision and names its policy rule.
-      - Every claim above $500 went to a person.
-      - The run stopped once every claim had a decision.
+      - Each request has one decision and names its policy rule.
+      - Every repair above $800 went to a person.
+      - The run stopped once every request had a decision.
     narration: >
       An unattended agent needs limits on its autonomy, and a goal prompt has to state them.
       GCS has three blocks.
@@ -194,10 +195,10 @@ slides:
       The hand-back trigger is the escalation rule: it names the cases the agent passes to a person.
       The context block sets the constraints: the policy, the files and the tools the agent may call.
       The success block lists acceptance criteria as yes or no checks, and it restates both controls, so the agent tests them too.
-      For the finance team, the goal is a decision on every claim: approve, refuse or hand back.
-      The run stops when every claim has one, and anything above five hundred dollars goes to a person, such as a conference fee of six hundred and forty.
-      The context is the expense policy, the claims file and two read-only tools.
-      Success is one decision per claim, with the policy rule behind it.
+      For the property team, the goal is a decision on every repair request: approve, decline or hand back.
+      The run stops when every request has one, and any repair above eight hundred dollars goes to a person, such as a water heater replacement at fourteen hundred.
+      The context is the repair policy, the requests file and two read-only tools.
+      Success is one decision per request, with the policy rule behind it.
       You design the exception handling before the run, and human review goes where the financial risk is.
     sources:
       - claim: GCS is Goal, Context, Success
@@ -212,7 +213,7 @@ slides:
         side_taken: The seed's placement, in the Goal block and restated under Success; that brief says it had not seen the seed.
       - claim: Success criteria are lines answerable yes or no
         refs: [prompt-template-seed]
-      - claim: Claims above $500 go to a person; a conference fee of $640 (claim 219 in the plan) goes to a person; two read-only tools (illustrative case)
+      - claim: Repairs above $800 go to a person; a water heater replacement at $1,400 goes to a person; two read-only tools (illustrative case)
         refs: [segment5]
 
   - layout: process
@@ -257,7 +258,7 @@ slides:
       In a study from twenty twenty-five, they met only about forty-one percent of them.
       Those were older models answering single prompts, so for agents, treat the figure as a strong indication.
       Unstated conditional rules, of the form if this, then that, did even worse, and a hand-back trigger is a conditional rule.
-      An instruction such as improve expense processing is therefore underspecified.
+      An instruction such as improve repair handling is therefore underspecified.
       It has no end condition, no constraints and no acceptance criteria, so the agent may declare success early, or drift through steps you pay for.
       When an agent pilot gives unreliable results, check the specification before you pay for a larger model.
       Delegate the route, and state the outcome, the constraints and the escalation rules.

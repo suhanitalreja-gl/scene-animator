@@ -54,7 +54,7 @@ The picture follows the voice: when the narration moves to a new example or clai
 
 ## The worked example, shared facts
 
-The module shares one illustrative case, introduced as a case to picture and never as a reported event. Use only the facts this segment needs, exactly as written:
+This segment has its own illustrative case, used by no other segment, introduced as a case to consider and never as a reported event. Use these facts exactly as written:
 
 - A finance team handles 2,000 expense claims a month.
 - The policy: hotels up to $200 a night; a receipt for anything above $25; any claim above $500 goes to a person.

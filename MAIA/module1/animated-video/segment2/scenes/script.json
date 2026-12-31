@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 30
+      "minDuration": 31
     },
     {
       "id": "s01",
@@ -361,7 +361,7 @@
         },
         {
           "id": "s04c5",
-          "text": "and supplies its arguments, such as a claim number.",
+          "text": "and supplies its arguments, such as an employee number.",
           "dur": 4.1,
           "beat": ""
         },
@@ -796,8 +796,8 @@
         },
         {
           "id": "s07c8",
-          "text": "Consider a finance team with two thousand expense claims a month,",
-          "dur": 4.9,
+          "text": "Consider an IT team with nine hundred system access requests a month,",
+          "dur": 5.3,
           "beat": ""
         },
         {
@@ -808,25 +808,25 @@
         },
         {
           "id": "s07c10",
-          "text": "one retrieves a claim, and the other checks the policy.",
-          "dur": 4.5,
+          "text": "one retrieves a request, and the other checks the access policy.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s07c11",
-          "text": "On claim two thirty-one, the first call returns a taxi,",
+          "text": "On request one eighteen, the first call returns a contractor",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "sixty dollars and no receipt.",
-          "dur": 2.4,
+          "text": "who wants the customer database, with no manager approval on file.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "The missing receipt makes the policy the next thing to check,",
+          "text": "The missing approval makes the policy the next thing to check,",
           "dur": 4.9,
           "beat": ""
         },
@@ -838,7 +838,7 @@
         },
         {
           "id": "s07c15",
-          "text": "The policy requires a receipt above twenty-five dollars,",
+          "text": "The policy requires manager approval for every contractor,",
           "dur": 3.7,
           "beat": ""
         },
@@ -850,8 +850,8 @@
         },
         {
           "id": "s07c17",
-          "text": "A claim above five hundred dollars would",
-          "dur": 3.3,
+          "text": "A request for administrator rights would",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -991,7 +991,7 @@
         },
         {
           "id": "s08c17",
-          "text": "If every expense claim needed the same two checks in the same order,",
+          "text": "If every access request needed the same two checks in the same order,",
           "dur": 5.8,
           "beat": ""
         },
@@ -1165,9 +1165,9 @@
         },
         {
           "id": "outroc6",
-          "text": "We saw that on one expense claim with no receipt,",
+          "text": "We saw that on one access request with no approval,",
           "dur": 4.5,
-          "beat": "The known card (One expense claim) appears top right"
+          "beat": "The known card (One access request) appears top right"
         },
         {
           "id": "outroc7",
@@ -1193,7 +1193,7 @@
   "voice_notes": [
     "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"Anthropic\" is read \"an THROP ik\". \"OpenAI\" is read \"open A I\".",
-    "Claim numbers are read in pairs, \"claim two thirty-one\". Amounts are in words, \"sixty dollars\". Dates in spoken form, \"June twenty twenty-five\"."
+    "Request numbers are read as spoken, \"request one eighteen\". Dates in spoken form, \"June twenty twenty-five\"."
   ],
   "pronounce": {
     "Anthropic": "Anthropic",

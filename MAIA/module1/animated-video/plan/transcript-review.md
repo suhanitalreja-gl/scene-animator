@@ -1,19 +1,19 @@
 # Transcript review, third version: Foundations and Prompting for Agents
 
-Eight videos, 13,254 words, about 78 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
+Eight videos, 13,264 words, about 78 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
 
-Rewritten throughout in the shared formal voice, a practitioner briefing peers. The rules are in `references/narration.md` and the MAIA writing additions. The terms each video uses are in [register-revision.md](register-revision.md).
+Rewritten throughout in the shared formal voice, a practitioner briefing peers. Each video has its own worked example, listed in [segment-plan.md](segment-plan.md). The rules are in `references/narration.md` and the MAIA writing additions. The terms each video uses are in [register-revision.md](register-revision.md).
 
 | # | Video | Scenes | Words | Runtime | Words to approve | Sources |
 |---|---|---|---|---|---|---|
-| 1 | How Models Behave | 11 | 1,778 | 10.5 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
-| 2 | What an Agent Is | 9 | 1,460 | 8.6 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
+| 1 | How Models Behave | 11 | 1,786 | 10.5 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
+| 2 | What an Agent Is | 9 | 1,467 | 8.6 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
 | 3 | The Agent Loop | 10 | 1,623 | 9.5 min | [script](../segment3/source/Segment3_video_script.md) | [sources](../segment3/source/Segment3_video_provenance.md) |
-| 4 | Tools and Checkable Output | 10 | 1,688 | 9.9 min | [script](../segment4/source/Segment4_video_script.md) | [sources](../segment4/source/Segment4_video_provenance.md) |
-| 5 | Task or Goal | 9 | 1,458 | 8.6 min | [script](../segment5/source/Segment5_video_script.md) | [sources](../segment5/source/Segment5_video_provenance.md) |
-| 6 | Prompts for Agents | 10 | 1,690 | 9.9 min | [script](../segment6/source/Segment6_video_script.md) | [sources](../segment6/source/Segment6_video_provenance.md) |
-| 7 | A Simple Harness | 10 | 1,717 | 10.1 min | [script](../segment7/source/Segment7_video_script.md) | [sources](../segment7/source/Segment7_video_provenance.md) |
-| 8 | Testing an Agent | 12 | 1,840 | 10.8 min | [script](../segment8/source/Segment8_video_script.md) | [sources](../segment8/source/Segment8_video_provenance.md) |
+| 4 | Tools and Checkable Output | 10 | 1,689 | 9.9 min | [script](../segment4/source/Segment4_video_script.md) | [sources](../segment4/source/Segment4_video_provenance.md) |
+| 5 | Task or Goal | 9 | 1,465 | 8.6 min | [script](../segment5/source/Segment5_video_script.md) | [sources](../segment5/source/Segment5_video_provenance.md) |
+| 6 | Prompts for Agents | 10 | 1,682 | 9.9 min | [script](../segment6/source/Segment6_video_script.md) | [sources](../segment6/source/Segment6_video_provenance.md) |
+| 7 | A Simple Harness | 10 | 1,718 | 10.1 min | [script](../segment7/source/Segment7_video_script.md) | [sources](../segment7/source/Segment7_video_provenance.md) |
+| 8 | Testing an Agent | 12 | 1,834 | 10.8 min | [script](../segment8/source/Segment8_video_script.md) | [sources](../segment8/source/Segment8_video_provenance.md) |
 
 ## 1. How Models Behave
 
@@ -22,13 +22,13 @@ Rewritten throughout in the shared formal voice, a practitioner briefing peers. 
 **Open points**
 
 - One brief only: the Chroma result (scene 4), the 80 different outputs (7), the cascade benchmark (10).
-- List prices and the five-times output rate are as of December 2026 and will date (8, 9). Token counts per claim are assumed.
+- List prices and the five-times output rate are as of December 2026 and will date (8, 9). Token counts per listing are assumed.
 
 **On-screen text that is not in the script**
 
 - Scene 4, caption: Window sizes as listed in December 2026.
 - Scene 7, caption: Thinking Machines Lab, September 2025, one open model.
-- Scene 9, caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per claim.
+- Scene 9, caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per listing.
 - Scene 10, caption: One 2026 benchmark, school math questions.
 
 ## 2. What an Agent Is
@@ -88,13 +88,13 @@ def run_agent(request, tools, max_steps=10):
 - Scene 4, code:
 
 ```
-{ "name": "get_claim", "description": "Returns one expense claim from the claims file. Call it before deciding on a claim. It cannot search by employee name. It changes nothing.", "input_schema": { "type": "object", "properties": { "claim_id": { "type": "string" } }, "required": ["claim_id"] } }
+{ "name": "get_quote", "description": "Returns one freight quote from the quotes file. Call it before deciding on a quote. It cannot search by carrier name. It changes nothing.", "input_schema": { "type": "object", "properties": { "quote_id": { "type": "string" } }, "required": ["quote_id"] } }
 ```
 
 - Scene 7, code:
 
 ```
-{ "claim_id": "204", "amount": 380, "decision": "approve", "policy_rule": "Hotels up to $200 a night" }
+{ "quote_id": "512", "amount": 720, "decision": "approve", "policy_rule": "Pallets up to $200 each" }
 ```
 
 
@@ -114,30 +114,30 @@ def run_agent(request, tools, max_steps=10):
 
 ```
 TASK
-List every claim above $500 in this month’s claims file.
+List every repair estimated above $800 in this month’s requests file.
 CONTEXT
-Use the claims file and nothing else.
-The table goes to the manager who decides these claims.
+Use the requests file and nothing else.
+The table goes to the manager who decides these repairs.
 RESULT
-One table, with one row per claim.
-Columns for claim number, category and amount.
-Every amount matches the claims file.
+One table, with one row per repair.
+Columns for request number, unit and estimate.
+Every estimate matches the requests file.
 ```
 
 - Scene 6, prompt:
 
 ```
 GOAL
-Every claim this month has a decision: approve, refuse or hand back.
-Stop when every claim has a decision.
-Hand back any claim above $500.
+Every repair request this month has a decision: approve, decline or hand back.
+Stop when every request has a decision.
+Hand back any repair above $800.
 CONTEXT
-Use the expense policy and the claims file.
-Two tools, both read-only. Never pay anyone.
+Use the repair policy and the requests file.
+Two tools, both read-only. Never book a contractor.
 SUCCESS
-Each claim has one decision and names its policy rule.
-Every claim above $500 went to a person.
-The run stopped once every claim had a decision.
+Each request has one decision and names its policy rule.
+Every repair above $800 went to a person.
+The run stopped once every request had a decision.
 ```
 
 
@@ -158,23 +158,23 @@ The run stopped once every claim had a decision.
 
 - The gate code was run on six cases and gave the right result each time (8).
 - One brief only: the $9 and $200 builds, one run of each (9); checks that run in microseconds (8).
-- Calculated: 2,000 claims at up to 50 cents is about $1,000 a month (6).
+- Calculated: 3,000 discount requests at up to 50 cents is about $1,500 a month (6).
 
 **On-screen text that is not in the script**
 
 - Scene 8, code:
 
 ```
-ALLOWED = {"get_claim", "check_policy"}
+ALLOWED = {"get_request", "check_policy"}
 
-def gate(step, started, spent, next_cost, tool, amount):
+def gate(step, started, spent, next_cost, tool, discount):
     if step >= 8 or time.monotonic() - started > 60:
         return "stopped: steps or time"
     if spent + next_cost > 0.50:
         return "stopped: budget"
     if tool not in ALLOWED:
         return "blocked: tool"
-    if amount > 500:
+    if discount > 30:
         return "hand_back"
     return "allow"
 ```
@@ -186,8 +186,8 @@ def gate(step, started, spent, next_cost, tool, amount):
 
 **Open points**
 
-- Calculated: the 70 to 97 percent interval, and 60 to 600 wrong decisions a month (7).
-- The agent's mistakes on claims 231 and 219, and the three-runs rule, are illustrative (5, 6, 9).
+- Calculated: the 70 to 97 percent interval, and 30 to 300 wrong decisions a month (7).
+- The agent's mistakes on applications 53 and 62, and the three-runs rule, are illustrative (5, 6, 9).
 - The closing scene still addresses three readers: a workflow owner, a developer or analyst, and a technical lead (11).
 
 **On-screen text that is not in the script**

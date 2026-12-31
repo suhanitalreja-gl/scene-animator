@@ -286,37 +286,37 @@
         },
         {
           "id": "s03c17",
-          "text": "Take a finance team with two thousand expense claims a month",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s03c18",
-          "text": "and an agent reviewing them.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s03c19",
-          "text": "Its system prompt carries the policy,",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s03c20",
-          "text": "including a hotel limit of two hundred dollars a night.",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
-          "id": "s03c21",
-          "text": "The user message says: check claim two oh four.",
+          "text": "Take a procurement team with three hundred supplier applications",
           "dur": 4.1,
           "beat": ""
         },
         {
+          "id": "s03c18",
+          "text": "a month and an agent reviewing them.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "Its system prompt carries the supplier policy,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "which requires a valid insurance certificate.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "The user message says: check application forty-two.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
           "id": "s03c22",
-          "text": "An example shows one completed claim,",
+          "text": "An example shows one completed application,",
           "dur": 2.8,
           "beat": ""
         },
@@ -433,54 +433,60 @@
         },
         {
           "id": "s04c16",
-          "text": "For the expense agent,",
-          "dur": 2.0,
+          "text": "For the supplier review agent,",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "the goal is a decision on every claim in the file.",
+          "text": "the goal is a decision on every application in the file.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "The audience is the finance team,",
+          "text": "The audience is the procurement team,",
           "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s04c19",
-          "text": "and a wrong approval costs them money.",
-          "dur": 3.3,
+          "text": "and a wrong approval puts an uninsured supplier under contract.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s04c20",
-          "text": "The sources of truth are the claims file and the expense policy.",
-          "dur": 5.3,
+          "text": "The sources of truth are the applications file",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c21",
+          "text": "and the supplier policy.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
           "text": "The constraint is to recommend a decision",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s04c22",
-          "text": "and leave payment to the team.",
-          "dur": 2.8,
+          "id": "s04c23",
+          "text": "and leave the contract to the team.",
+          "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s04c23",
+          "id": "s04c24",
           "text": "The business gains an auditable output,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s04c24",
+          "id": "s04c25",
           "text": "because a reviewer can trace each decision to its source.",
           "dur": 4.5,
           "beat": ""
@@ -586,8 +592,8 @@
         },
         {
           "id": "s05c16",
-          "text": "Suppose the expense prompt asks",
-          "dur": 2.4,
+          "text": "Suppose the supplier review prompt asks",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -751,44 +757,44 @@
         },
         {
           "id": "s06c17",
-          "text": "For the expense agent, three samples cover three decisions.",
-          "dur": 4.1,
+          "text": "For the supplier review agent, three samples cover three decisions.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s06c18",
-          "text": "Claim two oh four, a hotel at a hundred",
+          "text": "Application forty-two, an office supplier with a valid certificate",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s06c19",
-          "text": "and ninety dollars a night with a receipt, is an approval.",
-          "dur": 4.9,
+          "text": "and a small contract, is an approval.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s06c20",
-          "text": "Claim two thirty-one,",
-          "dur": 1.6,
+          "text": "Application fifty-seven,",
+          "dur": 1.2,
           "beat": ""
         },
         {
           "id": "s06c21",
-          "text": "a sixty-dollar taxi with no receipt, is a refusal.",
-          "dur": 4.1,
+          "text": "a cleaning company with no insurance certificate, is a refusal.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s06c22",
-          "text": "Claim two nineteen, a conference fee of six hundred and forty dollars,",
-          "dur": 5.3,
+          "text": "Application sixty-three, a software supplier",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s06c23",
-          "text": "is a hand-back to a person.",
-          "dur": 2.8,
+          "text": "with an eighty-thousand-dollar contract, is a hand-back to a person.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -814,14 +820,14 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Even an agent with sound judgment on each claim needs a defined exit,",
-          "dur": 5.8,
+          "text": "Even an agent with sound judgment on each application needs a defined",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s07c2",
-          "text": "and two lines in the goal block provide it.",
-          "dur": 4.1,
+          "text": "exit, and two lines in the goal block provide it.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -874,31 +880,31 @@
         },
         {
           "id": "s07c11",
-          "text": "In the expense prompt,",
-          "dur": 2.0,
+          "text": "In the supplier review prompt,",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "the stopping condition is a decision on every claim in the file.",
+          "text": "the stopping condition is a decision on every application in the file.",
           "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "The hand-back trigger is any claim above five hundred dollars.",
+          "text": "The hand-back trigger is any contract above fifty thousand dollars.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s07c14",
-          "text": "Claim two nineteen, at six hundred and forty,",
-          "dur": 3.7,
+          "text": "Application sixty-three, at eighty thousand,",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s07c15",
-          "text": "goes to the finance team, and the run continues with the rest.",
+          "text": "goes to the procurement team, and the run continues with the rest.",
           "dur": 5.3,
           "beat": ""
         },
@@ -1045,32 +1051,32 @@
         },
         {
           "id": "s08c17",
-          "text": "The expense prompt went live as version one.",
-          "dur": 3.7,
+          "text": "The supplier review prompt went live as version one.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "Version two adds the five-hundred-dollar hand-back,",
+          "text": "Version two adds the fifty-thousand-dollar hand-back,",
           "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s08c19",
-          "text": "because version one approved a fee of six hundred and forty dollars.",
-          "dur": 5.3,
+          "text": "because version one approved a contract of eighty thousand dollars.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s08c20",
-          "text": "Version three refuses any claim above twenty-five dollars",
-          "dur": 3.7,
+          "text": "Version three refuses any application with no insurance certificate,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s08c21",
-          "text": "with no receipt, because version two guessed at a missing one.",
-          "dur": 4.9,
+          "text": "because version two assumed that a missing one was valid.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -1342,9 +1348,9 @@
         },
         {
           "id": "outroc6",
-          "text": "We built that for one expense-claim agent,",
-          "dur": 3.3,
-          "beat": "The known card (Expense-claim agent) appears top right"
+          "text": "We built that for one supplier review agent,",
+          "dur": 3.7,
+          "beat": "The known card (Supplier review agent) appears top right"
         },
         {
           "id": "outroc7",
@@ -1364,7 +1370,7 @@
   "voice_notes": [
     "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"GCS\" is said as three letters, G C S. \"Claude Opus 4.6\" is read \"Claude Opus four point six\", and \"4.7\" is read \"four point seven\". \"Opus\" is a plain word, OH-pus.",
-    "Claim numbers are read the way people say them, \"two oh four\", \"two nineteen\", \"two thirty-one\". Dollar amounts, percentages and years are in words, \"April twenty twenty-six\"."
+    "Application numbers are read as plain numbers, \"forty-two\", \"fifty-seven\", \"sixty-three\". Dollar amounts, percentages and years are in words, \"April twenty twenty-six\"."
   ],
   "pronounce": {
     "GCS": "G C S",

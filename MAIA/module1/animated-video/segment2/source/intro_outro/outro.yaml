@@ -12,7 +12,7 @@ points:
   - head: Model-led control flow
     body: The model picks each step, where a workflow follows fixed code.
 
-known: One expense claim
+known: One access request
 unknown: Any agentic product
 
 pronounce: {}
@@ -27,7 +27,7 @@ cues:
     show: p3
   - text: And in an agent, the model controls the flow.
     show: p4
-  - text: We saw that on one expense claim with no receipt,
+  - text: We saw that on one access request with no approval,
     show: known
   - text: and it applies to any product sold as agentic.
     show: unknown

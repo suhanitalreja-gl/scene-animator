@@ -8,7 +8,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 | Scene | Claim | Documents | Agreement | Source as cited | Contradiction | MONITOR | Human check |
 |---|---|---|---|---|---|---|---|
 | 1 | An agent is a short piece of code that repeats until the model answers; the whole pattern fits in a dozen or so lines | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://code.claude.com/docs/en/agent-sdk/agent-loop 2026-12-28 | claude: "The whole pattern fits in about 15 lines." gemini: "a 15–30 line raw SDK loop" |  | |
-| 2 | Claim 204 is the module's shared illustrative case, not a reported event | segment3 | 1 | not cited in the document |  |  | |
+| 2 | Claim 204 is this video's illustrative case, not a reported event | segment3 | 1 | not cited in the document |  |  | |
 | 3 | Every step is another model call, so tokens and latency build up per step (calculated example in the brief, doubling the steps roughly triples an uncached bill) | research-brief-claude, research-brief-gemini | 2 | https://openai.com/index/unrolling-the-codex-agent-loop/ 2026-01-23 |  |  | |
 | 3 | One pass through the loop is a step; a run goes from the request to the final result | research-brief-claude, research-brief-gemini | 2 | https://code.claude.com/docs/en/agent-sdk/agent-loop 2026-12-28 | "the Claude Agent SDK calls it a \"turn\", but OpenAI's Codex team uses \"turn\" for everything between a user's message and the final reply" |  | |
 | 4 | The loop is reason, call a tool, read the result, decide, stop | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://code.claude.com/docs/en/agent-sdk/agent-loop 2026-12-28 |  |  | |
@@ -36,7 +36,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 
 ## Single-source claims
 
-- Scene 2: Claim 204 is the module's shared illustrative case, not a reported event (segment3)
+- Scene 2: Claim 204 is this video's illustrative case, not a reported event (segment3)
 - Scene 5: The loop is small; limits, approvals and logs are what a team must add around it (inference in the brief) (research-brief-claude)
 - Scene 6: Claim 204: hotel, two nights, $380, receipt attached; the policy allows hotels up to $200 a night; $190 a night, so approve (illustrative case from the plan) (segment3)
 - Scene 6: Two tool calls and a final answer make three steps, the shape of the purchase order trace (research-brief-claude)

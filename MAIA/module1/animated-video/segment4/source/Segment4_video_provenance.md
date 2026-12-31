@@ -13,39 +13,39 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 | 4 | Field names in the excerpt: name, description, input_schema, properties, required (Anthropic's form; OpenAI calls the input schema field parameters) | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools 2026-12-28 |  | yes | |
 | 4 | Anthropic calls the description the biggest single influence on how well a tool is used and advises at least three or four sentences | research-brief-claude | 1 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools 2026-12-28 |  |  | |
 | 4 | More tools raise the chance of choosing the wrong one, and adding tools does not always help | research-brief-gemini, research-brief-claude, research-brief-openai | 3 | https://www.databricks.com/blog/ai-harness 2026-12-28 |  |  | |
-| 4 | The finance team, get_claim and claim_id are the module's illustrative case, introduced as a case to picture | segment-plan | 1 | not cited in the document |  |  | |
+| 4 | The logistics team, get_quote and quote_id are this video's illustrative case, introduced as a case to picture | segment-plan | 1 | not cited in the document |  |  | |
 | 4 | Every tool definition is billed as input, and sending many tool schemas on each turn inflates input tokens | research-brief-claude, research-brief-gemini | 2 | https://developers.openai.com/api/docs/guides/function-calling 2026-12-28 |  |  | |
 | 5 | A tool definition has no field for memory; the surrounding software stores the data and the model only requests reads and writes | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool 2026-12-28 | The learning outcome asks learners to specify a tool by what it can remember; research-brief-gemini describes it as "a runtime state property documented for engineers rather than a field in standard JSON tool schemas", such as a shell's working directory. |  | |
 | 5 | No field of a definition separates reading from doing, so the description carries both | research-brief-claude | 1 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools 2026-12-28 |  |  | |
-| 5 | get_claim is read-only and the agent never pays anyone (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
+| 5 | get_quote is read-only and the agent never books a shipment (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
 | 5 | Nothing in prompt text is enforced, so a rule that must always hold belongs in the application as well | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 2026-12-28 |  |  | |
 | 6 | Send a tool failure back as information, saying what went wrong and what to try next | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls 2026-12-28 |  |  | |
 | 6 | Mark the result clearly as an error (Anthropic has an is_error flag; at OpenAI the error text goes in the output itself) | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls 2026-12-28 |  |  | |
-| 6 | Claim 999 does not exist in the claims file (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
+| 6 | Quote 806 does not exist in the quotes file (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
 | 6 | OpenAI's guide recommends a cap on calls for the whole task and a timeout for each call | research-brief-claude, research-brief-openai | 2 | https://developers.openai.com/api/docs/guides/function-calling 2026-12-28 |  |  | |
 | 7 | Structured output is an answer in a fixed form described by a schema, and both Anthropic and OpenAI accept a schema and hold the reply to it | research-brief-claude, research-brief-gemini, research-brief-openai | 3 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs 2026-12-28 | On whether a fixed format lowers accuracy, research-brief-claude reports "simply asking for a format lowered accuracy on reasoning tasks by 3.9 points on average" on open models; research-brief-gemini reports a study in which constrained decoding "consistently matches or outperforms unconstrained decoding by up to 17.4%". |  | |
-| 7 | Field names in the excerpt: claim_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back | segment-plan, research-brief-claude, research-brief-gemini | 3 | not cited in the document |  | yes | |
-| 7 | Claim 204 is a hotel bill for two nights, $380, within the policy of $200 a night, so approve (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
+| 7 | Field names in the excerpt: quote_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back | segment-plan, research-brief-claude, research-brief-gemini | 3 | not cited in the document |  | yes | |
+| 7 | Quote 512 is for four pallets, $720 or $180 a pallet, within the policy of $200 a pallet, so approve (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
 | 8 | Discard the reply, retry, check that the prompt and schema agree, then log it or pass it to a person | research-brief-claude | 1 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting 2026-12-28 |  |  | |
 | 8 | Schema failures are rare but do happen, and a refusal or a cut-off reply may not fit the schema | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting 2026-12-28 | Anthropic's main page describes strict tool use as a guarantee; its troubleshooting page documents rare failures. |  | |
 | 8 | If a value may be missing, allow an empty value, because the model may otherwise invent one | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting 2026-12-28 |  |  | |
 | 8 | Stopping after the second failure is the module's own convention; the sources give the order of steps and no count | segment-plan | 1 | not cited in the document |  |  | |
 | 9 | OpenAI's documentation: "Structured Outputs can still contain mistakes." | research-brief-claude | 1 | https://developers.openai.com/api/docs/guides/structured-outputs 2026-12-28 |  |  | |
 | 9 | A schema proves shape and leaves semantic errors in place, so values need their own check against a trusted record | research-brief-claude, research-brief-gemini | 2 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting 2026-12-28 |  |  | |
-| 9 | The amounts $380 and $3,800 for claim 204 (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
+| 9 | The amounts $720 and $7,200 for quote 512 (illustrative case) | segment-plan | 1 | not cited in the document |  |  | |
 
 ## Single-source claims
 
 - Scene 4: Anthropic calls the description the biggest single influence on how well a tool is used and advises at least three or four sentences (research-brief-claude)
-- Scene 4: The finance team, get_claim and claim_id are the module's illustrative case, introduced as a case to picture (segment-plan)
+- Scene 4: The logistics team, get_quote and quote_id are this video's illustrative case, introduced as a case to picture (segment-plan)
 - Scene 5: No field of a definition separates reading from doing, so the description carries both (research-brief-claude)
-- Scene 5: get_claim is read-only and the agent never pays anyone (illustrative case) (segment-plan)
-- Scene 6: Claim 999 does not exist in the claims file (illustrative case) (segment-plan)
-- Scene 7: Claim 204 is a hotel bill for two nights, $380, within the policy of $200 a night, so approve (illustrative case) (segment-plan)
+- Scene 5: get_quote is read-only and the agent never books a shipment (illustrative case) (segment-plan)
+- Scene 6: Quote 806 does not exist in the quotes file (illustrative case) (segment-plan)
+- Scene 7: Quote 512 is for four pallets, $720 or $180 a pallet, within the policy of $200 a pallet, so approve (illustrative case) (segment-plan)
 - Scene 8: Discard the reply, retry, check that the prompt and schema agree, then log it or pass it to a person (research-brief-claude)
 - Scene 8: Stopping after the second failure is the module's own convention; the sources give the order of steps and no count (segment-plan)
 - Scene 9: OpenAI's documentation: "Structured Outputs can still contain mistakes." (research-brief-claude)
-- Scene 9: The amounts $380 and $3,800 for claim 204 (illustrative case) (segment-plan)
+- Scene 9: The amounts $720 and $7,200 for quote 512 (illustrative case) (segment-plan)
 
 ## Contradictions and the side taken
 
@@ -56,7 +56,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 ## MONITOR flags
 
 - Scene 4: Field names in the excerpt: name, description, input_schema, properties, required (Anthropic's form; OpenAI calls the input schema field parameters)
-- Scene 7: Field names in the excerpt: claim_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back
+- Scene 7: Field names in the excerpt: quote_id, amount, decision, policy_rule, with decision limited to approve, refuse or hand_back
 
 ## Topic and learning outcomes
 

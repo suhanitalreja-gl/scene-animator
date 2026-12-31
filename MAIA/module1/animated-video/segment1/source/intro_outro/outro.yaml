@@ -9,7 +9,7 @@ points:
   - head: Start strong, step down
     body: Move to a smaller tier while the quality check still passes.
 
-known: Expense claims
+known: Product listings
 unknown: Any checkable workload
 
 pronounce: {}
@@ -25,7 +25,7 @@ cues:
   - text: For model selection, we set a baseline on a strong tier,
   - text: then step down while the quality check still passes.
     show: p4
-  - text: We applied that to a finance team’s expense claims,
+  - text: We applied that to a marketplace’s product listings,
     show: known
   - text: and it holds for any workload with a check we can run.
     show: unknown

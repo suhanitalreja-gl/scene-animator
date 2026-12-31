@@ -40,6 +40,7 @@ voice:
 # course_label only. dev_format stays off: the outcomes ask learners to trace the agent loop in code,
 # define tool schemas and check structured output, so code, JSON and schemas belong on screen.
 rule_packs: [course_label]
+taught_terms: [research brief]   # Week 2 teaches it; the word brief on its own stays banned
 writing_additions: writing.md
 research_prompt: research-prompt.md
 seed_material:

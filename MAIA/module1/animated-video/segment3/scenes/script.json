@@ -22,26 +22,26 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Let’s start with an incident review for an agent in production.",
-          "dur": 4.9,
+          "text": "An agent in production returned a wrong answer,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s01c2",
-          "text": "The agent returned a wrong answer, nothing raised an error,",
-          "dur": 4.5,
+          "text": "nothing raised an error,",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s01c3",
-          "text": "and the team has to work out which decision caused it.",
+          "text": "and the incident review has to establish which decision caused it.",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c4",
-          "text": "To do that, they have to read the agent loop,",
-          "dur": 4.5,
+          "text": "That requires reading the agent loop,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -70,8 +70,8 @@
         },
         {
           "id": "s01c9",
-          "text": "It also drives the economics,",
-          "dur": 2.4,
+          "text": "The loop also drives the economics,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -82,32 +82,32 @@
         },
         {
           "id": "s01c11",
-          "text": "The implementation is small.",
+          "text": "The implementation is small:",
           "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s01c12",
-          "text": "A working version fits in about a dozen lines of code,",
+          "text": "a working version fits in about a dozen lines of code,",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c13",
-          "text": "and you can follow the control flow without writing software yourself.",
-          "dur": 4.9,
+          "text": "and you can follow its control flow without writing software.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s01c14",
-          "text": "The harder part is termination, which is how a run comes to a stop.",
-          "dur": 6.2,
+          "text": "Termination, how a run comes to a stop, is the harder part.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s01c15",
-          "text": "So what happens in each iteration, and when the agent stops,",
-          "dur": 4.9,
+          "text": "What happens in each iteration, and when the agent stops,",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -127,19 +127,19 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "To answer that, we’ll take the loop apart first",
+          "text": "To answer that, we take the loop apart first",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s02c2",
-          "text": "and then watch it execute.",
-          "dur": 2.4,
+          "text": "and then follow it as it executes.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "We’ll start by defining step and run, because every measure of cost,",
+          "text": "We start by defining step and run, because every measure of cost,",
           "dur": 5.3,
           "beat": ""
         },
@@ -151,7 +151,7 @@
         },
         {
           "id": "s02c5",
-          "text": "Next we’ll follow the five moves of the loop,",
+          "text": "Next, we follow the five moves of the loop,",
           "dur": 4.1,
           "beat": ""
         },
@@ -163,7 +163,7 @@
         },
         {
           "id": "s02c7",
-          "text": "Then we’ll read the implementation in Python,",
+          "text": "We then read the implementation in Python,",
           "dur": 3.3,
           "beat": ""
         },
@@ -175,7 +175,7 @@
         },
         {
           "id": "s02c9",
-          "text": "After that, we’ll trace one expense claim,",
+          "text": "After that, we trace one expense claim,",
           "dur": 3.3,
           "beat": ""
         },
@@ -187,8 +187,8 @@
         },
         {
           "id": "s02c11",
-          "text": "And finally we’ll compare the ways a run ends,",
-          "dur": 4.1,
+          "text": "Finally, we compare the ways a run ends,",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -214,14 +214,14 @@
       "cues": [
         {
           "id": "s03c1",
-          "text": "Agent performance is measured at two levels,",
+          "text": "We measure agent performance at two levels,",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s03c2",
-          "text": "and mixing them up produces bad cost estimates.",
-          "dur": 3.7,
+          "text": "and confusing them produces bad cost estimates.",
+          "dur": 3.3,
           "beat": ""
         },
         {
@@ -262,84 +262,78 @@
         },
         {
           "id": "s03c9",
-          "text": "Why keep them separate?",
-          "dur": 2.0,
+          "text": "We keep them separate because they carry different metrics.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s03c10",
-          "text": "Because they carry different metrics.",
-          "dur": 2.4,
+          "text": "Latency and token consumption accumulate per step,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s03c11",
-          "text": "Latency and token consumption build up per step,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s03c12",
           "text": "since every step is another inference call.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s03c13",
+          "id": "s03c12",
           "text": "Task success rate, the share of runs that reach a correct result,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s03c14",
+          "id": "s03c13",
           "text": "belongs to the whole run.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s03c15",
-          "text": "That matters commercially.",
-          "dur": 1.6,
+          "id": "s03c14",
+          "text": "The distinction matters commercially.",
+          "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s03c16",
+          "id": "s03c15",
           "text": "Take two agents on the same model with the same success rate.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s03c17",
+          "id": "s03c16",
           "text": "If one needs twice as many steps,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s03c18",
+          "id": "s03c17",
           "text": "it will be slower and will usually cost more per task.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c19",
-          "text": "So when a vendor quotes a success rate,",
-          "dur": 3.7,
+          "id": "s03c18",
+          "text": "When a vendor quotes a success rate,",
+          "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s03c20",
+          "id": "s03c19",
           "text": "ask for the average steps per run as well.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s03c21",
+          "id": "s03c20",
           "text": "A run is a sequence of steps,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s03c22",
+          "id": "s03c21",
           "text": "and every step belongs to the same repeating pattern.",
           "dur": 4.1,
           "beat": ""
@@ -355,14 +349,14 @@
       "cues": [
         {
           "id": "s04c1",
-          "text": "That pattern has five moves, often shortened to reason and act,",
-          "dur": 4.9,
+          "text": "That pattern gives us five moves,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s04c2",
-          "text": "and it holds across vendors.",
-          "dur": 2.4,
+          "text": "often shortened to reason and act, and it holds across vendors.",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -385,92 +379,80 @@
         },
         {
           "id": "s04c6",
-          "text": "The model is stateless, meaning it keeps nothing between calls,",
-          "dur": 4.5,
+          "text": "The model is stateless, so that history is the only state it has.",
+          "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s04c7",
-          "text": "so that history is the only state it has.",
-          "dur": 4.1,
+          "text": "The second move is a tool call, which is often misread.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c8",
-          "text": "The second move is a tool call, and people often misread it.",
-          "dur": 5.3,
-          "beat": ""
-        },
-        {
-          "id": "s04c9",
           "text": "The model emits a structured request that names a tool",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c10",
+          "id": "s04c9",
           "text": "and its arguments, and the runtime executes it.",
           "dur": 3.7,
           "beat": ""
         },
         {
+          "id": "s04c10",
+          "text": "That separation gives your own code a control point,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
           "id": "s04c11",
-          "text": "Why does that separation matter?",
-          "dur": 2.4,
+          "text": "where it can check, log or refuse a request before anything happens.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s04c12",
-          "text": "Because it gives your own code a control point, where it can check,",
-          "dur": 5.8,
-          "beat": ""
-        },
-        {
-          "id": "s04c13",
-          "text": "log or refuse a request before anything happens.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s04c14",
           "text": "Third, the model reads the result,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s04c15",
+          "id": "s04c13",
           "text": "which the runtime has appended to the history.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c16",
+          "id": "s04c14",
           "text": "Fourth, it decides whether it has enough to finish.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c17",
+          "id": "s04c15",
           "text": "If information is still missing, the loop iterates.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c18",
+          "id": "s04c16",
           "text": "If nothing is missing, the model makes the fifth move",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c19",
+          "id": "s04c17",
           "text": "and stops with a final answer.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s04c20",
-          "text": "So the model makes the decisions and the runtime carries them out.",
-          "dur": 5.3,
+          "id": "s04c18",
+          "text": "The model makes the decisions, and the runtime carries them out.",
+          "dur": 4.9,
           "beat": ""
         }
       ]
@@ -556,7 +538,7 @@
         },
         {
           "id": "s05c13",
-          "text": "That’s how Anthropic’s API signals it,",
+          "text": "Anthropic’s API signals it that way,",
           "dur": 2.8,
           "beat": ""
         },
@@ -586,42 +568,36 @@
         },
         {
           "id": "s05c18",
-          "text": "Skip that, and the next call has no knowledge of the result.",
+          "text": "Without that step, the next call has no knowledge of the result.",
           "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s05c19",
-          "text": "The last piece is a cap on iterations,",
-          "dur": 3.7,
+          "text": "The last piece is a cap on iterations, set to ten,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s05c20",
-          "text": "set to ten, and we’ll come back to it.",
-          "dur": 4.1,
+          "text": "which contains a run that would otherwise continue.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s05c21",
-          "text": "So what does that mean commercially?",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s05c22",
           "text": "The loop itself is cheap to build,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s05c23",
+          "id": "s05c22",
           "text": "and most of the engineering effort tends to sit in the tools,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s05c24",
+          "id": "s05c23",
           "text": "limits and checks around it.",
           "dur": 2.4,
           "beat": ""
@@ -637,13 +613,13 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "Reading the code shows us the design,",
-          "dur": 3.3,
+          "text": "The code shows us the design of the loop,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s06c2",
-          "text": "and a trace shows us the behaviour.",
+          "text": "and a trace shows us its behavior.",
           "dur": 3.3,
           "beat": ""
         },
@@ -673,7 +649,7 @@
         },
         {
           "id": "s06c7",
-          "text": "Picture a finance team",
+          "text": "Consider a finance team",
           "dur": 2.0,
           "beat": ""
         },
@@ -751,26 +727,32 @@
         },
         {
           "id": "s06c20",
-          "text": "That’s three inference calls for one claim,",
-          "dur": 3.3,
+          "text": "One claim took three inference calls,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s06c21",
-          "text": "each reading a longer history than the last.",
+          "text": "each reading a longer history than the last,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c22",
-          "text": "Multiply that by claims volume, and we have a cost driver.",
-          "dur": 4.9,
+          "text": "and claims volume multiplies that cost.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s06c23",
-          "text": "So a trace explains the decision and also what it cost to reach.",
-          "dur": 5.8,
+          "text": "The trace therefore explains the decision",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "and also what it cost to reach.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -784,20 +766,20 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Claim two oh four ended in a decision,",
-          "dur": 3.7,
+          "text": "A decision is one of three endings an agent can choose for itself,",
+          "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s07c2",
-          "text": "and that’s one of three endings an agent can choose for itself.",
-          "dur": 5.3,
+          "text": "and claim two oh four reached it.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s07c3",
-          "text": "The first is done.",
-          "dur": 2.0,
+          "text": "The first ending is done.",
+          "dur": 2.4,
           "beat": ""
         },
         {
@@ -808,109 +790,103 @@
         },
         {
           "id": "s07c5",
-          "text": "Two oh four ended that way, and a refusal would count as done too,",
-          "dur": 6.2,
+          "text": "A refusal counts as done too, because the claim has its decision.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s07c6",
-          "text": "because the claim has its decision.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s07c7",
           "text": "The second is give up.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s07c8",
-          "text": "The agent can’t complete the task with the tools and data available,",
+          "id": "s07c7",
+          "text": "The agent cannot complete the task with the tools and data available,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s07c9",
-          "text": "so it stops and says what’s missing.",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s07c10",
-          "text": "Claim nine nine nine isn’t in the file,",
+          "id": "s07c8",
+          "text": "so it stops and says what is missing.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c11",
+          "id": "s07c9",
+          "text": "Claim nine nine nine is not in the file,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
           "text": "so the correct output is that no such claim exists.",
           "dur": 4.5,
           "beat": ""
         },
         {
+          "id": "s07c11",
+          "text": "The third is hand back,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
           "id": "s07c12",
-          "text": "The third is hand back, an escalation to a human in the loop,",
-          "dur": 5.8,
+          "text": "an escalation to a person who owns the decision.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "a person who owns the decision.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s07c14",
           "text": "The policy escalates any claim above five hundred dollars,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s07c15",
+          "id": "s07c14",
           "text": "so claim two nineteen, a conference fee of six hundred and forty,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s07c16",
+          "id": "s07c15",
           "text": "goes to the finance team.",
           "dur": 2.4,
           "beat": ""
         },
         {
+          "id": "s07c16",
+          "text": "The business sets that threshold,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
           "id": "s07c17",
-          "text": "Who sets that threshold?",
-          "dur": 2.0,
+          "text": "and it trades review cost against risk.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s07c18",
-          "text": "The business does, and it trades review cost against risk.",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
-          "id": "s07c19",
           "text": "To the loop, all three endings look identical,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c20",
+          "id": "s07c19",
           "text": "because each is a reply with no tool call.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s07c21",
-          "text": "So the agent has to state which one it reached,",
+          "id": "s07c20",
+          "text": "The agent therefore has to state which one it reached,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s07c22",
-          "text": "or an escalation gets counted as a success.",
+          "id": "s07c21",
+          "text": "or we count an escalation as a success.",
           "dur": 3.7,
           "beat": ""
         }
@@ -943,8 +919,8 @@
         },
         {
           "id": "s08c4",
-          "text": "before it terminates the run, and that’s the cap of ten in the code.",
-          "dur": 6.2,
+          "text": "before it terminates the run, and it is the cap of ten in the code.",
+          "dur": 6.6,
           "beat": ""
         },
         {
@@ -955,90 +931,84 @@
         },
         {
           "id": "s08c6",
-          "text": "Why impose them?",
-          "dur": 1.6,
+          "text": "We impose them because context grows with every step.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s08c7",
-          "text": "Because context grows with every step.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s08c8",
           "text": "The runtime resends the full history on each call, so a runaway run,",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s08c9",
+          "id": "s08c8",
           "text": "one that never terminates by itself, keeps adding cost.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c10",
+          "id": "s08c9",
           "text": "Anthropic saw an early version of its research agent search endlessly",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s08c11",
-          "text": "for sources that didn’t exist.",
-          "dur": 2.4,
+          "id": "s08c10",
+          "text": "for sources that did not exist.",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c12",
+          "id": "s08c11",
           "text": "A run that hits the limit returns incomplete work,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c13",
+          "id": "s08c12",
           "text": "so the runtime has to flag it.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s08c14",
+          "id": "s08c13",
           "text": "When we set the number, the final answer counts as a step too.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s08c15",
+          "id": "s08c14",
           "text": "Claim two oh four took three steps,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s08c16",
+          "id": "s08c15",
           "text": "so a limit of two would have ended it just before the decision.",
           "dur": 5.8,
           "beat": ""
         },
         {
+          "id": "s08c16",
+          "text": "Defaults differ: Anthropic’s agent toolkit sets no step limit",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
           "id": "s08c17",
-          "text": "Anthropic’s agent toolkit sets no step limit unless you ask for one,",
-          "dur": 5.3,
+          "text": "unless you ask for one, while OpenAI’s stops at ten.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s08c18",
-          "text": "while OpenAI’s stops at ten.",
-          "dur": 2.4,
+          "text": "Ask what limit an agent runs under,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s08c19",
-          "text": "So ask what limit an agent runs under,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s08c20",
           "text": "and what happens when it gets there.",
           "dur": 3.3,
           "beat": ""
@@ -1054,126 +1024,120 @@
       "cues": [
         {
           "id": "s09c1",
-          "text": "We’ve been treating the step limit as the failure",
-          "dur": 4.1,
+          "text": "So far, the step limit has stood for failure and done has stood",
+          "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s09c2",
-          "text": "and done as the success.",
-          "dur": 2.4,
+          "text": "for success, and measured results complicate that reading.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s09c3",
-          "text": "APEX-Agents, a benchmark from February twenty twenty-six,",
-          "dur": 3.3,
+          "text": "APEX-Agents is a benchmark from February twenty twenty-six.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s09c4",
-          "text": "complicates that.",
-          "dur": 1.2,
-          "beat": ""
-        },
-        {
-          "id": "s09c5",
           "text": "Mercor, the company behind it,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s09c6",
+          "id": "s09c5",
           "text": "gave agents professional tasks in banking, consulting and law,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s09c7",
+          "id": "s09c6",
           "text": "with up to two hundred and fifty steps each.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s09c8",
+          "id": "s09c7",
           "text": "Across the models tested,",
           "dur": 2.0,
           "beat": ""
         },
         {
+          "id": "s09c8",
+          "text": "at most about thirty percent of runs hit the limit,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
           "id": "s09c9",
-          "text": "at most about thirty percent of runs hit the limit.",
+          "text": "but between forty and sixty-two percent of runs scored zero.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s09c10",
-          "text": "But between forty and sixty-two percent of runs scored zero.",
-          "dur": 4.5,
+          "text": "For most of those models, the usual failure was a run",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s09c11",
-          "text": "So for most of those models, the usual failure was a run",
-          "dur": 5.3,
-          "beat": ""
-        },
-        {
-          "id": "s09c12",
           "text": "that terminated normally, with a wrong answer.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s09c13",
-          "text": "That’s a silent failure,",
-          "dur": 2.0,
+          "id": "s09c12",
+          "text": "That is a silent failure,",
+          "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s09c14",
+          "id": "s09c13",
           "text": "one that raises no error and returns something that looks complete.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s09c15",
-          "text": "Those models have since been replaced,",
-          "dur": 2.8,
+          "id": "s09c14",
+          "text": "Newer models have since replaced the ones tested,",
+          "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s09c16",
+          "id": "s09c15",
           "text": "so expect the figures to change.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s09c17",
-          "text": "The mechanism stays,",
-          "dur": 1.6,
-          "beat": ""
-        },
-        {
-          "id": "s09c18",
-          "text": "because done records the model’s own judgement that it has finished.",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s09c19",
-          "text": "So a completion rate tells you how often runs end,",
+          "id": "s09c16",
+          "text": "The mechanism remains, because done records only the model’s own",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s09c20",
-          "text": "and a task success rate tells you how often they’re right.",
-          "dur": 4.9,
+          "id": "s09c17",
+          "text": "judgment that it has finished.",
+          "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s09c21",
+          "id": "s09c18",
+          "text": "A completion rate tells you how often runs end,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "and a task success rate tells you how often they are right.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
           "text": "When someone quotes the first, ask for the second.",
           "dur": 4.1,
           "beat": ""
@@ -1189,8 +1153,8 @@
       "cues": [
         {
           "id": "s10c1",
-          "text": "Put the whole run back together and it’s short.",
-          "dur": 4.1,
+          "text": "A complete run is short enough to state in full.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -1201,8 +1165,8 @@
         },
         {
           "id": "s10c3",
-          "text": "and latency and cost build up with every step.",
-          "dur": 4.1,
+          "text": "and latency and cost accumulate with every step.",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -1237,20 +1201,20 @@
         },
         {
           "id": "s10c9",
-          "text": "that wouldn’t terminate by themselves.",
-          "dur": 2.4,
+          "text": "that would not terminate by themselves.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s10c10",
-          "text": "And termination is a separate fact from task success.",
-          "dur": 4.1,
+          "text": "Termination is a separate fact from task success.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s10c11",
-          "text": "So before you rely on an agent’s output, open the trace,",
-          "dur": 4.9,
+          "text": "Before you rely on an agent’s output, open the trace,",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -1338,7 +1302,7 @@
     }
   ],
   "voice_notes": [
-    "Conversational pace, an expert teaching working professionals. Short sentences, no rush.",
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"stop_reason\" is read \"stop reason\" and \"max_steps\" is read \"max steps\". \"get_claim\" is read \"get claim\" and \"check_policy\" is read \"check policy\".",
     "\"APEX-Agents\" is read \"apex agents\". \"Mercor\" is read \"MER-core\".",
     "Claim numbers are said digit by digit, \"two oh four\", \"nine nine nine\", \"two nineteen\". Money, percentages and dates are in words, \"February twenty twenty-six\"."

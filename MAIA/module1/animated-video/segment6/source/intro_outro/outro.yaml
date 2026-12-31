@@ -27,5 +27,5 @@ cues:
     show: known
   - text: and the same structure holds for any delegated workflow.
     show: unknown
-  - text: When behaviour shifts, we can trace the change and roll it back.
+  - text: When behavior shifts, we can trace the change and roll it back.
     show: output

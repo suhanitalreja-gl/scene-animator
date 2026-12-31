@@ -7,7 +7,7 @@ learning_outcomes:
   - "LO3: Trace one run of the agent loop in code: reason, call a tool, read the result, decide the next step, stop (supported; the three endings are partly supported, and two briefs add the stop imposed from outside)"
 description: One run of the agent loop as a mechanism and in code, what each step costs, how a run terminates, and why a completed run may still be a silent failure.
 voice_notes:
-  - Conversational pace, an expert teaching working professionals. Short sentences, no rush.
+  - Measured pace, a practitioner briefing peers. Direct and formal.
   - '"stop_reason" is read "stop reason" and "max_steps" is read "max steps". "get_claim" is read "get claim" and "check_policy" is read "check policy".'
   - '"APEX-Agents" is read "apex agents". "Mercor" is read "MER-core".'
   - Claim numbers are said digit by digit, "two oh four", "nine nine nine", "two nineteen". Money, percentages and dates are in words, "February twenty twenty-six".
@@ -22,15 +22,13 @@ slides:
     idea: An incident review; a wrong answer sits at the end of a chain of tool calls, a marker works back along the chain looking for the decision that caused it, and the chain then closes into a loop
     labels: [Agent, Tool calls, Wrong answer, Which step]
     narration: >
-      Let’s start with an incident review for an agent in production.
-      The agent returned a wrong answer, nothing raised an error, and the team has to work out which decision caused it.
-      To do that, they have to read the agent loop, the cycle in which a model reasons, calls a tool, and uses the result to choose its next action.
+      An agent in production returned a wrong answer, nothing raised an error, and the incident review has to establish which decision caused it.
+      That requires reading the agent loop, the cycle in which a model reasons, calls a tool, and uses the result to choose its next action.
       Every agent runs on some version of that cycle, whatever the product around it looks like.
-      It also drives the economics, because each iteration adds latency and inference cost.
-      The implementation is small.
-      A working version fits in about a dozen lines of code, and you can follow the control flow without writing software yourself.
-      The harder part is termination, which is how a run comes to a stop.
-      So what happens in each iteration, and when the agent stops, how do we know the work is correct?
+      The loop also drives the economics, because each iteration adds latency and inference cost.
+      The implementation is small: a working version fits in about a dozen lines of code, and you can follow its control flow without writing software.
+      Termination, how a run comes to a stop, is the harder part.
+      What happens in each iteration, and when the agent stops, how do we know the work is correct?
     sources:
       - claim: An agent is a short piece of code that repeats until the model answers; the whole pattern fits in a dozen or so lines
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -51,12 +49,12 @@ slides:
       - Trace claim 204 through one run
       - Compare the ways a run ends
     narration: >
-      To answer that, we’ll take the loop apart first and then watch it execute.
-      We’ll start by defining step and run, because every measure of cost, latency and success belongs to one or the other.
-      Next we’ll follow the five moves of the loop, from reasoning through to termination.
-      Then we’ll read the implementation in Python, where each move maps to a few lines.
-      After that, we’ll trace one expense claim, claim two oh four, through a complete run.
-      And finally we’ll compare the ways a run ends, because each ending needs a different response from the team that owns the agent.
+      To answer that, we take the loop apart first and then follow it as it executes.
+      We start by defining step and run, because every measure of cost, latency and success belongs to one or the other.
+      Next, we follow the five moves of the loop, from reasoning through to termination.
+      We then read the implementation in Python, where each move maps to a few lines.
+      After that, we trace one expense claim, claim two oh four, through a complete run.
+      Finally, we compare the ways a run ends, because each ending needs a different response from the team that owns the agent.
     sources:
       - claim: Claim 204 is the module's shared illustrative case, not a reported event
         refs: [segment3]
@@ -67,17 +65,17 @@ slides:
     idea: A marker completes one small circle for a step, and several circles join into one run from request to result
     labels: [Step, Run]
     narration: >
-      Agent performance is measured at two levels, and mixing them up produces bad cost estimates.
+      We measure agent performance at two levels, and confusing them produces bad cost estimates.
       A step is one iteration of the loop.
       The application makes one API call to the model, the model replies, and the runtime, the code around the model, executes any tool the reply asks for.
       A run is the complete execution, from the incoming request to the point where the loop terminates.
-      Why keep them separate? Because they carry different metrics.
-      Latency and token consumption build up per step, since every step is another inference call.
+      We keep them separate because they carry different metrics.
+      Latency and token consumption accumulate per step, since every step is another inference call.
       Task success rate, the share of runs that reach a correct result, belongs to the whole run.
-      That matters commercially.
+      The distinction matters commercially.
       Take two agents on the same model with the same success rate.
       If one needs twice as many steps, it will be slower and will usually cost more per task.
-      So when a vendor quotes a success rate, ask for the average steps per run as well.
+      When a vendor quotes a success rate, ask for the average steps per run as well.
       A run is a sequence of steps, and every step belongs to the same repeating pattern.
     sources:
       - claim: Every step is another model call, so tokens and latency build up per step (calculated example in the brief, doubling the steps roughly triples an uncached bill)
@@ -97,18 +95,18 @@ slides:
     idea: A marker travels a loop of five stations, returns to the first, and leaves by an exit at the stop
     labels: [Reason, Tool call, Read the result, Decide, Stop]
     narration: >
-      That pattern has five moves, often shortened to reason and act, and it holds across vendors.
+      That pattern gives us five moves, often shortened to reason and act, and it holds across vendors.
       The first move is to reason.
       The model reads the message history, the full log of requests, replies and tool results, and works out what information is missing.
-      The model is stateless, meaning it keeps nothing between calls, so that history is the only state it has.
-      The second move is a tool call, and people often misread it.
+      The model is stateless, so that history is the only state it has.
+      The second move is a tool call, which is often misread.
       The model emits a structured request that names a tool and its arguments, and the runtime executes it.
-      Why does that separation matter? Because it gives your own code a control point, where it can check, log or refuse a request before anything happens.
+      That separation gives your own code a control point, where it can check, log or refuse a request before anything happens.
       Third, the model reads the result, which the runtime has appended to the history.
       Fourth, it decides whether it has enough to finish.
       If information is still missing, the loop iterates.
       If nothing is missing, the model makes the fifth move and stops with a final answer.
-      So the model makes the decisions and the runtime carries them out.
+      The model makes the decisions, and the runtime carries them out.
     sources:
       - claim: The loop is reason, call a tool, read the result, decide, stop
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -154,11 +152,11 @@ slides:
       Then the code tests its termination condition.
       Every reply carries a stop reason, a field that says why the model stopped generating.
       If the stop reason is a tool call, the loop continues, and any other value ends it.
-      That’s how Anthropic’s API signals it, while with OpenAI’s the code checks the reply for a function call, another name for a tool call.
+      Anthropic’s API signals it that way, while with OpenAI’s the code checks the reply for a function call, another name for a tool call.
       After that, the runtime executes the tool and appends the request and the result to the history.
-      Skip that, and the next call has no knowledge of the result.
-      The last piece is a cap on iterations, set to ten, and we’ll come back to it.
-      So what does that mean commercially? The loop itself is cheap to build, and most of the engineering effort tends to sit in the tools, limits and checks around it.
+      Without that step, the next call has no knowledge of the result.
+      The last piece is a cap on iterations, set to ten, which contains a run that would otherwise continue.
+      The loop itself is cheap to build, and most of the engineering effort tends to sit in the tools, limits and checks around it.
     sources:
       - claim: The shape of the loop (history, model call, exit test, tool run, results appended, cap of ten steps), adapted and shortened from the brief's Excerpt A; variable names and the "out_of_steps" label are ours
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -185,19 +183,18 @@ slides:
     idea: Claim 204 passes through three steps, and the message history gains an entry at each one until the decision comes out
     labels: [Claim 204, Get claim, Check policy, Approve]
     narration: >
-      Reading the code shows us the design, and a trace shows us the behaviour.
+      The code shows us the design of the loop, and a trace shows us its behavior.
       A trace is the saved log of a run, with every model decision, tool call and result in order.
       Each decision depends on the state at that step, so the trace shows where an error entered.
-      Picture a finance team whose agent checks expense claims against a policy.
+      Consider a finance team whose agent checks expense claims against a policy.
       It has two read-only tools, and the request is to assess claim two oh four.
       In step one, the history holds only a claim number, so the model calls get claim.
       The result is a hotel, two nights, three hundred and eighty dollars, receipt attached.
       In step two, it still lacks the limit, so it calls check policy.
       Hotels are allowed up to two hundred dollars a night, and this claim works out at a hundred and ninety.
       In step three, nothing is missing, so the model requests no tool and returns its decision: approve.
-      That’s three inference calls for one claim, each reading a longer history than the last.
-      Multiply that by claims volume, and we have a cost driver.
-      So a trace explains the decision and also what it cost to reach.
+      One claim took three inference calls, each reading a longer history than the last, and claims volume multiplies that cost.
+      The trace therefore explains the decision and also what it cost to reach.
     sources:
       - claim: "Claim 204: hotel, two nights, $380, receipt attached; the policy allows hotels up to $200 a night; $190 a night, so approve (illustrative case from the plan)"
         refs: [segment3]
@@ -212,18 +209,18 @@ slides:
     idea: One path splits into three exits, and a claim leaves by each; 204 is decided, 999 is not found, 219 is passed to a person
     labels: [Done, Give up, Hand back, Claim 204, Claim 999, Claim 219]
     narration: >
-      Claim two oh four ended in a decision, and that’s one of three endings an agent can choose for itself.
-      The first is done.
+      A decision is one of three endings an agent can choose for itself, and claim two oh four reached it.
+      The first ending is done.
       The agent has met the request, so further calls would only add cost.
-      Two oh four ended that way, and a refusal would count as done too, because the claim has its decision.
+      A refusal counts as done too, because the claim has its decision.
       The second is give up.
-      The agent can’t complete the task with the tools and data available, so it stops and says what’s missing.
-      Claim nine nine nine isn’t in the file, so the correct output is that no such claim exists.
-      The third is hand back, an escalation to a human in the loop, a person who owns the decision.
+      The agent cannot complete the task with the tools and data available, so it stops and says what is missing.
+      Claim nine nine nine is not in the file, so the correct output is that no such claim exists.
+      The third is hand back, an escalation to a person who owns the decision.
       The policy escalates any claim above five hundred dollars, so claim two nineteen, a conference fee of six hundred and forty, goes to the finance team.
-      Who sets that threshold? The business does, and it trades review cost against risk.
+      The business sets that threshold, and it trades review cost against risk.
       To the loop, all three endings look identical, because each is a reply with no tool call.
-      So the agent has to state which one it reached, or an escalation gets counted as a success.
+      The agent therefore has to state which one it reached, or we count an escalation as a success.
     sources:
       - claim: A run can end done, give up, or hand back to a person
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -246,16 +243,16 @@ slides:
     caption: "MONITOR: default step limits as documented on 28 December 2026."
     narration: >
       All of those endings depend on the model choosing to stop, and sometimes it keeps iterating.
-      A step limit is the maximum number of iterations the runtime allows before it terminates the run, and that’s the cap of ten in the code.
+      A step limit is the maximum number of iterations the runtime allows before it terminates the run, and it is the cap of ten in the code.
       A time limit and a token budget work the same way.
-      Why impose them? Because context grows with every step.
+      We impose them because context grows with every step.
       The runtime resends the full history on each call, so a runaway run, one that never terminates by itself, keeps adding cost.
-      Anthropic saw an early version of its research agent search endlessly for sources that didn’t exist.
+      Anthropic saw an early version of its research agent search endlessly for sources that did not exist.
       A run that hits the limit returns incomplete work, so the runtime has to flag it.
       When we set the number, the final answer counts as a step too.
       Claim two oh four took three steps, so a limit of two would have ended it just before the decision.
-      Anthropic’s agent toolkit sets no step limit unless you ask for one, while OpenAI’s stops at ten.
-      So ask what limit an agent runs under, and what happens when it gets there.
+      Defaults differ: Anthropic’s agent toolkit sets no step limit unless you ask for one, while OpenAI’s stops at ten.
+      Ask what limit an agent runs under, and what happens when it gets there.
     sources:
       - claim: A step, time or cost limit stops a run from outside, a fourth kind of ending
         refs: [research-brief-claude, research-brief-gemini]
@@ -290,16 +287,15 @@ slides:
     labels: [Hit step limit, Scored zero]
     caption: "MONITOR: APEX-Agents, February 2026. Ranges across models that have since been replaced: 0.0% to 29.8% hit the cap, 40.3% to 62.2% scored zero."
     narration: >
-      We’ve been treating the step limit as the failure and done as the success.
-      APEX-Agents, a benchmark from February twenty twenty-six, complicates that.
+      So far, the step limit has stood for failure and done has stood for success, and measured results complicate that reading.
+      APEX-Agents is a benchmark from February twenty twenty-six.
       Mercor, the company behind it, gave agents professional tasks in banking, consulting and law, with up to two hundred and fifty steps each.
-      Across the models tested, at most about thirty percent of runs hit the limit.
-      But between forty and sixty-two percent of runs scored zero.
-      So for most of those models, the usual failure was a run that terminated normally, with a wrong answer.
-      That’s a silent failure, one that raises no error and returns something that looks complete.
-      Those models have since been replaced, so expect the figures to change.
-      The mechanism stays, because done records the model’s own judgement that it has finished.
-      So a completion rate tells you how often runs end, and a task success rate tells you how often they’re right.
+      Across the models tested, at most about thirty percent of runs hit the limit, but between forty and sixty-two percent of runs scored zero.
+      For most of those models, the usual failure was a run that terminated normally, with a wrong answer.
+      That is a silent failure, one that raises no error and returns something that looks complete.
+      Newer models have since replaced the ones tested, so expect the figures to change.
+      The mechanism remains, because done records only the model’s own judgment that it has finished.
+      A completion rate tells you how often runs end, and a task success rate tells you how often they are right.
       When someone quotes the first, ask for the second.
     sources:
       - claim: APEX-Agents (Mercor, version 3, February 2026) set tasks in investment banking, consulting and law, with up to 250 steps for each agent
@@ -329,11 +325,11 @@ slides:
       - Limits contain runaway runs
       - Termination is separate from task success
     narration: >
-      Put the whole run back together and it’s short.
-      A step is one iteration, a run is the complete execution, and latency and cost build up with every step.
+      A complete run is short enough to state in full.
+      A step is one iteration, a run is the complete execution, and latency and cost accumulate with every step.
       The model decides, the runtime executes, and each result joins the message history.
       The agent can end a run in three ways: done, give up, or hand back to a person.
-      Limits on steps, time and tokens contain the runs that wouldn’t terminate by themselves.
-      And termination is a separate fact from task success.
-      So before you rely on an agent’s output, open the trace, read the last step, and check what evidence the answer rests on.
+      Limits on steps, time and tokens contain the runs that would not terminate by themselves.
+      Termination is a separate fact from task success.
+      Before you rely on an agent’s output, open the trace, read the last step, and check what evidence the answer rests on.
       Often that evidence came back from a tool, and a run is only as good as what its tools send back.

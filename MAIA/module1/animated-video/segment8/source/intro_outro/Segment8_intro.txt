@@ -1,11 +1,11 @@
 INTRO: Testing an Agent
-Format: speaker full screen, talking to camera. About 30 seconds (84 words).
-Delivery: relaxed and conversational, one professional to another. "Eval" is said "ee-val".
+Format: speaker full screen, talking to camera. About 30 seconds (86 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
 
 STRUCTURE
 1. Hello: Hi everyone.
-2. Why it matters: An expense-claim agent is about to go live, finance asks for its error rate, and the team only has a demo.
-3. The easy way through: A small eval of twenty test claims with expected outputs, a pass rate to compare, and traces that show the root cause.
+2. Why it matters: A team is about to put an agent that approves expense claims into production. Finance asks for its error rate, and all the team has is a good demo. That gap becomes expensive once the agent is live.
+3. The approach: A small eval closes it: twenty test claims, each with an expected output, and a pass rate we can compare after every change. When a case fails, the trace shows the root cause, so we fix the right thing. The first version fits in a spreadsheet.
 
 SCRIPT (as spoken)
-Hi everyone. Picture a team with an agent that approves expense claims, about to go live. Finance asks for its error rate, and all the team has is a good demo. That gap gets expensive in production. Closing it takes a small eval: twenty test claims, each with an expected output, and a pass rate we can compare after every change. When a case fails, the trace shows the root cause, so we fix the right thing. The first version fits in a spreadsheet.
+Hi everyone. A team is about to put an agent that approves expense claims into production. Finance asks for its error rate, and all the team has is a good demo. That gap becomes expensive once the agent is live. A small eval closes it: twenty test claims, each with an expected output, and a pass rate we can compare after every change. When a case fails, the trace shows the root cause, so we fix the right thing. The first version fits in a spreadsheet.

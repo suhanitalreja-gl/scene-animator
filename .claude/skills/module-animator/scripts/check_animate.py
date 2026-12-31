@@ -115,6 +115,7 @@ def narration_checks(spec, errors, warnings):
     lim = spec["_profile"]["limits"]
     WPM = lim["wpm"]
     packs = spec["_profile"]["rule_packs"]
+    taught = [t.lower() for t in spec["_profile"].get("taught_terms") or []]
     no_we = 0
     nars = [s["narration"] for s in spec["slides"]]
     for i, nar in enumerate(nars, 1):
@@ -133,8 +134,12 @@ def narration_checks(spec, errors, warnings):
         for group, kind in ((HANDS_ON, "hands-on exercise"), (PRODUCTION, "production artefact"),
                             (GENERIC_SOURCE, "generic source reference"), (ARC, "arc vocabulary spoken"),
                             (SEGMENT_NUMBER, "numbered segment")):
+            # A taught phrase is blanked at equal length, so a snippet still points at the right words.
+            scanned = low
+            for t in taught if group is PRODUCTION else []:
+                scanned = re.sub(rf"\b{re.escape(t)}s?\b", lambda x: " " * len(x.group()), scanned)
             for pat, name in group:
-                m = re.search(pat, low)
+                m = re.search(pat, scanned)
                 if m:
                     errors.append(f"scene {i} narration: {kind} ({name}): \"{snippet(nar, m)}\"")
                     break

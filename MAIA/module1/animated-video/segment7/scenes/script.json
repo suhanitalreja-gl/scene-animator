@@ -22,102 +22,96 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Every agent pilot reaches a production review sooner or later.",
-          "dur": 4.5,
+          "text": "An agent pilot reaches its production review with a clean demo",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c2",
-          "text": "The demo worked and the prompt is well written,",
-          "dur": 4.1,
+          "text": "and a well-written prompt,",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s01c3",
-          "text": "and then someone asks what stops the agent when it goes wrong.",
-          "dur": 5.3,
+          "text": "and someone asks what stops the agent when it goes wrong.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c4",
-          "text": "If the only answer is that the prompt tells it to stop,",
+          "text": "If the only answer is the prompt, the pilot is not ready.",
           "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s01c5",
-          "text": "the pilot isn’t ready, because a model weighs its instructions",
-          "dur": 4.5,
+          "text": "A model weighs its instructions, and a prompt cannot enforce them.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c6",
-          "text": "and a prompt can’t enforce them.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s01c7",
           "text": "Enforcement belongs in the harness,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s01c8",
+          "id": "s01c7",
           "text": "the code around the model that controls its tools,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s01c9",
+          "id": "s01c8",
           "text": "its limits and its checks.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s01c10",
-          "text": "That code is deterministic:",
+          "id": "s01c9",
+          "text": "That code is deterministic,",
           "dur": 2.0,
           "beat": ""
         },
         {
+          "id": "s01c10",
+          "text": "so the same input gives the same result every time.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
           "id": "s01c11",
-          "text": "the same input gives the same result every time,",
-          "dur": 4.1,
+          "text": "A policy needs that guarantee, and a model cannot give it.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c12",
-          "text": "which is what a policy needs and what a model can’t promise.",
-          "dur": 5.3,
+          "text": "A harness is also software that a team has to build, run and maintain,",
+          "dur": 6.2,
           "beat": ""
         },
         {
           "id": "s01c13",
-          "text": "But a harness is also software that a team has to build, run",
-          "dur": 5.8,
+          "text": "so it belongs only where the risk justifies the cost.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s01c14",
-          "text": "and maintain, so it should go only where the risk justifies the cost.",
-          "dur": 5.8,
+          "text": "When is a prompt enough on its own?",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s01c15",
-          "text": "So when is a prompt enough on its own?",
-          "dur": 4.1,
+          "text": "When it is not, what is the minimum set of controls an agent needs",
+          "dur": 6.2,
           "beat": ""
         },
         {
           "id": "s01c16",
-          "text": "And when it isn’t, what’s the minimum set of controls an agent needs",
-          "dur": 5.8,
-          "beat": ""
-        },
-        {
-          "id": "s01c17",
           "text": "before it runs unattended in production?",
           "dur": 2.8,
           "beat": ""
@@ -139,13 +133,13 @@
         },
         {
           "id": "s02c2",
-          "text": "so we’ll define it first, one component at a time.",
+          "text": "so we define it first, one component at a time.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "Then we’ll decide where a prompt alone is enough,",
+          "text": "We then decide where a prompt alone is enough,",
           "dur": 4.1,
           "beat": ""
         },
@@ -157,7 +151,7 @@
         },
         {
           "id": "s02c5",
-          "text": "After that we add the controls,",
+          "text": "After that, we add the controls,",
           "dur": 2.8,
           "beat": ""
         },
@@ -181,8 +175,8 @@
         },
         {
           "id": "s02c9",
-          "text": "And we add validation on inputs and outputs,",
-          "dur": 3.7,
+          "text": "We add validation on inputs and outputs,",
+          "dur": 3.3,
           "beat": ""
         },
         {
@@ -193,14 +187,14 @@
         },
         {
           "id": "s02c11",
-          "text": "Then we’ll read the control layer as code,",
+          "text": "Finally, we read the control layer as code,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s02c12",
-          "text": "and look at what a larger one costs.",
-          "dur": 3.7,
+          "text": "and examine what a larger one costs.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -226,126 +220,102 @@
         },
         {
           "id": "s03c3",
-          "text": "Why does a model need one?",
-          "dur": 2.8,
+          "text": "A model needs one because it only generates tokens:",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s03c4",
-          "text": "Because a model only generates tokens.",
-          "dur": 2.8,
+          "text": "it keeps nothing between calls, and it cannot execute anything itself.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s03c5",
-          "text": "It’s stateless, so it keeps nothing between calls,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s03c6",
-          "text": "and it can’t execute anything itself.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s03c7",
           "text": "The harness covers that gap with four responsibilities.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s03c8",
+          "id": "s03c6",
           "text": "The first is orchestration:",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s03c9",
+          "id": "s03c7",
           "text": "it runs the loop, sending the model the current context",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s03c10",
+          "id": "s03c8",
           "text": "and calling it again until the run ends.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s03c11",
+          "id": "s03c9",
           "text": "The second is tool execution.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s03c12",
+          "id": "s03c10",
           "text": "The model emits a tool call, a structured request,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s03c13",
+          "id": "s03c11",
           "text": "and the harness decides whether to run it.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s03c14",
+          "id": "s03c12",
           "text": "The third is limits, which cap what one run can consume.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c15",
-          "text": "And the fourth is logging every step, which gives us observability,",
-          "dur": 4.9,
+          "id": "s03c13",
+          "text": "The fourth is logging every step, which gives us observability.",
+          "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s03c16",
-          "text": "the ability to see what the agent did after the fact.",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s03c17",
+          "id": "s03c14",
           "text": "In a finance process, that log is also the audit trail.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c18",
-          "text": "Engineering teams shorten all this to one line:",
-          "dur": 3.7,
+          "id": "s03c15",
+          "text": "In short, an agent is a model plus a harness.",
+          "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s03c19",
-          "text": "an agent is a model plus a harness.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s03c20",
-          "text": "So two products can run the same frontier model",
+          "id": "s03c16",
+          "text": "Two products can therefore run the same frontier model",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s03c21",
+          "id": "s03c17",
           "text": "and differ widely in reliability.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s03c22",
+          "id": "s03c18",
           "text": "When you assess an agent product,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s03c23",
+          "id": "s03c19",
           "text": "ask about the harness as closely as you ask about the model.",
           "dur": 5.3,
           "beat": ""
@@ -361,146 +331,134 @@
       "cues": [
         {
           "id": "s04c1",
-          "text": "Building a harness costs engineering time, so which work justifies it?",
-          "dur": 4.9,
+          "text": "Building a harness costs engineering time,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s04c2",
+          "text": "so we need to know which work justifies it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
           "text": "A prompt alone is enough when the input is complete,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c3",
+          "id": "s04c4",
           "text": "the model takes no actions,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s04c4",
+          "id": "s04c5",
           "text": "and a person reviews the output before anyone relies on it.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s04c5",
+          "id": "s04c6",
           "text": "The reviewer is the control,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s04c6",
+          "id": "s04c7",
           "text": "so a harness would add cost and remove very little risk.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s04c7",
+          "id": "s04c8",
           "text": "The work needs an agent in a harness when the model has to call tools,",
           "dur": 6.6,
           "beat": ""
         },
         {
-          "id": "s04c8",
+          "id": "s04c9",
           "text": "when nobody can specify the steps in advance,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c9",
+          "id": "s04c10",
           "text": "or when it runs unattended.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s04c10",
+          "id": "s04c11",
           "text": "If the work needs tools but you know the steps,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c11",
-          "text": "there’s an option in between.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
           "id": "s04c12",
-          "text": "Build a fixed workflow, where code owns the control flow,",
-          "dur": 4.5,
+          "text": "there is an option in between:",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s04c13",
-          "text": "the order of the steps.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s04c14",
-          "text": "It’s cheaper to run than an agent, and easier to audit.",
+          "text": "a fixed workflow, where code owns the order of the steps.",
           "dur": 4.9,
           "beat": ""
         },
         {
+          "id": "s04c14",
+          "text": "It is cheaper to run than an agent, and easier to audit.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
           "id": "s04c15",
-          "text": "Picture a finance team that handles expense claims.",
+          "text": "Consider a finance team that handles expense claims.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "A manager pastes in a table,",
-          "dur": 2.8,
+          "text": "A manager pastes in a table, asks for a five-line summary,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "asks for a five-line summary, and reviews it.",
+          "text": "and reviews it, so a prompt is enough.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "That’s a prompt.",
-          "dur": 1.6,
-          "beat": ""
-        },
-        {
-          "id": "s04c19",
-          "text": "But the team processes two thousand claims a month,",
+          "text": "The team also processes two thousand claims a month,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c20",
-          "text": "and each look-up depends on what the last one returned.",
+          "id": "s04c19",
+          "text": "and each look-up depends on what the last one returned,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s04c21",
-          "text": "That’s an agent in a harness.",
-          "dur": 2.8,
+          "id": "s04c20",
+          "text": "so that work needs an agent in a harness.",
+          "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s04c22",
+          "id": "s04c21",
           "text": "An agent proposal that meets none of those conditions is a prompt",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s04c23",
-          "text": "or a workflow with a higher inference cost,",
+          "id": "s04c22",
+          "text": "or a workflow with a higher inference cost.",
           "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s04c24",
-          "text": "the price of its model calls.",
-          "dur": 2.8,
           "beat": ""
         }
       ]
@@ -544,19 +502,19 @@
         },
         {
           "id": "s05c6",
-          "text": "That’s why we apply least privilege:",
-          "dur": 2.8,
+          "text": "We therefore apply least privilege:",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s05c7",
-          "text": "grant only the access the job requires,",
+          "text": "grant only the access the job requires.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s05c8",
-          "text": "and prefer read access to write access,",
+          "text": "We prefer read access to write access,",
           "dur": 3.3,
           "beat": ""
         },
@@ -574,19 +532,19 @@
         },
         {
           "id": "s05c11",
-          "text": "a check in code that rejects any tool it doesn’t name.",
-          "dur": 4.9,
+          "text": "a check in code that rejects any tool it does not name.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s05c12",
-          "text": "What happens when the model requests one anyway?",
-          "dur": 3.7,
+          "text": "When the model requests one anyway,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s05c13",
-          "text": "The harness blocks the call and returns the reason as a tool result.",
+          "text": "the harness blocks the call and returns the reason as a tool result.",
           "dur": 5.8,
           "beat": ""
         },
@@ -604,14 +562,14 @@
         },
         {
           "id": "s05c16",
-          "text": "Do test this, because in some agent frameworks the allowed list only",
-          "dur": 5.3,
+          "text": "Test this behavior, because in some agent frameworks the allowed list",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s05c17",
-          "text": "pre-approves tools, and others can still run.",
-          "dur": 3.3,
+          "text": "only pre-approves tools, and others can still run.",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -628,7 +586,7 @@
         },
         {
           "id": "s05c20",
-          "text": "It can’t pay a claim,",
+          "text": "It cannot pay a claim,",
           "dur": 2.4,
           "beat": ""
         },
@@ -667,8 +625,8 @@
         },
         {
           "id": "s06c2",
-          "text": "but it doesn’t bound how long the agent keeps going.",
-          "dur": 4.5,
+          "text": "but it does not bound how long the agent keeps going.",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -685,8 +643,8 @@
         },
         {
           "id": "s06c5",
-          "text": "So the harness sets three hard limits,",
-          "dur": 3.3,
+          "text": "The harness sets three hard limits,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -697,114 +655,102 @@
         },
         {
           "id": "s06c7",
-          "text": "Why three?",
-          "dur": 1.2,
+          "text": "We need three because each one catches a different failure mode.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s06c8",
-          "text": "Because each one catches a different failure mode.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s06c9",
           "text": "A step limit caps iterations,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c10",
+          "id": "s06c9",
           "text": "so it catches an agent that repeats itself.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s06c11",
+          "id": "s06c10",
           "text": "A timeout caps elapsed time,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c12",
+          "id": "s06c11",
           "text": "so it catches latency that builds up across slow tools.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s06c13",
-          "text": "And a cost budget caps token spend,",
-          "dur": 3.3,
+          "id": "s06c12",
+          "text": "A cost budget caps token spend,",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s06c14",
+          "id": "s06c13",
           "text": "so it catches a context that grows until every call is expensive.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s06c15",
+          "id": "s06c14",
           "text": "Early versions of Anthropic’s own research agent kept searching",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s06c16",
-          "text": "after they had enough, and looked for sources that didn’t exist.",
-          "dur": 4.9,
+          "id": "s06c15",
+          "text": "after they had enough, and looked for sources that did not exist.",
+          "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s06c17",
+          "id": "s06c16",
           "text": "For one expense claim, we might start with eight steps,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s06c18",
+          "id": "s06c17",
           "text": "sixty seconds and fifty cents.",
           "dur": 2.4,
           "beat": ""
         },
         {
+          "id": "s06c18",
+          "text": "We then tune the values on observed runs and leave headroom,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
           "id": "s06c19",
-          "text": "That’s only a starting point.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s06c20",
-          "text": "Tune the values on observed runs and leave headroom,",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
-          "id": "s06c21",
           "text": "because a tight limit terminates good runs too.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s06c22",
-          "text": "And check the budget before each model call,",
+          "id": "s06c20",
+          "text": "We check the budget before each model call,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s06c23",
-          "text": "because afterwards the money is spent.",
+          "id": "s06c21",
+          "text": "because afterward the money is spent.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s06c24",
+          "id": "s06c22",
           "text": "At one run a claim,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s06c25",
+          "id": "s06c23",
           "text": "that holds two thousand claims to about a thousand dollars a month.",
           "dur": 5.3,
           "beat": ""
@@ -844,14 +790,14 @@
         },
         {
           "id": "s07c5",
-          "text": "and rejects anything the agent can’t process,",
+          "text": "and rejects anything the agent cannot process,",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s07c6",
-          "text": "so we don’t pay for inference on a request that was bound to fail.",
-          "dur": 6.2,
+          "text": "so we do not pay for inference on a request that was bound to fail.",
+          "dur": 6.6,
           "beat": ""
         },
         {
@@ -868,92 +814,86 @@
         },
         {
           "id": "s07c9",
-          "text": "How does code check a model’s answer?",
-          "dur": 3.3,
+          "text": "Code can check a model’s answer only when the output is structured,",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s07c10",
-          "text": "It needs a structured output, usually JSON,",
-          "dur": 3.3,
+          "text": "usually as JSON, a standard format of named fields.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c11",
-          "text": "a standard format of named fields.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s07c12",
           "text": "A JSON Schema then defines the required fields,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c13",
+          "id": "s07c12",
           "text": "their data types and the allowed values.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s07c14",
+          "id": "s07c13",
           "text": "The schema check covers structure,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s07c15",
+          "id": "s07c14",
           "text": "and a second check compares the values with the original claim.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s07c16",
+          "id": "s07c15",
           "text": "In our example, a claim arrives with no claim number,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s07c17",
+          "id": "s07c16",
           "text": "and input validation rejects it.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s07c18",
+          "id": "s07c17",
           "text": "Then the agent approves claim two oh four with an empty policy rule.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s07c19",
-          "text": "Output validation blocks that one,",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s07c20",
-          "text": "because an approval with no policy behind it won’t survive an audit.",
-          "dur": 5.3,
-          "beat": ""
-        },
-        {
-          "id": "s07c21",
-          "text": "So malformed output never reaches the finance system.",
+          "id": "s07c18",
+          "text": "Output validation blocks that one, because an approval",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c22",
-          "text": "A valid answer can still be a wrong one, though,",
+          "id": "s07c19",
+          "text": "with no policy behind it will not survive an audit.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s07c23",
-          "text": "and that’s why high-value decisions need human approval.",
+          "id": "s07c20",
+          "text": "Malformed output therefore never reaches the finance system.",
           "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "A valid answer can still be a wrong one,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "so high-value decisions also need human approval.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -985,132 +925,126 @@
         },
         {
           "id": "s08c4",
-          "text": "Why centralise them?",
-          "dur": 1.6,
-          "beat": ""
-        },
-        {
-          "id": "s08c5",
-          "text": "Because a single enforcement point is hard to bypass,",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
-          "id": "s08c6",
-          "text": "and a policy change is one edit in one place.",
+          "text": "We centralize them because a single enforcement point is hard",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s08c7",
+          "id": "s08c5",
+          "text": "to bypass, and a policy change is one edit in one place.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
           "text": "The gate runs four checks in order,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s08c8",
+          "id": "s08c7",
           "text": "and the first failure decides the result.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s08c9",
+          "id": "s08c8",
           "text": "First, it checks for eight steps or sixty seconds,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c10",
+          "id": "s08c9",
           "text": "and stops the run at either.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c11",
+          "id": "s08c10",
           "text": "Next, it projects the spend,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s08c12",
+          "id": "s08c11",
           "text": "adding the estimated cost of the next call to the total so far,",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s08c13",
+          "id": "s08c12",
           "text": "and stops the run if that passes fifty cents.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c14",
+          "id": "s08c13",
           "text": "Then it checks the requested tool against the allowlist,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c15",
+          "id": "s08c14",
           "text": "and blocks anything else.",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s08c16",
-          "text": "And finally, it applies the approval threshold.",
-          "dur": 3.3,
+          "id": "s08c15",
+          "text": "Finally, it applies the approval threshold.",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c17",
+          "id": "s08c16",
           "text": "Policy sends any claim above five hundred dollars to a person,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s08c18",
+          "id": "s08c17",
           "text": "so the gate hands back claim two nineteen,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s08c19",
+          "id": "s08c18",
           "text": "a conference fee of six hundred and forty dollars.",
           "dur": 4.1,
           "beat": ""
         },
         {
+          "id": "s08c19",
+          "text": "That is human in the loop, a person deciding at a set point,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
           "id": "s08c20",
-          "text": "That’s human in the loop, a person deciding at a set point,",
-          "dur": 5.3,
+          "text": "and it is a correct outcome.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s08c21",
-          "text": "and it’s a correct outcome.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s08c22",
           "text": "Checks like these run in microseconds,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c23",
-          "text": "and no prompt can talk them round.",
-          "dur": 3.3,
+          "id": "s08c22",
+          "text": "and no prompt can override them.",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c24",
+          "id": "s08c23",
           "text": "The thresholds set how much risk the business accepts,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c25",
+          "id": "s08c24",
           "text": "so a business owner should approve them.",
           "dur": 3.3,
           "beat": ""
@@ -1132,8 +1066,8 @@
         },
         {
           "id": "s09c2",
-          "text": "and it’s tempting to keep extending it.",
-          "dur": 3.3,
+          "text": "and there is a constant temptation to extend it.",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -1156,8 +1090,8 @@
         },
         {
           "id": "s09c6",
-          "text": "That’s the total cost of ownership,",
-          "dur": 2.8,
+          "text": "Together these make up the total cost of ownership,",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -1168,19 +1102,19 @@
         },
         {
           "id": "s09c8",
-          "text": "So when does a component earn its place?",
-          "dur": 3.7,
+          "text": "A component earns its place",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s09c9",
-          "text": "When an observed failure shows that we need it.",
+          "text": "when an observed failure shows that we need it.",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s09c10",
-          "text": "Each one encodes an assumption about what the model can’t do alone,",
+          "text": "Each one encodes an assumption about what the model cannot do alone,",
           "dur": 5.3,
           "beat": ""
         },
@@ -1216,8 +1150,8 @@
         },
         {
           "id": "s09c16",
-          "text": "and the game didn’t respond to the player.",
-          "dur": 3.7,
+          "text": "and the game did not respond to the player.",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -1234,8 +1168,8 @@
         },
         {
           "id": "s09c19",
-          "text": "That’s one run of each on a superseded model,",
-          "dur": 4.1,
+          "text": "That is one run of each on a superseded model,",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -1246,7 +1180,7 @@
         },
         {
           "id": "s09c21",
-          "text": "Still, the cheaper run delivered nothing usable, which is why cost per",
+          "text": "The cheaper run still delivered nothing usable, which is why cost per",
           "dur": 5.3,
           "beat": ""
         },
@@ -1258,8 +1192,8 @@
         },
         {
           "id": "s09c23",
-          "text": "And review the harness at every model upgrade,",
-          "dur": 3.7,
+          "text": "Review the harness at every model upgrade,",
+          "dur": 3.3,
           "beat": ""
         },
         {
@@ -1279,14 +1213,14 @@
       "cues": [
         {
           "id": "s10c1",
-          "text": "That’s the whole control layer around the model,",
+          "text": "The control layer around the model is small,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s10c2",
-          "text": "and it’s small on purpose.",
-          "dur": 2.4,
+          "text": "and each part of it answers a specific risk.",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -1363,7 +1297,7 @@
         },
         {
           "id": "s10c15",
-          "text": "but it can’t tell us the failure rate,",
+          "text": "but it cannot tell us the failure rate,",
           "dur": 3.7,
           "beat": ""
         },
@@ -1440,7 +1374,7 @@
     }
   ],
   "voice_notes": [
-    "Conversational pace, an expert teaching working professionals. Short sentences, no rush.",
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"JSON\" is said as the name Jason. \"Schema\" is SKEE-muh. \"Python\" and \"Anthropic\" are read as plain English words.",
     "Claim numbers are said digit by digit in pairs: \"two oh four\", \"two nineteen\". The tool names are spoken as words, \"get claim\" and \"check policy\".",
     "Money, times and counts are in words, \"fifty cents\", \"sixty seconds\". The date is \"March twenty twenty-six\"."

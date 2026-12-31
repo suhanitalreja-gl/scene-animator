@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 33
+      "minDuration": 30
     },
     {
       "id": "s01",
@@ -22,102 +22,90 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Let’s start with a vendor demo",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s01c2",
-          "text": "where an AI product answers a question well,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s01c3",
-          "text": "and then someone in the room asks the same question again.",
+          "text": "In a vendor demo, an AI product answers a question well,",
           "dur": 4.9,
           "beat": ""
         },
         {
+          "id": "s01c2",
+          "text": "and the same question asked a second time returns a different answer",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "that sounds equally certain.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
           "id": "s01c4",
-          "text": "The second answer is different,",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s01c5",
-          "text": "and it sounds just as certain as the first.",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
-          "id": "s01c6",
           "text": "For the large language models behind chat assistants,",
           "dur": 3.7,
           "beat": ""
         },
         {
+          "id": "s01c5",
+          "text": "that behavior is ordinary.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "It is one of four characteristics",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
           "id": "s01c7",
-          "text": "that’s ordinary behavior, however unwelcome.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s01c8",
-          "text": "It’s one of four characteristics",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s01c9",
           "text": "that shape every product built on these models.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s01c10",
+          "id": "s01c8",
           "text": "The context window caps how much a model can take in per request.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s01c11",
+          "id": "s01c9",
           "text": "Reasoning effort trades speed for depth.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s01c12",
+          "id": "s01c10",
           "text": "Output varies from run to run.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s01c13",
-          "text": "And usage is priced by the token, the unit of text a model processes.",
-          "dur": 6.2,
+          "id": "s01c11",
+          "text": "Vendors price usage by the token, the unit of text a model processes.",
+          "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s01c14",
-          "text": "Between them, they set the reliability",
+          "id": "s01c12",
+          "text": "Together, these four set the reliability",
           "dur": 2.8,
           "beat": ""
         },
         {
+          "id": "s01c13",
+          "text": "and the unit economics of any system we build on a model.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "What does each one do to cost and reliability,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
           "id": "s01c15",
-          "text": "and the unit economics of whatever we build on top.",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
-          "id": "s01c16",
-          "text": "So what does each one do to cost, how far can we rely on an output,",
-          "dur": 7.0,
-          "beat": ""
-        },
-        {
-          "id": "s01c17",
           "text": "and which model belongs on which workload?",
           "dur": 3.3,
           "beat": ""
@@ -139,13 +127,13 @@
         },
         {
           "id": "s02c2",
-          "text": "and the cost argument depends on them, so we’ll start there.",
-          "dur": 4.9,
+          "text": "and the cost argument depends on them, so the definitions come first.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "We’ll define a large language model, a token, a context window,",
+          "text": "We define a large language model, a token, a context window,",
           "dur": 4.9,
           "beat": ""
         },
@@ -157,7 +145,7 @@
         },
         {
           "id": "s02c5",
-          "text": "Then we’ll test whether temperature zero,",
+          "text": "We then test whether temperature zero,",
           "dur": 2.8,
           "beat": ""
         },
@@ -169,38 +157,32 @@
         },
         {
           "id": "s02c7",
-          "text": "From there we’ll trace inference cost, the price of running a model,",
-          "dur": 5.3,
+          "text": "From there, we trace inference cost",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s02c8",
-          "text": "and why it compounds over a conversation.",
-          "dur": 3.3,
+          "text": "and the reason it compounds over a conversation.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s02c9",
-          "text": "With the cost structure clear,",
+          "text": "With the cost structure established,",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s02c10",
-          "text": "we’ll compare model tiers on capability,",
-          "dur": 2.8,
+          "text": "we compare model tiers on capability, price and latency.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s02c11",
-          "text": "price and latency, which is response time.",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s02c12",
-          "text": "And last, we’ll decide when a smaller model is enough for production.",
-          "dur": 5.3,
+          "text": "Finally, we decide when a smaller model is sufficient for production.",
+          "dur": 4.9,
           "beat": ""
         }
       ]
@@ -214,20 +196,20 @@
       "cues": [
         {
           "id": "s03c1",
-          "text": "Model selection is the first of six things you’ll be able",
+          "text": "Model selection is the first of six capabilities you will have",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s03c2",
-          "text": "to do by the end of this module.",
-          "dur": 3.7,
+          "text": "by the end of this module.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s03c3",
-          "text": "You’ll also distinguish an agent, a model in a loop with tools",
-          "dur": 5.3,
+          "text": "You will also distinguish an agent, a model in a loop with tools",
+          "dur": 5.8,
           "beat": ""
         },
         {
@@ -244,44 +226,44 @@
         },
         {
           "id": "s03c6",
-          "text": "You’ll trace one run of the agent loop.",
-          "dur": 3.7,
+          "text": "You will trace one run of the agent loop,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s03c7",
-          "text": "You’ll specify tools,",
-          "dur": 1.6,
+          "text": "and specify tools with structured output that a script can validate.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s03c8",
-          "text": "with structured output that a script can validate.",
+          "text": "You will write and version a GCS prompt,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s03c9",
-          "text": "You’ll write and version a GCS prompt,",
-          "dur": 3.3,
+          "text": "which stands for Goal, Context, Success.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s03c10",
-          "text": "short for Goal, Context, Success.",
-          "dur": 2.4,
+          "text": "You will also set limits on an agent",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s03c11",
-          "text": "And you’ll set limits on an agent and evaluate it against a test set.",
-          "dur": 6.2,
+          "text": "and evaluate it against a test set.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s03c12",
-          "text": "All six rest on how the underlying model behaves.",
-          "dur": 4.1,
+          "text": "All six capabilities rest on how the underlying model behaves.",
+          "dur": 4.5,
           "beat": ""
         }
       ]
@@ -295,7 +277,7 @@
       "cues": [
         {
           "id": "s04c1",
-          "text": "That underlying model is a large language model, or LLM,",
+          "text": "The underlying model is a large language model, or LLM,",
           "dur": 4.5,
           "beat": ""
         },
@@ -313,14 +295,14 @@
         },
         {
           "id": "s04c4",
-          "text": "Inference means running it to get an output.",
+          "text": "Inference means running it to produce an output.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c5",
-          "text": "It processes text as tokens,",
-          "dur": 2.4,
+          "text": "The model processes text as tokens,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -331,98 +313,104 @@
         },
         {
           "id": "s04c7",
-          "text": "and vendors price by the token too.",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s04c8",
-          "text": "The context window is the maximum one request can hold: instructions,",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s04c9",
-          "text": "conversation history, documents and the output being generated.",
+          "text": "and vendors price by the token as well.",
           "dur": 3.7,
           "beat": ""
         },
         {
+          "id": "s04c8",
+          "text": "The context window is the maximum number of tokens one request can",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "hold: instructions, conversation history,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
           "id": "s04c10",
+          "text": "documents and the output being generated.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
           "text": "Current models from Anthropic and OpenAI list about a million tokens.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s04c11",
-          "text": "Does a bigger window mean better answers?",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
           "id": "s04c12",
-          "text": "Capacity and accuracy are separate,",
-          "dur": 2.4,
+          "text": "Window size measures capacity, and accuracy is a separate property.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s04c13",
-          "text": "because irrelevant text dilutes the model’s attention,",
-          "dur": 3.3,
+          "text": "Irrelevant text dilutes the model’s attention,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s04c14",
-          "text": "a decline known as context rot or context degradation.",
-          "dur": 4.1,
+          "text": "so accuracy declines as the window fills,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s04c15",
-          "text": "Researchers at Chroma tested eighteen models in July twenty",
+          "text": "an effect known as context rot or context degradation.",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s04c16",
-          "text": "twenty-five, and accuracy was clearly better on focused inputs",
-          "dur": 4.1,
+          "text": "Researchers at Chroma measured it",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s04c17",
-          "text": "of about three hundred tokens than on full inputs of about a hundred",
-          "dur": 5.8,
+          "text": "across eighteen models in July twenty twenty-five.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s04c18",
-          "text": "and thirteen thousand.",
-          "dur": 1.6,
+          "text": "Accuracy was clearly better on focused inputs of about three hundred",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c19",
-          "text": "That’s the case for context engineering,",
-          "dur": 2.8,
+          "text": "tokens than on full inputs of about a hundred and thirteen thousand.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s04c20",
+          "text": "We therefore practice context engineering,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
           "text": "which means deciding what goes into the window.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s04c21",
-          "text": "So when a product advertises its window size,",
-          "dur": 3.7,
+          "id": "s04c22",
+          "text": "When a product advertises its window size,",
+          "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s04c22",
-          "text": "ask how accuracy holds up as the window fills.",
-          "dur": 4.1,
+          "id": "s04c23",
+          "text": "ask how its accuracy holds up as the window fills.",
+          "dur": 4.5,
           "beat": ""
         }
       ]
@@ -454,8 +442,8 @@
         },
         {
           "id": "s05c4",
-          "text": "intermediate steps where it plans,",
-          "dur": 2.4,
+          "text": "intermediate steps in which it plans,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -466,134 +454,122 @@
         },
         {
           "id": "s05c6",
-          "text": "Reasoning effort is the parameter that sets how much of that it does.",
-          "dur": 5.8,
+          "text": "Reasoning effort is the parameter",
+          "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s05c7",
+          "text": "that sets how much of that work the model does.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
           "text": "Higher effort adds capability on multi-step problems,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s05c8",
-          "text": "such as debugging or analyzing a financial statement.",
+          "id": "s05c9",
+          "text": "such as debugging or analyzing a financial statement,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s05c9",
-          "text": "But it also comes with two costs.",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
           "id": "s05c10",
-          "text": "The first is financial cost,",
+          "text": "and it carries two costs.",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s05c11",
-          "text": "because vendors bill reasoning tokens as output tokens too,",
-          "dur": 4.1,
+          "text": "The first is financial.",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s05c12",
-          "text": "so a one-line answer can carry far more hidden output tokens",
+          "text": "Vendors bill reasoning tokens as output tokens, so a one-line answer",
           "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s05c13",
-          "text": "than visible ones.",
-          "dur": 1.6,
-          "beat": ""
-        },
-        {
-          "id": "s05c14",
-          "text": "The second is latency, because the user has to wait",
+          "text": "can carry far more hidden output tokens than visible ones.",
           "dur": 4.5,
           "beat": ""
         },
         {
+          "id": "s05c14",
+          "text": "The second is latency, because the model has to complete its reasoning",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
           "id": "s05c15",
-          "text": "while the model generates reasoning tokens:",
-          "dur": 2.8,
+          "text": "before the user sees the first token of the answer.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c16",
-          "text": "the model has to complete its reasoning",
-          "dur": 3.3,
+          "text": "Higher effort can also reduce accuracy: a twenty twenty-five study",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c17",
-          "text": "before the first actual output token is visible to the user.",
-          "dur": 4.9,
+          "text": "built tasks on which longer reasoning made the answers worse.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c18",
-          "text": "So is higher effort always better?",
-          "dur": 2.8,
+          "text": "Classification and extraction usually need very little reasoning,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s05c19",
-          "text": "A twenty twenty-five study says no, because its authors built tasks",
-          "dur": 4.9,
+          "text": "so we raise effort only when the model skips steps.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c20",
-          "text": "where longer reasoning lowered accuracy.",
-          "dur": 2.4,
-          "beat": ""
-        },
-        {
-          "id": "s05c21",
-          "text": "Classification and extraction usually need very little reasoning.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s05c22",
-          "text": "What’s recommended is raising effort only when the model skips steps.",
+          "text": "When the model lacks a fact, we fix the context first.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s05c23",
-          "text": "When it lacks a fact, fix the context first,",
-          "dur": 4.1,
+          "id": "s05c21",
+          "text": "More reasoning cannot supply a missing fact,",
+          "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s05c24",
-          "text": "because more reasoning can’t supply facts,",
+          "id": "s05c22",
+          "text": "and it may produce a hallucination,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s05c25",
-          "text": "and may produce a hallucination, a confident invention.",
-          "dur": 3.7,
+          "id": "s05c23",
+          "text": "a fabricated answer stated with confidence.",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s05c26",
+          "id": "s05c24",
           "text": "At production volume, effort is a margin decision,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s05c27",
-          "text": "so we set it per workload.",
-          "dur": 2.8,
+          "id": "s05c25",
+          "text": "so we set it for each workload.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -607,8 +583,8 @@
       "cues": [
         {
           "id": "s06c1",
-          "text": "Neither of those levers guarantees a repeatable answer though,",
-          "dur": 4.1,
+          "text": "Neither of those levers guarantees a repeatable answer,",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -655,68 +631,68 @@
         },
         {
           "id": "s06c9",
-          "text": "Why does a single token matter?",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s06c10",
-          "text": "Because generation is sequential",
-          "dur": 2.0,
-          "beat": ""
-        },
-        {
-          "id": "s06c11",
-          "text": "and each token becomes input to the next,",
+          "text": "A single token matters because generation is sequential.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s06c12",
+          "id": "s06c10",
+          "text": "Each token becomes input to the next,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
           "text": "so an early divergence carries through to the rest of the output.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s06c13",
-          "text": "Take an answer that begins with “this expense is”.",
+          "id": "s06c12",
+          "text": "Consider an answer that begins with “this expense is”.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s06c14",
+          "id": "s06c13",
           "text": "The likeliest next token might be “allowed”,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s06c15",
+          "id": "s06c14",
           "text": "and a less likely “excluded” reverses the decision.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s06c16",
+          "id": "s06c15",
           "text": "Both versions read fluently,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s06c17",
+          "id": "s06c16",
           "text": "so a confident tone carries no information about reliability.",
           "dur": 4.1,
           "beat": ""
         },
         {
+          "id": "s06c17",
+          "text": "One good demo is therefore weak evidence,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
           "id": "s06c18",
-          "text": "That makes one good demo weak evidence, and the question to ask is how",
-          "dur": 6.2,
+          "text": "and the useful measure is how often the product gets the same",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s06c19",
-          "text": "often the product gets the same case right across repeated runs.",
-          "dur": 4.9,
+          "text": "case right across repeated runs.",
+          "dur": 2.4,
           "beat": ""
         },
         {
@@ -739,8 +715,8 @@
         },
         {
           "id": "s06c23",
-          "text": "and the lowest value the temperature parameter can take, is zero.",
-          "dur": 4.9,
+          "text": "and the lowest value the parameter can take is zero.",
+          "dur": 4.5,
           "beat": ""
         }
       ]
@@ -772,14 +748,14 @@
         },
         {
           "id": "s07c4",
-          "text": "However, Horace He and colleagues at Thinking Machines Lab tested",
-          "dur": 4.5,
+          "text": "Horace He and colleagues at Thinking Machines Lab tested",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c5",
-          "text": "that in September twenty twenty-five.",
-          "dur": 2.4,
+          "text": "that assumption in September twenty twenty-five.",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -790,43 +766,43 @@
         },
         {
           "id": "s07c7",
-          "text": "at that setting, and they still got eighty different outputs.",
+          "text": "at that setting, and they still received eighty different outputs.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s07c8",
-          "text": "So sampling is only one source of non-determinism.",
+          "text": "Sampling is therefore only one source of non-determinism,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s07c9",
-          "text": "The other source is the serving infrastructure.",
+          "text": "and the serving infrastructure is the other.",
           "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s07c10",
-          "text": "Providers use batching, which processes many users’ requests together",
-          "dur": 4.1,
+          "text": "Providers use batching,",
+          "dur": 1.6,
           "beat": ""
         },
         {
           "id": "s07c11",
-          "text": "to raise throughput, the volume a system can handle.",
+          "text": "which processes many users’ requests together to raise throughput.",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c12",
-          "text": "Batch size shifts with load,",
+          "text": "Batch size shifts with load",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s07c13",
-          "text": "which introduces small numerical differences,",
+          "text": "and introduces small numerical differences,",
           "dur": 2.4,
           "beat": ""
         },
@@ -850,19 +826,19 @@
         },
         {
           "id": "s07c17",
-          "text": "But on a hosted API, that fix belongs to the provider.",
-          "dur": 4.9,
+          "text": "On a hosted API, however, only the provider can make that change.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s07c18",
-          "text": "So repeatability depends on the whole serving stack,",
-          "dur": 3.7,
+          "text": "Repeatability depends on the whole serving stack,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s07c19",
-          "text": "and temperature alone can’t promise it.",
+          "text": "and temperature alone cannot guarantee it.",
           "dur": 2.8,
           "beat": ""
         },
@@ -880,14 +856,14 @@
         },
         {
           "id": "s07c22",
-          "text": "And in production,",
-          "dur": 1.6,
+          "text": "In production, we validate each output",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s07c23",
-          "text": "we need to validate an output before a downstream system relies on it.",
-          "dur": 5.8,
+          "text": "before a downstream system relies on it.",
+          "dur": 3.3,
           "beat": ""
         }
       ]
@@ -901,44 +877,44 @@
       "cues": [
         {
           "id": "s08c1",
-          "text": "Each of those LLM outputs has an inference cost,",
-          "dur": 4.1,
+          "text": "Each LLM output has an inference cost,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s08c2",
-          "text": "and it splits into input tokens and output tokens.",
-          "dur": 4.1,
+          "text": "which divides into input tokens and output tokens.",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c3",
-          "text": "Input covers everything in the context window.",
-          "dur": 3.3,
+          "text": "Input covers the instructions, documents and history we send,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s08c4",
-          "text": "Output covers everything the model generates,",
-          "dur": 2.8,
+          "text": "and output covers everything the model generates,",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s08c5",
-          "text": "reasoning tokens included, and over the last year,",
-          "dur": 3.7,
+          "text": "reasoning tokens included.",
+          "dur": 1.6,
           "beat": ""
         },
         {
           "id": "s08c6",
-          "text": "Anthropic and OpenAI models have generally priced output",
-          "dur": 3.7,
+          "text": "Over the last year, Anthropic and OpenAI models have generally priced",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s08c7",
-          "text": "tokens at five times the input rate.",
-          "dur": 3.3,
+          "text": "output tokens at five times the input rate.",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -949,80 +925,80 @@
         },
         {
           "id": "s08c9",
-          "text": "The model is stateless,",
-          "dur": 2.0,
+          "text": "The model is stateless: it keeps nothing between calls,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s08c10",
-          "text": "meaning it keeps nothing between different calls,",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s08c11",
           "text": "so the application has to resend the full history each time.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s08c12",
-          "text": "By the tenth turn we’re paying for the previous nine turns again,",
+          "id": "s08c11",
+          "text": "By the tenth turn we pay for the previous nine turns again,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s08c13",
+          "id": "s08c12",
           "text": "and input cost compounds.",
           "dur": 2.0,
           "beat": ""
         },
         {
+          "id": "s08c13",
+          "text": "Prompt caching reduces this cost,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
           "id": "s08c14",
-          "text": "Prompt Caching is the feature provided to soften this problem:",
-          "dur": 4.5,
+          "text": "because vendors discount text they have recently processed,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c15",
-          "text": "vendors provide discounts on text they’ve recently processed,",
+          "text": "although cached tokens still occupy the context window.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s08c16",
-          "text": "but cached tokens still occupy the context window.",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s08c17",
-          "text": "Picture a finance team that runs two thousand expense claims a month",
+          "text": "Consider a finance team that runs two thousand expense claims a month",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s08c18",
+          "id": "s08c17",
           "text": "through a model, classifying each one against policy.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s08c19",
+          "id": "s08c18",
           "text": "In a single long conversation,",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s08c20",
+          "id": "s08c19",
           "text": "every new claim resends all the earlier ones.",
           "dur": 3.7,
           "beat": ""
         },
         {
+          "id": "s08c20",
+          "text": "With a separate call per claim,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
           "id": "s08c21",
-          "text": "With a separate call per claim, input is the policy plus that claim,",
-          "dur": 5.8,
+          "text": "the input is the policy plus that claim,",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -1033,7 +1009,7 @@
         },
         {
           "id": "s08c23",
-          "text": "So application design shapes unit economics.",
+          "text": "Application design therefore shapes unit economics.",
           "dur": 2.8,
           "beat": ""
         },
@@ -1045,8 +1021,8 @@
         },
         {
           "id": "s08c25",
-          "text": "look at the resent history first.",
-          "dur": 2.8,
+          "text": "examine the resent history first.",
+          "dur": 2.4,
           "beat": ""
         }
       ]
@@ -1060,14 +1036,14 @@
       "cues": [
         {
           "id": "s09c1",
-          "text": "Token volume is of course, only one half of inference cost.",
-          "dur": 4.9,
+          "text": "Token volume is only one half of inference cost,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s09c2",
-          "text": "The other half is the rate, which depends on the model tier.",
-          "dur": 5.3,
+          "text": "and the other half is the rate, which depends on the model tier.",
+          "dur": 5.8,
           "beat": ""
         },
         {
@@ -1090,32 +1066,32 @@
         },
         {
           "id": "s09c6",
-          "text": "Smaller models suit high-throughput workloads,",
+          "text": "Smaller models suit high-throughput workloads:",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s09c7",
-          "text": "and they usually respond with lower response quality",
-          "dur": 3.7,
+          "text": "they usually respond with lower latency and lower response quality,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s09c8",
-          "text": "but also with lower latency, so that’s the model tier tradeoff.",
-          "dur": 4.9,
+          "text": "and that is the tradeoff between tiers.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s09c9",
-          "text": "The price gap between these model tiers is quite wide at scale.",
-          "dur": 5.3,
+          "text": "The price gap between tiers is wide at scale.",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s09c10",
-          "text": "Take our example of two thousand claims,",
-          "dur": 3.3,
+          "text": "Take the same two thousand claims,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -1168,38 +1144,32 @@
         },
         {
           "id": "s09c19",
-          "text": "These token prices are subject to change,",
-          "dur": 3.3,
+          "text": "Token prices change, so the ratio is more durable than the figures.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s09c20",
-          "text": "so remember the ratio more than the figures.",
-          "dur": 3.7,
+          "text": "A low rate can still produce an expensive result,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s09c21",
-          "text": "But a low rate can still produce an expensive result,",
+          "text": "because someone has to rerun or correct a wrong output.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s09c22",
-          "text": "because somebody has to rerun or correct a wrong output.",
-          "dur": 4.5,
+          "text": "The metric to compare is cost per successful task,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s09c23",
-          "text": "So the metric to compare is cost per successful task,",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
-          "id": "s09c24",
-          "text": "the total spend divided by the results that pass.",
-          "dur": 4.1,
+          "text": "the total spend divided by the number of results that pass.",
+          "dur": 4.9,
           "beat": ""
         }
       ]
@@ -1213,7 +1183,7 @@
       "cues": [
         {
           "id": "s10c1",
-          "text": "Cost per successful task tells us when a smaller model is enough,",
+          "text": "Cost per successful task tells us when a smaller model is sufficient,",
           "dur": 5.3,
           "beat": ""
         },
@@ -1231,62 +1201,62 @@
         },
         {
           "id": "s10c4",
-          "text": "First, set a baseline on a strong model,",
-          "dur": 3.7,
+          "text": "We establish that in three steps.",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s10c5",
+          "text": "First, we set a baseline on a strong model,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
           "text": "because it shows what good output looks like.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c6",
-          "text": "Next, write that standard down as a check you can run.",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
           "id": "s10c7",
-          "text": "Then step down, one tier or one effort level at a time,",
+          "text": "Next, we write that standard down as a check we can run.",
           "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s10c8",
+          "text": "Then we step down, one tier or one effort level at a time,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
           "text": "and stop at the last configuration that passes.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c9",
+          "id": "s10c10",
           "text": "Model routing goes further",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s10c10",
+          "id": "s10c11",
           "text": "and sends each request to the model that suits it.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s10c11",
+          "id": "s10c12",
           "text": "In one form, the cascade, the small model goes first",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s10c12",
+          "id": "s10c13",
           "text": "and only outputs that fail validation escalate to a larger one.",
           "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s10c13",
-          "text": "Does quality hold?",
-          "dur": 1.6,
           "beat": ""
         },
         {
@@ -1303,14 +1273,14 @@
         },
         {
           "id": "s10c16",
-          "text": "That’s one benchmark, so it’s a hint.",
-          "dur": 3.3,
+          "text": "That is a single benchmark, so treat it as an indication.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s10c17",
-          "text": "Now picture the small model approving claim two thirty-one,",
-          "dur": 4.1,
+          "text": "Suppose the small model approves claim two thirty-one,",
+          "dur": 3.7,
           "beat": ""
         },
         {
@@ -1333,7 +1303,7 @@
         },
         {
           "id": "s10c21",
-          "text": "The saving is only as good as the check,",
+          "text": "The saving is only as reliable as the check,",
           "dur": 4.1,
           "beat": ""
         },
@@ -1354,90 +1324,96 @@
       "cues": [
         {
           "id": "s11c1",
-          "text": "So where does that leave a model decision?",
+          "text": "A model decision therefore rests on four characteristics,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s11c2",
+          "text": "and each one has a practical consequence.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
           "text": "The context window is finite, so we engineer what goes into it.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s11c3",
+          "id": "s11c4",
           "text": "Reasoning effort adds capability,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s11c4",
+          "id": "s11c5",
           "text": "and we pay for it in output tokens and latency.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s11c5",
+          "id": "s11c6",
           "text": "Outputs vary, even at temperature zero, so we validate them.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s11c6",
+          "id": "s11c7",
           "text": "The model is stateless, so resent history compounds input cost,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s11c7",
+          "id": "s11c8",
           "text": "and separate jobs get separate conversations.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s11c8",
-          "text": "And on model tier, we start strong,",
-          "dur": 3.3,
+          "id": "s11c9",
+          "text": "On model tier, we start strong,",
+          "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s11c9",
+          "id": "s11c10",
           "text": "then step down while the check still passes.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s11c10",
+          "id": "s11c11",
           "text": "This week, take one workload with a check you can run in a minute,",
           "dur": 6.2,
           "beat": ""
         },
         {
-          "id": "s11c11",
+          "id": "s11c12",
           "text": "and test it one tier below the model you use now.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s11c12",
-          "text": "All of this assumes a vanilla Large Language Model",
-          "dur": 4.1,
-          "beat": ""
-        },
-        {
           "id": "s11c13",
-          "text": "that only generates text.",
-          "dur": 2.0,
+          "text": "All of this assumes a large language model on its own,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s11c14",
+          "text": "which only generates text.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s11c15",
           "text": "Once it can call tools and choose its own next step, the cost",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s11c15",
+          "id": "s11c16",
           "text": "and the risk both change, which is where the next video starts.",
           "dur": 5.3,
           "beat": ""
@@ -1509,7 +1485,7 @@
     }
   ],
   "voice_notes": [
-    "Conversational pace, an expert teaching working professionals. Clear sentences, no rush.",
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
     "LLM is said as letters, \"L L M\". GCS is said as letters, \"G C S\".",
     "\"Claude Haiku 5.5\" is read \"Claude Haiku five point five\". \"Claude Fable 5.2\" is read \"Claude Fable five point two\". Haiku and Fable are plain English words.",
     "\"GPT-6 Luna\" is read \"G P T six Luna\". \"GPT-6.3 Astra\" is read \"G P T six point three Astra\".",

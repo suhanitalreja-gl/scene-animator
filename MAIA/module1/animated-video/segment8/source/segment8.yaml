@@ -7,7 +7,7 @@ learning_outcomes:
   - "LO8: Obtain your first understanding of how to evaluate an agent, using written success criteria and a test set of at least 20 cases built before adding features, but also recognise that the test set covers only part of the problem, and so learn how to catch and fix failures outside it (add context, raise effort, update the prompt or harness, or start a new conversation) (criteria and coverage limits supported; twenty cases and tests before features partly supported)"
 description: Build a first eval of an agent, read what its pass rate can and cannot show, and match the fix to the failure mode; then the module close and the landing.
 voice_notes:
-  - Conversational pace, an expert teaching working professionals. Short sentences, no rush.
+  - Measured pace, a practitioner briefing peers. Direct and formal.
   - '"Eval" is read "ee-val" and "evals" is read "ee-vals". "Trace" and "harness" are plain English words.'
   - Numbers, amounts and percentages are read in words, "eighteen out of twenty", "five hundred dollars". Claim numbers are read as two parts, "claim two thirty-one".
 pronounce:
@@ -22,14 +22,14 @@ slides:
     idea: A product review; one clean demo run sits beside an empty failure-rate gauge, then a batch of test cases fills the gauge while live inputs beyond the batch stay unmeasured
     labels: [Demo run, Failure rate, Test cases, Production inputs]
     narration: >
-      Let’s start with a product review for an agent that’s close to release. The demo ran cleanly, and then someone
-      asks for the failure rate. Nobody in the room has one. That number comes from evaluation, which means testing
-      the agent systematically against defined success criteria. A demo shows that the agent can succeed once, on an
-      input somebody chose. The model is non-deterministic, so the same input can produce a different run tomorrow.
-      Evaluation gives us a pass rate, the share of test cases the agent gets right. Its limit is coverage, the share
-      of real inputs the test represents, because production will send inputs that nobody tested. So a release
-      decision rests on a two-part question. How do we build a first evaluation for an agent, and how far can we trust
-      the pass rate it gives us?
+      An agent close to release performs well in its product review, and then someone asks for its failure rate, which nobody has measured.
+      That number comes from evaluation, which means testing the agent systematically against defined success criteria.
+      A demo shows that the agent can succeed once, on an input somebody chose.
+      The model is non-deterministic, so the same input can produce a different run tomorrow.
+      Evaluation gives us a pass rate, the share of test cases the agent gets right.
+      Its limit is coverage, the share of real inputs the test represents, because production will send inputs that nobody tested.
+      A release decision therefore rests on a two-part question.
+      How do we build a first evaluation for an agent, and how far can we trust the pass rate it gives us?
     sources:
       - claim: A test covers the cases somebody chose, and says little about inputs nobody collected (the product review is a professional frame, never told as a reported event)
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -51,11 +51,11 @@ slides:
       - Examine what the pass rate leaves out.
       - Match the fix to the failure mode.
     narration: >
-      We can’t judge a pass rate until we know what sits behind it, so we’ll build the evaluation first and question
-      it afterwards. First, we’ll define eval, test set and trace. Next, we’ll write success criteria that take
-      minutes to check, and build twenty test cases before the first feature. Then we’ll look at what the pass rate
-      leaves out, including sample size and live traffic. And finally, we’ll match the fix to the failure mode, the
-      specific way the agent went wrong, because a mismatched fix adds cost and leaves the root cause in place.
+      We cannot judge a pass rate until we know what sits behind it, so we build the evaluation first and question it afterward.
+      First, we define eval, test set and trace.
+      Next, we write success criteria that take minutes to check, and build twenty test cases before the first feature.
+      Then we examine what the pass rate leaves out, including sample size and live traffic.
+      Finally, we match the fix to the failure mode, the specific way the agent went wrong, because a mismatched fix adds cost and leaves the root cause in place.
     sources:
       - claim: Twenty cases, written before the first feature, is stated as practice
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -65,16 +65,16 @@ slides:
     idea: A batch of claims with expected outputs feeds the agent, each run saves a trace, and a pass or fail lands on each one
     labels: [Eval, Test set, Trace]
     narration: >
-      An evaluation only counts as evidence if we can repeat it, and three terms make that possible. The first is the
-      eval, a repeatable test that scores an agent against success criteria. We run it on every change to the model,
-      the prompt or the tools, and compare the score with a baseline, the result from the version before. The second
-      is the test set, a fixed collection of test cases, each pairing an input with its expected output. Why fixed?
-      Because if the cases change between versions, a higher score could mean a better agent or an easier test. The
-      third is the trace, the saved log of one run: the request, every tool call, every result and the final decision.
-      The score tells us that a case failed, and the trace gives us observability, a view of each step. Picture a
-      finance team whose agent decides expense claims. Its test set is a batch of claims with known outcomes, and
-      every run saves a trace. So there are three things to ask any agent vendor for: its test set, its baseline and
-      the trace of a failed run.
+      An evaluation counts as evidence only if we can repeat it, and three terms make that possible.
+      The first is the eval, a repeatable test that scores an agent against success criteria.
+      We run it on every change to the model, the prompt or the tools, and compare the score with a baseline, the result from the version before.
+      The second is the test set, a fixed collection of test cases, each pairing an input with its expected output.
+      It is fixed because, if the cases change between versions, a higher score could mean a better agent or an easier test.
+      The third is the trace, the saved log of one run: the request, every tool call, every result and the final decision.
+      The score tells us that a case failed, and the trace shows us each step that led there.
+      Consider a finance team whose agent decides expense claims.
+      Its test set is a batch of claims with known outcomes, and every run saves a trace.
+      Ask any agent vendor for three things: its test set, its baseline and the trace of a failed run.
     sources:
       - claim: An eval is a repeatable test of how well an agent does its job
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -92,17 +92,17 @@ slides:
     idea: A vague criterion splits two reviewers; a binary criterion compared with the expected output resolves in seconds
     labels: [Handles claims well, Matches expected output]
     narration: >
-      Every score depends on the success criterion behind it, the testable statement that decides a pass. A good
-      criterion is binary, so the answer is yes or no, and two reviewers grading independently would reach the same
-      verdict. If they’d disagree, the pass rate partly measures the reviewer, and we can’t compare it across
-      releases. Each check should also take seconds, so the full set takes a few minutes, because teams skip a slow
-      eval when a release is late. And we grade the outcome, never the agent’s own claim of success. An agent can
-      state with confidence that it’s finished when the work is wrong. For our expense claims, “handles claims well”
-      is open to interpretation. “The decision matches the expected output” is testable, because the finance team
-      labels each test claim in advance. Claim two oh four is a hotel, two nights for three hundred and eighty
-      dollars, with a receipt. Policy allows two hundred a night, so the expected output is approve. Can a script act
-      as the grader here? Yes, because it only compares two values. That keeps the eval cheap enough to run on every
-      change.
+      Every score depends on the success criterion behind it, the testable statement that decides a pass.
+      A good criterion is binary, so the answer is yes or no, and two reviewers grading independently would reach the same verdict.
+      If they would disagree, the pass rate partly measures the reviewer, and we cannot compare it across releases.
+      Each check should also take seconds, so the full set takes a few minutes, because teams skip a slow eval when a release is late.
+      We grade the outcome, never the agent’s own claim of success, because an agent can state with confidence that it is finished when the work is wrong.
+      For our expense claims, “handles claims well” is open to interpretation.
+      “The decision matches the expected output” is testable, because the finance team labels each test claim in advance.
+      Claim two oh four is a hotel, two nights for three hundred and eighty dollars, with a receipt.
+      Policy allows two hundred a night, so the expected output is approve.
+      A script can act as the grader here, because it only compares two values.
+      That keeps the eval cheap enough to run on every change.
     sources:
       - claim: A good criterion is one on which two experts would reach the same verdict independently
         refs: [research-brief-claude]
@@ -126,23 +126,23 @@ slides:
     idea: Twenty claims sort into five groups, from routine approvals to adversarial claims that argue with the policy
     labels: [8 routine, 5 outside policy, 3 missing data, 2 above limit, 2 adversarial]
     narration: >
-      With criteria a script can grade, we build about twenty test cases, and we do it before the first feature. Why
-      so early? Because any change to a prompt, a tool or a model can cause a regression, where something that worked
-      stops working. Without a baseline, users may find it first. Anthropic recommends starting with twenty to fifty
-      cases, since early changes tend to have large effects that a small set can detect. Then we run the agent, read
-      the failures and add what we missed. Composition matters as much as size. Routine cases alone inflate the pass
-      rate, so we add edge cases, which sit at the limits of the policy, and adversarial inputs, which try to argue
-      the agent out of its rules. For the expense claims, that’s eight routine approvals, five outside policy, three
-      with missing data, two above the five hundred dollar limit that sends a claim to a person, and two adversarial.
-      We run each case three times, because the model is non-deterministic, and it passes only when all three runs are
-      correct. That triples the inference cost of the eval, and it tests for consistency.
+      With criteria a script can grade, we build about twenty test cases, and we do it before the first feature.
+      We build them early because any change to a prompt, a tool or a model can cause a regression, and without a baseline, users may find it first.
+      Twenty is enough to begin with, since early changes tend to have large effects that a small set can detect.
+      Then we run the agent, read the failures and add what we missed.
+      Composition matters as much as size.
+      Routine cases alone inflate the pass rate, so we add edge cases, which sit at the limits of the policy, and adversarial inputs, which try to argue the agent out of its rules.
+      We run each case three times, because the model is non-deterministic, and it passes only when all three runs are correct.
+      That triples the inference cost of the eval, and it tests for consistency.
+      For the expense claims, the set holds eight routine approvals, five outside policy and three with missing data.
+      Two more sit above the five hundred dollar limit that sends a claim to a person, and the last two are adversarial.
     sources:
       - claim: Anthropic recommends 20 to 50 simple tasks to start, because early changes have large effects
         refs: [research-brief-claude, research-brief-gemini]
         url: https://anthropic.com/engineering/demystifying-evals-for-ai-agents
         date: 2026-12-28
         contradiction: "research-brief-claude: No source opened makes 20 a minimum. research-brief-openai: The specific \"20 cases\" number is not from a source"
-        side_taken: twenty cases stated as practice and as a place to begin, with Anthropic's twenty to fifty named beside it
+        side_taken: twenty cases stated as practice and as a place to begin; Anthropic's twenty to fifty supports it and is not named in the narration
       - claim: Write a small set before adding features, run the agent, read the failures, then add cases
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
         url: https://hamel.dev/blog/posts/evals-faq/
@@ -163,16 +163,18 @@ slides:
     idea: "The saved run for claim 231 in a panel: get_claim(231) returns taxi, $60, no receipt; no check_policy call follows; decision approve, expected refuse. Callouts light the look-up, the missing policy check and the wrong decision"
     labels: [Look-up succeeded, Policy check skipped, Wrong decision]
     narration: >
-      When a case fails, the trace leads us to the root cause, the first step that went wrong. We read it in execution
-      order, because an early error propagates through every step after it. We check three things: what the agent
-      retrieved, which step it skipped, and what it decided on that evidence. Take claim two thirty-one, a taxi for
-      sixty dollars with no receipt. Policy requires a receipt above twenty-five dollars, so the expected output is
-      refuse, and the agent approved it. In the trace, the look-up succeeded, and its result showed the missing
-      receipt. The policy check never ran. So the data was there, and the failure mode is a skipped verification step.
+      When a case fails, the trace leads us to the root cause, the first step that went wrong.
+      We read it in execution order, because an early error propagates through every step after it.
+      We check three things: what the agent retrieved, which step it skipped, and what it decided on that evidence.
+      Take claim two thirty-one, a taxi for sixty dollars with no receipt.
+      Policy requires a receipt above twenty-five dollars, so the expected output is refuse, and the agent approved it.
+      In the trace, the look-up succeeded, and its result showed the missing receipt.
+      The policy check never ran.
+      The data was there, so the failure mode is a skipped verification step.
       That diagnosis protects the budget, because nobody spends a sprint improving data retrieval that already worked.
-      Traces also create a liability. They can store full inputs and outputs, which here means employees’ names and
-      what they spent. So we settle access control and data retention, meaning who can read a trace and how long we
-      keep it, before the first run. Both are fair questions for any vendor that logs your runs.
+      Traces also create a liability: they can store full inputs and outputs, which here means employees’ names and what they spent.
+      We therefore settle who can read a trace, and how long we keep it, before the first run.
+      Both are fair questions for any vendor that logs your runs.
     sources:
       - claim: After a run, read the failures and trace them to a cause
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -190,16 +192,16 @@ slides:
     idea: "A score of 18 out of 20 settles on a scale, then widens into a confidence interval from 70 to 97 percent. Caption: 95% confidence interval for 18 passes in 20 cases, Wilson method."
     labels: [18 of 20, 70% to 97%]
     narration: >
-      Once we’ve diagnosed the failures, the pass rate needs the same scrutiny. Say the agent passed eighteen of the
-      twenty cases. That’s ninety percent, and it’s the figure most of us would take to the release review. But twenty
-      is a small sample size, so the estimate is wide. Its ninety-five percent confidence interval, the range of true
-      pass rates that fits the result, runs from about seventy percent to about ninety-seven. And that assumes live
-      claims resemble the test set. What does the interval mean at two thousand claims a month? Somewhere between
-      about sixty wrong decisions and about six hundred, and those are two very different operating costs. Rare faults
-      are harder still. A fault in one claim out of a hundred has less than a one in five chance of appearing in
-      twenty random cases. So a small set earns its place by catching large regressions early, and it can’t support a
-      precise reliability claim. When a product quotes a pass rate, ask how many cases sit behind it, and who chose
-      them.
+      Once we have diagnosed the failures, the pass rate needs the same scrutiny.
+      A pass rate is an estimate from a sample, so its precision depends on the number of cases behind it.
+      Suppose the agent passed eighteen of the twenty cases, which is ninety percent.
+      Twenty is a small sample, so the ninety-five percent confidence interval, the range of true pass rates that fits the result, runs from about seventy percent to about ninety-seven.
+      That also assumes live claims resemble the test set.
+      At two thousand claims a month, the interval means somewhere between about sixty wrong decisions and about six hundred, and those are two very different operating costs.
+      Rare faults are harder still.
+      A fault in one claim out of a hundred has less than a one in five chance of appearing in twenty random cases.
+      A small set earns its place by catching large regressions early, and it cannot support a precise reliability claim.
+      When a product quotes a pass rate, ask how many cases sit behind it, and who chose them.
     sources:
       - claim: "The 95 percent confidence interval for 18 of 20 runs from about 70 to 97 percent (Wilson: 69.9% to 97.2%)"
         refs: [research-brief-claude]
@@ -215,16 +217,16 @@ slides:
     idea: On one card twenty finished runs are graded before release; on the other a gate stops a live claim that no test case covered
     labels: ["Eval, before release", "Guardrail, in production"]
     narration: >
-      Since the pass rate leaves that much uncertainty, the agent needs a control in production too. That control is a
-      guardrail, a check that runs on live work and can block an action before it executes. The eval runs before
-      release, and measures quality on the cases we selected. The guardrail runs on every live case, including those
-      outside our coverage, and enforces one specific rule. It says nothing about overall quality, and it has a price.
-      It can add latency, and it’ll produce some false positives, legitimate actions that it stops and a person has to
-      review. So do we need both? Yes, because the eval estimates the failure rate, and the guardrail limits the
-      damage from failures the eval missed. Say a live claim arrives in a foreign currency, an edge case outside our
-      twenty. The guardrail has to compare every amount with the five hundred dollar limit. It can’t do that here, so
-      the claim goes to a person. An agent with a high score and no guardrails carries all of its untested risk into
-      production, which is why we also keep monitoring live runs for new failures.
+      Since the pass rate leaves that much uncertainty, the agent needs a control in production too.
+      That control is a guardrail, a check that runs on live work and can block an action before it executes.
+      The eval runs before release, and measures quality on the cases we selected.
+      The guardrail runs on every live case, including those outside our coverage, and enforces one specific rule.
+      It says nothing about overall quality, and it has a price.
+      It can add latency, and it will produce some false positives, legitimate actions that it stops and a person has to review.
+      We need both, because the eval estimates the failure rate, and the guardrail limits the damage from failures the eval missed.
+      Suppose a live claim arrives in a foreign currency, an edge case outside our twenty.
+      The guardrail has to compare every amount with the five hundred dollar limit, and it cannot do that here, so the claim goes to a person.
+      An agent with a high score and no guardrails carries all of its untested risk into production, which is why we also keep monitoring live runs for new failures.
     sources:
       - claim: A guardrail runs during live work and can stop an action; an eval usually runs before release or afterwards
         refs: [research-brief-claude]
@@ -244,17 +246,19 @@ slides:
     idea: Five failure modes arrive in turn, and each takes a different path to its own remediation
     labels: [Add context, Raise effort, Update the prompt, Update the harness, Start fresh]
     narration: >
-      Whether the eval or production monitoring finds a failure, the root cause decides the remediation, and we’ll
-      take five failure modes in turn. The first is missing information. If the agent never received the hotel limit,
-      add context, because extra reasoning can’t recover a fact it doesn’t have. The second is a skipped detail, like
-      the policy check on the taxi claim. Raise the reasoning effort, and budget for more tokens and latency. The
-      third is an ambiguous instruction. If “approve reasonable claims” supports two readings, update the prompt. The
-      fourth is a violated rule that must always hold. Say the agent approved claim two nineteen, a conference fee of
-      six hundred and forty dollars that policy sends to a person. Update the harness, the code around the model,
-      because a prompt guides behaviour and code enforces it. The fifth is an error that survives two corrections.
-      Start a new conversation, because the failed attempts are still in the context window. Then rerun the full test
-      set, since any fix can cause a regression. A mismatched fix costs twice: we pay for the change, and the failure
-      stays in production.
+      Whether the eval or production monitoring finds a failure, the root cause decides the remediation, and we take five failure modes in turn.
+      The first is missing information.
+      If the agent never received the hotel limit, add context, because extra reasoning cannot recover a fact it does not have.
+      The second is a skipped detail, like the policy check on the taxi claim.
+      Raise the reasoning effort, and budget for more tokens and latency.
+      The third is an ambiguous instruction.
+      If “approve reasonable claims” supports two readings, update the prompt.
+      The fourth is a violated rule that must always hold, such as approving claim two nineteen, a conference fee of six hundred and forty dollars that policy sends to a person.
+      Update the harness, the code around the model, because a prompt guides behavior and code enforces it.
+      The fifth is an error that survives two corrections.
+      Start a new conversation, because the failed attempts are still in the context window.
+      Then rerun the full test set, since any fix can cause a regression.
+      A mismatched fix costs twice: we pay for the change, and the failure stays in production.
     sources:
       - claim: Missing facts call for context; overlooked details call for more effort; a rule that must always hold belongs in the harness
         refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
@@ -286,13 +290,15 @@ slides:
       - Read a pass rate with its confidence interval.
       - Match the fix to the failure mode.
     narration: >
-      So we have a first eval, and we know its limits. It rests on binary success criteria, so two reviewers reach the
-      same verdict. Twenty test cases, with edge cases and adversarial inputs among them, give us a baseline before
-      the first feature. When a case fails, the trace takes us to the root cause. The pass rate comes with a
-      confidence interval, and a guardrail covers the live work that the test set never sampled. Then the failure mode
-      decides the remediation. One practice keeps the eval honest. The next time the agent fails in production, write
-      down that input with its expected output, and add it to the test set. That’s case twenty-one, and production has
-      already shown that it matters.
+      A first eval gives us a measured pass rate, and we know what limits it.
+      It rests on binary success criteria, so two reviewers reach the same verdict.
+      Twenty test cases, with edge cases and adversarial inputs among them, give us a baseline before the first feature.
+      When a case fails, the trace takes us to the root cause.
+      The pass rate comes with a confidence interval, and a guardrail covers the live work that the test set never sampled.
+      Then the failure mode decides the remediation.
+      One practice keeps the eval honest.
+      The next time the agent fails in production, write down that input with its expected output, and add it to the test set.
+      That becomes case twenty-one, and production has already shown that it matters.
     sources:
       - claim: A failure found outside the set becomes a new case, case 21
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -304,13 +310,13 @@ slides:
     idea: Three columns build, one for each reader, on the line that addresses that reader
     labels: [Functional professional, Developer or analyst, Technical lead]
     narration: >
-      An eval turns the central idea of this module into something we can measure. An agent is a model we give a goal,
-      tools and limits, and our job is to say what done looks like and check that it got there. If you own a business
-      workflow, you can classify a piece of work as a task or a goal. You can also write the prompt that fits it, with
-      the stopping condition and the hand-back trigger specified. If you’re a developer, an analyst or a data
-      scientist, you can trace an agent loop in code, define a tool, and validate its output before the next step uses
-      it. And if you lead the technical work, you can make three decisions: which model tier to pay for, whether the
-      work justifies a harness, and which risks the first twenty test cases should cover.
+      An eval turns the central idea of this module into something we can measure.
+      An agent is a model we give a goal, tools and limits, and our job is to say what done looks like and check that it got there.
+      If you own a business workflow, you can classify a piece of work as a task or a goal.
+      You can also write the prompt that fits it, with its stopping condition and hand-back trigger.
+      If you are a developer, an analyst or a data scientist, you can trace an agent loop in code and define a tool.
+      You can also validate its output before the next step uses it.
+      If you lead the technical work, you can make three decisions: which model tier to pay for, whether the work justifies a harness, and which risks the first twenty test cases should cover.
     sources:
       - claim: The first twenty cases, as practice
         refs: [research-brief-claude, research-brief-gemini]
@@ -320,5 +326,5 @@ slides:
     idea: The landing sentence builds clause by clause and holds
     text: Pick one small workflow this week, and write the success criteria that would tell you it was done.
     narration: >
-      Pick one small workflow this week, and write the success criteria that would tell you it was done. If that takes
-      longer than running the workflow, you have found the part worth specifying.
+      Pick one small workflow this week, and write the success criteria that would tell you it was done.
+      If that takes longer than running the workflow, you have found the part worth specifying.

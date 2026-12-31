@@ -11,7 +11,7 @@
       "bg": "blank.png",
       "layout": "intro",
       "cues": [],
-      "minDuration": 32
+      "minDuration": 33
     },
     {
       "id": "s01",
@@ -22,102 +22,90 @@
       "cues": [
         {
           "id": "s01c1",
-          "text": "Let’s start with a product review",
-          "dur": 2.8,
+          "text": "An agent close to release performs well in its product review,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s01c2",
-          "text": "for an agent that’s close to release.",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s01c3",
-          "text": "The demo ran cleanly, and then someone asks for the failure rate.",
+          "text": "and then someone asks for its failure rate, which nobody has measured.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s01c4",
-          "text": "Nobody in the room has one.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s01c5",
+          "id": "s01c3",
           "text": "That number comes from evaluation, which means testing the agent",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s01c6",
+          "id": "s01c4",
           "text": "systematically against defined success criteria.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s01c7",
+          "id": "s01c5",
           "text": "A demo shows that the agent can succeed once,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s01c8",
+          "id": "s01c6",
           "text": "on an input somebody chose.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s01c9",
+          "id": "s01c7",
           "text": "The model is non-deterministic,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s01c10",
+          "id": "s01c8",
           "text": "so the same input can produce a different run tomorrow.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s01c11",
+          "id": "s01c9",
           "text": "Evaluation gives us a pass rate,",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s01c12",
+          "id": "s01c10",
           "text": "the share of test cases the agent gets right.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s01c13",
+          "id": "s01c11",
           "text": "Its limit is coverage, the share of real inputs the test represents,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s01c14",
+          "id": "s01c12",
           "text": "because production will send inputs that nobody tested.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s01c15",
-          "text": "So a release decision rests on a two-part question.",
+          "id": "s01c13",
+          "text": "A release decision therefore rests on a two-part question.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s01c16",
+          "id": "s01c14",
           "text": "How do we build a first evaluation for an agent,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s01c17",
+          "id": "s01c15",
           "text": "and how far can we trust the pass rate it gives us?",
           "dur": 5.3,
           "beat": ""
@@ -133,25 +121,25 @@
       "cues": [
         {
           "id": "s02c1",
-          "text": "We can’t judge a pass rate until we know what sits behind it,",
+          "text": "We cannot judge a pass rate until we know what sits behind it,",
           "dur": 5.8,
           "beat": ""
         },
         {
           "id": "s02c2",
-          "text": "so we’ll build the evaluation first and question it afterwards.",
+          "text": "so we build the evaluation first and question it afterward.",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s02c3",
-          "text": "First, we’ll define eval, test set and trace.",
+          "text": "First, we define eval, test set and trace.",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s02c4",
-          "text": "Next, we’ll write success criteria that take minutes to check,",
+          "text": "Next, we write success criteria that take minutes to check,",
           "dur": 4.5,
           "beat": ""
         },
@@ -163,8 +151,8 @@
         },
         {
           "id": "s02c6",
-          "text": "Then we’ll look at what the pass rate leaves out,",
-          "dur": 4.5,
+          "text": "Then we examine what the pass rate leaves out,",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -175,8 +163,8 @@
         },
         {
           "id": "s02c8",
-          "text": "And finally, we’ll match the fix to the failure mode,",
-          "dur": 4.5,
+          "text": "Finally, we match the fix to the failure mode,",
+          "dur": 4.1,
           "beat": ""
         },
         {
@@ -202,7 +190,7 @@
       "cues": [
         {
           "id": "s03c1",
-          "text": "An evaluation only counts as evidence if we can repeat it,",
+          "text": "An evaluation counts as evidence only if we can repeat it,",
           "dur": 4.9,
           "beat": ""
         },
@@ -256,72 +244,66 @@
         },
         {
           "id": "s03c10",
-          "text": "Why fixed?",
-          "dur": 1.2,
+          "text": "It is fixed because, if the cases change between versions,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s03c11",
-          "text": "Because if the cases change between versions,",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s03c12",
           "text": "a higher score could mean a better agent or an easier test.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s03c13",
+          "id": "s03c12",
           "text": "The third is the trace, the saved log of one run:",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c14",
+          "id": "s03c13",
           "text": "the request, every tool call, every result and the final decision.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c15",
+          "id": "s03c14",
           "text": "The score tells us that a case failed,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s03c16",
-          "text": "and the trace gives us observability, a view of each step.",
-          "dur": 4.9,
+          "id": "s03c15",
+          "text": "and the trace shows us each step that led there.",
+          "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s03c17",
-          "text": "Picture a finance team whose agent decides expense claims.",
+          "id": "s03c16",
+          "text": "Consider a finance team whose agent decides expense claims.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s03c18",
+          "id": "s03c17",
           "text": "Its test set is a batch of claims with known outcomes,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s03c19",
+          "id": "s03c18",
           "text": "and every run saves a trace.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s03c20",
-          "text": "So there are three things to ask any agent vendor for:",
-          "dur": 4.9,
+          "id": "s03c19",
+          "text": "Ask any agent vendor for three things:",
+          "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s03c21",
+          "id": "s03c20",
           "text": "its test set, its baseline and the trace of a failed run.",
           "dur": 5.3,
           "beat": ""
@@ -361,13 +343,13 @@
         },
         {
           "id": "s04c5",
-          "text": "If they’d disagree, the pass rate partly measures the reviewer,",
-          "dur": 4.5,
+          "text": "If they would disagree, the pass rate partly measures the reviewer,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c6",
-          "text": "and we can’t compare it across releases.",
+          "text": "and we cannot compare it across releases.",
           "dur": 3.3,
           "beat": ""
         },
@@ -391,14 +373,14 @@
         },
         {
           "id": "s04c10",
-          "text": "And we grade the outcome, never the agent’s own claim of success.",
-          "dur": 5.3,
+          "text": "We grade the outcome, never the agent’s own claim of success,",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s04c11",
-          "text": "An agent can state with confidence that it’s finished",
-          "dur": 4.1,
+          "text": "because an agent can state with confidence that it is finished",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -451,14 +433,14 @@
         },
         {
           "id": "s04c20",
-          "text": "Can a script act as the grader here?",
+          "text": "A script can act as the grader here,",
           "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s04c21",
-          "text": "Yes, because it only compares two values.",
-          "dur": 3.3,
+          "text": "because it only compares two values.",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -490,128 +472,110 @@
         },
         {
           "id": "s05c3",
-          "text": "Why so early?",
-          "dur": 1.6,
+          "text": "We build them early because any change to a prompt,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c4",
-          "text": "Because any change to a prompt,",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s05c5",
           "text": "a tool or a model can cause a regression,",
           "dur": 4.1,
           "beat": ""
         },
         {
+          "id": "s05c5",
+          "text": "and without a baseline, users may find it first.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
           "id": "s05c6",
-          "text": "where something that worked stops working.",
-          "dur": 2.8,
+          "text": "Twenty is enough to begin with, since early changes tend",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c7",
-          "text": "Without a baseline, users may find it first.",
-          "dur": 3.7,
+          "text": "to have large effects that a small set can detect.",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s05c8",
-          "text": "Anthropic recommends starting with twenty to fifty cases,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s05c9",
-          "text": "since early changes tend to have large effects",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s05c10",
-          "text": "that a small set can detect.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s05c11",
           "text": "Then we run the agent, read the failures and add what we missed.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s05c12",
+          "id": "s05c9",
           "text": "Composition matters as much as size.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s05c13",
+          "id": "s05c10",
           "text": "Routine cases alone inflate the pass rate, so we add edge cases,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s05c14",
+          "id": "s05c11",
           "text": "which sit at the limits of the policy, and adversarial inputs,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s05c15",
+          "id": "s05c12",
           "text": "which try to argue the agent out of its rules.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s05c16",
-          "text": "For the expense claims, that’s eight routine approvals,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s05c17",
-          "text": "five outside policy, three with missing data,",
-          "dur": 3.3,
-          "beat": ""
-        },
-        {
-          "id": "s05c18",
-          "text": "two above the five hundred dollar limit that sends a claim",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
-          "id": "s05c19",
-          "text": "to a person, and two adversarial.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s05c20",
+          "id": "s05c13",
           "text": "We run each case three times, because the model is non-deterministic,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s05c21",
+          "id": "s05c14",
           "text": "and it passes only when all three runs are correct.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s05c22",
+          "id": "s05c15",
           "text": "That triples the inference cost of the eval,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s05c23",
+          "id": "s05c16",
           "text": "and it tests for consistency.",
           "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "For the expense claims, the set holds eight routine approvals,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "five outside policy and three with missing data.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "Two more sit above the five hundred dollar limit that sends a claim",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "to a person, and the last two are adversarial.",
+          "dur": 4.1,
           "beat": ""
         }
       ]
@@ -697,13 +661,13 @@
         },
         {
           "id": "s06c13",
-          "text": "So the data was there,",
-          "dur": 2.4,
+          "text": "The data was there,",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s06c14",
-          "text": "and the failure mode is a skipped verification step.",
+          "text": "so the failure mode is a skipped verification step.",
           "dur": 4.1,
           "beat": ""
         },
@@ -721,13 +685,13 @@
         },
         {
           "id": "s06c17",
-          "text": "Traces also create a liability.",
+          "text": "Traces also create a liability:",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s06c18",
-          "text": "They can store full inputs and outputs,",
+          "text": "they can store full inputs and outputs,",
           "dur": 3.3,
           "beat": ""
         },
@@ -739,14 +703,14 @@
         },
         {
           "id": "s06c20",
-          "text": "So we settle access control and data retention, meaning",
-          "dur": 4.1,
+          "text": "We therefore settle who can read a trace,",
+          "dur": 3.7,
           "beat": ""
         },
         {
           "id": "s06c21",
-          "text": "who can read a trace and how long we keep it, before the first run.",
-          "dur": 6.6,
+          "text": "and how long we keep it, before the first run.",
+          "dur": 4.5,
           "beat": ""
         },
         {
@@ -766,8 +730,8 @@
       "cues": [
         {
           "id": "s07c1",
-          "text": "Once we’ve diagnosed the failures,",
-          "dur": 2.4,
+          "text": "Once we have diagnosed the failures,",
+          "dur": 2.8,
           "beat": ""
         },
         {
@@ -778,108 +742,120 @@
         },
         {
           "id": "s07c3",
-          "text": "Say the agent passed eighteen of the twenty cases.",
+          "text": "A pass rate is an estimate from a sample,",
           "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c4",
-          "text": "That’s ninety percent,",
-          "dur": 1.6,
+          "text": "so its precision depends on the number of cases behind it.",
+          "dur": 4.9,
           "beat": ""
         },
         {
           "id": "s07c5",
-          "text": "and it’s the figure most of us would take to the release review.",
-          "dur": 5.8,
+          "text": "Suppose the agent passed eighteen of the twenty cases,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s07c6",
-          "text": "But twenty is a small sample size, so the estimate is wide.",
-          "dur": 5.3,
+          "text": "which is ninety percent.",
+          "dur": 2.0,
           "beat": ""
         },
         {
           "id": "s07c7",
-          "text": "Its ninety-five percent confidence interval,",
+          "text": "Twenty is a small sample,",
           "dur": 2.4,
           "beat": ""
         },
         {
           "id": "s07c8",
+          "text": "so the ninety-five percent confidence interval,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
           "text": "the range of true pass rates that fits the result,",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s07c9",
+          "id": "s07c10",
           "text": "runs from about seventy percent to about ninety-seven.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c10",
-          "text": "And that assumes live claims resemble the test set.",
+          "id": "s07c11",
+          "text": "That also assumes live claims resemble the test set.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s07c11",
-          "text": "What does the interval mean at two thousand claims a month?",
-          "dur": 4.9,
-          "beat": ""
-        },
-        {
           "id": "s07c12",
-          "text": "Somewhere between about sixty wrong decisions and about six hundred,",
-          "dur": 4.5,
+          "text": "At two thousand claims a month,",
+          "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s07c13",
+          "text": "the interval means somewhere between about sixty wrong decisions",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "and about six hundred,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
           "text": "and those are two very different operating costs.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c14",
+          "id": "s07c16",
           "text": "Rare faults are harder still.",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s07c15",
+          "id": "s07c17",
           "text": "A fault in one claim out of a hundred has less",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s07c16",
+          "id": "s07c18",
           "text": "than a one in five chance of appearing in twenty random cases.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s07c17",
-          "text": "So a small set earns its place by catching large regressions early,",
-          "dur": 5.3,
+          "id": "s07c19",
+          "text": "A small set earns its place by catching large regressions early,",
+          "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s07c18",
-          "text": "and it can’t support a precise reliability claim.",
+          "id": "s07c20",
+          "text": "and it cannot support a precise reliability claim.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s07c19",
+          "id": "s07c21",
           "text": "When a product quotes a pass rate,",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s07c20",
+          "id": "s07c22",
           "text": "ask how many cases sit behind it, and who chose them.",
           "dur": 4.9,
           "beat": ""
@@ -949,8 +925,8 @@
         },
         {
           "id": "s08c10",
-          "text": "It can add latency, and it’ll produce some false positives,",
-          "dur": 4.5,
+          "text": "It can add latency, and it will produce some false positives,",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -961,66 +937,60 @@
         },
         {
           "id": "s08c12",
-          "text": "So do we need both?",
-          "dur": 2.4,
+          "text": "We need both, because the eval estimates the failure rate,",
+          "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s08c13",
-          "text": "Yes, because the eval estimates the failure rate,",
-          "dur": 3.7,
-          "beat": ""
-        },
-        {
-          "id": "s08c14",
           "text": "and the guardrail limits the damage from failures the eval missed.",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s08c15",
-          "text": "Say a live claim arrives in a foreign currency,",
+          "id": "s08c14",
+          "text": "Suppose a live claim arrives in a foreign currency,",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s08c16",
+          "id": "s08c15",
           "text": "an edge case outside our twenty.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c17",
+          "id": "s08c16",
           "text": "The guardrail has to compare every amount",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s08c18",
-          "text": "with the five hundred dollar limit.",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s08c19",
-          "text": "It can’t do that here, so the claim goes to a person.",
+          "id": "s08c17",
+          "text": "with the five hundred dollar limit, and it cannot do that here,",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s08c20",
+          "id": "s08c18",
+          "text": "so the claim goes to a person.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
           "text": "An agent with a high score",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s08c21",
+          "id": "s08c20",
           "text": "and no guardrails carries all of its untested risk into production,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s08c22",
+          "id": "s08c21",
           "text": "which is why we also keep monitoring live runs for new failures.",
           "dur": 5.3,
           "beat": ""
@@ -1048,7 +1018,7 @@
         },
         {
           "id": "s09c3",
-          "text": "and we’ll take five failure modes in turn.",
+          "text": "and we take five failure modes in turn.",
           "dur": 3.7,
           "beat": ""
         },
@@ -1066,8 +1036,8 @@
         },
         {
           "id": "s09c6",
-          "text": "because extra reasoning can’t recover a fact it doesn’t have.",
-          "dur": 4.5,
+          "text": "because extra reasoning cannot recover a fact it does not have.",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -1108,72 +1078,66 @@
         },
         {
           "id": "s09c13",
-          "text": "The fourth is a violated rule that must always hold.",
+          "text": "The fourth is a violated rule that must always hold,",
           "dur": 4.5,
           "beat": ""
         },
         {
           "id": "s09c14",
-          "text": "Say the agent approved claim two nineteen,",
-          "dur": 3.3,
+          "text": "such as approving claim two nineteen, a conference fee of six hundred",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s09c15",
-          "text": "a conference fee of six hundred",
-          "dur": 2.8,
-          "beat": ""
-        },
-        {
-          "id": "s09c16",
           "text": "and forty dollars that policy sends to a person.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s09c17",
+          "id": "s09c16",
           "text": "Update the harness, the code around the model,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s09c18",
-          "text": "because a prompt guides behaviour and code enforces it.",
+          "id": "s09c17",
+          "text": "because a prompt guides behavior and code enforces it.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s09c19",
+          "id": "s09c18",
           "text": "The fifth is an error that survives two corrections.",
           "dur": 4.1,
           "beat": ""
         },
         {
-          "id": "s09c20",
+          "id": "s09c19",
           "text": "Start a new conversation,",
           "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s09c21",
+          "id": "s09c20",
           "text": "because the failed attempts are still in the context window.",
           "dur": 4.5,
           "beat": ""
         },
         {
-          "id": "s09c22",
+          "id": "s09c21",
           "text": "Then rerun the full test set, since any fix can cause a regression.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s09c23",
+          "id": "s09c22",
           "text": "A mismatched fix costs twice:",
           "dur": 2.4,
           "beat": ""
         },
         {
-          "id": "s09c24",
+          "id": "s09c23",
           "text": "we pay for the change, and the failure stays in production.",
           "dur": 4.9,
           "beat": ""
@@ -1189,90 +1153,96 @@
       "cues": [
         {
           "id": "s10c1",
-          "text": "So we have a first eval, and we know its limits.",
-          "dur": 4.9,
+          "text": "A first eval gives us a measured pass rate,",
+          "dur": 4.1,
           "beat": ""
         },
         {
           "id": "s10c2",
-          "text": "It rests on binary success criteria,",
+          "text": "and we know what limits it.",
           "dur": 2.8,
           "beat": ""
         },
         {
           "id": "s10c3",
+          "text": "It rests on binary success criteria,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
           "text": "so two reviewers reach the same verdict.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s10c4",
+          "id": "s10c5",
           "text": "Twenty test cases, with edge cases and adversarial inputs among them,",
           "dur": 4.9,
           "beat": ""
         },
         {
-          "id": "s10c5",
+          "id": "s10c6",
           "text": "give us a baseline before the first feature.",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c6",
+          "id": "s10c7",
           "text": "When a case fails, the trace takes us to the root cause.",
           "dur": 5.3,
           "beat": ""
         },
         {
-          "id": "s10c7",
+          "id": "s10c8",
           "text": "The pass rate comes with a confidence interval,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c8",
+          "id": "s10c9",
           "text": "and a guardrail covers the live work that the test set never sampled.",
           "dur": 5.8,
           "beat": ""
         },
         {
-          "id": "s10c9",
+          "id": "s10c10",
           "text": "Then the failure mode decides the remediation.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s10c10",
+          "id": "s10c11",
           "text": "One practice keeps the eval honest.",
           "dur": 2.8,
           "beat": ""
         },
         {
-          "id": "s10c11",
+          "id": "s10c12",
           "text": "The next time the agent fails in production,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c12",
+          "id": "s10c13",
           "text": "write down that input with its expected output,",
           "dur": 3.7,
           "beat": ""
         },
         {
-          "id": "s10c13",
+          "id": "s10c14",
           "text": "and add it to the test set.",
           "dur": 3.3,
           "beat": ""
         },
         {
-          "id": "s10c14",
-          "text": "That’s case twenty-one,",
-          "dur": 1.6,
+          "id": "s10c15",
+          "text": "That becomes case twenty-one,",
+          "dur": 2.0,
           "beat": ""
         },
         {
-          "id": "s10c15",
+          "id": "s10c16",
           "text": "and production has already shown that it matters.",
           "dur": 3.7,
           "beat": ""
@@ -1336,32 +1306,32 @@
         },
         {
           "id": "s11c9",
-          "text": "with the stopping condition and the hand-back trigger specified.",
-          "dur": 4.1,
+          "text": "with its stopping condition and hand-back trigger.",
+          "dur": 3.3,
           "beat": ""
         },
         {
           "id": "s11c10",
-          "text": "If you’re a developer, an analyst or a data scientist,",
-          "dur": 4.5,
-          "beat": ""
-        },
-        {
-          "id": "s11c11",
-          "text": "you can trace an agent loop in code, define a tool,",
+          "text": "If you are a developer, an analyst or a data scientist,",
           "dur": 4.9,
           "beat": ""
         },
         {
+          "id": "s11c11",
+          "text": "you can trace an agent loop in code and define a tool.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
           "id": "s11c12",
-          "text": "and validate its output before the next step uses it.",
-          "dur": 4.5,
+          "text": "You can also validate its output before the next step uses it.",
+          "dur": 5.3,
           "beat": ""
         },
         {
           "id": "s11c13",
-          "text": "And if you lead the technical work, you can make three decisions:",
-          "dur": 5.3,
+          "text": "If you lead the technical work, you can make three decisions:",
+          "dur": 4.9,
           "beat": ""
         },
         {
@@ -1482,7 +1452,7 @@
     }
   ],
   "voice_notes": [
-    "Conversational pace, an expert teaching working professionals. Short sentences, no rush.",
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
     "\"Eval\" is read \"ee-val\" and \"evals\" is read \"ee-vals\". \"Trace\" and \"harness\" are plain English words.",
     "Numbers, amounts and percentages are read in words, \"eighteen out of twenty\", \"five hundred dollars\". Claim numbers are read as two parts, \"claim two thirty-one\"."
   ],

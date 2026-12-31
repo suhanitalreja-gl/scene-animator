@@ -7,7 +7,7 @@ learning_outcomes:
   - "LO1: Explain how LLMs behave (context windows, reasoning effort, non-determinism, token cost), and use this to choose a model tier and effort level on accuracy, cost and speed (supported in all briefs; choosing on accuracy, cost and speed alone is partly supported)"
 description: The four characteristics of LLMs that set inference cost and reliability, then how to use them to choose a model tier and an effort level.
 voice_notes:
-  - Conversational pace, an expert teaching working professionals. Clear sentences, no rush.
+  - Measured pace, a practitioner briefing peers. Direct and formal.
   - 'LLM is said as letters, "L L M". GCS is said as letters, "G C S".'
   - '"Claude Haiku 5.5" is read "Claude Haiku five point five". "Claude Fable 5.2" is read "Claude Fable five point two". Haiku and Fable are plain English words.'
   - '"GPT-6 Luna" is read "G P T six Luna". "GPT-6.3 Astra" is read "G P T six point three Astra".'
@@ -27,16 +27,15 @@ slides:
     idea: A vendor demo; one prompt goes to a chat assistant twice, and two different answer cards come back, each marked just as confident
     labels: [Vendor demo, Same prompt, Two answers]
     narration: >
-      Let’s start with a vendor demo where an AI product answers a question well, and then someone in the room asks the same question again.
-      The second answer is different, and it sounds just as certain as the first.
-      For the large language models behind chat assistants, that’s ordinary behavior, however unwelcome.
-      It’s one of four characteristics that shape every product built on these models.
+      In a vendor demo, an AI product answers a question well, and the same question asked a second time returns a different answer that sounds equally certain.
+      For the large language models behind chat assistants, that behavior is ordinary.
+      It is one of four characteristics that shape every product built on these models.
       The context window caps how much a model can take in per request.
       Reasoning effort trades speed for depth.
       Output varies from run to run.
-      And usage is priced by the token, the unit of text a model processes.
-      Between them, they set the reliability and the unit economics of whatever we build on top.
-      So what does each one do to cost, how far can we rely on an output, and which model belongs on which workload?
+      Vendors price usage by the token, the unit of text a model processes.
+      Together, these four set the reliability and the unit economics of any system we build on a model.
+      What does each one do to cost and reliability, and which model belongs on which workload?
     sources:
       - claim: The same question can bring back different answers, and a model has a limited window, an effort setting and a charge per token
         refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
@@ -54,13 +53,12 @@ slides:
       - Compare model tiers on capability, cost and latency
       - Decide when a smaller model is enough
     narration: >
-      Those four characteristics have precise definitions, and the cost argument depends on them, so we’ll
-      start there. We’ll define a large language model, a token, a context window, reasoning effort and
-      non-determinism. Then we’ll test whether temperature zero, the setting that should remove randomness,
-      makes output repeatable. From there we’ll trace inference cost, the price of running a model, and why it
-      compounds over a conversation. With the cost structure clear, we’ll compare model tiers on capability,
-      price and latency, which is response time. And last, we’ll decide when a smaller model is enough for
-      production.
+      Those four characteristics have precise definitions, and the cost argument depends on them, so the definitions come first.
+      We define a large language model, a token, a context window, reasoning effort and non-determinism.
+      We then test whether temperature zero, the setting that should remove randomness, makes output repeatable.
+      From there, we trace inference cost and the reason it compounds over a conversation.
+      With the cost structure established, we compare model tiers on capability, price and latency.
+      Finally, we decide when a smaller model is sufficient for production.
   - layout: list
     title: What you will be able to do
     tagline: Six capabilities, starting with model selection
@@ -80,28 +78,29 @@ slides:
       - Write and version a GCS prompt
       - Limit an agent and test it
     narration: >
-      Model selection is the first of six things you’ll be able to do by the end of this module. You’ll also
-      distinguish an agent, a model in a loop with tools and memory that chooses its own next step, from a
-      chat or a fixed workflow. You’ll trace one run of the agent loop. You’ll specify tools, with structured
-      output that a script can validate. You’ll write and version a GCS prompt, short for Goal, Context,
-      Success. And you’ll set limits on an agent and evaluate it against a test set. All six rest on how the
-      underlying model behaves.
+      Model selection is the first of six capabilities you will have by the end of this module.
+      You will also distinguish an agent, a model in a loop with tools and memory that chooses its own next step, from a chat or a fixed workflow.
+      You will trace one run of the agent loop, and specify tools with structured output that a script can validate.
+      You will write and version a GCS prompt, which stands for Goal, Context, Success.
+      You will also set limits on an agent and evaluate it against a test set.
+      All six capabilities rest on how the underlying model behaves.
   - layout: definition
     title: Tokens and the context window
     tagline: Window size is capacity, and accuracy is separate
     idea: "A document breaks into tokens, and the tokens load into a context window of fixed size until it is nearly full; then a small focused input is lit beside the full window. Caption: Window sizes as listed in December 2026."
     labels: [Token, Context window, Focused input]
     narration: >
-      That underlying model is a large language model, or LLM, a deep neural network trained to generate text by predicting what comes next.
-      Inference means running it to get an output.
-      It processes text as tokens, units of about three quarters of an English word, and vendors price by the token too.
-      The context window is the maximum one request can hold: instructions, conversation history, documents and the output being generated.
+      The underlying model is a large language model, or LLM, a deep neural network trained to generate text by predicting what comes next.
+      Inference means running it to produce an output.
+      The model processes text as tokens, units of about three quarters of an English word, and vendors price by the token as well.
+      The context window is the maximum number of tokens one request can hold: instructions, conversation history, documents and the output being generated.
       Current models from Anthropic and OpenAI list about a million tokens.
-      Does a bigger window mean better answers?
-      Capacity and accuracy are separate, because irrelevant text dilutes the model’s attention, a decline known as context rot or context degradation.
-      Researchers at Chroma tested eighteen models in July twenty twenty-five, and accuracy was clearly better on focused inputs of about three hundred tokens than on full inputs of about a hundred and thirteen thousand.
-      That’s the case for context engineering, which means deciding what goes into the window.
-      So when a product advertises its window size, ask how accuracy holds up as the window fills.
+      Window size measures capacity, and accuracy is a separate property.
+      Irrelevant text dilutes the model’s attention, so accuracy declines as the window fills, an effect known as context rot or context degradation.
+      Researchers at Chroma measured it across eighteen models in July twenty twenty-five.
+      Accuracy was clearly better on focused inputs of about three hundred tokens than on full inputs of about a hundred and thirteen thousand.
+      We therefore practice context engineering, which means deciding what goes into the window.
+      When a product advertises its window size, ask how its accuracy holds up as the window fills.
     sources:
       - claim: A token is about four characters of English, or three quarters of a word
         refs: [prompt-template-seed]
@@ -130,18 +129,17 @@ slides:
     labels: [Reasoning effort, Reasoning tokens, Short answer]
     narration: >
       Context is the first lever we control, and reasoning effort is the second.
-      Before it answers, a model can generate reasoning tokens, intermediate steps where it plans, tests an approach and corrects itself, mostly hidden from the user.
-      Reasoning effort is the parameter that sets how much of that it does.
-      Higher effort adds capability on multi-step problems, such as debugging or analyzing a financial statement.
-      But it also comes with two costs.
-      The first is financial cost, because vendors bill reasoning tokens as output tokens too, so a one-line answer can carry far more hidden output tokens than visible ones.
-      The second is latency, because the user has to wait while the model generates reasoning tokens: the model has to complete its reasoning before the first actual output token is visible to the user.
-      So is higher effort always better?
-      A twenty twenty-five study says no, because its authors built tasks where longer reasoning lowered accuracy.
-      Classification and extraction usually need very little reasoning.
-      What’s recommended is raising effort only when the model skips steps.
-      When it lacks a fact, fix the context first, because more reasoning can’t supply facts, and may produce a hallucination, a confident invention.
-      At production volume, effort is a margin decision, so we set it per workload.
+      Before it answers, a model can generate reasoning tokens, intermediate steps in which it plans, tests an approach and corrects itself, mostly hidden from the user.
+      Reasoning effort is the parameter that sets how much of that work the model does.
+      Higher effort adds capability on multi-step problems, such as debugging or analyzing a financial statement, and it carries two costs.
+      The first is financial.
+      Vendors bill reasoning tokens as output tokens, so a one-line answer can carry far more hidden output tokens than visible ones.
+      The second is latency, because the model has to complete its reasoning before the user sees the first token of the answer.
+      Higher effort can also reduce accuracy: a twenty twenty-five study built tasks on which longer reasoning made the answers worse.
+      Classification and extraction usually need very little reasoning, so we raise effort only when the model skips steps.
+      When the model lacks a fact, we fix the context first.
+      More reasoning cannot supply a missing fact, and it may produce a hallucination, a fabricated answer stated with confidence.
+      At production volume, effort is a margin decision, so we set it for each workload.
     sources:
       - claim: Effort is set per request and controls how much reasoning the model does, and hidden reasoning is billed as output
         refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
@@ -173,18 +171,18 @@ slides:
     idea: A model draws the next token from a probability distribution over candidates, and two runs leave the same start on different paths
     labels: [Non-determinism, Next token, Two outputs]
     narration: >
-      Neither of those levers guarantees a repeatable answer though, because LLMs are non-deterministic, meaning the same input can produce different outputs.
+      Neither of those levers guarantees a repeatable answer, because LLMs are non-deterministic, meaning the same input can produce different outputs.
       The cause is sampling.
       For each token, the model computes a probability distribution over the candidates, then draws one of them.
       A high-probability token usually wins, and occasionally a less likely one does.
-      Why does a single token matter?
-      Because generation is sequential and each token becomes input to the next, so an early divergence carries through to the rest of the output.
-      Take an answer that begins with “this expense is”.
+      A single token matters because generation is sequential.
+      Each token becomes input to the next, so an early divergence carries through to the rest of the output.
+      Consider an answer that begins with “this expense is”.
       The likeliest next token might be “allowed”, and a less likely “excluded” reverses the decision.
       Both versions read fluently, so a confident tone carries no information about reliability.
-      That makes one good demo weak evidence, and the question to ask is how often the product gets the same case right across repeated runs.
+      One good demo is therefore weak evidence, and the useful measure is how often the product gets the same case right across repeated runs.
       We can narrow the variation with temperature, the main parameter that controls the spread of that distribution.
-      Lower values favor the likeliest token, and the lowest value the temperature parameter can take, is zero.
+      Lower values favor the likeliest token, and the lowest value the parameter can take is zero.
     sources:
       - claim: A model predicts the next token from probabilities, and temperature controls how far it favors the likeliest one
         refs: [research-brief-gemini, research-brief-openai]
@@ -199,16 +197,16 @@ slides:
     labels: ["1,000 runs", 80 different outputs]
     narration: >
       At temperature zero, the model should select the highest-probability token every time, so identical requests should ideally return identical outputs.
-      However, Horace He and colleagues at Thinking Machines Lab tested that in September twenty twenty-five.
-      They sent one open model the same prompt a thousand times at that setting, and they still got eighty different outputs.
-      So sampling is only one source of non-determinism. The other source is the serving infrastructure.
-      Providers use batching, which processes many users’ requests together to raise throughput, the volume a system can handle.
-      Batch size shifts with load, which introduces small numerical differences, and a small difference can select a different token.
+      Horace He and colleagues at Thinking Machines Lab tested that assumption in September twenty twenty-five.
+      They sent one open model the same prompt a thousand times at that setting, and they still received eighty different outputs.
+      Sampling is therefore only one source of non-determinism, and the serving infrastructure is the other.
+      Providers use batching, which processes many users’ requests together to raise throughput.
+      Batch size shifts with load and introduces small numerical differences, and a small difference can select a different token.
       When the team rebuilt the serving code to remove that effect, all thousand outputs matched.
-      But on a hosted API, that fix belongs to the provider.
-      So repeatability depends on the whole serving stack, and temperature alone can’t promise it.
+      On a hosted API, however, only the provider can make that change.
+      Repeatability depends on the whole serving stack, and temperature alone cannot guarantee it.
       When a vendor claims deterministic output, ask how they serve the model.
-      And in production, we need to validate an output before a downstream system relies on it.
+      In production, we validate each output before a downstream system relies on it.
     sources:
       - claim: 1,000 runs of one prompt at temperature 0 on an open Qwen3 model gave 80 different answers
         refs: [research-brief-claude]
@@ -226,18 +224,18 @@ slides:
     idea: An application resends a conversation to a stateless model on every call, and the input stack grows with each turn; on the finance lines the stack is every earlier expense claim, then a single claim per call
     labels: [Input tokens, Output tokens, Resent history]
     narration: >
-      Each of those LLM outputs has an inference cost, and it splits into input tokens and output tokens.
-      Input covers everything in the context window.
-      Output covers everything the model generates, reasoning tokens included, and over the last year, Anthropic and OpenAI models have generally priced output tokens at five times the input rate.
+      Each LLM output has an inference cost, which divides into input tokens and output tokens.
+      Input covers the instructions, documents and history we send, and output covers everything the model generates, reasoning tokens included.
+      Over the last year, Anthropic and OpenAI models have generally priced output tokens at five times the input rate.
       The less obvious driver of cost is the conversation history.
-      The model is stateless, meaning it keeps nothing between different calls, so the application has to resend the full history each time.
-      By the tenth turn we’re paying for the previous nine turns again, and input cost compounds.
-      Prompt Caching is the feature provided to soften this problem: vendors provide discounts on text they’ve recently processed, but cached tokens still occupy the context window.
-      Picture a finance team that runs two thousand expense claims a month through a model, classifying each one against policy.
+      The model is stateless: it keeps nothing between calls, so the application has to resend the full history each time.
+      By the tenth turn we pay for the previous nine turns again, and input cost compounds.
+      Prompt caching reduces this cost, because vendors discount text they have recently processed, although cached tokens still occupy the context window.
+      Consider a finance team that runs two thousand expense claims a month through a model, classifying each one against policy.
       In a single long conversation, every new claim resends all the earlier ones.
-      With a separate call per claim, input is the policy plus that claim, and the cost per claim stays flat.
-      So application design shapes unit economics.
-      When a product’s cost per user climbs with session length, look at the resent history first.
+      With a separate call per claim, the input is the policy plus that claim, and the cost per claim stays flat.
+      Application design therefore shapes unit economics.
+      When a product’s cost per user climbs with session length, examine the resent history first.
     sources:
       - claim: Output tokens cost five times as much as input tokens on the current Anthropic and OpenAI models
         refs: [research-brief-claude, research-brief-gemini, prompt-template-seed]
@@ -260,18 +258,17 @@ slides:
     idea: "Two model cards face each other, a small one and a frontier one, and the monthly inference cost for the same 2,000 claims rises beside each. Caption: List prices, December 2026. Assumes 4,000 tokens in and 500 out per claim."
     labels: [Small tier, Frontier tier, $1.30 a month, $104 a month]
     narration: >
-      Token volume is of course, only one half of inference cost.
-      The other half is the rate, which depends on the model tier.
+      Token volume is only one half of inference cost, and the other half is the rate, which depends on the model tier.
       A tier is a vendor’s grade of model, priced by capability.
       Frontier models, the top tier, handle the hardest reasoning and long-running work.
-      Smaller models suit high-throughput workloads, and they usually respond with lower response quality but also with lower latency, so that’s the model tier tradeoff.
-      The price gap between these model tiers is quite wide at scale.
-      Take our example of two thousand claims, and assume four thousand input tokens and five hundred output tokens for each.
+      Smaller models suit high-throughput workloads: they usually respond with lower latency and lower response quality, and that is the tradeoff between tiers.
+      The price gap between tiers is wide at scale.
+      Take the same two thousand claims, and assume four thousand input tokens and five hundred output tokens for each.
       At December twenty twenty-six list prices, a small model such as Claude Haiku 5.5 or GPT-6 Luna processes the month for a dollar thirty.
       A frontier model such as Claude Fable 5.2 or GPT-6.3 Astra costs a hundred and four dollars, eighty times as much.
-      These token prices are subject to change, so remember the ratio more than the figures.
-      But a low rate can still produce an expensive result, because somebody has to rerun or correct a wrong output.
-      So the metric to compare is cost per successful task, the total spend divided by the results that pass.
+      Token prices change, so the ratio is more durable than the figures.
+      A low rate can still produce an expensive result, because someone has to rerun or correct a wrong output.
+      The metric to compare is cost per successful task, the total spend divided by the number of results that pass.
     sources:
       - claim: "Small tier, $1.30 a month: 8M tokens in at $0.10 and 1M out at $0.50 per million (Claude Haiku 5.5, GPT-6 Luna). Calculated for 2,000 claims at an assumed 4,000 tokens in and 500 out, no caching"
         refs: [research-brief-claude, research-brief-gemini]
@@ -300,17 +297,18 @@ slides:
     idea: "Claims go to the small model first; a validation check passes most of them through and escalates the few that fail to a larger model. Caption: One 2026 benchmark, school math questions."
     labels: [Small model, Validation check, Larger model]
     narration: >
-      Cost per successful task tells us when a smaller model is enough, which is when its outputs pass the
-      same quality check as the larger model’s. First, set a baseline on a strong model, because it shows what
-      good output looks like. Next, write that standard down as a check you can run. Then step down, one tier
-      or one effort level at a time, and stop at the last configuration that passes. Model routing goes
-      further and sends each request to the model that suits it. In one form, the cascade, the small model
-      goes first and only outputs that fail validation escalate to a larger one. Does quality hold? On a
-      twenty twenty-six benchmark of school math questions, a cascade matched the larger model’s accuracy at
-      less than half the cost. That’s one benchmark, so it’s a hint. Now picture the small model approving
-      claim two thirty-one, a sixty-dollar taxi ride with no receipt. Policy requires a receipt above
-      twenty-five dollars, so validation fails and the claim escalates. The saving is only as good as the
-      check, so ask any team running small models how they detect a wrong output.
+      Cost per successful task tells us when a smaller model is sufficient, which is when its outputs pass the same quality check as the larger model’s.
+      We establish that in three steps.
+      First, we set a baseline on a strong model, because it shows what good output looks like.
+      Next, we write that standard down as a check we can run.
+      Then we step down, one tier or one effort level at a time, and stop at the last configuration that passes.
+      Model routing goes further and sends each request to the model that suits it.
+      In one form, the cascade, the small model goes first and only outputs that fail validation escalate to a larger one.
+      On a twenty twenty-six benchmark of school math questions, a cascade matched the larger model’s accuracy at less than half the cost.
+      That is a single benchmark, so treat it as an indication.
+      Suppose the small model approves claim two thirty-one, a sixty-dollar taxi ride with no receipt.
+      Policy requires a receipt above twenty-five dollars, so validation fails and the claim escalates.
+      The saving is only as reliable as the check, so ask any team running small models how they detect a wrong output.
     sources:
       - claim: Set the quality bar on a strong model, then step down while the check still passes
         refs: [research-brief-claude, research-brief-gemini]
@@ -340,12 +338,12 @@ slides:
       - Resent history compounds input cost
       - Start strong, then step down
     narration: >
-      So where does that leave a model decision?
+      A model decision therefore rests on four characteristics, and each one has a practical consequence.
       The context window is finite, so we engineer what goes into it.
       Reasoning effort adds capability, and we pay for it in output tokens and latency.
       Outputs vary, even at temperature zero, so we validate them.
       The model is stateless, so resent history compounds input cost, and separate jobs get separate conversations.
-      And on model tier, we start strong, then step down while the check still passes.
+      On model tier, we start strong, then step down while the check still passes.
       This week, take one workload with a check you can run in a minute, and test it one tier below the model you use now.
-      All of this assumes a vanilla Large Language Model that only generates text.
+      All of this assumes a large language model on its own, which only generates text.
       Once it can call tools and choose its own next step, the cost and the risk both change, which is where the next video starts.

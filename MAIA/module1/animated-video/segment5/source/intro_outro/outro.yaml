@@ -6,7 +6,7 @@ points:
   - head: GCS for a goal
     body: Specify the goal, context and success, with a stop and a hand-back.
   - head: State the requirements
-    body: Write down every requirement the model can’t infer.
+    body: Write down every requirement the model cannot infer.
 
 known: Expense claims
 unknown: Any delegated workflow
@@ -24,7 +24,7 @@ cues:
   - text: GCS specifies a goal, its context and its success criteria,
     show: p3
   - text: with a stopping condition and a hand-back trigger.
-  - text: Both state the requirements a model can’t infer.
+  - text: Both state the requirements a model cannot infer.
     show: p4
   - text: We specified both for a finance team’s expense claims,
     show: known

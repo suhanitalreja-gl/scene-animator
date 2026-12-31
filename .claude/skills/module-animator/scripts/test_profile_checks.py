@@ -156,6 +156,16 @@ sp["slides"][2]["narration"] = NAR + " A reviewer checks each statement against 
 sp["_profile"]["rule_packs"] = ["fde_internal"]
 e, _ = errors_of(sp)
 check("fde_internal pack passes taught words", not any("internal commentary" in x for x in e))
+sp = spec(good)
+sp["slides"][2]["narration"] = NAR + " A research brief states the question, the sources and the format."
+e, _ = errors_of(sp)
+check("the word brief is banned by default", any("(brief)" in x for x in e))
+sp["_profile"]["taught_terms"] = ["research brief"]
+e, _ = errors_of(sp)
+check("a taught term passes", not any("(brief)" in x for x in e))
+sp["slides"][2]["narration"] += " The brief says so."
+e, _ = errors_of(sp)
+check("a taught term does not excuse the bare word", any("(brief)" in x for x in e))
 import narrationrules  # noqa: E402
 from profile import KNOWN_PACKS  # noqa: E402
 check("profile knows every rule pack", KNOWN_PACKS == set(narrationrules.PACKS))

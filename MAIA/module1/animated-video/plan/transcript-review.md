@@ -1,19 +1,19 @@
-# Transcript review, second version: Foundations and Prompting for Agents
+# Transcript review, third version: Foundations and Prompting for Agents
 
-Eight videos, 13,555 words, about 80 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
+Eight videos, 13,254 words, about 78 minutes of teaching at 170 words a minute. The silent intro slot and the spoken outro are extra. Every script passes the checker with 0 errors, and every video is under the 12-minute limit.
 
-Rewritten throughout for a technical audience with a business lens. The rules are in the shared narration guide ("Professional register") and in the MAIA writing additions ("Technical people with a business lens"). The terms each video uses are in [register-revision.md](register-revision.md).
+Rewritten throughout in the shared formal voice, a practitioner briefing peers. The rules are in `references/narration.md` and the MAIA writing additions. The terms each video uses are in [register-revision.md](register-revision.md).
 
 | # | Video | Scenes | Words | Runtime | Words to approve | Sources |
 |---|---|---|---|---|---|---|
-| 1 | How Models Behave | 11 | 1,817 | 10.7 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
-| 2 | What an Agent Is | 9 | 1,544 | 9.1 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
-| 3 | The Agent Loop | 10 | 1,661 | 9.8 min | [script](../segment3/source/Segment3_video_script.md) | [sources](../segment3/source/Segment3_video_provenance.md) |
-| 4 | Tools and Checkable Output | 10 | 1,729 | 10.2 min | [script](../segment4/source/Segment4_video_script.md) | [sources](../segment4/source/Segment4_video_provenance.md) |
-| 5 | Task or Goal | 9 | 1,463 | 8.6 min | [script](../segment5/source/Segment5_video_script.md) | [sources](../segment5/source/Segment5_video_provenance.md) |
-| 6 | Prompts for Agents | 10 | 1,738 | 10.2 min | [script](../segment6/source/Segment6_video_script.md) | [sources](../segment6/source/Segment6_video_provenance.md) |
-| 7 | A Simple Harness | 10 | 1,750 | 10.3 min | [script](../segment7/source/Segment7_video_script.md) | [sources](../segment7/source/Segment7_video_provenance.md) |
-| 8 | Testing an Agent | 12 | 1,853 | 10.9 min | [script](../segment8/source/Segment8_video_script.md) | [sources](../segment8/source/Segment8_video_provenance.md) |
+| 1 | How Models Behave | 11 | 1,778 | 10.5 min | [script](../segment1/source/Segment1_video_script.md) | [sources](../segment1/source/Segment1_video_provenance.md) |
+| 2 | What an Agent Is | 9 | 1,460 | 8.6 min | [script](../segment2/source/Segment2_video_script.md) | [sources](../segment2/source/Segment2_video_provenance.md) |
+| 3 | The Agent Loop | 10 | 1,623 | 9.5 min | [script](../segment3/source/Segment3_video_script.md) | [sources](../segment3/source/Segment3_video_provenance.md) |
+| 4 | Tools and Checkable Output | 10 | 1,688 | 9.9 min | [script](../segment4/source/Segment4_video_script.md) | [sources](../segment4/source/Segment4_video_provenance.md) |
+| 5 | Task or Goal | 9 | 1,458 | 8.6 min | [script](../segment5/source/Segment5_video_script.md) | [sources](../segment5/source/Segment5_video_provenance.md) |
+| 6 | Prompts for Agents | 10 | 1,690 | 9.9 min | [script](../segment6/source/Segment6_video_script.md) | [sources](../segment6/source/Segment6_video_provenance.md) |
+| 7 | A Simple Harness | 10 | 1,717 | 10.1 min | [script](../segment7/source/Segment7_video_script.md) | [sources](../segment7/source/Segment7_video_provenance.md) |
+| 8 | Testing an Agent | 12 | 1,840 | 10.8 min | [script](../segment8/source/Segment8_video_script.md) | [sources](../segment8/source/Segment8_video_provenance.md) |
 
 ## 1. How Models Behave
 

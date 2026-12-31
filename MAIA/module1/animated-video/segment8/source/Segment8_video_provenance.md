@@ -62,7 +62,7 @@ Scene numbers match the scenes in the video. Agreement counts how many documents
 ## Contradictions and the side taken
 
 - Scene 4: Success criteria for the set can be checked in a few minutes. Contradiction: research-brief-claude: "success criteria you can check in a few minutes" is a reasonable course rule for which no source was found. Side taken: stated as practice, with the reason (slow checks stop being done); no outside source is claimed.
-- Scene 5: Anthropic recommends 20 to 50 simple tasks to start, because early changes have large effects. Contradiction: research-brief-claude: No source opened makes 20 a minimum. research-brief-openai: The specific "20 cases" number is not from a source. Side taken: twenty cases stated as practice and as a place to begin, with Anthropic's twenty to fifty named beside it.
+- Scene 5: Anthropic recommends 20 to 50 simple tasks to start, because early changes have large effects. Contradiction: research-brief-claude: No source opened makes 20 a minimum. research-brief-openai: The specific "20 cases" number is not from a source. Side taken: twenty cases stated as practice and as a place to begin; Anthropic's twenty to fifty supports it and is not named in the narration.
 - Scene 5: Write a small set before adding features, run the agent, read the failures, then add cases. Contradiction: research-brief-claude: Shankar and Husain answer "Generally no" to writing evals first, because a language model can fail in more ways than anyone can list in advance; they put reading real failures first. Side taken: a small set first, then learn from the failures; this fits both positions, and the dispute is not voiced.
 
 ## MONITOR flags

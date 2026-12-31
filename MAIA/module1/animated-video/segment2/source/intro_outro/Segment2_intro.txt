@@ -1,11 +1,11 @@
 INTRO: What an Agent Is
-Format: speaker full screen, talking to camera. About 30 seconds (93 words).
-Delivery: relaxed and professional, like presenting to colleagues.
+Format: speaker full screen, talking to camera. About 30 seconds (79 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
 
 STRUCTURE
 1. Hello: Hi everyone.
-2. Why it matters: Picture this scenario: a developer presents a new product to the wider team and calls it an “agent”. Someone asks what the term means exactly, and nobody in the room can say with full certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone doesn’t tell us which one we have.
-3. The easy way through: We’ll cover the components of an agent, then use a representative example where we follow an expense claim with no receipt, to see what decides each step.
+2. Why it matters: A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have.
+3. The approach: We cover the components of an agent, then follow one expense claim with no receipt to see what decides each step.
 
 SCRIPT (as spoken)
-Hi everyone. Picture this scenario: a developer presents a new product to the wider team and calls it an “agent”. Someone asks what the term means exactly, and nobody in the room can say with full certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone doesn’t tell us which one we have. We’ll cover the components of an agent, then use a representative example where we follow an expense claim with no receipt, to see what decides each step.
+Hi everyone. A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have. We cover the components of an agent, then follow one expense claim with no receipt to see what decides each step.

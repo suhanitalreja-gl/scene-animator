@@ -63,7 +63,7 @@
   const link = (h, d, parent, o = {}) => { const el = h.dotted(d, Object.assign({ parent, w: 6 }, o)); return el; };
   const dotAt = (h, x, y, parent, r = 14) => h.circle(x, y, r, { fill: C.navy, parent });
   const text = (h, s, x, y, size, o = {}) => h.label(s, x, y, Object.assign({ size, weight: 700, color: C.navy }, o));
-  const monitor = (h, s) => h.label(s, 960, 1003, { size: 22, weight: 500, color: C.grey });
+  const monitor = (h, s) => h.label(s, 960, 1003, { size: 24, weight: 600, color: C.blue });
   const width = (el, v) => el.setAttribute('width', Math.max(0, v));
 
   /* ------------------------------------------------------------------ intro (drawn by intro_outro.js) */
@@ -237,7 +237,7 @@
       s.lG = link(h, 'M1200,540 H1430', G);
       s.life = rect(h, 170, 790, 1580, 46, C.tint2, G, 23); s.lifeF = rect(h, 170, 790, 0, 46, C.blue, G, 23);
       s.lifeLab = text(h, 'Life of the loan', 960, 885, 32, { color: C.ink, parent: G });
-      s.mon = monitor(h, 'MONITOR: the Agentic AI Foundation has hosted the format since October 2026, and vendor support can change.');
+      s.mon = monitor(h, 'Note: the Agentic AI Foundation has hosted the format since October 2026, and vendor support can change.');
       return s;
     },
     update(h, s) {
@@ -487,7 +487,7 @@
       s.dl = link(h, 'M400,675 V755', E); s.df = file(h, 400, 825, 380, 120, 'Definitions file', { parent: E, size: 32 });
       s.ml = link(h, 'M1000,675 V755', E); s.mf = file(h, 1000, 825, 380, 120, 'Memo template', { parent: E, size: 32, fill: '#F3F4F7', color: C.grey, accent: C.grey }); s.mfl = text(h, 'Closed until step 5', 1000, 925, 28, { parent: E, color: C.grey });
       s.tk = rect(h, 1380, 610, 380, 54, C.tint2, E, 27); s.tkf = rect(h, 1380, 610, 0, 54, C.blue, E, 27); s.tkl = text(h, 'Tokens used', 1570, 710, 32, { parent: E, color: C.ink });
-      s.mon = monitor(h, 'MONITOR: token figures are specification guidance, and some agents load names without descriptions.');
+      s.mon = monitor(h, 'Note: token figures are specification guidance, and some agents load names without descriptions.');
       return s;
     },
     update(h, s) {
@@ -547,7 +547,7 @@
       s.fb = h.bot(960, 320, 1.1, { parent: F }); s.ff = [];
       for (let k = 0; k < 8; k++) s.ff.push(folder(h, 190 + k * 220, 660, 190, 150, '', { parent: F }));
       s.few = text(h, 'Fewer, distinct Skills', 960, 900, 40, { parent: F }); s.fl = link(h, 'M960,410 V540', F); s.fd = dotAt(h, 960, 410, F); s.ok = h.badge(1100, 560, 'ok', 32); F.appendChild(s.ok);
-      s.mon = monitor(h, 'MONITOR: about 100 and 5,000 tokens per Skill are the specification’s guidance figures.');
+      s.mon = monitor(h, 'Note: about 100 and 5,000 tokens per Skill are the specification’s guidance figures.');
       return s;
     },
     update(h, s) {
@@ -606,7 +606,7 @@
       s.d2 = file(h, 460, 400, 520, 270, 'Description', { parent: E, bars: 4, size: 38, gap: 38 }); s.fo2 = folder(h, 1440, 460, 480, 310, 'Skill', { parent: E, size: 40 }); s.fi2 = file(h, 1440, 350, 340, 200, '', { parent: s.fo2.inner, bars: 4 });
       s.le = link(h, 'M740,440 H1180', E, { w: 8 }); s.de = dotAt(h, 740, 440, E, 16);
       s.ts = [['Description tests', 750], ['Instruction tests', 870]].map(([t, y]) => { const b = h.badge(1640, y, 'ok', 32); E.appendChild(b); return { l: text(h, t, 200, y, 36, { anchor: 'start', color: C.ink, parent: E }), t: rect(h, 620, y - 25, 940, 50, C.tint2, E, 25), b: rect(h, 620, y - 25, 0, 50, C.blue, E, 25), k: b }; });
-      s.mon = monitor(h, 'MONITOR: the loading rates come from one April 2026 preprint and may change.');
+      s.mon = monitor(h, 'Note: the loading rates come from one April 2026 preprint and may change.');
       return s;
     },
     update(h, s) {

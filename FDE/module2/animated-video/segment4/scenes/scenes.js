@@ -565,9 +565,9 @@
         return g;
       });
       s.card = ys.map(y => h.card(1290, y, 700, 190, { stroke: C.blue, sw: 3 }));
-      s.why = h.label('Reason for each', 1500, 320, { size: 26, weight: 700, color: C.grey });
+      s.why = h.label('Reason for each', 1495, 308, { size: 26, weight: 700, color: C.grey });
       s.acc = ['Accept', 'Negotiate', 'Reject'].map((t, k) => tile(h, 1090, 325 + k * 55, 250, 46, t, { size: 26, fill: C.tint1, shadow: false }));
-      s.bars = [325, 380].map(y => h.el('rect', { x: 1370, y: y - 6, width: 250, height: 12, rx: 6, fill: C.tint2 }));
+      s.bars = [342, 386].map(y => h.el('rect', { x: 1370, y: y - 6, width: 250, height: 12, rx: 6, fill: C.tint2 }));
       s.bar3 = h.el('rect', { x: 1370, y: 429, width: 250, height: 12, rx: 6, fill: C.tint2 });
       s.rej = ring(h, 1090, 435, 262, 54, h.g, C.red);
       s.unc = h.label('Uncapped liability', 1450, 420, { size: 27, weight: 700 });
@@ -584,9 +584,9 @@
       s.p2 = docCard(h, 1455, 885, 300, 66, 'Past proposal', { size: 25 });
       s.tok = [0, 1, 2].map(i => h.circle(850, ys[i], 20, { fill: C.navy }));
       s.col = h.group();
-      h.person(1725, 560, 0.95, { color: C.navy, parent: s.col });
-      h.label('New colleague', 1725, 670, { size: 25, weight: 700, parent: s.col });
-      s.ok = h.badge(1745, 730, 'ok', 30);
+      h.person(1745, 560, 0.95, { color: C.navy, parent: s.col });
+      h.label('New', 1745, 668, { size: 25, weight: 700, parent: s.col }); h.label('colleague', 1745, 698, { size: 25, weight: 700, parent: s.col });
+      s.ok = h.badge(1745, 755, 'ok', 30);
       s.fold = folder(h, 1745, 610, 180, 150, 'Skill');
       s.lit = ys.map(y => ring(h, 1290, y, 716, 206));
       return s;

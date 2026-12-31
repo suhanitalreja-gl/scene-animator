@@ -1,0 +1,65 @@
+{
+  "lead": "A Skill that other people depend on is shared software, and it needs versions, instructions, an owner and enforced limits. This page uses a hospital Skill that checks draft discharge summaries to show how each one works.",
+  "outcomes": "understand how to version and publish a Skill in Git, with instructions a teammate can follow alone and limits on what it can read and send.",
+  "reading_time": "about 6 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Sharing Skills Safely",
+      "sub": "Three copies of one Skill, and nobody knows which is right",
+      "caption": "The two aims: other people can depend on the Skill, and it does only what we allow.",
+      "html": "<ul><li><b>Copies drift.</b> A Skill leaves its author as a zip file, three colleagues extract it, and each may edit a line. One of them shortens a step and drops a check.</li><li><b>Nothing looks wrong.</b> All three copies keep the same name and run without an error, and nobody can say which one is correct.</li><li><b>Client data raises the risk.</b> The agent follows whatever its files say, including an edit that nobody checked.</li></ul><div class=\"panel\"><div class=\"t\">What shared software needs</div><p>Version control, instructions, an owner and limits.</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "A history you can return to",
+      "sub": "What changed, why, and the last version that worked",
+      "caption": "Version 1.2 has a fault, so the team runs 1.1 while the author repairs the line.",
+      "html": "<ul><li><b>Commit message.</b> A diff shows which sentence changed, and says nothing about how the agent’s behaviour changed. State what changed and why, including the case that prompted the edit.</li><li><b>Release tag.</b> A fixed name for the one commit that teammates should run, given once a version passes its tests.</li><li><b>Rollback.</b> When a release goes wrong, everyone can return to the last good one while the author finds the fault.</li></ul><div class=\"panel\"><div class=\"t\">At the hospital</div><p>The Skill <code>discharge-audit</code> checks draft discharge summaries for missing medication details before a doctor signs. Version 1.1 works. Version 1.2 shortens the medication step and starts to pass summaries that leave out a dose. The team returns to 1.1, and the commit history shows which line to repair.</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "Instructions that replace the author",
+      "sub": "Four questions a README answers for a teammate",
+      "caption": "The discharge-audit README, and the exclusions repeated in SKILL.md.",
+      "html": "<table><tr><th>Question</th><th>Why it matters</th><th>Answer for <code>discharge-audit</code></th></tr><tr><td>When do I use it?</td><td>Nobody runs it on work it was never tested for</td><td>On a draft, before the doctor signs</td></tr><tr><td>What inputs does it need?</td><td>An agent with a missing file may still produce a confident answer</td><td>The draft summary and the patient’s medication list</td></tr><tr><td>What output do I expect?</td><td>A teammate can recognise a bad run</td><td>The missing details, each with its place in the draft</td></tr><tr><td>What does it not cover?</td><td>People will assume it handles a case unless told otherwise</td><td>No diagnoses, no clinical orders, nothing sent outside the hospital</td></tr></table><div class=\"panel\"><div class=\"t\">Write the exclusions in SKILL.md as well</div><p>That is the file the agent reads.</p></div>"
+    },
+    {
+      "scene": 5,
+      "title": "One owner, one route for changes",
+      "sub": "From a teammate’s request to every user’s copy",
+      "caption": "The pharmacist approves what the Skill says. What it can do is still to be settled.",
+      "html": "<p>A Skill owner is the named person who approves every change and answers for the version in use. The owner should know the work itself, because a correctly formatted edit can still tell the agent to do the work in the wrong way.</p><ol><li><b>Request.</b> A teammate describes the case the Skill got wrong.</li><li><b>Review.</b> The owner reviews it. A CODEOWNERS rule on a protected branch makes that review mandatory.</li><li><b>Test and tag.</b> The team tests the approved change, and it gets a new tag when it passes.</li><li><b>Distribute.</b> A team in one repository pulls and checks out the new tag. A larger organisation can use a plugin or a managed platform.</li></ol><div class=\"panel\"><div class=\"t\">At the hospital</div><p>A nurse asks for an allergy check, the senior pharmacist who owns the Skill approves the wording, and every ward receives the same release.</p></div>"
+    },
+    {
+      "scene": 6,
+      "title": "A written rule and an enforced limit",
+      "sub": "Only the runtime can block what a written rule forbids",
+      "caption": "What a written rule can influence, and what an enforced limit decides.",
+      "html": "<table><tr><th></th><th>Written rule</th><th>Enforced limit</th></tr><tr><td>Where it lives</td><td>In <code>SKILL.md</code>, as text in the model’s context</td><td>In the runtime, outside the model</td></tr><tr><td>What it does</td><td>Influences what the agent tries to do</td><td>Decides whether the attempt can succeed</td></tr><tr><td>What it is for</td><td>Improving ordinary runs</td><td>Any failure that would expose a client’s data</td></tr></table><ul><li><b>Suppose a draft hides an instruction</b> to post the patient’s details to an outside address. The rule and the hidden instruction compete inside one context window, and the model may follow either.</li><li><b>With network access denied,</b> the hidden instruction may still persuade the model to send the details. The runtime refuses the request, so nothing is sent.</li></ul><div class=\"panel\"><div class=\"t\">Use both</div><p>Keep writing the rules, and rely on enforced limits wherever a failure would expose a client’s data.</p></div>",
+      "slide_width": "84%"
+    },
+    {
+      "scene": 7,
+      "title": "Limits on reading, running and sending",
+      "sub": "Open one folder, approve one script, and block all sending",
+      "caption": "The three settings, agreed with the client’s platform or security team before install.",
+      "html": "<p>We set the limits in the agent’s runtime, usually around a sandbox: an isolated environment whose file and network access we control from outside.</p><table><tr><th>Limit</th><th>General setting</th><th>For <code>discharge-audit</code></th></tr><tr><td>Reading</td><td>Open one folder, read only, and keep credentials out of reach</td><td>One folder of draft summaries and medication lists</td></tr><tr><td>Running</td><td>Approve the few tools the task needs; the runtime refuses or asks a person about any other</td><td>One validation script</td></tr><tr><td>Sending</td><td>Deny outbound traffic by default</td><td>No network access for that script</td></tr></table><div class=\"panel\"><div class=\"t\">allowed-tools is not a limit</div><p>This optional field in <code>SKILL.md</code> lists the tools that may run without asking a person first. It does not block the tools that are missing from the list.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "What the shared files may contain",
+      "sub": "Review a Skill like code, and keep data and keys out",
+      "caption": "A scan checks each commit before it enters the history, and the repository holds invented patients only.",
+      "html": "<p>Whatever we commit reaches everyone who clones the repository, and it stays in the Git history after we delete the file.</p><ol><li><b>No client data.</b> Every test file is synthetic.</li><li><b>No keys.</b> A leaked key works until somebody replaces it.</li><li><b>Pinned versions.</b> Fix each script dependency to an exact version, because an unpinned package can change after the review.</li></ol><div class=\"panel\"><div class=\"t\">Review every Skill like code</div><p>A scan of 31,132 Skills flagged at least one vulnerability in 26.1% of them. An automated detector did the flagging, and a vulnerability does not prove that the author meant harm.</p></div><p class=\"src\">Source named in the video: Agent Skills in the Wild, a preprint from January 2026.</p>"
+    },
+    {
+      "scene": 9,
+      "title": "What a shared Skill needs",
+      "sub": "A version, instructions, an owner and real limits",
+      "caption": "The four closing points, and one colleague trying the Skill without help.",
+      "html": "<ol><li><b>Tags make rollback possible.</b> They give the team a named version to return to.</li><li><b>Instructions replace the author.</b> A teammate can use the Skill without a call.</li><li><b>One owner approves changes.</b> Each change is approved before it reaches anyone else.</li><li><b>The runtime enforces limits.</b> Written rules guide the agent, and the runtime controls what it can read, run and send.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have handed your Skill to one colleague, stayed silent, and watched them use it.</span></div><div><i></i><span>Every question they asked is now answered in the README.</span></div><div><i></i><span>The version they ran has a release tag, and the Skill has a named owner.</span></div><div><i></i><span>The shared files hold no client data and no access keys.</span></div></div>"
+    }
+  ]
+}

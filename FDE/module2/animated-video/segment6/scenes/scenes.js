@@ -379,7 +379,8 @@
         const lift1 = h.seg(first, 1.4, 0.6) * (1 - h.seg(12, 0.2, 0.6));
         const lift2 = i === 0 ? h.seg(13, 0.1, 0.6) : i === 1 ? h.seg(14, 0.8, 0.6) : h.seg(17, 0.8, 0.6);
         const lift = Math.max(lift1, lift2);
-        h.set(g.bar, { y: -135 * lift, o: 1 - 0.75 * lift });
+        g.bar.setAttribute('height', 140 - 80 * lift);   // retracts into the upper post, clear of the question above it
+        h.set(g.bar, { y: -60 * lift, o: 1 - lift });
         h.set(g.red, { o: (i === 1 ? h.seg(1, 0.3, 0.4) : 0) * until(h, 3) });
         h.set(g.q, { o: h.seg(18, 0.2 + 0.6 * i, 0.5), s: 1 });
       });

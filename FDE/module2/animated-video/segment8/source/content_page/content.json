@@ -1,0 +1,81 @@
+{
+  "lead": "A team can deliver a system that works exactly as specified while the client’s process stays as slow as it was. This page uses an electricity network company’s connection requests to show how to map a process, measure it, and agree a target before building.",
+  "outcomes": "understand how to map a process as it runs today, and how a baseline and a target KPI turn a vague problem into a measurable one.",
+  "reading_time": "about 7 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here, and the closing line of Scene 12 is on the last page.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Measure Before You Build",
+      "sub": "The cause everyone agrees on, and nobody has measured",
+      "caption": "Process mapping in three parts: draw it, measure it, agree a target.",
+      "html": "<ul><li><b>The explanation is plausible.</b> A client says a process is slow because staff take too long to read the documents. A language model reads well, so the obvious response is to build something that reads faster.</li><li><b>The cause is still a guess.</b> Nobody has measured the process.</li><li><b>Building on a guess is expensive.</b> The system can work exactly as designed and leave the turnaround where it was.</li></ul><div class=\"panel\"><div class=\"t\">Process mapping</div><p>Draw the work as it runs today, measure it, and agree what will count as an improvement.</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "Start from the current state",
+      "sub": "Question each step before making it faster",
+      "caption": "The current state includes a queue, a workaround and work sent back, beside the straight line of the procedure manual.",
+      "html": "<ul><li><b>Old steps carry old assumptions.</b> One person retypes a letter because no system could read it, and a second person checks the typing.</li><li><b>A model added to one step speeds up only that step.</b> Every other step, and every pause between steps, takes as long as before.</li><li><b>The current state</b> is the process as it actually runs, including its queues, its workarounds and the work that is sent back. A procedure manual describes how the work should run, and the two often differ.</li></ul><div class=\"panel\"><div class=\"t\">Three questions for each step</div><p>Does the step still need to exist? Who or what should carry it out? What does the next step need from it?</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "Map the work as it runs",
+      "sub": "Steps, hand-offs, waits, manual checks and data sources",
+      "caption": "The connection request passes five steps and four hand-offs, and waits at every one.",
+      "html": "<p>A current-state map records the steps, the hand-offs, the waits, the manual checks, and the data source behind each step.</p><table><tr><th>Step</th><th>Who</th><th>Data source</th></tr><tr><td>Log the request</td><td>Intake team</td><td>CRM</td></tr><tr><td>Check the documents by hand</td><td>A second team</td><td>Application documents</td></tr><tr><td>Assess capacity</td><td>Engineers</td><td>Network model</td></tr><tr><td>Prepare the quote</td><td>Commercial team</td><td>Price list</td></tr><tr><td>Approve</td><td>Manager</td><td>Email</td></tr></table><ul><li><b>Mark every hand-off.</b> That is where work tends to wait and information tends to get lost.</li><li><b>Combine three inputs.</b> Documents describe the intended process, interviews tend to leave out the waiting, and logs miss the calls and emails. Walk a few logged cases through with the people who handled them.</li></ul>"
+    },
+    {
+      "scene": 5,
+      "title": "Mark where a Skill fits",
+      "sub": "One run finishes the step, and a person reviews it",
+      "caption": "Two steps pass the test. Approval and chasing a missing site plan do not.",
+      "html": "<p>A step suits a Skill when a single run takes it from complete input to finished output, and a person reviews the result.</p><table><tr><th>Step</th><th>Fits a Skill?</th><th>Why</th></tr><tr><td>Document check</td><td>Yes</td><td>The application and the checklist are both available at the start, and the team can review the result</td></tr><tr><td>Drafting the quote</td><td>Yes</td><td>Once the engineers have a capacity result</td></tr><tr><td>Chasing a missing site plan</td><td>No</td><td>It needs a wait</td></tr><tr><td>Approval</td><td>No</td><td>It stays with the manager</td></tr><tr><td>Copying fields between systems</td><td>No</td><td>Fixed rules: ordinary code runs it the same way every time</td></tr></table><div class=\"panel\"><div class=\"t\">What the marks do not tell you</div><p>They show where a Skill could work. Whether it would shorten the process takes a measurement.</p></div>",
+      "slide_width": "79%"
+    },
+    {
+      "scene": 6,
+      "title": "Measure the baseline",
+      "sub": "Separate the time worked from the time spent waiting",
+      "caption": "The median and 90th percentile of finished requests, with open requests counted separately.",
+      "html": "<table><tr><th>Term</th><th>Meaning</th><th>Typical request (illustrative)</th></tr><tr><td>Touch time</td><td>Someone is working on it</td><td>150 minutes across five steps</td></tr><tr><td>Waiting time</td><td>The rest</td><td>1 + 3 + 4 + 2 = 10 working days, or 80 working hours</td></tr><tr><td>Lead time</td><td>From arrival to finished</td><td>82.5 working hours, about 3% of it work</td></tr></table><ul><li><b>Different remedies.</b> Better tools reduce touch time. Waiting time falls only when the next person picks up the work sooner.</li><li><b>Cost and errors too.</b> Count the staff hours per request, and the share of requests sent back.</li><li><b>Report the median and the 90th percentile,</b> because a few very long cases distort an average.</li><li><b>Count open requests separately,</b> since the slowest requests may still be unfinished.</li></ul>"
+    },
+    {
+      "scene": 7,
+      "title": "Faster reading barely helps",
+      "sub": "One change saves minutes, the other saves days",
+      "caption": "A faster document check barely moves the total. A shorter wait removes three days.",
+      "html": "<table><tr><th>Change</th><th>What it saves</th><th>Lead time</th></tr><tr><td>A Skill halves the document check, from 30 minutes to 15</td><td>15 minutes</td><td>Still more than 82 working hours</td></tr><tr><td>The four-day wait before the quote drops to one day</td><td>3 working days</td><td>Close to 30% shorter</td></tr></table><ul><li><b>Nobody has worked any faster</b> in the second case. In the first, the applicant notices nothing.</li><li><b>The faster check may still be worth building,</b> because it frees staff time. It cannot deliver the shorter turnaround the client asked for.</li></ul><div class=\"panel\"><div class=\"t\">The lesson</div><p>When most of the lead time is waiting, the queues decide how long the process takes.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "From complaint to target",
+      "sub": "What we measure, its value today, and a target with a date",
+      "caption": "Three complaints, each with a value today and a target with a date (illustrative figures).",
+      "html": "<p>A complaint becomes measurable once we name what we measure, where it stands today (the baseline), and where it needs to be and by when (the target KPI).</p><table><tr><th>Complaint</th><th>Today</th><th>Target and date</th></tr><tr><td>“Expense approvals take forever”</td><td>5 days</td><td>2 days by the end of the quarter</td></tr><tr><td>“Our invoices are full of mistakes”</td><td>8 in 100 need correction</td><td>2 in 100 within six months</td></tr><tr><td>“Onboarding a supplier is too expensive”</td><td>6 staff hours each</td><td>3 hours by year end</td></tr></table><ul><li><b>Without the measure,</b> two people can judge the same result differently.</li><li><b>Without the baseline,</b> nobody can show an improvement.</li><li><b>Without the date,</b> nobody can say that the target was missed.</li></ul>"
+    },
+    {
+      "scene": 9,
+      "title": "The problem statement",
+      "sub": "Written down, and signed before anything is built",
+      "caption": "The signed statement for connection requests. The solution is not chosen yet.",
+      "html": "<table><tr><th>Part</th><th>For the electricity company (illustrative)</th></tr><tr><td>What is wrong</td><td>Applicants wait too long for a connection quote</td></tr><tr><td>How big it is</td><td>A typical request takes just over 10 working days, and about 3% of that is work</td></tr><tr><td>Target</td><td>Under 8 working days by the end of the quarter</td></tr><tr><td>Guardrail</td><td>The share of requests sent back does not rise</td></tr><tr><td>Sign-off</td><td>The sponsor signs and dates it</td></tr></table><ul><li><b>Guardrail measure:</b> a second figure that must not get worse, because a team can easily go faster by doing the work less carefully.</li><li><b>Sponsor:</b> the person at the client who is accountable for the result.</li></ul><div class=\"panel\"><div class=\"t\">Sign before anyone builds</div><p>Otherwise people can change what counts as success once the work is done. The statement does not name a Skill, so the team is free to shorten a queue first.</p></div>",
+      "slide_width": "91%"
+    },
+    {
+      "scene": 10,
+      "title": "What to settle before building",
+      "sub": "Draw it, measure it, agree it",
+      "caption": "The five closing points, beside one request with its untouched hours marked.",
+      "html": "<ol><li><b>Map the current state.</b> Draw the process as it runs before saying what is wrong with it.</li><li><b>Mark one-run steps.</b> Steps a single run could finish and a person could review are the candidates for a Skill.</li><li><b>Separate work from waiting.</b> This shows whether a faster step would shorten the turnaround at all.</li><li><b>Baseline, target, date.</b> A target adds a value to reach and a date.</li><li><b>Sign before building.</b> The sponsor signs the baseline and the target before anyone chooses what to build.</li></ol><div class=\"panel\"><div class=\"t\">One finished request is enough to begin</div><p>Ask for its timestamps, set them along the map, and count the hours in which nobody touched it.</p></div>"
+    },
+    {
+      "scene": 11,
+      "title": "What each of us can now do",
+      "sub": "One takeaway for each reader",
+      "caption": "One takeaway for each of three kinds of reader.",
+      "html": "<table><tr><th>If you are</th><th>You can now</th></tr><tr><td>A developer or software engineer moving into client-facing work</td><td>Turn an expert’s unwritten judgment into a Skill that a teammate can run</td></tr><tr><td>A data, ML or cloud engineer adding agentic AI</td><td>Test whether a Skill loads and holds up, and enforce its limits in the runtime</td></tr><tr><td>A solution architect or technical consultant who still codes</td><td>Map a process, measure its waiting time, and agree a target before anything is built</td></tr></table><div class=\"panel\"><div class=\"t\">One thing to remember (Scene 12)</div><p>A request that sits in a queue for three days still waits three days, whichever model we use. Look at the queue first.</p></div><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have mapped one process as it runs, with its hand-offs, waits and data sources.</span></div><div><i></i><span>You have taken one finished request and counted the hours in which nobody touched it.</span></div><div><i></i><span>The baseline and the target, with its date, are written in a problem statement.</span></div><div><i></i><span>The sponsor has signed it before anyone builds.</span></div></div>",
+      "slide_width": "65%"
+    }
+  ]
+}

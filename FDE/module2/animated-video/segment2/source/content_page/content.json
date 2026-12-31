@@ -1,0 +1,66 @@
+{
+  "lead": "A prompt file gives a team one current version of a prompt, with a history of every change. This page uses a clothing retailer’s supplier data to show what goes in the file, why Markdown suits it, and where one file stops being enough.",
+  "outcomes": "understand how a reusable prompt file turns a good prompt into a repeatable process, and why the Markdown format matters.",
+  "reading_time": "about 6 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Prompts as Files",
+      "sub": "The prompt works, and nobody knows which copy to run",
+      "caption": "A chat prompt mixes the general method with the details of one case, and the two have to be separated.",
+      "html": "<ul><li><b>Copies multiply.</b> A working prompt goes into a message, then a shared document, then somebody’s notes, and each person adjusts a line. The team soon holds four near-copies.</li><li><b>Prompt Sprawl</b> is the usual name for this. Nobody can say which copy produced the output the client saw.</li><li><b>It is a version control problem.</b> Engineers solved it for code a long time ago. The same remedy applies: keep the prompt in a file, in a repository.</li><li><b>Copying is only the first step.</b> We also have to sort the text, because a chat prompt mixes the general method with the details of one case.</li></ul><div class=\"panel\"><div class=\"t\">Three questions</div><p>What belongs in the file, what stays out of it, and when does a team need more than one file?</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "The prompt file",
+      "sub": "A tested prompt that a team can run, review and improve",
+      "caption": "One prompt file, shared by the whole team, doing one job.",
+      "html": "<p>A prompt file is a plain-text file that holds one tested prompt, with its goal, context and success criteria, outside any chat. In a repository, the team can:</p><ul><li><b>Run it,</b> because everyone starts from the same wording.</li><li><b>Review it,</b> because a change arrives as a proposal that a colleague reads before it takes effect.</li><li><b>Improve it,</b> because a correction made once reaches the next person who runs the file.</li></ul><table><tr><th></th><th>Prompt file</th><th>Always-loaded file (such as AGENTS.md)</th></tr><tr><td>When it is read</td><td>On demand, when its task comes up</td><td>At the start of every session</td></tr><tr><td>What it holds</td><td>Instructions for one recurring task</td><td>Conventions that every task shares</td></tr><tr><td>Token cost</td><td>Only when the task needs it</td><td>Whether or not the task needs it</td></tr></table>"
+    },
+    {
+      "scene": 4,
+      "title": "What stays and what changes",
+      "sub": "Keep the rules in the file, and add each case when you run it",
+      "caption": "Supplier rows sit inside tags, so the model treats a stray instruction as product text.",
+      "html": "<table><tr><th></th><th>Standing instructions</th><th>Run-time input</th></tr><tr><td>What it is</td><td>Lines that hold for every case: goal, rules, output format</td><td>The material for one case, supplied when the prompt runs</td></tr><tr><td>Where it goes</td><td>In the file</td><td>Outside the file</td></tr><tr><td>At the retailer</td><td>Size rules and catalogue format in <code>normalize-sku.md</code></td><td>New supplier rows on each run</td></tr></table><ul><li><b>Why inputs stay out.</b> A file that carries one case’s details needs an edit before every run, and each edit creates another copy.</li><li><b>Two causes of a different result.</b> With the wording unchanged, either the input changed or the model’s behaviour did. A file cannot remove the second cause.</li></ul><div class=\"panel\"><div class=\"t\">Enclose outside data in tags</div><p>Tags tell the model to treat the content as data. They make it less likely to obey an instruction hidden there, although it can still happen.</p></div>",
+      "slide_width": "90%"
+    },
+    {
+      "scene": 5,
+      "title": "One file, three readers",
+      "sub": "People read it, models follow it, Git compares it",
+      "caption": "A one-word edit marks a whole paragraph as changed, but only one line when each instruction has its own.",
+      "html": "<table><tr><th>Reader</th><th>What Markdown gives it</th></tr><tr><td>A person</td><td>Opens the raw file in any editor and checks the rules without special software</td></tr><tr><td>The model</td><td>Receives text whatever the format; headings and lists show where one instruction ends and another begins</td></tr><tr><td>Git</td><td>Compares line by line, so a changed rule appears as a changed line with an author, a date and a reason</td></tr></table><ul><li><b>At the retailer,</b> a supplier’s size medium should now convert to a different size. The reviewer sees one altered line and approves it, and everyone who pulls the repository has the new rule.</li></ul><div class=\"panel\"><div class=\"t\">Give each instruction its own line</div><p>A paragraph is usually stored as one long line, so Git marks all of it as changed when one word differs.</p></div>"
+    },
+    {
+      "scene": 6,
+      "title": "Five elements of a prompt file",
+      "sub": "Headings, steps, lists, tables and code blocks each have a job",
+      "caption": "The file normalize-sku.md, with each of the five elements labelled.",
+      "html": "<table><tr><th>Element</th><th>Use it for</th><th>In <code>normalize-sku.md</code></th></tr><tr><td>Headings</td><td>Dividing the file by purpose</td><td>Steps and Rules</td></tr><tr><td>Numbered steps</td><td>Work where the order matters</td><td>Read each row, convert its size, return one record per product</td></tr><tr><td>Bulleted list</td><td>Rules that apply together, in any order</td><td>Keep the supplier’s SKU unchanged; leave a missing field empty</td></tr><tr><td>Small table</td><td>A lookup from one value to another</td><td>Supplier size to catalogue size</td></tr><tr><td>Code block</td><td>Text the model must reproduce exactly</td><td>The exact fields of the finished record</td></tr></table><ul><li><b>Keep tables small.</b> A wide table is easy to misalign and hard to review.</li><li><b>Numbers help review.</b> They let a reviewer cite one step.</li></ul><div class=\"panel\"><div class=\"t\">Layout carries meaning</div><p>When we choose the element that suits the text, the layout itself gives part of the instruction.</p></div>",
+      "slide_width": "76%"
+    },
+    {
+      "scene": 7,
+      "title": "Markdown and accuracy",
+      "sub": "No format is proven best for every model",
+      "caption": "The same cases run in two formats on the deployed model, and the better score is kept.",
+      "html": "<ul><li><b>Markdown does not guarantee accuracy.</b> It is the right format for people and for Git. No format is proven best for model accuracy.</li><li><b>Format alone changed the scores.</b> Researchers gave two models the same content as plain text, Markdown, JSON and YAML. GPT-4 tended to do better with Markdown, and GPT-3.5 Turbo with JSON.</li><li><b>The lesson that still applies</b> is that the best format depends on the model. Both models are now old, so their results do not tell us which format suits a client’s model.</li></ul><div class=\"panel\"><div class=\"t\">Treat accuracy as something to measure</div><p>When accuracy matters a great deal, run the same cases in two formats on the model you will deploy, and keep whichever scores better.</p></div><p class=\"src\">Source named in the video: researchers at Microsoft and MIT, 2024.</p>"
+    },
+    {
+      "scene": 8,
+      "title": "Where one file falls short",
+      "sub": "It gets long, has no place for references, and must be called",
+      "caption": "The conditions a prompt file still suits, and the point at which it is no longer enough.",
+      "html": "<table><tr><th>Limit</th><th>What happens</th><th>At the retailer</th></tr><tr><td>Length</td><td>Every correction adds a line, and a model follows a long set of instructions less reliably</td><td>Size charts for each supplier crowd the rules</td></tr><tr><td>No place for references</td><td>A table or example makes the prompt longer, or is kept elsewhere and forgotten in an update</td><td>The fabric guide has nowhere to go</td></tr><tr><td>Someone must call it</td><td>It does nothing until a person remembers it</td><td>A new team member types a prompt from scratch</td></tr></table><div class=\"panel\"><div class=\"t\">When one file still fits</div><p>The task repeats, it fits in a short document, and its users know to call it. When the task outgrows that document, or nobody remembers to call it, one file is no longer enough.</p></div>"
+    },
+    {
+      "scene": 9,
+      "title": "A prompt the team can keep",
+      "sub": "One shared file, with the rules kept apart from each case",
+      "caption": "The four closing points, beside the prompt file that is left when case details are removed.",
+      "html": "<ol><li><b>A file outlives the chat.</b> The prompt no longer depends on one person, and the whole team works from one version.</li><li><b>Rules stay, inputs change.</b> The file holds only the rules, and we add the details of each case when we run it.</li><li><b>Markdown serves people and Git.</b> We still have to test how accurate the answers are on the model we use.</li><li><b>One file has limits.</b> It serves a task well until it grows long, needs reference material, or goes unused.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have opened a prompt you reuse and marked every line that changes from case to case.</span></div><div><i></i><span>The unmarked lines are saved as a prompt file, with each instruction on its own line.</span></div><div><i></i><span>You have checked its length: if it still runs to several pages, it has outgrown a single document.</span></div></div>"
+    }
+  ]
+}

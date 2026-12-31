@@ -1,0 +1,65 @@
+{
+  "lead": "A tested prompt proves that one wording worked on one problem. This page follows one fibre cut through a telecom operations centre to show how errors move between steps, and what must stay the same before a process can repeat.",
+  "outcomes": "understand the limits of one-off prompting, and why real client work needs a repeatable series of tasks.",
+  "reading_time": "about 6 minutes",
+  "skipped_note": "Scenes 2 and 3, the agenda and the module outline, are not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Beyond a Single Prompt",
+      "sub": "A test result holds only for the exact wording that was tested",
+      "caption": "The two questions the video answers: what a test proves, and what must stay fixed.",
+      "html": "<ul><li><b>The wording varied, the model did not.</b> When colleagues retype a request in their own words, the team can hold three different answers to one question, each of them plausible.</li><li><b>Nobody recorded the version that passed.</b> Without that record, the test result cannot be connected to the prompt people are now using.</li><li><b>One-off Prompting</b> means writing a request for the problem in front of us, checking the reply and moving on. It may work well for a single question.</li><li><b>Client work asks for more.</b> Several people use the same request in many cases, and the answers often feed into another task.</li></ul><div class=\"panel\"><div class=\"t\">The question to carry through</div><p>What does a tested prompt prove, and what has to stay the same before a process can repeat?</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "What one test proves",
+      "sub": "One wording, checked on one problem",
+      "caption": "The two signs that a one-off prompt is no longer enough.",
+      "html": "<table><tr><th></th><th>One-off prompt</th><th>Reusable process</th></tr><tr><td>What it is</td><td>A request written for one problem</td><td>A way of working that has to repeat</td></tr><tr><td>How it is judged</td><td>On the reply it returns</td><td>An acceptable result on each new case, whoever runs it and however often</td></tr><tr><td>When it suits</td><td>A new, exploratory question that is unlikely to recur</td><td>Work that we keep running, or that feeds another task</td></tr></table><ul><li><b>GCS helps, within limits.</b> A prompt can state its Goal, Context and Success and be tested with care. The test still covers one wording on one problem.</li><li><b>In the operations centre,</b> a correct reading of the alarms after one fibre cut shows the prompt worked for that cut. Every other cut remains untested.</li></ul><div class=\"panel\"><div class=\"t\">Two signs to watch for</div><p>We keep running the prompt, or another task uses its reply as input.</p></div>"
+    },
+    {
+      "scene": 5,
+      "title": "A series of dependent tasks",
+      "sub": "Each result becomes the input to the next task",
+      "caption": "The three fibre-cut steps, with a check between each one.",
+      "html": "<p>The output of one step enters the context of the next, and the next step treats it as fact. Later steps can reason correctly and still give a wrong result.</p><table><tr><th>Step</th><th>What the model does</th><th>If step 1 names the wrong node</th></tr><tr><td>1</td><td>Finds the failed node in the alarms</td><td>The error starts here</td></tr><tr><td>2</td><td>Decides how severe the incident is from the customers that node serves</td><td>Severity is judged for the wrong customers</td></tr><tr><td>3</td><td>Writes the dispatch note that sends a field crew</td><td>The crew drives to the wrong building</td></tr></table><ul><li><b>The mistake is hard to see.</b> The dispatch note is still well written, so nobody reading only that note would suspect a problem.</li></ul><div class=\"panel\"><div class=\"t\">What the work needs</div><p>An agent that can execute the whole series, with a check between steps. A prompt tested on one step says nothing about the rest.</p></div>",
+      "slide_width": "94%"
+    },
+    {
+      "scene": 6,
+      "title": "Reliability across five steps",
+      "sub": "Ninety percent a step, multiplied five times",
+      "caption": "Success rates can differ at each step when each person writes their own version of the prompt.",
+      "html": "<p>When every step must be right, we multiply the success rates of the steps. With each step at 90%:</p><table><tr><th>Steps in the series</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Whole series succeeds</td><td>90%</td><td>81%</td><td>about 73%</td><td>about 66%</td><td>about 59%</td></tr></table><ul><li><b>In the telecom example,</b> three steps at 90% each mean at least one goes wrong in more than one incident out of four.</li><li><b>The arithmetic is simplified.</b> It assumes that steps fail independently. In real work an error left in the context makes later errors more likely, while a check between steps stops some of them from spreading.</li></ul><div class=\"panel\"><div class=\"t\">What the estimate shows</div><p>A series is likely to succeed less often than any single step in it, so testing each prompt alone expects too much from the whole.</p></div>"
+    },
+    {
+      "scene": 7,
+      "title": "Why ad-hoc prompting does not scale",
+      "sub": "People rewrite the prompt, and their fixes are lost with the chat",
+      "caption": "One engineer’s chat closes, and three colleagues work without the correction it held.",
+      "html": "<p>Ad-hoc prompting means that each person writes the request again for each case. It fails to scale for three reasons.</p><ol><li><b>Rewriting.</b> A prompt typed from memory is a new prompt, and nobody has tested its wording.</li><li><b>Different results.</b> Each person includes the rules they happen to remember, and the model has only those rules to apply.</li><li><b>Lost know-how.</b> The correction that finally made a prompt work stays in one chat history, where no colleague can find it, review it or improve it.</li></ol><div class=\"panel\"><div class=\"t\">The cost</div><p>When those chats close, that know-how is gone, and the rest of the team works without it.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "What temperature zero changes",
+      "sub": "The same prompt can still give a different answer",
+      "caption": "The two practical responses: plan for some variation, and control the wording.",
+      "html": "<ul><li><b>What the setting does.</b> Temperature zero tells a model to choose its most probable token every time.</li><li><b>What was measured.</b> Five language models ran eight tasks, ten times each, at temperature zero. Accuracy varied by up to 15% between those runs.</li><li><b>Why it still varies.</b> A shared service processes many users’ requests in one batch. The mix affects the order in which the hardware adds numbers, and floating-point totals change slightly with that order.</li><li><b>How a small change grows.</b> When two tokens have almost the same score, that small difference decides which one is chosen, and every later token depends on that choice.</li></ul><div class=\"panel\"><div class=\"t\">What to do</div><p>On a shared service, plan for some variation in the reply, and control the things we decide ourselves, such as the wording.</p></div><p class=\"src\">Source named in the video: Non-Determinism of “Deterministic” LLM Settings, a preprint from 2024.</p>"
+    },
+    {
+      "scene": 9,
+      "title": "What a reusable process keeps fixed",
+      "sub": "Three parts stay the same while the cases change",
+      "caption": "With our own changes removed, the variation that remains comes from the model and can be measured fairly.",
+      "html": "<table><tr><th>What stays the same</th><th>Why it matters</th><th>In the operations centre</th></tr><tr><td>Instructions</td><td>One agreed wording lets us compare results from one run to the next</td><td>The three steps keep their wording</td></tr><tr><td>Context</td><td>Shared rules and reference material stop the result depending on one person’s memory</td><td>The network map, and the rule to ignore equipment under planned maintenance</td></tr><tr><td>Definition of success</td><td>Replies vary, so each one has to meet the same written condition</td><td>Every dispatch note names one node and the alarms that point to it</td></tr></table><div class=\"panel\"><div class=\"t\">The result</div><p>The alarms differ for every fibre cut. An engineer on any shift can run the process, and a colleague can check the note.</p></div>"
+    },
+    {
+      "scene": 10,
+      "title": "What has to stay the same",
+      "sub": "Instructions, context and a definition of success",
+      "caption": "The four closing points, and the file where a shared prompt is kept.",
+      "html": "<ol><li><b>One test covers one case.</b> That is enough for a question that will not return.</li><li><b>Errors travel down a chain.</b> An early error reaches every step that relies on it.</li><li><b>Private prompts lose know-how.</b> A rule that stays in one person’s chat cannot help the rest of the team.</li><li><b>Three things stay fixed.</b> Hold the instructions, the context and the definition of success constant. Temperature zero does not guarantee an identical reply.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have written down the prompt you retyped most often this month, in a file the whole team can open.</span></div><div><i></i><span>You can name the instructions, the context and the definition of success for that prompt.</span></div><div><i></i><span>You know whether its reply feeds another task, and where a check between the steps belongs.</span></div></div>"
+    }
+  ]
+}

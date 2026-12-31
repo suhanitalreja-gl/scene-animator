@@ -521,7 +521,7 @@
       s.ill = text(h, 'Illustrative figures', 1780, 240, { anchor: 'end', size: 26, color: C.grey, weight: 600, parent: B });
       // D: many requests
       s.axis = h.line('M260,720 L1760,720', { w: 6, color: C.tint3, parent: D });
-      s.axL = text(h, 'Lead time of each finished request', 1010, 775, { size: 28, color: C.grey, weight: 600, parent: D });
+      s.axL = text(h, 'Lead time of each finished request', 1760, 768, { anchor: 'end', size: 28, color: C.grey, weight: 600, parent: D });
       const pts = [[360, 0], [420, 0], [470, 0], [470, 1], [520, 0], [520, 1], [570, 0], [570, 1], [570, 2], [620, 0], [620, 1], [670, 0], [670, 1], [730, 0], [810, 0], [900, 0], [1010, 0], [1180, 0], [1600, 0], [1700, 0]];
       s.dots = pts.map(([px, k]) => h.circle(px, 680 - 52 * k, 21, { fill: C.blue, parent: D }));
       const mark = (x, t, y) => { const g = h.group(D); h.line(`M${x},${y + 30} L${x},715`, { w: 5, color: C.navy, parent: g }); text(h, t, x, y, { parent: g }); return g; };
@@ -529,11 +529,11 @@
       s.p90 = mark(1180, '90th percentile', 450);
       s.avg = h.group(D);
       h.el('path', { d: 'M595,728 L575,764 L615,764 Z', fill: C.grey }, s.avg);
-      text(h, 'Average', 595, 815, { size: 28, color: C.grey, parent: s.avg });
+      text(h, 'Average', 595, 788, { size: 28, color: C.grey, parent: s.avg });
       s.openT = text(h, 'Open requests', 260, 870, { anchor: 'start', parent: D });
       s.open = [0, 1, 2].map(i => box(h, 540, 855 + 44 * i, 0, 26, C.tint3, { r: 13, parent: D }));
-      s.openRing = ring(h, 1010, 915, 1580, 180, { parent: D });
-      s.missL = text(h, 'Missed by finished figures', 1760, 995, { anchor: 'end', size: 30, parent: D });
+      s.openRing = ring(h, 1010, 920, 1580, 194, { parent: D });
+      s.missL = text(h, 'Missed by finished figures', 1760, 991, { anchor: 'end', size: 30, parent: D });
       s.manyT = text(h, 'Many requests', 260, 270, { anchor: 'start', size: 44, parent: D });
       return s;
     },

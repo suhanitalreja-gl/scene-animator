@@ -1,0 +1,11 @@
+INTRO: What an Agent Is
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have.
+3. The approach: We cover the components of an agent, then follow one system access request with no approval to see what decides each step.
+
+SCRIPT (as spoken)
+Hi everyone. A developer presents a new product to the wider team and calls it an agent, and nobody in the room can define the term with certainty. That matters, because an agent usually costs more to run than a chat product and needs tighter controls, and the label alone does not tell us which one we have. We cover the components of an agent, then follow one system access request with no approval to see what decides each step.

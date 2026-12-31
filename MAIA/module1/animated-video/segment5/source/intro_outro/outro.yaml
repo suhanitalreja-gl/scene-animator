@@ -1,0 +1,34 @@
+points:
+  - head: Classify the work first
+    body: A task has known steps, and a goal has an open route.
+  - head: TCR for a task
+    body: Specify the task, the context and the result.
+  - head: GCS for a goal
+    body: Specify the goal, context and success, with a stop and a hand-back.
+  - head: State the requirements
+    body: Write down every requirement the model cannot infer.
+
+known: Repair requests
+unknown: Any delegated workflow
+
+pronounce:
+  TCR: T C R
+  GCS: G C S
+
+cues:
+  - text: Work we give an AI system is either a task with known steps
+  - text: or a goal with an open route.
+    show: p1
+  - text: TCR specifies a task, its context and its result.
+    show: p2
+  - text: GCS specifies a goal, its context and its success criteria,
+    show: p3
+  - text: with a stopping condition and a hand-back trigger.
+  - text: Both state the requirements a model cannot infer.
+    show: p4
+  - text: We specified both for a property team’s repair requests,
+    show: known
+  - text: and the method carries over to any workflow you delegate.
+    show: unknown
+  - text: So we can settle scope, review and escalation before a run starts.
+    show: output

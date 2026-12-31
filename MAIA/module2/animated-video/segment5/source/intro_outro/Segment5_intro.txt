@@ -1,0 +1,11 @@
+INTRO: Prompt, RAG or Web
+Format: speaker full screen, talking to camera. About 30 seconds (84 words).
+Delivery: direct and formal, a practitioner briefing colleagues. "RAG" is read as the word "rag".
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A model can be given a few passages when it needed the whole contract, or a thousand pages when it needed one paragraph. Either way the reply reads well, and the error reaches whoever acts on it.
+3. The approach: This video compares three ways to put facts in front of a model: documents in the prompt, RAG and web search. We take three questions from a retailer’s legal operations team and use size, rate of change and cost to decide where each one goes.
+
+SCRIPT (as spoken)
+Hi everyone. A model can be given a few passages when it needed the whole contract, or a thousand pages when it needed one paragraph. Either way the reply reads well, and the error reaches whoever acts on it. This video compares three ways to put facts in front of a model: documents in the prompt, RAG and web search. We take three questions from a retailer’s legal operations team and use size, rate of change and cost to decide where each one goes.

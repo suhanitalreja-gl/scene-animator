@@ -1,0 +1,11 @@
+INTRO: Prompts for Agents
+Format: speaker full screen, talking to camera. About 30 seconds (82 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent can perform well in a pilot, then fail in production on a case its prompt never covered. Someone patches the wording, nobody records why, and a month later a different case breaks.
+3. The approach: The remedy is a precise specification under version control. We set a goal, ground it in named sources, and write success criteria that pass or fail. We do that for an agent that reviews supplier applications, so we can test, explain and roll back every change.
+
+SCRIPT (as spoken)
+Hi everyone. An agent can perform well in a pilot, then fail in production on a case its prompt never covered. Someone patches the wording, nobody records why, and a month later a different case breaks. The remedy is a precise specification under version control. We set a goal, ground it in named sources, and write success criteria that pass or fail. We do that for an agent that reviews supplier applications, so we can test, explain and roll back every change.

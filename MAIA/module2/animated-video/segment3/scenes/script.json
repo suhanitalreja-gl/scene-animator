@@ -1,0 +1,1320 @@
+{
+  "title": "Research and Reporting Agents: Choosing Your Chunks",
+  "module": "Research and Reporting Agents",
+  "segment": 3,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 34
+    },
+    {
+      "id": "s01",
+      "title": "Choosing Your Chunks",
+      "tagline": "A correct number is no use without its heading",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent can return the correct number from the correct document",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and still be no use to the person who asked.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "This happens when the heading",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "that said what the number applies to was cut away.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "Before an agent can search a long document,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "software cuts the document into pieces,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "and the search returns only those pieces.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "Engineers call this step chunking.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "When a cut falls between a heading and its table,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "the agent can receive a list of numbers with no name.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "It may then attach the wrong meaning to them,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and the person reading the answer has no way to see the mistake.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "So how should we cut our documents",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "so that each piece still makes sense by itself,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "and how can we tell that one way of cutting works better than another?",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Three terms, three choices and one test",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We can answer both questions by looking at the settings",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "that control the cutting, and then at a way to test them.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define three terms: chunk, chunk size and overlap.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Second, we weigh small chunks against large ones,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "and see how overlap protects a sentence that falls across a cut.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Third, we split a document at its own headings and sections.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Finally, we compare what each approach retrieves,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "using the same questions for both,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "because that comparison is how we choose between them.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Chunk, chunk size and overlap",
+      "tagline": "The search can return only the chunks we create",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Chunking takes place before anyone asks a question.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "Software cuts each document into pieces and stores them in an index,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "the collection the agent searches.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "Each of those pieces is a chunk,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "and every search result is one of these chunks.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "If a cut separates two facts that belong together,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "the search may return one without the other,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "and the agent may answer without the missing fact.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Chunk size is the length of each piece.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "We measure it in tokens, the units of text a model reads,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "and a token is usually a word or part of a word.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Overlap is the amount of text that two neighboring chunks share,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "so each chunk begins by repeating the end of the one before.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "Consider an HR team whose agent answers staff questions",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "from a benefits manual of a hundred and forty pages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "covering twelve offices.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "One chunk might hold three paragraphs about dental insurance,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "and the next might repeat the last of them",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "before moving on to pensions.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "The team sets the size and the overlap",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "before the agent answers anything,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "so we need to know what each choice costs.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Small chunks against large chunks",
+      "tagline": "Small chunks match closely, and large chunks explain more",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "The size of a chunk affects how closely it can match a question,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and how much it explains once the agent receives it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "The search compares the question with each chunk as a whole.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "A small chunk covers one point,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "so when that point answers the question, the match is close.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "Its weakness is lost context, because the text",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "that says what the point refers to may be in another chunk.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "A large chunk keeps that text.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "But it also covers many other subjects, and they dilute the match,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "so the search can pass over the one line we need.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "When the search does return a large chunk,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "we pay the model to read all of it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "Suppose an employee asks how long parental leave is in Lisbon.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "A very small chunk might say only “Lisbon, twenty weeks”,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "and nothing in it mentions parental leave.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "A ten-page chunk would hold the full answer,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "along with pension and dental rules for every office.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "So we want chunks small enough to match one question",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "and large enough to make sense alone.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "Even at a sensible size, though, a cut can fall in the wrong place.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "How overlap saves a sentence",
+      "tagline": "The next chunk starts a little before the last one ended",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "A splitter that works by length counts tokens and cuts",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "when it reaches the limit, even if it is halfway through a sentence.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "Overlap protects that sentence.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "First, the splitter fills one chunk up to the limit and cuts.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "Then it steps back by the overlap we chose,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "and starts the second chunk there.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "If that step reaches the beginning of the cut sentence,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "the second chunk holds the whole sentence.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "In the benefits manual, a sentence might say",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "that staff must request parental leave in writing,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "at least eight weeks before the birth.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "If the cut falls after “in writing”,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "the first chunk loses the deadline,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "and the second gives a deadline without saying what it is for.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "With overlap, the second chunk starts earlier and holds both.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "Some products choose these settings for us.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "OpenAI’s hosted document search uses chunks of eight hundred tokens",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "with four hundred of overlap unless we change it,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "so neighboring chunks share half their text.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "We should test a default like that,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "because nobody chose it with our documents in mind.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "Overlap also reaches back only a fixed distance,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "so it can still miss a heading further up the page.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Cutting where the document divides",
+      "tagline": "Each section stays together with its own heading",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Most business documents already show where one subject ends",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and another begins, through headings, sections and numbered clauses.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "When we split by structure, we cut at those points,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "so each section becomes a chunk and keeps its own heading.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "A splitter that works by length ignores headings,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "so it can put a heading in one chunk and its table in another.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "In the benefits manual, a table headed “Parental leave",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "by office” gives twenty weeks for Lisbon and twenty-six for Dublin.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "If we cut by length, the agent may receive those numbers",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "without the heading, and they could describe any kind of leave.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "If we cut by section, the heading and the table arrive together.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "One study tested this on German statutes.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "Chunks that followed the law’s own subsections brought back more",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "of the right passages than chunks of a fixed length.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Other researchers have yet to review that study.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "Statutes number every clause, which suits this method.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "A scanned file with no clear headings gives",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "the splitter nothing to follow.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "For chunks that lack context, a model can write a line saying",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "where each one came from, and we store that line with the chunk.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "With several approaches available, we need a fair comparison.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Test both on the same questions",
+      "tagline": "Twenty questions, two indexes, found or missed",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "To choose between two ways of splitting,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "we ask both the same questions",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "and count how often each one brings back the right text.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "First, we collect about twenty questions that people really ask,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "because the test should match the agent’s real work.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Next, someone who knows the documents records the correct section",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "for each question, so that nobody argues about the marking later.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Then we build two indexes from the same documents,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "one for each way of splitting.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "Everything else stays the same,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "including the number of chunks each search returns,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "so any difference in the results comes from the splitting.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Finally, we run every question through both indexes.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "A question counts as found when the returned chunks hold the text",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "that answers it, with its heading, and otherwise it counts as missed.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "For the question about Lisbon, the HR team would look",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "for the parental leave table and its heading in both results.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The agent writes no answers during this test,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "because we are checking only the text it would work from.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "We finish with a score for each index",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "and a list of the questions it missed.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Read the score, then the misses",
+      "tagline": "The score picks a method, and the misses show what to fix",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "The scores tell us which way of splitting found more,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and the missed questions tell us what to repair.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "We need a test of our own because no chunk size",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "or method is best for every set of documents.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "A gap of one or two questions in twenty is too small to trust,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "since different questions could reverse it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "Suppose the fixed-size index finds the right section",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "for twelve of the HR team’s questions,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "and the index split by section finds it for seventeen.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "That gap of five is a good reason to split by section.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "The team then reads the three questions that the section index missed.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "All three answers sit in one very long section on eligibility,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "which covers so many rules that it matches no single question closely.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "The team can divide that section at its subheadings,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "repeat its title on each part, and run the same questions again.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "The score alone would not have pointed to that repair.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "Whoever owns the agent makes this choice,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "and repeats the test when the documents change.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "The score also leaves out how much irrelevant text came back",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "with the right section.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "More overlap has a price",
+      "tagline": "More overlap finds a little more, and returns more irrelevant text",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Overlap protected a sentence from a bad cut,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "so more overlap seems safer.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "It also brings back more text",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "that has nothing to do with the question.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "Chroma, a company that makes a database for this kind of search,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "measured both effects in its own test.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "The first measure was how much of the relevant text the search found.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "With no overlap, it found about seventy-six percent.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "When neighboring chunks shared half their text,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "it found about seventy-nine percent, which is a small gain.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "The second measure was how much of the returned text was relevant.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "With no overlap, that was about six and a half percent.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "When neighboring chunks shared half their text,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "it fell to just under five percent.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "The chunks with overlap were also a little longer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "so overlap may not explain the whole difference.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "This is one company’s test,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "and other documents may give other results.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "The share of relevant text probably fell",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "because neighboring chunks repeat each other,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "so the search can return the same paragraph twice.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "The second copy takes a place that another passage could have filled,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "and we pay the model to read it again.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "So we start with a small overlap,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c25",
+          "text": "enough to protect the sentences at each cut, and add more only",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c26",
+          "text": "when our own test shows that it finds more of the right text.",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What decides a good chunk",
+      "tagline": "Cut with care, then test on your own questions",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "The search can return only the chunks we create,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "so the way we cut our documents limits what an agent can find.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "Small chunks match a question closely, large chunks keep more context,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "and a little overlap protects the sentences at each cut.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "Splitting by section keeps a table",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "or a rule together with the heading that says what it covers.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "Since no method suits every set of documents,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "we compare two of them on questions our own people ask.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "Before you change any setting, read ten chunks from your own index.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "If you cannot tell what a chunk is about,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "the agent will probably struggle with it too.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "And once every chunk makes sense by itself,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "the search still has to find the right one among thousands.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Choosing Your Chunks",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent can search only the chunks we cut from our documents.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "Small chunks match a question closely,",
+          "dur": 2.8,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "and large chunks keep more of the context around it.",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "Splitting by section keeps each table with its heading.",
+          "dur": 4.1,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "To choose a method, we ask both indexes the same questions",
+          "dur": 4.9,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "and count what each one finds.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "Our example was an HR benefits manual,",
+          "dur": 3.3,
+          "beat": "The known card (Benefits manual) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the same test works on contracts, product guides or policies.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any document set"
+        },
+        {
+          "id": "outroc9",
+          "text": "We can now choose how to cut documents by comparing real results.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"Chroma\" is read \"KROH mah\". \"HR\" is read as two letters.",
+    "Numbers and percentages are spoken in words."
+  ],
+  "pronounce": {
+    "Chroma": "KROH mah"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

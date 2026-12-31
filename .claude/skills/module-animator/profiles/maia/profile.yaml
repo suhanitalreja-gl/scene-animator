@@ -13,7 +13,9 @@ inputs:
   deferred: [Hands-on exercises, Take-home, Mentored Learning Session (MLS) Case Studies]
 
 audience: >
-  A mixed cohort that builds agents for real work: high-agency functional professionals (operations, finance,
+  Technical professionals who judge AI through a business lens: they know the industry well enough to decide which AI
+  companies, products and projects deserve investment, and they want mechanisms explained for their commercial
+  consequences, never at a researcher's depth. They are a mixed cohort that builds agents for real work: high-agency functional professionals (operations, finance,
   HR, sales, support) automating team workflows; developers, data analysts and data scientists; and technical
   leads, architects, technical PMs and program or delivery managers. All have used chat models. Most have not
   built an agent loop, written a harness, or run an eval, and the functional professionals do not write code
@@ -38,6 +40,7 @@ voice:
 # course_label only. dev_format stays off: the outcomes ask learners to trace the agent loop in code,
 # define tool schemas and check structured output, so code, JSON and schemas belong on screen.
 rule_packs: [course_label]
+taught_terms: [research brief]   # Week 2 teaches it; the word brief on its own stays banned
 writing_additions: writing.md
 research_prompt: research-prompt.md
 seed_material:

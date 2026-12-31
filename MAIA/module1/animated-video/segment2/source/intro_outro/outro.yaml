@@ -1,0 +1,36 @@
+module: Foundations and Prompting for Agents
+segment: 2
+video_title: What an Agent Is
+
+points:
+  - head: A model in a loop
+    body: An agent iterates toward a goal until it meets a stopping condition.
+  - head: The runtime executes
+    body: The model requests a tool call, and the runtime enforces permissions.
+  - head: Memory outside the model
+    body: The model is stateless, so the runtime manages the state.
+  - head: Model-led control flow
+    body: The model picks each step, where a workflow follows fixed code.
+
+known: One access request
+unknown: Any agentic product
+
+pronounce: {}
+
+cues:
+  - text: An agent is a model in a loop, iterating toward a goal.
+    show: p1
+  - text: The model requests each tool call, and the runtime executes it,
+    show: p2
+  - text: so permissions and approvals sit in code.
+  - text: The model is stateless, so the runtime manages the memory.
+    show: p3
+  - text: And in an agent, the model controls the flow.
+    show: p4
+  - text: We saw that on one access request with no approval,
+    show: known
+  - text: and it applies to any product sold as agentic.
+    show: unknown
+  - text: Once we know what picks the next step, we can estimate the cost
+    show: output
+  - text: and decide which controls the system needs.

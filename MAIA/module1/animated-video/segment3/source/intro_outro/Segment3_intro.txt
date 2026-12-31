@@ -1,0 +1,11 @@
+INTRO: The Agent Loop
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent in production marks every expense claim as complete, and some of those decisions are wrong. Nothing raised an error, so finance finds the problem before engineering does. That is an expensive way to learn how an agent works.
+3. The approach: The mechanism behind those decisions is the agent loop, and it is about a dozen lines of code. We trace one hotel claim through it, call by call, and examine what each step costs and how a run terminates.
+
+SCRIPT (as spoken)
+Hi everyone. An agent in production marks every expense claim as complete, and some of those decisions are wrong. Nothing raised an error, so finance finds the problem before engineering does. That is an expensive way to learn how an agent works. The mechanism behind those decisions is the agent loop, and it is about a dozen lines of code. We trace one hotel claim through it, call by call, and examine what each step costs and how a run terminates.

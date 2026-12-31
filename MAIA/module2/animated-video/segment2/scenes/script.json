@@ -1,0 +1,1351 @@
+{
+  "title": "Research and Reporting Agents: Answers From Your Documents",
+  "module": "Research and Reporting Agents",
+  "segment": 2,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "Answers From Your Documents",
+      "tagline": "A typical answer to a question about your own terms",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "When someone asks an agent about their company’s own terms,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "the agent often replies with terms that are typical for the industry.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The reply reads well, and nothing in it says",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "that the agent has never seen the company’s documents.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "A person who trusts it may promise a customer something",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "that the contract does not contain.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "The cause is how a model gets its knowledge.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "It learned from text collected before a fixed date,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "and your private contracts,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "policies and manuals were never part of that text.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "So the documents have",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "to reach the model at the moment someone asks a question.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "The usual method is retrieval-augmented generation, or RAG,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and its purpose is a grounded answer,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "one that rests on your documents.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "That leaves us with a practical question.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "How does the right piece of your documents reach the model,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c18",
+          "text": "and how far can we trust the answer that comes back?",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Four steps from a private question to an answer you can check",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We answer that question in four steps,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and each step depends on the one before it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define three terms: grounded answer, RAG and passage.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Second, we explain what the model never saw in training,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "and why your own documents have to supply it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Third, we follow one question to its passage, from the work done",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "before anyone asks to the answer that cites a section.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Fourth, we handle the questions that your documents miss,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "because the agent can still produce a reply and someone may act on it.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "That last step also shows how far",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "a grounded answer deserves our trust.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "RAG and the grounded answer",
+      "tagline": "Look up the text first, then write the answer from it",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A grounded answer is one in which every factual claim rests on text",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "that the agent received along with the question.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "The answer also names that text,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "so a reader can open it and check the claim.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "Retrieval-augmented generation, or RAG,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "is the method that produces such an answer.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "Retrieval means that the agent first searches your documents for text",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "that is relevant to the question.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "Augmented means that the agent adds this text to the prompt.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "Generation means that the model",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "then writes its answer from the prompt.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "A passage is the piece of text that the search returns,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "usually a paragraph or a short section.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "Consider a support team at an appliance maker.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "The door seal on a customer’s K4 dishwasher has failed after eighteen",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "months, and the team asks its agent whether the warranty covers it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "The passage is section four point two of the company’s warranty terms,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "which covers K4 door seals for twenty-four months.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "The grounded answer is yes, and it cites section four point two.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "So the facts in a grounded answer come from your documents,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "because the model’s own knowledge cannot supply them.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Why your own documents",
+      "tagline": "Training stops at a fixed date; your documents stay current",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A model’s own knowledge comes from training,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and the text used for training stops at a fixed date.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "This leaves two gaps.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "The model has not read anything written after that date,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "and it has never read the documents that your company keeps private.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "A newer model narrows the first gap,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "but it has not read your private documents either.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "A store of your own documents sits outside the model,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "so your team can change it on any day without retraining the model.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "The study that introduced RAG,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "in twenty twenty, tested this with Wikipedia.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The researchers gave a model a copy from twenty sixteen",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "and asked it to name world leaders.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "Then they replaced it with a copy from twenty eighteen,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "without retraining the model.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "The model named the newer leaders about as accurately",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "as it had named the earlier ones,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "so changing the documents was enough to update its answers.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "That was one small model,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "so it does not predict how accurate your own agent will be.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "For the K4 question, a model with no documents replies",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "that warranties usually last twelve months.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "That may be typical, and it is wrong for this door seal.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c24",
+          "text": "The documents have to supply the private facts,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c25",
+          "text": "so we prepare them before the first question arrives.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Before anyone asks",
+      "tagline": "Cut each document, tag every passage, then index them all",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Preparing the documents takes three steps,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and ordinary code can do all of them before anyone asks a question.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "First, the code cuts each document into passages, because a search",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "that returned a whole manual would bury the one rule we need.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "Next, it gives every passage a source tag that records the document,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "the section and the date.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "Without the tag, the agent could find the right rule",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "and still be unable to tell the reader where it came from.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The tag can also record who may read the passage, so that the search",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "leaves out anything the person asking is not allowed to see.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "Finally, the code puts every passage into an index,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "which is a store organized for searching.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "In our example, the code cuts up the K4 warranty terms.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "One passage holds the rule on door seals,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "and its tag names section four point two.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "The index holds a copy of the text.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "When a document changes, we have to repeat these steps for it,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "or the agent will keep answering from the old version.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "Once the index is ready, the agent can take its first question.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "When the question arrives",
+      "tagline": "The search chooses what the model reads",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "When a question arrives, the agent uses it to search the index.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "The search compares the question with the stored passages",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "and returns the few that match it best.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "We keep the number small,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "because unrelated passages give the model more text to misread.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "The question and those passages then enter the model together,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "in one prompt, and the model writes its answer from them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "So the search decides what the model reads.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "When the search misses the right passage,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "even a very capable model cannot answer from it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "When an answer is wrong, we look first at what the search returned.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "The team therefore needs to see what the search did.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "A ready-made search service from a vendor is quicker to set up,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "and a search the team builds itself is easier to inspect at each step.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "For the K4 question, the search returns two passages.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "One is section four point two, on door seals.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "The other is section six point one,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "which says that a claim needs proof of purchase.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "Both go into the prompt with the question.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "The model now has the right passage,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "and the prompt still has to say how to use it.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What the model receives",
+      "tagline": "The rule, the passages and the question in one prompt",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "The prompt begins with a rule for using the passages, because a model",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "that receives them can still add things it remembers from training.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "The rule gives three instructions.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The first is to answer only from the passages,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "so that every fact comes from text we can open.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "The second is to cite a section for every claim,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "so that the reader knows which text to open.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "The third is to say “not in the documents”",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "when the passages do not settle the question,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "so that the model has an acceptable reply other than a guess.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "The passages follow the rule, and each one keeps its section number,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "because the model needs that number in order to cite it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Then comes the question.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "For the K4, section four point two covers door seals",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "for twenty-four months from purchase,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "and this seal failed after eighteen.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "So the model answers yes and cites section four point two.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "The support team can read that section",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "before it replies to the customer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "The instruction to say “not in the documents” played no part here,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "because the documents held the answer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "It matters when the documents do not hold one.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "When the documents have no answer",
+      "tagline": "The search still returns something, so the agent must judge it",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Some questions have no answer in your documents,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and a standard search does not tell us so.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "It returns the passages closest to the question,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "even when none of them is relevant.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "The agent can then do one of two things.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "It can stretch a weak passage into an answer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "or it can say that the documents do not cover the question.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "We want the second response,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "because the person asking then knows to look elsewhere.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "The prompt has to ask for that response,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "and we have to test that the agent gives it,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "because a model does not always follow an instruction.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "Suppose the support team now asks whether the K4 warranty",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "covers damage during a house move.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "No document mentions it, so the search returns the sections",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "on door seals and proof of purchase.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "One agent takes the twenty-four months of cover for door seals",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "and promises to repair the damage.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "Another replies that the documents do not say whether the warranty",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "covers damage during a move, and it passes the question to a manager.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "The first agent can even cite section four point two.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "The section is real, and it says nothing about moving house.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Grounded answers can still be wrong",
+      "tagline": "Legal research tools that use RAG, tested in 2024",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "An answer can cite a real passage and still be wrong,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "so a grounded answer gives us something to check",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "and leaves the checking to us.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "In twenty twenty-four, researchers at Stanford tested commercial",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "legal research tools that use RAG.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "Vendors had marketed such tools as free of hallucinations,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "which are statements that are false",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "or that the cited source does not support.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "The tools still hallucinated on more",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "than seventeen percent of the questions.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "Two causes stood out.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "Some searches returned laws that looked similar to the right one",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "and dealt with a different matter.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "In other cases, the question itself contained a false assumption,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "and the tool accepted it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "The figure describes those products",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "as they were in twenty twenty-four, on legal questions,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "so it does not tell us how often your own agent will be wrong.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "It does show that searching real documents does not remove",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "the risk of an invented answer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "So when a mistake would be expensive,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "a person opens the cited passage before anyone acts on the answer.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we established",
+      "tagline": "Supply the facts, and let the agent say what is missing",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A model never saw your private documents in training,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "so we have to supply those facts when someone asks a question.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "We prepare for that by cutting the documents into passages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "tagging each one and putting them all in an index.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "When a question arrives, the search picks a few passages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "and they enter the prompt with the question and a rule for using them.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "That rule lets the agent say",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "that the documents do not cover something,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "and a person still opens the cited passage",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "when a mistake would be expensive.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "Before you rely on such an agent,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "ask it one question that your documents cannot answer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "and see whether it says so.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "The passages it can return depend on how the documents were cut up,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "so that is the next decision to make.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Answers From Your Documents",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A model never saw your private documents in training,",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "so the prompt has to include the passages it needs.",
+          "dur": 4.5,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "We cut and tag those passages before anyone asks a question,",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and we tell the model to cite the section behind every claim.",
+          "dur": 5.3,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "When the documents have no answer, the agent should say so.",
+          "dur": 4.9,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We followed these steps for one dishwasher warranty,",
+          "dur": 3.7,
+          "beat": "The known card (Dishwasher warranty) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and they work the same way for contracts, policies and manuals.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any set of documents"
+        },
+        {
+          "id": "outroc8",
+          "text": "The reader can now open the cited section and check the answer.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"RAG\" is read as the word \"rag\". \"K4\" is read \"K four\".",
+    "Section numbers are read \"four point two\" and \"six point one\". Years are read \"twenty twenty-four\". Percentages are in words."
+  ],
+  "pronounce": {
+    "RAG": "rag",
+    "K4": "K four"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

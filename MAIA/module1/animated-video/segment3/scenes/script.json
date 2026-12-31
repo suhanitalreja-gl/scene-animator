@@ -1,0 +1,1317 @@
+{
+  "title": "Foundations and Prompting for Agents: The Agent Loop",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 3,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "The Agent Loop",
+      "tagline": "Reason, act, read the result, iterate",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent in production returned a wrong answer,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "nothing raised an error,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "and the incident review has to establish which decision caused it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "That requires reading the agent loop,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "the cycle in which a model reasons, calls a tool,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "and uses the result to choose its next action.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "Every agent runs on some version of that cycle,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "whatever the product around it looks like.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "The loop also drives the economics,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "because each iteration adds latency and inference cost.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "The implementation is small:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "a working version fits in about a dozen lines of code,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "and you can follow its control flow without writing software.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "Termination, how a run comes to a stop, is the harder part.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "What happens in each iteration, and when the agent stops,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "how do we know the work is correct?",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "The mechanism, the code, and one traced run",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "To answer that, we take the loop apart first",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and then follow it as it executes.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We start by defining step and run, because every measure of cost,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "latency and success belongs to one or the other.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Next, we follow the five moves of the loop,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "from reasoning through to termination.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "We then read the implementation in Python,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "where each move maps to a few lines.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "After that, we trace one expense claim,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "claim two oh four, through a complete run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "Finally, we compare the ways a run ends,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c12",
+          "text": "because each ending needs a different response",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c13",
+          "text": "from the team that owns the agent.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A step and a run",
+      "tagline": "One iteration, and the complete execution",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "We measure agent performance at two levels,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "and confusing them produces bad cost estimates.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A step is one iteration of the loop.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "The application makes one API call to the model, the model replies,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "and the runtime, the code around the model,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "executes any tool the reply asks for.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "A run is the complete execution,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "from the incoming request to the point where the loop terminates.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "We keep them separate because they carry different metrics.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "Latency and token consumption accumulate per step,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "since every step is another inference call.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Task success rate, the share of runs that reach a correct result,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "belongs to the whole run.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The distinction matters commercially.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "Take two agents on the same model with the same success rate.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "If one needs twice as many steps,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "it will be slower and will usually cost more per task.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "When a vendor quotes a success rate,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "ask for the average steps per run as well.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "A run is a sequence of steps,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "and every step belongs to the same repeating pattern.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Five moves of the loop",
+      "tagline": "The model decides, and the runtime executes",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "That pattern gives us five moves,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "often shortened to reason and act, and it holds across vendors.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "The first move is to reason.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "The model reads the message history, the full log of requests,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "replies and tool results, and works out what information is missing.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The model is stateless, so that history is the only state it has.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "The second move is a tool call, which is often misread.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The model emits a structured request that names a tool",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "and its arguments, and the runtime executes it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "That separation gives your own code a control point,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "where it can check, log or refuse a request before anything happens.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "Third, the model reads the result,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "which the runtime has appended to the history.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "Fourth, it decides whether it has enough to finish.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "If information is still missing, the loop iterates.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "If nothing is missing, the model makes the fifth move",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "and stops with a final answer.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "The model makes the decisions, and the runtime carries them out.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The loop in code",
+      "tagline": "State, API call, termination, execution, cap",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "In code, those five moves come to twelve lines of Python,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and each group of lines has one responsibility.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "The first is state,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "a message history that starts with only the request.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "Next comes the API call, which sends the model that history",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "and the definitions of the tools it may call.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "Reading, reasoning and deciding all happen in that one call.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Then the code tests its termination condition.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "Every reply carries a stop reason,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "a field that says why the model stopped generating.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "If the stop reason is a tool call,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "the loop continues, and any other value ends it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "Anthropic’s API signals it that way,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "while with OpenAI’s the code checks the reply for a function call,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "another name for a tool call.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "After that, the runtime executes the tool and appends the request",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and the result to the history.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "Without that step, the next call has no knowledge of the result.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "The last piece is a cap on iterations, set to ten,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "which contains a run that would otherwise continue.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "The loop itself is cheap to build,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "and most of the engineering effort tends to sit in the tools,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "limits and checks around it.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "One claim, three steps",
+      "tagline": "A trace shows each decision and its cost",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The code shows us the design of the loop,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and a trace shows us its behavior.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "A trace is the saved log of a run, with every model decision,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "tool call and result in order.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "Each decision depends on the state at that step,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "so the trace shows where an error entered.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "Consider a finance team",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "whose agent checks expense claims against a policy.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "It has two read-only tools,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "and the request is to assess claim two oh four.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "In step one, the history holds only a claim number,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "so the model calls get claim.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "The result is a hotel, two nights,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "three hundred and eighty dollars, receipt attached.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "In step two, it still lacks the limit, so it calls check policy.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "Hotels are allowed up to two hundred dollars a night,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "and this claim works out at a hundred and ninety.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "In step three, nothing is missing,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "so the model requests no tool and returns its decision: approve.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "One claim took three inference calls,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "each reading a longer history than the last,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "and claims volume multiplies that cost.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "The trace therefore explains the decision",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "and also what it cost to reach.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Three endings the agent chooses",
+      "tagline": "Done, give up, or hand back to a person",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A decision is one of three endings an agent can choose for itself,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and claim two oh four reached it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "The first ending is done.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The agent has met the request, so further calls would only add cost.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "A refusal counts as done too, because the claim has its decision.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "The second is give up.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "The agent cannot complete the task with the tools and data available,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "so it stops and says what is missing.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Claim nine nine nine is not in the file,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "so the correct output is that no such claim exists.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "The third is hand back,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "an escalation to a person who owns the decision.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "The policy escalates any claim above five hundred dollars,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "so claim two nineteen, a conference fee of six hundred and forty,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "goes to the finance team.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "The business sets that threshold,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "and it trades review cost against risk.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "To the loop, all three endings look identical,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "because each is a reply with no tool call.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "The agent therefore has to state which one it reached,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "or we count an escalation as a success.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The stop from outside",
+      "tagline": "The runtime terminates what the model won’t",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "All of those endings depend on the model choosing to stop,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and sometimes it keeps iterating.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "A step limit is the maximum number of iterations the runtime allows",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "before it terminates the run, and it is the cap of ten in the code.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "A time limit and a token budget work the same way.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "We impose them because context grows with every step.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "The runtime resends the full history on each call, so a runaway run,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "one that never terminates by itself, keeps adding cost.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Anthropic saw an early version of its research agent search endlessly",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "for sources that did not exist.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "A run that hits the limit returns incomplete work,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "so the runtime has to flag it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "When we set the number, the final answer counts as a step too.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "Claim two oh four took three steps,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "so a limit of two would have ended it just before the decision.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "Defaults differ: Anthropic’s agent toolkit sets no step limit",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "unless you ask for one, while OpenAI’s stops at ten.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "Ask what limit an agent runs under,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "and what happens when it gets there.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Completion and success differ",
+      "tagline": "Most failed runs terminated normally",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "So far, the step limit has stood for failure and done has stood",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "for success, and measured results complicate that reading.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "APEX-Agents is a benchmark from February twenty twenty-six.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "Mercor, the company behind it,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "gave agents professional tasks in banking, consulting and law,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "with up to two hundred and fifty steps each.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Across the models tested,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "at most about thirty percent of runs hit the limit,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "but between forty and sixty-two percent of runs scored zero.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "For most of those models, the usual failure was a run",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "that terminated normally, with a wrong answer.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "That is a silent failure,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "one that raises no error and returns something that looks complete.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "Newer models have since replaced the ones tested,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "so expect the figures to change.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "The mechanism remains, because done records only the model’s own",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "judgment that it has finished.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "A completion rate tells you how often runs end,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "and a task success rate tells you how often they are right.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "When someone quotes the first, ask for the second.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we established",
+      "tagline": "Five points, in the order we met them",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A complete run is short enough to state in full.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "A step is one iteration, a run is the complete execution,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "and latency and cost accumulate with every step.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "The model decides, the runtime executes,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "and each result joins the message history.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "The agent can end a run in three ways:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "done, give up, or hand back to a person.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "Limits on steps, time and tokens contain the runs",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "that would not terminate by themselves.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "Termination is a separate fact from task success.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "Before you rely on an agent’s output, open the trace,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "read the last step, and check what evidence the answer rests on.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "Often that evidence came back from a tool,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "and a run is only as good as what its tools send back.",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "The Agent Loop",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent iterates, and every step is another inference call",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "on a longer message history.",
+          "dur": 2.4,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "The model requests a tool call, and the runtime executes it.",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "A step limit and a token budget contain a runaway run.",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "And because a run can terminate normally with a wrong answer,",
+          "dur": 4.9,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "we measure task success separately.",
+          "dur": 2.4,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We traced one hotel claim from request to decision,",
+          "dur": 4.1,
+          "beat": "The known card (One hotel claim) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and any agent’s trace reads the same way.",
+          "dur": 3.7,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agent's trace"
+        },
+        {
+          "id": "outroc9",
+          "text": "We can now say why a run stopped, and what it cost.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"stop_reason\" is read \"stop reason\" and \"max_steps\" is read \"max steps\". \"get_claim\" is read \"get claim\" and \"check_policy\" is read \"check policy\".",
+    "\"APEX-Agents\" is read \"apex agents\". \"Mercor\" is read \"MER-core\".",
+    "Claim numbers are said digit by digit, \"two oh four\", \"nine nine nine\", \"two nineteen\". Money, percentages and dates are in words, \"February twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "stop_reason": "stop reason",
+    "max_steps": "max steps",
+    "APEX-Agents": "apex agents"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

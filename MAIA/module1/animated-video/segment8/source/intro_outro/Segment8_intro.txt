@@ -1,0 +1,11 @@
+INTRO: Testing an Agent
+Format: speaker full screen, talking to camera. About 30 seconds (88 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A team is about to put an agent that approves event permits into production. The permits office asks for its error rate, and all the team has is a good demo. That gap becomes expensive once the agent is live.
+3. The approach: A small eval closes it: twenty test applications, each with an expected output, and a pass rate we can compare after every change. When a case fails, the trace shows the root cause, so we fix the right thing. The first version fits in a spreadsheet.
+
+SCRIPT (as spoken)
+Hi everyone. A team is about to put an agent that approves event permits into production. The permits office asks for its error rate, and all the team has is a good demo. That gap becomes expensive once the agent is live. A small eval closes it: twenty test applications, each with an expected output, and a pass rate we can compare after every change. When a case fails, the trace shows the root cause, so we fix the right thing. The first version fits in a spreadsheet.

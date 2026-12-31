@@ -1,0 +1,32 @@
+# The outro: last scene of the video. Rules: references/intro-outro.md.
+points:
+  - head: Use both searches
+    body: Search by meaning finds paraphrases, and exact words find codes.
+  - head: Rerank the shortlist
+    body: A reranker reads each passage with the question and sorts them.
+  - head: Check passages first
+    body: Look for the right page before changing the prompt.
+  - head: Measure recall
+    body: Mark the correct page for each test question and count the hits.
+
+known: The press fault
+unknown: Any document set
+
+pronounce: {}
+
+cues:
+  - text: A model cannot use a page that the search missed,
+  - text: so we search by meaning and by exact words.
+    show: p1
+  - text: A reranker then puts the most relevant passages first.
+    show: p2
+  - text: When an answer is wrong, we check the passages before the prompt,
+    show: p3
+  - text: and we measure recall on questions with a marked page.
+    show: p4
+  - text: We worked through a technician's question about a faulty press,
+    show: known
+  - text: and the same checks apply to any set of documents.
+    show: unknown
+  - text: We then know whether to repair the search or the answer.
+    show: output

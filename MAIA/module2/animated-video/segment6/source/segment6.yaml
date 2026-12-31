@@ -1,0 +1,245 @@
+profile: maia
+module: Research and Reporting Agents
+segment: 6
+title: The Research Brief
+description: How four written lines turn an open question into a bounded web search, which of them the tool enforces, and how the pages are checked before the agent answers.
+topic: "Extending to the web: the research brief (question, source authority, time window, exclusions); collecting and checking the right pages first, then reusing the same steps"
+example: "public grants for electric van chargers at three depots"
+learning_outcomes:
+  - "Understand how a research brief turns an open question into a scoped web search, and write one that sets the question, source authority, time window and exclusions (Supported by two briefs, Partly supported by one)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - Always say the full phrase "research brief", never the word "brief" alone.
+  - '"RAG" is read as one word, "rag". "OpenAI" is read "open A I". "Anthropic" is read "an-THROP-ic".'
+  - Numbers are read in words. The year is read "twenty twenty-three".
+pronounce:
+  RAG: "rag"
+slides:
+  - layout: cover
+    title: The Research Brief
+    tagline: A confident answer can rest on three weak pages
+    idea: A question fans out to the whole web; three weak pages come back and are stamped into one confident answer
+    labels: [Open question, Marketing page, Forum, Closed scheme]
+    narration: >
+      An agent that searches the public web needs to know which pages to trust, and an open question does not tell it.
+      A research brief does, and without one the search can go badly wrong. Suppose a company asks which public
+      funding it can claim. The answer comes back confident and well written, and then someone opens the pages behind
+      it. The first is a marketing page from a company with something to sell. The second is a forum. The third
+      describes a scheme that closed last year. A team that acts on that answer plans its budget around money nobody
+      will pay. The agent did what we asked, because the question never said which pages to trust, how recent they had
+      to be, or what to leave out. A research brief puts those limits in writing before the search starts. So how do
+      we write one, and which of its limits will the search tool apply for us?
+    sources:
+      - claim: An unscoped question to a web agent returns outdated or low-authority pages
+        refs: [research-brief-gemini, research-brief-chatgpt, research-brief-claude]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: "Illustrative case: the funding question and the marketing page, forum and closed scheme behind the answer"
+        refs: [segment-plan]
+  - layout: agenda
+    title: What this video covers
+    tagline: From the written limits to a cited answer
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its two terms as pills
+    labels: [Define the terms, Build the four lines, Enforced or requested, "Check, then reuse RAG"]
+    bullets:
+      - Define research brief and source authority
+      - Build a research brief line by line
+      - Separate enforced limits from requests
+      - Check the pages, then reuse RAG
+    narration: >
+      The trouble in that answer began before the search did, so we start with the written limits and work forward to
+      the pages. First, we define two terms, research brief and source authority. Second, we build a research brief
+      one line at a time, with the reason for each line. Third, we separate the limits a search tool enforces from the
+      ones we only ask for in the prompt. Fourth, we check the pages that come back. The agent then answers from them
+      using retrieval-augmented generation, or RAG, the same steps it uses on a company's own documents.
+  - layout: definition
+    title: A search with limits
+    tagline: A research brief sets the limits before the search starts
+    idea: The term appears; an open net of web pages shrinks to a small bounded set as each of its limits is named
+    labels: [Research brief, Source authority, Bounded search]
+    narration: >
+      A research brief is a short written instruction that sets the limits of a web search before the search starts.
+      Anyone can publish on the web, so a search without limits can return any page that mentions the subject. The
+      research brief writes down four things: the question to answer, the source authority, the time window, and the
+      exclusions, which are the pages to leave out. Source authority means the publishers we accept as evidence for
+      this question. It depends on the question, because a publisher can be reliable on one subject and a poor guide
+      to another. Consider a fleet manager who plans chargers for electric vans at three depots, and asks which public
+      grants are open. A government department has authority on that question, because it sets the rules of its own
+      grants. A company that installs chargers does not, because it repeats those rules second-hand and has chargers
+      to sell. Once all four are written down, the agent searches a small part of the web, and we know in advance what
+      kind of page belongs there.
+    sources:
+      - claim: A research brief is a short instruction that turns an open question into a bounded search with four fields
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: Source authority is which domains or publishers count as evidence
+        refs: [research-brief-gemini, research-brief-claude, research-brief-chatgpt]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: "Illustrative case: a fleet manager, chargers for electric vans, three depots"
+        refs: [segment-plan]
+  - layout: excerpt
+    title: Four lines, four reasons
+    tagline: Each line keeps out one kind of weak result
+    idea: A short document of eight lines builds in four groups; each group arrives with the weak result it prevents
+    labels: [Question, Source authority, Time window, Exclusions]
+    excerpt:
+      - Question
+      - Which government charger grants can our three depots apply for this quarter?
+      - Source authority
+      - Official government and local authority sites
+      - Time window
+      - Pages updated in the last 90 days
+      - Exclusions
+      - Installer blogs, comparison sites and closed schemes
+    narration: >
+      Each line of a research brief is there to keep out one kind of weak result. The first line is the question, and
+      it should name the decision we have to make, because a broad question brings back general articles. The fleet
+      manager writes, "Which government charger grants can our three depots apply for this quarter?" The second line
+      is the source authority, and it keeps out pages written by people who are selling or guessing. For the grants,
+      that means official government and local authority sites. The third line is the time window, which sets how old
+      a page may be. We need it because a page can stay online for years after its facts have changed. The fleet
+      manager asks for pages updated in the last ninety days. The fourth line is the exclusions, the kinds of page we
+      already know we do not want, named so that the agent does not have to guess. Here they are installer blogs,
+      comparison sites and closed schemes. Closed schemes need their own mention, because an official page can be
+      recent and still describe a grant that no longer takes applications.
+    sources:
+      - claim: The four fields are the decision question, source authority, time window and exclusions; the set is a convention stated as practice
+        refs: [research-brief-gemini, research-brief-chatgpt, research-brief-claude]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: Leaving out the date or the source quality leads to outdated or unreliable results
+        refs: [research-brief-chatgpt, research-brief-gemini]
+      - claim: "Illustrative case: the wording of the four lines, three depots and the ninety-day window"
+        refs: [segment-plan]
+  - layout: comparison
+    title: A limit or a request
+    tagline: The tool enforces some lines, and the prompt only asks for others
+    idea: Two gates; the list of allowed sites turns a page away at the tool, while the date line is a note on the prompt and an old page walks past it
+    labels: [Enforced by tool, Asked in prompt, Allowed sites, Time window]
+    narration: >
+      All four lines of the research brief read like firm limits, but the search tool enforces only some of them. We
+      can enforce source authority. The web search tools from Anthropic and OpenAI accept a list of allowed sites as a
+      setting, and the tool then turns away pages from every other site. The time window is different. Neither tool
+      has a setting for the publication date, although some search services do offer one. The ninety-day line
+      therefore goes into the prompt as a sentence. The model tries to follow it, but an older page can still get
+      through. So the allowed sites are a limit, and the date is a request. Exclusions can be either. A tool can block
+      a site by its address, but a closed scheme can only be described in the prompt. The list of allowed sites also
+      has a cost. A short list gives us pages we trust more, and it misses any useful site we did not add. An open
+      search finds more pages, and we then judge each publisher ourselves. Whatever the tool does not enforce, we
+      check after the pages arrive.
+    sources:
+      - claim: Anthropic's and OpenAI's web search tools accept a list of allowed domains as a parameter
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/tools-web-search
+        date: 2026-12-31
+      - claim: Neither Anthropic's nor OpenAI's web search tool offers a publication-date filter; some search services, such as Tavily, do
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
+        date: 2026-12-31
+        contradiction: "claude: \"No retrieved tool documentation offers a publication-date filter\". gemini: \"standalone Tavily exposes start_date/end_date\"."
+        side_taken: Both hold for different products; the narration limits the gap to Anthropic's and OpenAI's tools and says some search services do offer a date setting
+        monitor: true
+      - claim: A date typed into the prompt is a request the tool does not enforce
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: Tools can also block named domains
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool
+        date: 2026-12-31
+      - claim: A tight allowed list raises trust and lowers coverage; open search does the reverse
+        refs: [research-brief-claude, research-brief-chatgpt]
+      - claim: "Illustrative case: the ninety-day window"
+        refs: [segment-plan]
+  - layout: process
+    title: Check the pages first
+    tagline: Three checks come before the agent answers anything
+    idea: Fourteen pages enter and pass three checks, publisher, date and still open; nine, six, then five remain
+    labels: ["Official site?", "Recent enough?", "Still open?", Kept]
+    narration: >
+      Since some of the limits are only requests, the agent collects pages first and answers only after we have
+      checked them. It begins with short, broad searches to see what exists, then runs narrower ones. We cap how many
+      searches it runs and how many pages it opens, to control the cost. A search result is only a short preview, so
+      the agent opens the full page before anyone judges it. Each page then faces three checks taken from the research
+      brief. The first asks whether we accept the publisher, the second whether the page is recent enough, and the
+      third whether it is something we chose to exclude. Suppose the fleet manager sets no list of allowed sites for
+      the first search, to learn which sites exist. Fourteen pages come back. Nine of them are from official sites.
+      Six of those nine were updated in the last ninety days. Five of those six describe a scheme that is still open,
+      and the agent may use only those five. We drop every other page before the agent writes a word, so none of them
+      can shape the answer.
+    sources:
+      - claim: Start with short, broad queries, then narrow
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: Searches and page fetches can be capped
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool
+        date: 2026-12-31
+      - claim: Search results are short previews, so the full page is fetched and its date checked before it is used
+        refs: [research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
+        date: 2026-12-31
+      - claim: "Illustrative case: fourteen pages found, nine official, six recent enough, five still open"
+        refs: [segment-plan]
+  - layout: process
+    title: A page is text to read
+    tagline: A web page can carry instructions aimed at the agent
+    idea: A fetched page carries a hidden instruction toward the agent; it is held as text to read, away from the tools that can act
+    labels: [Fetched page, Hidden instruction, Read only, Tools kept away]
+    narration: >
+      Even a page that passes every check can cause harm, because the agent reads everything written on it. Someone
+      can hide an instruction to the agent inside a web page. The model receives our request and the page together,
+      all of it as text, so it can mistake the page's instruction for ours and follow it. Security researchers
+      demonstrated this in twenty twenty-three. They planted instructions in web pages, and those instructions
+      overrode the developer's own prompt and could be used to steal passwords. Their work shows that the attack is
+      possible, and it does not tell us how often it happens. We therefore handle every page from the web in two ways.
+      First, we treat it as text to read, and nothing in it counts as an instruction. Second, because the model can
+      still be fooled, the agent gets no private data while it reads the pages, and no tool that can send a message, change a record or use a password. Suppose one of the grant pages says to email the depot's bank details to a stranger. The model may believe it, but it has no email tool and has never seen the bank details, so it cannot send them.
+    sources:
+      - claim: Greshake et al. (May 2023) demonstrated that instructions planted in retrieved web pages can override developer prompts and be used to steal credentials
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/pdf/2302.12173
+        date: 2026-12-31
+      - claim: Fetched web text is treated as untrusted and kept away from tools that write and from credentials
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://platform.claude.com/docs/en/managed-agents/secure-deployment
+        date: 2026-12-31
+      - claim: "Illustrative case: a grant page that tells the agent to email bank details"
+        refs: [segment-plan]
+  - layout: process
+    title: The same steps from here
+    tagline: Checked pages join the documents we already search
+    idea: The five checked pages drop into the same index as the internal documents and follow the same path to a cited answer
+    labels: [Checked pages, Same index, Passages, Cited answer]
+    narration: >
+      With the pages checked and kept as plain text, we can add them to the documents the company already searches. The agent uses RAG, as it does for those internal files. We switch off its web tools for this step, and it still has no tool that can send a message. With no tool for passing private information to anyone outside, it can now search the company's own files as well. Our code splits the
+      pages into short passages and puts them into a search index. The agent then finds the passages that match the
+      question. The model writes its answer from those passages, and cites the page behind each claim. A team that has
+      built these steps for its own documents can use them again, so the new work for the web is the collecting and
+      the checking. For the fleet manager, the five checked pages go into the index that already holds the company's own files, including its notes on the three depots. The answer can then say which grants each depot could apply for, and point to the official
+      page for each one. The steps are the same, and the answer can be only as good as the pages we let in.
+    sources:
+      - claim: Once pages are collected and checked, the same chunking, retrieval and citing steps apply as for private documents
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: "Illustrative case: five checked pages indexed with notes on three depots"
+        refs: [segment-plan]
+  - layout: summary
+    title: What keeps the search bounded
+    tagline: Four written lines, then a check on every page
+    idea: The four points build one per line beside the small research brief, then all stay lit for the hand-off
+    labels: [Four lines bound the search, Know which limits are enforced, Check pages before using them, Then the same steps]
+    bullets:
+      - Four lines bound the search
+      - Know which limits are enforced
+      - Check pages before using them
+      - Then the same steps
+    narration: >
+      An open question becomes a bounded search when we write down four things, which are the question, the source
+      authority, the time window and the exclusions. The search tool can enforce a list of allowed sites. A date in
+      the prompt is often only a request, so we check it ourselves. We check every page before the agent uses it, and
+      we treat even a good page as text to read. After that, web pages go through the same steps as our own documents.
+      When you write a research brief, write the exclusions last. Before the real search, run one trial search, look at the pages that should not
+      have come back, and exclude those kinds of page by name. All of these steps give us findings from pages we have checked. Those findings still have to be written up for the person who will act on them.

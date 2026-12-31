@@ -36,6 +36,7 @@ DEFAULTS = {
     },
     "voice": {"edge_voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+0%"},
     "rule_packs": [],
+    "taught_terms": [],                   # phrases the program teaches that hold a banned production word ("research brief")
     "writing_additions": None,            # file in the profile folder, read after references/narration.md
     "research_prompt": None,              # file in the profile folder: the program's research prompt template
     "seed_material": [],

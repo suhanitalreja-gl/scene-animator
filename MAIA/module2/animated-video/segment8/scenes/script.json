@@ -1,0 +1,1453 @@
+{
+  "title": "Research and Reporting Agents: Testing the Citation Checker",
+  "module": "Research and Reporting Agents",
+  "segment": 8,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "Testing the Citation Checker",
+      "tagline": "Reports go out faster, and nobody knows what the check misses",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A team adds an automatic check to the citations in its reports,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and the reports start going out faster.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "Nobody has measured which wrong citations the check lets through.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "That matters because an agent can attach a working link to a sentence",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "that the linked page does not support.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "If the check tests only whether the link opens,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "it will pass that sentence,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "and the reader will assume that someone has confirmed it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "What this team needs is a citation checker,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "which reads the page behind each link before the report goes out.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "The checker is software too, so it makes mistakes of its own,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and we have to find out which ones.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "So how do we build a checker we can measure,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and what do we do with the claims it cannot confirm?",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Build the checker, test it, then handle the claims in doubt",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We have to build the checker before we can test it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and test it before we can rely on it,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "so we take the work in that order.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "First, we define three terms,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "which are citation checker, guardrail and eval.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Then we build the checker one step at a time,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "and read the few lines of code that hold those steps together.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Next, we test it on earlier reports in which we have made",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "some citations wrong on purpose.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we decide what happens to a claim",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "that the checker cannot confirm.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "One checker, two jobs",
+      "tagline": "It guards live reports, and we test it on stored ones",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A citation checker is a program that opens every source a report cites",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "and decides whether that source supports the claim.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "We meet the same program in two situations, and each has its own name.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "When it runs on a live report, it is a guardrail,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "which means an automatic check",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "that can stop a piece of work before it reaches anyone.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "When we want to know how well the checker performs, we run an eval.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "An eval gives a system cases whose right answers we already know,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "and scores how many it gets right.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "We need both, because the guardrail protects the reader,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "and the eval tells us how far to trust the guardrail.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Consider a communications team that is about",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "to release its company’s annual sustainability report.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The guardrail holds that report back",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "when a cited page does not support its sentence.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "The eval runs the same checker over ten earlier reports,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "in which the team already knows the wrong citations,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "and counts how many of them it finds.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Three steps for every claim",
+      "tagline": "Open the page, find the passage, then judge what it supports",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Inside that checker, every claim goes through three steps,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and each step can stop it for a different reason.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "First, code opens the cited page,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "because a page that will not open cannot confirm anything.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "Second, code searches the page for the passage that the report quotes.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "If the passage is missing,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "the citation probably points to the wrong place.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "Third, a model reads the claim and the passage together,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "and judges whether the passage supports the claim.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "Code can match words, and it takes a model to compare meanings.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "The model also goes last because it is the step that costs money,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "so it reads only the claims that have passed the first two.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "A claim that passes all three steps is confirmed.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "In the sustainability report, suppose one sentence says",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "that the company recycles sixty percent of its packaging.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "The cited page opens, and the quoted passage is there.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "But the passage gives sixty percent for cardboard alone,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "so the third step stops the claim.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "The first two steps show that the passage exists,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and the third shows whether it agrees with the report.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "The checker in ten lines",
+      "tagline": "Four possible answers, and each one tells us what to do next",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Those three steps fit in about ten lines of code,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and the code can give four different answers.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "It receives a claim, the address of the source",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "and the quotation from the report.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "It tries to open the page, and if the page will not open,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "the answer is unreachable.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "That says nothing about the claim itself, which may still be true.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Next, it looks for the paragraph that contains the quotation,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "and if there is no such paragraph, the answer is passage missing.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "Then a model judges whether that paragraph supports the claim,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "and if it does not, the answer is unsupported.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "Only a claim that gets past all three tests comes back as confirmed.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "We keep the three failures separate",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "because each needs a different repair.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "An unreachable page needs a working link,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "a missing passage needs the right page,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and an unsupported claim needs a corrected sentence.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "The technical lead also chooses the size of the judging model.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "A small model is cheap enough to check most claims,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "and a larger one is worth its price",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "where a missed error would be costly.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Wrong citations, planted on purpose",
+      "tagline": "We can count what the checker misses only if we know the answers",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Once the checker runs, we need to know how much it misses.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "A live report cannot tell us,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "because nobody knows how many of its citations are wrong.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "So we make the errors ourselves.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "We begin with a saved run,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "which is a stored copy of a report the agent wrote,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "together with the pages it read.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "An agent can write a different report each time,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "even for the same request,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "so stored copies give every version of the checker the same test.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "In each saved run we make some of the citations wrong,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "and we write down which ones.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "Those are planted citations.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "We leave the rest correct, because otherwise a checker",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "that rejected everything would earn a perfect score.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "Suppose the communications team takes ten saved reports",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "with seven citations each.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "In each one it plants three wrong citations and leaves four correct,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "which makes thirty wrong and forty correct.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "The wrong ones come in three kinds, ten of each.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "Some point to the wrong page, some have a changed number,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "and some reverse the meaning of the source.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "Then all ten reports go back through the checker.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What the first score shows",
+      "tagline": "Count each kind of error, and count the false alarms",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A single total would tell us how many errors got through,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and it would hide which kind they were,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "so we count each kind separately.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "We also count false alarms,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "which are correct citations that the checker rejects.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "Each one wastes a reviewer’s time",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "or takes a true claim out of the report.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "In our case, the checker catches all ten wrong pages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "nine of the ten changed numbers",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and only five of the ten reversed meanings.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "That makes twenty-four of thirty,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "with three false alarms among the forty correct citations.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Reversed meanings are the hardest kind because the words still match.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "The source might say that water use did not fall at two sites,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and the planted sentence says that it did.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "A judging model can mistake those matching words for support.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "So the team changes the model’s instructions, and the model must now",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "write down what the source says before it decides.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "On the same ten reports, the checker now catches all ten wrong pages,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "all ten changed numbers and eight of the ten reversed meanings.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "That is twenty-eight of thirty.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "The team also counts the false alarms again,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "since a stricter judge can reject more correct citations.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What a perfect score cannot tell us",
+      "tagline": "Planted errors test only the mistakes we thought of",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Twenty-eight of thirty sounds like",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "a measure of how safe our reports are.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "What it measures is how well the checker finds the three kinds",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "of error we thought of planting.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "Even thirty of thirty would say nothing",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "about a kind we did not think of.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "Software testers know this limit,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "because they plant faults in a program",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "to see whether their tests catch them.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "In twenty fourteen, a software testing study compared the faults",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "that testers commonly plant with more",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "than three hundred and fifty real ones.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "The planted faults were a useful guide, yet twenty-seven percent",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "of the real faults had no link to any of them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "The study covered software faults,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "so its figure is only a comparison here.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "Now suppose a live report cites a page",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "that someone edited after the agent read it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "The quotation is still there, so the checker confirms the claim.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "Further down, a new correction withdraws the figure,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "and nobody had planted an error like that.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "We add each new failure to the planted ones,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "and a person keeps opening some live citations by hand.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "When a claim stays unconfirmed",
+      "tagline": "The stakes decide whether we remove it, flag it or hand it back",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "However well the checker scores,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "some claims will come back unconfirmed, and we need a rule for them.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "Such a claim may still be true,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "since its page may need a login or fail to load.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "We have three choices, and the right one depends on how much",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "the reader will rely on the claim.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "We remove it when the report loses little without it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "We flag it when readers can still use it with care,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "and the flag tells them why the check failed.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "We hand it back to a person when a decision about money,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "law or a customer rests on it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "If we deleted it, the people",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "who most need to know would never learn that we could not confirm it.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "Suppose the checker cannot open the page behind one",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "figure in the sustainability report.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "If it sits in a photo caption, the team can remove it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "In an internal draft, it can stay, with a flag.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "If customers and regulators will rely on it,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "a person has to find the source before the report goes out.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "The technical lead sets these rules before the first live report,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "so that nobody invents them at a deadline.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What makes a checker worth trusting",
+      "tagline": "Three steps, a measured score and a rule for doubtful claims",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A claim is confirmed only when the checker has opened the source,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "found the passage and judged that the passage supports it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "We learn how often the checker gets this right",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "by planting wrong citations in saved runs,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "then counting the errors it catches",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "and the correct citations it rejects.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "That score covers only the failures we thought of,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "so a person still opens some live citations by hand.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "When a claim stays unconfirmed, what the reader stands",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "to lose decides whether we remove it, flag it or hand it back.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "After your next eval,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "read the errors the checker missed before you quote its score,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "because those errors show you what to change.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "Checking the citations is the last step in a research agent’s work,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "which began with a question.",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What each of us can now do",
+      "tagline": "One idea, and a use for it in each role",
+      "bg": "bg.png",
+      "layout": "close",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "A research agent’s answer is only",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "as good as the passages it was given,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "and only as trustworthy as the check made on its citations.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "If you work in a function such as finance, HR or operations,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "you can now write a research brief that sets limits on a question.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "You can also open the source behind any claim",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "that a decision rests on.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "If you are a developer, an analyst or a data scientist,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "you can build an agent that answers from documents,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "and measure whether it found the right passage.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "You can also test the checker that guards its citations.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "If you lead the technical work or manage its delivery,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "you can decide which approach suits a question,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c14",
+          "text": "what it will cost when people ask it many questions,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c15",
+          "text": "and what happens to a claim that nobody can confirm.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "title": "One thing to keep",
+      "tagline": "Read a little further than the quotation",
+      "bg": "bg.png",
+      "layout": "landing",
+      "cues": [
+        {
+          "id": "s12c1",
+          "text": "The next time a report looks finished,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s12c2",
+          "text": "pick the sentence that would change your decision, open its source,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s12c3",
+          "text": "and read one paragraph further than the quotation.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s12c4",
+          "text": "That paragraph is where a condition or a correction may be.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Testing the Citation Checker",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A citation checker opens the page, finds the passage,",
+          "dur": 4.1,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "and judges whether that passage supports the claim.",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "We plant wrong citations in saved reports",
+          "dur": 3.3,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and count how many it catches.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "We also count the correct ones it rejects.",
+          "dur": 3.7,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "When it cannot confirm a claim, the stakes decide",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "whether we remove it, flag it or hand it back.",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc8",
+          "text": "Our example was a company’s sustainability report,",
+          "dur": 3.3,
+          "beat": "The known card (Sustainability report) appears top right"
+        },
+        {
+          "id": "outroc9",
+          "text": "and the same steps suit any report that cites its sources.",
+          "dur": 4.9,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any cited report"
+        },
+        {
+          "id": "outroc10",
+          "text": "We can now say how many planted errors the checker catches.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"Eval\" is read \"EE val\", and \"evals\" is read \"EE vals\".",
+    "Numbers and percentages are spoken in words. The year is read \"twenty fourteen\"."
+  ],
+  "pronounce": {
+    "eval": "EE val",
+    "Eval": "EE val"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

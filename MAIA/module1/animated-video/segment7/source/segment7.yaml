@@ -1,0 +1,328 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 7
+example: sales discount requests
+title: A Simple Harness
+topic: "A simple harness, and when you need one: where a prompt alone is enough; the tools an agent may use; limits on steps, time and cost; checks on inputs and outputs"
+learning_outcomes:
+  - "Identify examples from your own work where a goal-oriented prompt is enough, and where the work needs an agent in a simple harness with step, time and cost limits and checks on inputs and outputs (supported; built-in time and cost limits partly supported)"
+description: When a prompt alone is enough, and the minimum set of controls an unattended agent needs.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"JSON" is said as the name Jason. "Schema" is SKEE-muh. "Python" and "Anthropic" are read as plain English words.'
+  - 'Request numbers are read "three ten" and "three twenty-six". The tool names are spoken as words, "get request" and "check policy".'
+  - Money, times and counts are in words, "fifty cents", "sixty seconds". The date is "March twenty twenty-six".
+pronounce:
+  JSON: "Jason"
+slides:
+  - layout: cover
+    title: A Simple Harness
+    tagline: A prompt gives instructions, and the harness enforces them
+    idea: An agent pilot arrives at a production review carrying only its prompt; the approval stays open because nothing enforces the prompt
+    labels: [Agent pilot, Production review, Prompt]
+    narration: >
+      An agent pilot reaches its production review with a clean demo and a well-written prompt, and someone asks what stops the agent when it goes wrong.
+      If the only answer is the prompt, the pilot is not ready.
+      A model weighs its instructions, and a prompt cannot enforce them.
+      Enforcement belongs in the harness, the code around the model that controls its tools, its limits and its checks.
+      That code is deterministic, so the same input gives the same result every time.
+      A policy needs that guarantee, and a model cannot give it.
+      A harness is also software that a team has to build, run and maintain, so it belongs only where the risk justifies the cost.
+      When is a prompt enough on its own?
+      When it is not, what is the minimum set of controls an agent needs before it runs unattended in production?
+    sources:
+      - claim: Nothing in a prompt is enforced, so a rule that must always hold also belongs in code outside the model
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
+        date: 2026-12-28
+
+  - layout: agenda
+    title: What this video covers
+    tagline: From no harness to a minimal control layer
+    idea: Numbered chips appear as each item is spoken; the definitions item lists its terms as pills
+    labels: [Define harness, Prompt alone, Allowed tools, Three limits, Validation]
+    bullets:
+      - Define harness.
+      - Decide where a prompt alone is enough.
+      - Choose the tools an agent may use.
+      - Set limits on steps, time and cost.
+      - Add validation on inputs and outputs.
+    narration: >
+      Both answers depend on what the harness is responsible for, so we define it first, one component at a time.
+      We then decide where a prompt alone is enough, because a harness you never build has no maintenance burden.
+      After that, we add the controls, starting with the one that contains the most risk.
+      We choose the tools an agent may use.
+      We set limits on steps, time and cost, so a failing run has a ceiling.
+      We add validation on inputs and outputs, so a bad result stays out of downstream systems.
+      Finally, we read the control layer as code, and examine what a larger one costs.
+
+  - layout: definition
+    title: The runtime around the model
+    tagline: Orchestration, tool execution, limits and logging
+    idea: A model sits still until a frame closes around it, bringing the loop, the tools, the limits and the log
+    labels: [Harness, Loop, Tools, Limits, Log]
+    narration: >
+      A harness is the runtime around the model, the code that turns generated text into controlled action.
+      A model needs one because it only generates tokens: it keeps nothing between calls, and it cannot execute anything itself.
+      The harness covers that gap with four responsibilities.
+      The first is orchestration: it runs the loop, sending the model the current context and calling it again until the run ends.
+      The second is tool execution.
+      The model emits a tool call, a structured request, and the harness decides whether to run it.
+      The third is limits, which cap what one run can consume.
+      The fourth is logging every step, which gives us observability.
+      In a regulated process, that log is also the audit trail.
+      In short, an agent is a model plus a harness.
+      Two products can therefore run the same frontier model and differ widely in reliability.
+      When you assess an agent product, ask about the harness as closely as you ask about the model.
+    sources:
+      - claim: A harness is the code around the model that lets it act as an agent
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://anthropic.com/engineering/demystifying-evals-for-ai-agents
+        date: 2026-12-28
+      - claim: The harness runs the loop, limits the tools, caps the run, checks what goes in and out, and logs what happened
+        refs: [research-brief-claude]
+      - claim: An agent is a model plus a harness
+        refs: [research-brief-gemini, research-brief-openai]
+        url: https://www.databricks.com/blog/ai-harness
+        date: 2026-12-28
+      - claim: Two products on the same model can differ in reliability, because harness design rivals model choice
+        refs: [research-brief-gemini]
+        url: https://www.databricks.com/blog/ai-harness
+        date: 2026-12-28
+
+  - layout: comparison
+    title: A prompt alone, or a harness
+    tagline: Who reviews the output, and who specifies the steps
+    idea: On one card a pasted table goes in and a person reviews the summary; on the other an agent calls tools while the reviewer’s seat beside it is empty
+    labels: [Prompt alone, Agent in harness]
+    narration: >
+      Building a harness costs engineering time, so we need to know which work justifies it.
+      A prompt alone is enough when the input is complete, the model takes no actions, and a person reviews the output before anyone relies on it.
+      The reviewer is the control, so a harness would add cost and remove very little risk.
+      The work needs an agent in a harness when the model has to call tools, when nobody can specify the steps in advance, or when it runs unattended.
+      If the work needs tools but you know the steps, there is an option in between: a fixed workflow, where code owns the order of the steps.
+      It is cheaper to run than an agent, and easier to audit.
+      Consider a sales operations team that handles discount requests from its account managers.
+      A sales manager pastes in a table, asks for a five-line summary, and reviews it, so a prompt is enough.
+      The team also decides three thousand requests a month, and each look-up depends on what the last one returned, so that work needs an agent in a harness.
+      An agent proposal that meets none of those conditions is a prompt or a workflow with a higher inference cost.
+    sources:
+      - claim: A prompt can be enough when the input is supplied and a person reads the answer; a harness is needed when the agent acts, the steps cannot be listed, or it runs unwatched
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: If the steps are known but tools are needed, build a fixed workflow, which is cheaper and easier to audit than an agent
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: A sales operations team handles 3,000 discount requests a month, and asks for a five-line summary (illustrative case from the segment plan)
+        refs: [segment7]
+
+  - layout: process
+    title: Tool permissions and least privilege
+    tagline: An allowlist sets the blast radius
+    idea: The agent reaches along a tool registry; the two read-only tools unlock, and the price-change tool stays behind a bar
+    labels: [Get request, Check policy, Change price]
+    narration: >
+      The first control is the tool registry, the set of functions the harness will execute for this agent.
+      Every tool in it is a permission, so the registry sets the blast radius, the most damage one bad decision can do.
+      We therefore apply least privilege: grant only the access the job requires.
+      We prefer read access to write access, because a failed read costs tokens and a wrong write can move money.
+      The harness enforces the policy with an allowlist, a check in code that rejects any tool it does not name.
+      When the model requests one anyway, the harness blocks the call and returns the reason as a tool result.
+      The run continues, so the model can try another route or report the block.
+      Test this behavior, because in some agent frameworks the allowed list only pre-approves tools, and others can still run.
+      Our discount agent has two tools, both read-only.
+      One retrieves a request, and one checks a discount against policy.
+      It cannot change a price, so the worst it can do is make a wrong recommendation.
+      For any agent product, ask which tools have write access, and who approved them.
+    sources:
+      - claim: The harness blocks any tool outside its allowed list
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://openrouter.ai/blog/insights/what-is-an-agent-harness/
+        date: 2026-12-28
+      - claim: A refused tool call does not end the run; the model is told and usually tries another route or reports that it is stuck
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+        date: 2026-12-28
+      - claim: In some toolkits an allowed list approves tools in advance and does not remove the others
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/agent-sdk/agent-loop
+        date: 2026-12-28
+      - claim: The discount agent has two read-only tools, get_request and check_policy, and never changes a price (illustrative case from the segment plan)
+        refs: [segment7]
+
+  - layout: process
+    title: Limits on steps, time and cost
+    tagline: The first limit reached terminates the run
+    idea: A run moves forward while three meters fill, and the first to reach its mark stops it
+    labels: [8 steps, 60 seconds, $0.50]
+    narration: >
+      Least privilege bounds what an agent can do, but it does not bound how long the agent keeps going.
+      A runaway run keeps iterating without reaching an answer, and we pay for every model call.
+      The harness sets three hard limits, and the first one the run reaches terminates it.
+      We need three because each one catches a different failure mode.
+      A step limit caps iterations, so it catches an agent that repeats itself.
+      A timeout caps elapsed time, so it catches latency that builds up across slow tools.
+      A cost budget caps token spend, so it catches a context that grows until every call is expensive.
+      Early versions of Anthropic’s own research agent kept searching after they had enough, and looked for sources that did not exist.
+      For one discount request, we might start with eight steps, sixty seconds and fifty cents.
+      We then tune the values on observed runs and leave headroom, because a tight limit terminates good runs too.
+      We check the budget before each model call, because afterward the money is spent.
+      At one run a request, that holds three thousand requests to about fifteen hundred dollars a month.
+    sources:
+      - claim: Early versions of Anthropic's research agent kept searching after they had enough and looked for sources that did not exist
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2025-06-13
+      - claim: A harness caps steps, time and cost
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://openrouter.ai/blog/insights/what-is-an-agent-harness/
+        date: 2026-12-28
+      - claim: Eight steps, sixty seconds and fifty cents as starting limits
+        refs: [research-brief-gemini]
+        contradiction: 'research-brief-openai suggests "max_tool_calls=5 and a 60-second total time"; research-brief-claude uses max_turns=30 with a budget of 0.50 and says "the $0.50 is illustrative"'
+        side_taken: Kept eight, sixty and fifty cents as illustrative values, and the narration calls them only a starting point
+      - claim: Limits come from observed runs, since a tight limit ends good runs with no answer
+        refs: [research-brief-claude]
+      - claim: About $1,500 a month at most, calculated as 3,000 requests at one run each times the $0.50 budget
+        refs: [segment7, research-brief-gemini]
+      - claim: Check the spend before each model call
+        refs: [research-brief-gemini]
+        url: https://medium.com/@kacperwlodarczyk/guardrails-and-spend-limits-for-ai-agents-belong-outside-the-model-6bc06bb39ede
+        date: 2026-12-28
+        contradiction: 'research-brief-claude, on the Claude Agent SDK: "The budget is checked after each reply, so spending can pass the cap by the cost of one reply"'
+        side_taken: Check before each call, because a check after the reply lets the last call pass the budget
+
+  - layout: process
+    title: Input and output validation
+    tagline: Code checks the request, then the result
+    idea: A discount request with no account number is rejected at input validation, and a decision with no policy rule is blocked at output validation
+    labels: [Input validation, Output validation]
+    narration: >
+      Limits guarantee that a run ends, but they guarantee nothing about the quality of the result.
+      For that we need validation at both ends of the run.
+      Input validation checks the request before the first model call and rejects anything the agent cannot process, so we do not pay for inference on a request that was bound to fail.
+      Output validation checks the result before a downstream system uses it.
+      Code can check a model’s answer only when the output is structured, usually as JSON, a standard format of named fields.
+      A JSON Schema then defines the required fields, their data types and the allowed values.
+      The schema check covers structure, and a second check compares the values with the original record.
+      In our example, a discount request arrives with no account number, and input validation rejects it.
+      Then the agent approves request three ten with an empty policy rule.
+      Output validation blocks that one, because an approval with no policy behind it will not survive an audit.
+      Malformed output therefore never reaches the pricing system.
+      A valid answer can still be a wrong one, so high-value decisions also need human approval.
+    sources:
+      - claim: A harness checks inputs before the model sees them and outputs before they are used
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://openai.github.io/openai-agents-python/guardrails/
+        date: 2026-12-28
+      - claim: Output that fits its schema can still contain mistakes
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
+        date: 2026-12-28
+      - claim: Request 310 and the output fields request_id, discount, decision and policy_rule (illustrative case from the segment plan)
+        refs: [segment7]
+
+  - layout: excerpt
+    title: The gate in code
+    tagline: A single enforcement point before every step
+    idea: 'About ten lines of Python in a panel; callouts light the step and time test, the budget test, the tool list and the hand-back in turn. Code to draw is in the code field.'
+    labels: [Steps and time, Budget, Allowlist, Hand back]
+    code: |
+      ALLOWED = {"get_request", "check_policy"}
+
+      def gate(step, started, spent, next_cost, tool, discount):
+          if step >= 8 or time.monotonic() - started > 60:
+              return "stopped: steps or time"
+          if spent + next_cost > 0.50:
+              return "stopped: budget"
+          if tool not in ALLOWED:
+              return "blocked: tool"
+          if discount > 30:
+              return "hand_back"
+          return "allow"
+    narration: >
+      In code, the allowlist, the limits and the approval rule become one gate, a function the harness calls before every step.
+      We centralize them because a single enforcement point is hard to bypass, and a policy change is one edit in one place.
+      The gate runs four checks in order, and the first failure decides the result.
+      First, it checks for eight steps or sixty seconds, and stops the run at either.
+      Next, it projects the spend, adding the estimated cost of the next call to the total so far, and stops the run if that passes fifty cents.
+      Then it checks the requested tool against the allowlist, and blocks anything else.
+      Finally, it applies the approval threshold.
+      Policy sends any discount above thirty percent to a person, so the gate hands back request three twenty-six, which asks for forty percent.
+      That is human in the loop, a person deciding at a set point, and it is a correct outcome.
+      Checks like these run in microseconds, and no prompt can override them.
+      The thresholds set how much risk the business accepts, so a business owner should approve them.
+    sources:
+      - claim: A gate in code that tests steps and time, then budget, then the tool list, then the hand-back threshold
+        refs: [research-brief-gemini]
+        url: https://medium.com/@kacperwlodarczyk/guardrails-and-spend-limits-for-ai-agents-belong-outside-the-model-6bc06bb39ede
+        date: 2026-12-28
+      - claim: Eight steps, sixty seconds and fifty cents as the values in the gate
+        refs: [research-brief-gemini]
+        contradiction: 'research-brief-openai suggests "max_tool_calls=5 and a 60-second total time"; research-brief-claude uses max_turns=30 with a budget of 0.50 and says "the $0.50 is illustrative"'
+        side_taken: Same illustrative values as the scene on limits, where the narration calls them a starting point
+      - claim: The budget test runs before the coming model call
+        refs: [research-brief-gemini]
+        contradiction: 'research-brief-claude, on the Claude Agent SDK: "The budget is checked after each reply, so spending can pass the cap by the cost of one reply"'
+        side_taken: Check before the call. The gate also adds the likely cost of that call, because testing only the money already spent (spent_usd >= 0.50) would still let the last call pass the budget
+      - claim: Deterministic checks run in microseconds at near-zero cost, and a prompt cannot persuade them
+        refs: [research-brief-gemini]
+        url: https://www.dash0.com/knowledge/what-are-ai-guardrails
+        date: 2026-12-28
+      - claim: Discounts above 30 percent go to a person; request 326 asks for 40 percent (illustrative case from the segment plan)
+        refs: [segment7]
+
+  - layout: comparison
+    title: The cost of a larger harness
+    tagline: Better output, at a higher total cost of ownership
+    idea: Two builds of the same small game; a cheap quick one that does not respond, and a slow costly one that plays
+    labels: ["20 minutes, $9", "6 hours, $200"]
+    narration: >
+      That gate is close to a minimal harness, and there is a constant temptation to extend it.
+      A larger harness can raise output quality, but every component adds inference cost, latency and a maintenance burden.
+      Together these make up the total cost of ownership, what a system costs to run and maintain over its life.
+      A component earns its place when an observed failure shows that we need it.
+      Each one encodes an assumption about what the model cannot do alone, and a newer model can make that assumption obsolete.
+      In March twenty twenty-six, Anthropic published a comparison on one request, an app for making small games.
+      A single agent took twenty minutes and nine dollars, and the game did not respond to the player.
+      A full harness took six hours and two hundred dollars, and the game was playable.
+      That is one run of each on a superseded model, so treat it as an illustration.
+      The cheaper run still delivered nothing usable, which is why cost per completed task is a better metric than cost per run.
+      Review the harness at every model upgrade, because a component the model no longer needs is overhead.
+    sources:
+      - claim: One agent took 20 minutes and $9 and the game did not respond; a full harness took six hours and $200 and the game could be played
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/engineering/harness-design-long-running-apps
+        date: 2026-03-24
+        monitor: true
+      - claim: Compare on cost per completed task
+        refs: [research-brief-claude, prompt-template-seed]
+        url: https://platform.claude.com/docs/en/about-claude/pricing
+        date: 2026-12-28
+      - claim: Every component in a harness encodes an assumption about what the model cannot do, and the harness was simplified as models improved
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/engineering/harness-design-long-running-apps
+        date: 2026-03-24
+
+  - layout: summary
+    title: The minimal control layer
+    tagline: What an unattended agent needs before production
+    idea: The points build one per line, then all stay lit; the agent inside its harness frame sits beside them as a small anchor
+    labels: [Prompt alone, Least privilege, Three limits, Validation, Added on evidence]
+    bullets:
+      - A prompt is enough when a person reviews
+      - Grant least privilege through an allowlist
+      - Cap steps, time and cost
+      - Validate inputs and outputs
+      - Add components when a failure justifies them
+    narration: >
+      The control layer around the model is small, and each part of it answers a specific risk.
+      When the input is complete and a person reviews the output, a prompt is enough.
+      When an agent runs unattended, apply least privilege through an allowlist, cap its steps, its time and its cost, and validate what goes in and what comes out.
+      Add components only when an observed failure justifies the cost of ownership.
+      If you do one thing before the first unattended run, set the budget limit.
+      It takes a few lines of code, and it fixes the most that a run can spend.
+      A harness contains the impact of a failed run, but it cannot tell us the failure rate, and a production decision needs that number.
+      To get it, we have to test the agent.

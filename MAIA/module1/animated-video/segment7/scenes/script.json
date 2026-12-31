@@ -1,0 +1,1393 @@
+{
+  "title": "Foundations and Prompting for Agents: A Simple Harness",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 7,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 34
+    },
+    {
+      "id": "s01",
+      "title": "A Simple Harness",
+      "tagline": "A prompt gives instructions, and the harness enforces them",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent pilot reaches its production review with a clean demo",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and a well-written prompt,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "and someone asks what stops the agent when it goes wrong.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "If the only answer is the prompt, the pilot is not ready.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "A model weighs its instructions, and a prompt cannot enforce them.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "Enforcement belongs in the harness,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "the code around the model that controls its tools,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "its limits and its checks.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "That code is deterministic,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "so the same input gives the same result every time.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "A policy needs that guarantee, and a model cannot give it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "A harness is also software that a team has to build, run and maintain,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "so it belongs only where the risk justifies the cost.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "When is a prompt enough on its own?",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "When it is not, what is the minimum set of controls an agent needs",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "before it runs unattended in production?",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "From no harness to a minimal control layer",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Both answers depend on what the harness is responsible for,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "so we define it first, one component at a time.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We then decide where a prompt alone is enough,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "because a harness you never build has no maintenance burden.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "After that, we add the controls,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "starting with the one that contains the most risk.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "We choose the tools an agent may use.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "We set limits on steps, time and cost, so a failing run has a ceiling.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "We add validation on inputs and outputs,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "so a bad result stays out of downstream systems.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "Finally, we read the control layer as code,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c12",
+          "text": "and examine what a larger one costs.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "The runtime around the model",
+      "tagline": "Orchestration, tool execution, limits and logging",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A harness is the runtime around the model,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "the code that turns generated text into controlled action.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "A model needs one because it only generates tokens:",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "it keeps nothing between calls, and it cannot execute anything itself.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "The harness covers that gap with four responsibilities.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "The first is orchestration:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "it runs the loop, sending the model the current context",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "and calling it again until the run ends.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "The second is tool execution.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "The model emits a tool call, a structured request,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "and the harness decides whether to run it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "The third is limits, which cap what one run can consume.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "The fourth is logging every step, which gives us observability.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "In a regulated process, that log is also the audit trail.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "In short, an agent is a model plus a harness.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "Two products can therefore run the same frontier model",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "and differ widely in reliability.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "When you assess an agent product,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "ask about the harness as closely as you ask about the model.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "A prompt alone, or a harness",
+      "tagline": "Who reviews the output, and who specifies the steps",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Building a harness costs engineering time,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "so we need to know which work justifies it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "A prompt alone is enough when the input is complete,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "the model takes no actions,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "and a person reviews the output before anyone relies on it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The reviewer is the control,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "so a harness would add cost and remove very little risk.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The work needs an agent in a harness when the model has to call tools,",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "when nobody can specify the steps in advance,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "or when it runs unattended.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "If the work needs tools but you know the steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "there is an option in between:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "a fixed workflow, where code owns the order of the steps.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "It is cheaper to run than an agent, and easier to audit.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "Consider a sales operations team",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "that handles discount requests from its account managers.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "A sales manager pastes in a table, asks for a five-line summary,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "and reviews it, so a prompt is enough.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "The team also decides three thousand requests a month,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and each look-up depends on what the last one returned,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "so that work needs an agent in a harness.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "An agent proposal that meets none of those conditions is a prompt",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "or a workflow with a higher inference cost.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Tool permissions and least privilege",
+      "tagline": "An allowlist sets the blast radius",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The first control is the tool registry,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "the set of functions the harness will execute for this agent.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "Every tool in it is a permission,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "so the registry sets the blast radius,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "the most damage one bad decision can do.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "We therefore apply least privilege:",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "grant only the access the job requires.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "We prefer read access to write access,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "because a failed read costs tokens and a wrong write can move money.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "The harness enforces the policy with an allowlist,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "a check in code that rejects any tool it does not name.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "When the model requests one anyway,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "the harness blocks the call and returns the reason as a tool result.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "The run continues,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "so the model can try another route or report the block.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "Test this behavior, because in some agent frameworks the allowed list",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "only pre-approves tools, and others can still run.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "Our discount agent has two tools, both read-only.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "One retrieves a request, and one checks a discount against policy.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "It cannot change a price,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "so the worst it can do is make a wrong recommendation.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "For any agent product, ask which tools have write access,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "and who approved them.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Limits on steps, time and cost",
+      "tagline": "The first limit reached terminates the run",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Least privilege bounds what an agent can do,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "but it does not bound how long the agent keeps going.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "A runaway run keeps iterating without reaching an answer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "and we pay for every model call.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "The harness sets three hard limits,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "and the first one the run reaches terminates it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "We need three because each one catches a different failure mode.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "A step limit caps iterations,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "so it catches an agent that repeats itself.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "A timeout caps elapsed time,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "so it catches latency that builds up across slow tools.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "A cost budget caps token spend,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "so it catches a context that grows until every call is expensive.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "Early versions of Anthropic’s own research agent kept searching",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "after they had enough, and looked for sources that did not exist.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "For one discount request, we might start with eight steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "sixty seconds and fifty cents.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "We then tune the values on observed runs and leave headroom,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "because a tight limit terminates good runs too.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "We check the budget before each model call,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "because afterward the money is spent.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "At one run a request, that holds three thousand requests",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "to about fifteen hundred dollars a month.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Input and output validation",
+      "tagline": "Code checks the request, then the result",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Limits guarantee that a run ends,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "but they guarantee nothing about the quality of the result.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "For that we need validation at both ends of the run.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "Input validation checks the request before the first model call",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "and rejects anything the agent cannot process,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "so we do not pay for inference on a request that was bound to fail.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Output validation checks the result",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "before a downstream system uses it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Code can check a model’s answer only when the output is structured,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "usually as JSON, a standard format of named fields.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "A JSON Schema then defines the required fields,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "their data types and the allowed values.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "The schema check covers structure,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "and a second check compares the values with the original record.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "In our example, a discount request arrives with no account number,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "and input validation rejects it.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "Then the agent approves request three ten with an empty policy rule.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "Output validation blocks that one, because an approval",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "with no policy behind it will not survive an audit.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "Malformed output therefore never reaches the pricing system.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "A valid answer can still be a wrong one,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "so high-value decisions also need human approval.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The gate in code",
+      "tagline": "A single enforcement point before every step",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "In code, the allowlist,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "the limits and the approval rule become one gate,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "a function the harness calls before every step.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "We centralize them because a single enforcement point is hard",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "to bypass, and a policy change is one edit in one place.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "The gate runs four checks in order,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "and the first failure decides the result.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "First, it checks for eight steps or sixty seconds,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "and stops the run at either.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "Next, it projects the spend,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "adding the estimated cost of the next call to the total so far,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "and stops the run if that passes fifty cents.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "Then it checks the requested tool against the allowlist,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "and blocks anything else.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "Finally, it applies the approval threshold.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "Policy sends any discount above thirty percent to a person,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "so the gate hands back request three twenty-six,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "which asks for forty percent.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "That is human in the loop, a person deciding at a set point,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "and it is a correct outcome.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "Checks like these run in microseconds,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "and no prompt can override them.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "The thresholds set how much risk the business accepts,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c24",
+          "text": "so a business owner should approve them.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "The cost of a larger harness",
+      "tagline": "Better output, at a higher total cost of ownership",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "That gate is close to a minimal harness,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "and there is a constant temptation to extend it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "A larger harness can raise output quality,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "but every component adds inference cost,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "latency and a maintenance burden.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "Together these make up the total cost of ownership,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "what a system costs to run and maintain over its life.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "A component earns its place",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "when an observed failure shows that we need it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "Each one encodes an assumption about what the model cannot do alone,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "and a newer model can make that assumption obsolete.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "In March twenty twenty-six,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "Anthropic published a comparison on one request,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "an app for making small games.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "A single agent took twenty minutes and nine dollars,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "and the game did not respond to the player.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "A full harness took six hours and two hundred dollars,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "and the game was playable.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "That is one run of each on a superseded model,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "so treat it as an illustration.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "The cheaper run still delivered nothing usable, which is why cost per",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "completed task is a better metric than cost per run.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "Review the harness at every model upgrade,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "because a component the model no longer needs is overhead.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "The minimal control layer",
+      "tagline": "What an unattended agent needs before production",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "The control layer around the model is small,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "and each part of it answers a specific risk.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "When the input is complete and a person reviews the output,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "a prompt is enough.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "When an agent runs unattended,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "apply least privilege through an allowlist, cap its steps,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "its time and its cost, and validate what goes in and what comes out.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "Add components only",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "when an observed failure justifies the cost of ownership.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "If you do one thing before the first unattended run,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "set the budget limit.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "It takes a few lines of code,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "and it fixes the most that a run can spend.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "A harness contains the impact of a failed run,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "but it cannot tell us the failure rate,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "and a production decision needs that number.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c17",
+          "text": "To get it, we have to test the agent.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "A Simple Harness",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A harness is the control layer between a model and your systems,",
+          "dur": 5.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "and a prompt can do without one when a person reviews every output.",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "For an unattended agent, an allowlist enforces least privilege,",
+          "dur": 4.1,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "hard limits cap its steps, its time and its cost,",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and validation protects the downstream systems.",
+          "dur": 2.8,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We built this for a sales team’s discount requests,",
+          "dur": 4.1,
+          "beat": "The known card (Discount requests) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same design fits any agent that runs unattended.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any unattended agent"
+        },
+        {
+          "id": "outroc8",
+          "text": "When a run fails, it fails within budget, and the log shows why.",
+          "dur": 5.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"JSON\" is said as the name Jason. \"Schema\" is SKEE-muh. \"Python\" and \"Anthropic\" are read as plain English words.",
+    "Request numbers are read \"three ten\" and \"three twenty-six\". The tool names are spoken as words, \"get request\" and \"check policy\".",
+    "Money, times and counts are in words, \"fifty cents\", \"sixty seconds\". The date is \"March twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "JSON": "Jason"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

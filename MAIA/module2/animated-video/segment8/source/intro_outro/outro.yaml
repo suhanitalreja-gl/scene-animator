@@ -1,0 +1,33 @@
+points:
+  - head: Open, find, judge
+    body: The checker opens the page, finds the passage and judges its support.
+  - head: Plant errors and count
+    body: Wrong citations planted in saved reports show what the checker misses.
+  - head: Count false alarms too
+    body: Rejecting a correct citation can cost the report a true claim.
+  - head: Let the stakes decide
+    body: We remove an unconfirmed claim, flag it or hand it back to a person.
+
+known: Sustainability report
+unknown: Any cited report
+
+pronounce: {}
+
+cues:
+  - text: A citation checker opens the page, finds the passage,
+    show: p1
+  - text: and judges whether that passage supports the claim.
+  - text: We plant wrong citations in saved reports
+    show: p2
+  - text: and count how many it catches.
+  - text: We also count the correct ones it rejects.
+    show: p3
+  - text: When it cannot confirm a claim, the stakes decide
+    show: p4
+  - text: whether we remove it, flag it or hand it back.
+  - text: Our example was a company's sustainability report,
+    show: known
+  - text: and the same steps suit any report that cites its sources.
+    show: unknown
+  - text: We can now say how many planted errors the checker catches.
+    show: output

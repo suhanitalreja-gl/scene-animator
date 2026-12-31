@@ -1,0 +1,32 @@
+points:
+  - head: Only chunks come back
+    body: The search can return only the pieces we cut.
+  - head: Balance the size
+    body: Small chunks match closely, and large chunks keep more context.
+  - head: Keep headings attached
+    body: Splitting by section keeps a table with its heading.
+  - head: Test on real questions
+    body: Ask both indexes the same questions and count what each one finds.
+
+known: Benefits manual
+unknown: Any document set
+
+pronounce: {}
+
+cues:
+  - text: An agent can search only the chunks we cut from our documents.
+    show: p1
+  - text: Small chunks match a question closely,
+    show: p2
+  - text: and large chunks keep more of the context around it.
+  - text: Splitting by section keeps each table with its heading.
+    show: p3
+  - text: To choose a method, we ask both indexes the same questions
+    show: p4
+  - text: and count what each one finds.
+  - text: Our example was an HR benefits manual,
+    show: known
+  - text: and the same test works on contracts, product guides or policies.
+    show: unknown
+  - text: We can now choose how to cut documents by comparing real results.
+    show: output

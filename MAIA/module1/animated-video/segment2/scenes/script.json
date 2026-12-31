@@ -1,0 +1,1204 @@
+{
+  "title": "Foundations and Prompting for Agents: What an Agent Is",
+  "module": "Foundations and Prompting for Agents",
+  "segment": 2,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "What an Agent Is",
+      "tagline": "Two products carry the label, and one is agentic",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A product shortlist comes down to two systems,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "and both vendors call theirs an agent.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The first product takes a prompt, generates a response,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and waits for the next prompt.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "The second product takes a goal, calls other systems,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "checks what came back, and returns with the work complete.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "Only the second one is “agentic”,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "which means the model itself directs the work toward the goal.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "How far such a system can go",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "without a person steering each step is its “autonomy”.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "Autonomy is what an agent adds,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and it is also the source of the extra cost and the extra risk.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "A product without autonomy may still be the right purchase,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "but it has a different cost profile,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "different failure modes and different controls.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "The label therefore affects what we budget for and what we test.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "How do we tell, from the architecture, whether a product is an agent?",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Components first, then control flow and cost",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "To answer that question, we need the components of an agent",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "before we compare it with anything else.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define four terms: agent, loop, tool and memory.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "We then follow a tool call, to establish which component executes it",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "and where the permissions sit.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Next, we compare a chat,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "a fixed workflow and an agent on control flow,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "meaning what decides the order of the steps.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we decide when an agent justifies its token consumption",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "and its operational risk.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A model, a loop and tools",
+      "tagline": "The architecture that turns a model into an agent",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A chat assistant and an agent can run on the same large language",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "model, so the difference sits in the architecture built around it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "An “agent” is a model running in a loop, with access to tools,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "that chooses its own next step toward a goal.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "On its own, a model only performs inference:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "text goes in, generated text comes out, and the call ends.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "The architecture adds two components.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "The first is the “agentic loop”, code that calls the model repeatedly",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "until it meets a stopping condition.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "On each iteration the model reads the current state,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "meaning everything gathered so far, and picks an action.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Iteration is necessary because, in multi-step work,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "the correct fourth action depends on the result of the third.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The second component is the tool, a function the model can request,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "such as a database query or a draft email.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "Tools connect the model to live systems,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "so it can work with current data and take action.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "That raises the product’s value and its risk together,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "so ask any vendor which tools the model can call,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "and on which systems.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "Memory completes the set, and it depends on how tool calls work.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "The model requests, the runtime executes",
+      "tagline": "Every tool call passes through code you control",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Giving a model tools sounds like giving it direct access",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "to your systems, but the model never executes anything.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "It emits a tool call, also known as a function call:",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "a structured request that names the function",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "and supplies its arguments, such as an employee number.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The runtime, the application code around the model,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "receives that request.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "It executes the call against the system of record,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "the database the business treats as authoritative.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "Then it appends the result to the model’s context,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "and the model chooses its next action.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "Every step therefore divides three ways:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "the model requests, the runtime executes, and the result returns.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "That separation puts a control point between the decision",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "and the change in a live system.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "The runtime can enforce permissions, reject a call,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "or hold it at an approval gate until a person signs off.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Those controls are deterministic,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "which means the same rule applies every time,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "whatever the model generates.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "When a product claims to be safe,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "ask which controls the runtime enforces.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c23",
+          "text": "A rule that exists only in the prompt is a request,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c24",
+          "text": "and the model can miss it.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Stateless model, managed memory",
+      "tagline": "Short-term state for one run, long-term storage across runs",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Every tool result has to stay available for later steps,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and the model cannot hold it,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "because a model is stateless and retains nothing between calls.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "Memory is the state that the runtime stores",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "and puts back into the context window.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "There are two types.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "Short-term memory is the state of a single run,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "one execution from goal to finish.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The runtime logs each tool call and result,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "resends that history on every call, and discards it when the run ends.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "Long runs strain it: near the context limit,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "the runtime typically summarizes older history,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "and early instructions can drop out.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "Long-term memory persists across runs,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "usually in files or a database that the agent reaches through a tool.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "It is worth building only when one run should inform another,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "because stored data needs upkeep, access rules and a retention policy.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "A product that claims to remember should be able",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "to say what it stores, where, and for how long.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "That completes the definition of an agent: a model in a loop,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "with tools and memory, choosing its own next step toward a goal.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Control flow in a chat and a workflow",
+      "tagline": "Who picks the next step, the user or the code",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "A system can have every one of those components",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "and still not be an agent, because control flow is what classifies it.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "The test is one question: who picks the next step?",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "In a chat, the user does.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "The model generates one response,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "and execution stops until the next prompt.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "A person reviews every turn, so the risk is low,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "but throughput is limited to that person’s time.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "In a fixed workflow, a developer has already picked,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "and wrote the sequence into code.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "This is deterministic orchestration,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "the approach behind traditional workflow automation.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "A model may run inside a step, classifying a message for example,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "but it cannot add, skip or reorder steps.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "Cost is therefore predictable, and the system is easy to audit.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "A fixed workflow fails on edge cases,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "the inputs that fall outside the planned paths.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "Each one needs another rule, and the maintenance burden grows.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "A chat leaves control with the user,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "a fixed workflow puts it in code, and one option remains.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "An agent selects its own next step",
+      "tagline": "The model controls the flow while the run is live",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "The third option gives control flow to the model,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and that is the defining property of an agent.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "We supply a goal, a set of tools and some limits,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "and the model selects each step from the result of the last one.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "We accept less predictability",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "because some processes branch on what they find,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "and nobody can list every path at design time.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "Consider an IT team with nine hundred system access requests a month,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "and an agent with two read-only tools:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "one retrieves a request, and the other checks the access policy.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "On request one eighteen, the first call returns a contractor",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "who wants the customer database, with no manager approval on file.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "The missing approval makes the policy the next thing to check,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "so the agent calls the second tool.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "The policy requires manager approval for every contractor,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "so the agent stops and returns a refusal that cites the rule.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "A request for administrator rights would",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "end in escalation to a person.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "The tradeoff is testing.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "The same input can produce different runs,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "so a single demo says little about reliability,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "and we need pass rates across many cases.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The cost of autonomy",
+      "tagline": "About four times the token consumption of a chat",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Autonomy has a running cost,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and the first part of it is token consumption.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The runtime resends the history on every iteration,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "so input tokens compound as a run gets longer.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "In Anthropic’s own data from June twenty twenty-five,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "agents used about four times as many tokens as chats.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "That is one vendor’s internal data,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "so measure your own workload before you set a price or a margin.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Reliability is the second cost, because errors compound:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "an early wrong result feeds every later step.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "We therefore start with the simplest design that works,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "and move to an agent when one of three signs appears.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "The first is complex judgment.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "The second is a rule set that has become too hard to maintain.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "The third is heavy reliance on unstructured data,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "such as emails and documents.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "If every access request needed the same two checks in the same order,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "a fixed workflow would cost less.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "Choose an agent when the path varies by case,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "and that flexibility is worth the inference cost.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "What makes it an agent",
+      "tagline": "Four components, and one question about control flow",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "We can now classify any product sold as an agent,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "and one question is enough once we know the components.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "An agent is a model in a loop,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "iterating until it meets a stopping condition.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "Tools connect it to live systems,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "while the runtime executes each call and enforces permissions.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Memory lives outside the model,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "because the model is stateless and the runtime manages the state.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "A fixed workflow can include all of that,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "so control flow decides the classification.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "The user directs a chat, code directs a workflow,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "and the model directs an agent.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "At your next product review, ask who picks the next step.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "If the answer is code,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "expect lower inference cost and an easier audit.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "If the answer is the model, that choice happens inside the loop,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "and the loop is short enough to read.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "What an Agent Is",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "An agent is a model in a loop, iterating toward a goal.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "The model requests each tool call, and the runtime executes it,",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "so permissions and approvals sit in code.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "The model is stateless, so the runtime manages the memory.",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "And in an agent, the model controls the flow.",
+          "dur": 4.1,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We saw that on one access request with no approval,",
+          "dur": 4.5,
+          "beat": "The known card (One access request) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and it applies to any product sold as agentic.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any agentic product"
+        },
+        {
+          "id": "outroc8",
+          "text": "Once we know what picks the next step, we can estimate the cost",
+          "dur": 5.8,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        },
+        {
+          "id": "outroc9",
+          "text": "and decide which controls the system needs.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"Anthropic\" is read \"an THROP ik\". \"OpenAI\" is read \"open A I\".",
+    "Request numbers are read as spoken, \"request one eighteen\". Dates in spoken form, \"June twenty twenty-five\"."
+  ],
+  "pronounce": {
+    "Anthropic": "Anthropic",
+    "OpenAI": "open A I"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -1,0 +1,1396 @@
+{
+  "title": "Research and Reporting Agents: Finding the Right Passage",
+  "module": "Research and Reporting Agents",
+  "segment": 4,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Finding the Right Passage",
+      "tagline": "The answer was wrong because the page never arrived",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent can give a fluent,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "wrong answer while the correct page sits in its own index,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "the store of passages it searches.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The team reads the answer, blames the prompt and keeps rewriting it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "The answer stays wrong, because the model never received the page.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "The step that failed came earlier.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "We call it retrieval:",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "the search that picks a few passages out of thousands",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "and hands them to the model.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "The model works from those passages,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "so a page the search missed cannot inform the answer,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "however well we word the prompt.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "Good retrieval usually runs in stages,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "and each stage finds or sorts passages in a different way.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "So we need to know what each stage adds,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "and we need a way to settle one question.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "When an answer is wrong, did the search fail, or did the model?",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "What the search does, and how to check it",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "To tell those two failures apart, we first need",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "to know what the search does before the model writes anything.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We start by defining two terms, embedding and vector search,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "which together let an agent find passages by their meaning.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Next, we pair that with a search for exact words,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "because the two methods have different strengths.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Then we put the best passages first,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "so that the model reads the most useful ones.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we separate retrieval failures from answer failures,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "using a small test that shows which of the two we have to fix.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Embedding: meaning as numbers",
+      "tagline": "Texts with similar meanings sit close together",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "People rarely use the same words as the document they need,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "so a search needs some way to compare meanings.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "An embedding provides it.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "An embedding is a list of numbers that a model produces",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "from a piece of text, and those numbers represent what the text means.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "We can treat the numbers as a position on a map.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "Texts with similar meanings get similar numbers,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "so they sit close together,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "and texts about different things sit far apart.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "This matters because software can measure the distance between two",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "positions, and that distance tells it how closely two meanings match.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Consider three phrases from a factory’s maintenance work.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "“Halts partway” and “interrupted cycle” share no words,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "yet they can describe the same event, so they land close together.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "“Oil change schedule” is about something else, and it lands far away.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "Once every passage has a position,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "a search can find similar meanings by looking for the passages nearby.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Vector search finds the nearest",
+      "tagline": "The question gets a position, and the closest passages return",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Vector search turns the question into an embedding",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and returns the passages whose embeddings sit closest to it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "The work happens in two parts.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "Before anyone asks anything,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "an embedding model gives every passage its position,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "and the system stores those positions in the index.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "When a question arrives,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "the same model gives the question a position too,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "and the search returns the nearest passages, perhaps the closest five.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "The question and the passage do not have to share a single word,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "because the search compares only their positions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "Consider a maintenance technician",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "who asks an agent why the press halts partway and shows fault F-217.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "The manuals never say “halts partway”.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "They call it an interrupted cycle.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "Vector search still returns the pages on interrupted cycles,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "because the question and those pages describe the same behavior.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "So embeddings let people ask in their own words",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "and still reach the right pages.",
+          "dur": 2.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "When exact words found more",
+      "tagline": "One study compared both searches on financial documents",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "Searching by meaning looks like an upgrade on keyword search,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "the older method that ranks passages",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "by the exact words they share with the question.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "On some documents, though, the older method finds more.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "A study from April twenty twenty-six compared",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "the two on financial documents.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "Other researchers have yet to review it.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Each test question needed certain passages, and the study measured",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "what share of those passages appeared among the first five results.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "Keyword search found about sixty-four percent of them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "Search by meaning, using a commercial embedding model,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "found about fifty-nine percent.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "A probable reason is that financial questions depend on exact names,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "dates and figures, and keyword search looks for exact matches.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "This is one study of one kind of document,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "so we cannot conclude that keyword search wins everywhere.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "We can conclude that a search",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "by meaning alone may miss passages that exact words would find.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "When the same study ran both searches and merged the results,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "it found more than either one did alone.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Run both searches and merge",
+      "tagline": "Each search finds pages that the other one misses",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "The two kinds of search miss different things,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "so we run both on every question and combine what they return.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "Search by meaning is weak on codes, part numbers and names.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "An embedding represents the subject of a text.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "Two different fault codes have the same subject, a fault in a machine,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "so their embeddings are very similar",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and the search struggles to tell them apart.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "Keyword search finds a code easily,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "because it looks for the same characters.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "Its weakness is a page that describes the problem in other words.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "When both run, each search returns its own list,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "and the system merges the two lists and removes the duplicates.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "The price is a second index to build and maintain.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "In the technician’s case,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "search by meaning returns the pages on interrupted cycles,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "but it misses the page that names F-217.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "Keyword search finds that page,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "because the same code appears in the question and in the manual.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "Between them, the two searches have found what the technician needs.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "The merged list is long, however,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "and the most useful page could be anywhere in it.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Reranking the shortlist",
+      "tagline": "A second model puts the best passages first",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Reranking is a second pass over that merged list, our shortlist,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and it puts the most relevant passages first.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "The first search has to be fast,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "because it covers every passage in the index,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "and that speed makes it rough.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "It relies on positions and word lists that the system stored",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "before anyone asked this question.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "A reranker is a slower, more careful model.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "It reads the question and one passage together,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and it scores how well that passage answers that question.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "It does this for every passage on the shortlist.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "The system then sorts the passages by score",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "and gives only the best few to the model.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "In the technician’s case, several general pages on interrupted cycles",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "may come ahead of the page that names F-217.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "The reranker reads each one with the question,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "and the page about this fault moves to first place.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "Reranking has two limits.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "Every question now waits for one more model call,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "and we pay for that call.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "A reranker also sorts only what it receives,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "so it cannot recover a page that both searches missed.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Fewer passages missed",
+      "tagline": "Anthropic measured the misses as it added each stage",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Each stage we add should reduce the share of needed passages",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "that never reach the model, and we can measure whether it does.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "Anthropic published its own test of these stages on code,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "fiction and scientific papers.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "It measured the share of needed passages that were missing",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "from the first twenty results.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "The starting point was embeddings alone,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "which missed five point seven percent.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Anthropic then attached a short note to each passage, explaining",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "where it fits in its document, and ran keyword search as well.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "The misses fell to two point nine percent.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "With reranking added, they fell to one point nine percent,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "about a third of the starting figure.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "This is a company’s own test, on its own choice of documents",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "and with models from twenty twenty-four,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "so the gain on our documents may be different.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "The method is still the one to copy.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "We add one stage, measure the misses again,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "and keep the stage only when the improvement is worth its cost.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "Whoever approves the budget",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "for a search system can ask for that measurement.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Which step failed?",
+      "tagline": "Check the passages first, then judge the answer",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "Even a search with every stage in place will sometimes miss,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "so a wrong answer can have two different causes.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "A retrieval failure means",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "that the right passage never reached the model.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "An answer failure means that the passage did reach the model,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "and the model misread it, ignored it or claimed more than it says.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Both produce a wrong answer, but each needs its own repair.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "To tell them apart, we ask whether the right page was among",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "the passages the search returned.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "If the page is missing, we fix the search,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "for example by adding keyword search.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "If the page is there, we fix the answer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "by changing the prompt or the model.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "Suppose the technician’s agent searches by meaning alone",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "and gives the wrong cause for the fault,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "because the page on F-217 is missing from its passages.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "A new prompt cannot help, because the model never saw that page.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "So we check the passages first and judge the answer second.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "The measure for that first check is recall:",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "the share of the needed passages that the search returned.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "Count how often the page arrives",
+      "tagline": "A few lines of code measure the search on its own",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Recall gives us a number to compare each time we change the search.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "To measure it, we write a set of test questions, and someone",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "who knows the documents marks the correct page for each one.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "The code then does three things.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "First, it runs the search for each question",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "and keeps the top five pages.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "Second, it checks whether the marked page is among those five,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "and counts a hit when it is.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "Third, it divides the hits by the number of questions,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "and the result is the recall.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "Suppose we mark thirty questions on the technician’s manuals.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "Search by meaning alone returns the right page for nineteen of them.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "With keyword search and reranking added, that rises to twenty-six.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "The remaining four are retrieval failures.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "We then read the answers to the twenty-six,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "and three are wrong even though the model had the right page.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c17",
+          "text": "Those three are answer failures.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c18",
+          "text": "So seven questions still need work, and we know where each one goes.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c19",
+          "text": "Four go to the person who maintains the search,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c20",
+          "text": "and three go to the person who maintains the prompt.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What we established",
+      "tagline": "Find by meaning and by words, sort, then check",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "Embeddings let a search match by meaning,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "so people can ask in words the document never uses.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "Keyword search finds the codes and names that embeddings confuse,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "so we run both and merge the results.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "Reranking then reads each passage on the shortlist with the question",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "and puts the best ones first.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "Even so, the right page will sometimes be missing,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "so we check the passages before we judge the answer.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "If the page is missing, we repair the search.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "If it is there, we repair the prompt or change the model.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "One habit follows from this.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "When an answer is wrong,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "open the passages the model received before you change the prompt.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c14",
+          "text": "All of this assumes that the question needs a search,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c15",
+          "text": "and some questions need no search at all.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Finding the Right Passage",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A model cannot use a page that the search missed,",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc2",
+          "text": "so we search by meaning and by exact words.",
+          "dur": 4.1,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "A reranker then puts the most relevant passages first.",
+          "dur": 4.1,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "When an answer is wrong, we check the passages before the prompt,",
+          "dur": 5.3,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "and we measure recall on questions with a marked page.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "We worked through a technician’s question about a faulty press,",
+          "dur": 4.5,
+          "beat": "The known card (The press fault) appears top right"
+        },
+        {
+          "id": "outroc7",
+          "text": "and the same checks apply to any set of documents.",
+          "dur": 4.5,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any document set"
+        },
+        {
+          "id": "outroc8",
+          "text": "We then know whether to repair the search or the answer.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"F-217\" is read \"F two one seven\". \"Anthropic\" is read \"an THROP ik\".",
+    "Percentages, counts and years are written and read in words."
+  ],
+  "pronounce": {
+    "F-217": "F two one seven",
+    "Anthropic": "an-THROP-ik"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -138,7 +138,7 @@ The checker fails the build on the vocabulary below; the rule behind each list i
 
 **Design vocabulary stays in the plan.** Experience, gap, mechanism, click, landing, hand-off, takeaway, closing tip, module close, arc, beat, reversal and summary are how a segment is built. None is spoken as a name for what the narration is doing. The click happens in the listener's head; the narration states the changed meaning and moves on.
 
-**Production vocabulary never appears:** brief, briefs, the reconciliation file, provenance, MONITOR, "the slide says", "flagged on this slide", "verify", "before publishing", "the production build". If a sentence would only make sense to the person checking the video, delete it. The word brief in any sense trips the scan; say memo, summary or one-pager.
+**Production vocabulary never appears:** brief, briefs, the reconciliation file, provenance, MONITOR, "the slide says", "flagged on this slide", "verify", "before publishing", "the production build". If a sentence would only make sense to the person checking the video, delete it. The word brief in any sense trips the scan; say memo, summary or one-pager. The one exception is a phrase the program itself teaches, listed in the profile's `taught_terms` and always spoken in full.
 
 **Segments have no numbers.** Refer back by content ("earlier, when the policy paragraph came back with invented detail") or by title, never "segment three". "This segment", "the next segment" and "the previous segment" are fine unless the profile bans the word "segment".
 

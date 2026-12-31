@@ -1,0 +1,286 @@
+profile: maia
+module: Research and Reporting Agents
+segment: 4
+title: Finding the Right Passage
+topic: "Embeddings, vector search and reranking: finding passages by meaning as well as keywords; putting the most relevant passages first; telling a retrieval failure from an answer failure"
+example: "press fault F-217 in the maintenance manuals"
+learning_outcomes:
+  - "Explain what embeddings and reranking each add (finding passages by meaning, then putting the most relevant first), and check whether retrieval returned the right passages before judging the answer (supported by all three briefs)"
+description: What each stage of search adds, and how to tell whether the search or the answer is at fault.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"F-217" is read "F two one seven". "Anthropic" is read "an THROP ik".'
+  - Percentages, counts and years are written and read in words.
+pronounce:
+  F-217: "F two one seven"
+  Anthropic: "an-THROP-ik"
+slides:
+  - layout: cover
+    title: Finding the Right Passage
+    tagline: The answer was wrong because the page never arrived
+    idea: An answer card is marked wrong; a person edits the prompt again and again while the right page sits unseen in the index
+    labels: [Wrong answer, Prompt, Right page, Never retrieved]
+    narration: >
+      An agent can give a fluent, wrong answer while the correct page sits in its own index, the store of passages it
+      searches. The team reads the answer, blames the prompt and keeps rewriting it. The answer stays wrong, because
+      the model never received the page. The step that failed came earlier. We call it retrieval: the search that
+      picks a few passages out of thousands and hands them to the model. The model works from those passages, so a page
+      the search missed cannot inform the answer, however well we word the prompt. Good retrieval usually runs in
+      stages, and each stage finds or sorts passages in a different way. So we need to know what each stage adds, and
+      we need a way to settle one question. When an answer is wrong, did the search fail, or did the model?
+    sources:
+      - claim: A retrieval miss can produce a confident wrong answer, and rewriting the prompt does not repair it
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/pdf/2604.01733
+        date: 2026-12-31
+  - layout: agenda
+    title: What this video covers
+    tagline: What the search does, and how to check it
+    idea: Numbered chips appear as each item is spoken; the first item shows its two terms as pills
+    labels: [Define the terms, Pair both searches, Best passages first, Separate the failures]
+    bullets:
+      - Define embedding and vector search
+      - Pair meaning with exact words
+      - Put the best passages first
+      - Separate retrieval failures from answer failures
+    narration: >
+      To tell those two failures apart, we first need to know what the search does before the model writes anything. We
+      start by defining two terms, embedding and vector search, which together let an agent find passages by their
+      meaning. Next, we pair that with a search for exact words, because the two methods have different strengths. Then
+      we put the best passages first, so that the model reads the most useful ones. Finally, we separate retrieval
+      failures from answer failures, using a small test that shows which of the two we have to fix.
+  - layout: definition
+    title: "Embedding: meaning as numbers"
+    tagline: Texts with similar meanings sit close together
+    idea: The term appears, then short phrases settle on a map, and the two that mean the same thing land close together
+    labels: [Embedding, Similar meaning, Close together, Halts partway, Interrupted cycle, Oil change schedule]
+    narration: >
+      People rarely use the same words as the document they need, so a search needs some way to compare meanings. An
+      embedding provides it. An embedding is a list of numbers that a model produces from a piece of text, and those
+      numbers represent what the text means. We can treat the numbers as a position on a map. Texts with similar
+      meanings get similar numbers, so they sit close together, and texts about different things sit far apart. This
+      matters because software can measure the distance between two positions, and that distance tells it how closely
+      two meanings match. Consider three phrases from a factory's maintenance work. “Halts partway” and “interrupted
+      cycle” share no words, yet they can describe the same event, so they land close together. “Oil change schedule”
+      is about something else, and it lands far away. Once every passage has a position, a search can find
+      similar meanings by looking for the passages nearby.
+    sources:
+      - claim: An embedding is a list of numbers that places texts of similar meaning close together
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://docs.voyageai.com/docs/quickstart-tutorial
+        date: 2026-12-31
+      - claim: Illustrative case; the three maintenance phrases and their positions are invented for teaching
+        refs: [segment-plan]
+  - layout: process
+    title: Vector search finds the nearest
+    tagline: The question gets a position, and the closest passages return
+    idea: The question becomes a point on the map, a circle widens around it, and the nearest passages light up
+    labels: [Question, Nearest passages, Interrupted cycle]
+    narration: >
+      Vector search turns the question into an embedding and returns the passages whose embeddings sit closest to it.
+      The work happens in two parts. Before anyone asks anything, an embedding model gives every passage its position,
+      and the system stores those positions in the index. When a question arrives, the same model gives the question a
+      position too, and the search returns the nearest passages, perhaps the closest five. The question and the passage
+      do not have to share a single word, because the search compares only their positions. Consider a maintenance
+      technician who asks an agent why the press halts partway and shows fault F-217. The manuals never say “halts
+      partway”. They call it an interrupted cycle. Vector search still returns the pages on interrupted cycles, because
+      the question and those pages describe the same behavior. So embeddings let people ask in their own words and
+      still reach the right pages.
+    sources:
+      - claim: Vector search embeds the question the same way as the stored passages and returns the closest ones
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+      - claim: Illustrative case; a technician asks about a press that halts partway and shows fault F-217, and the manuals call it an interrupted cycle
+        refs: [segment-plan]
+  - layout: comparison
+    title: When exact words found more
+    tagline: One study compared both searches on financial documents
+    idea: Two bars on the same financial documents; exact-word search stands above search by meaning
+    labels: [Search by meaning, Exact words, Financial documents, 59 percent, 64 percent]
+    narration: >
+      Searching by meaning looks like an upgrade on keyword search, the older method that ranks passages by the exact
+      words they share with the question. On some documents, though, the older method finds more. A study from April twenty twenty-six compared the two on financial documents. Other researchers have yet to review it. Each test question needed certain passages, and the study measured what share of those passages appeared among the first five results. Keyword search found about sixty-four percent of
+      them. Search by meaning, using a commercial embedding model, found about fifty-nine percent. A probable reason is
+      that financial questions depend on exact names, dates and figures, and keyword search looks for exact matches.
+      This is one study of one kind of document, so we cannot conclude that keyword search wins everywhere. We can
+      conclude that a search by meaning alone may miss passages that exact words would find. When the same study ran
+      both searches and merged the results, it found more than either one did alone.
+    sources:
+      - claim: "Keyword search beat a commercial embedding model on financial documents, Recall@5 of 0.644 against 0.587 (spoken as about 64 and 59 percent; preprint, April 2026)"
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/pdf/2604.01733
+        date: 2026-12-31
+        monitor: true
+      - claim: Running both searches and merging the lists raised Recall@5 to 0.695 in the same preprint
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/pdf/2604.01733
+        date: 2026-12-31
+        monitor: true
+      - claim: The probable reason is our inference from the finding that embeddings blur exact strings; the study is not cited as testing it
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+      - claim: Search finds passages by meaning as well as by keywords
+        refs: [research-brief-claude, research-brief-gemini]
+        contradiction: "chatgpt says embeddings find passages by meaning, \"not just keyword matches\", and reports no conflict."
+        side_taken: meaning plus keywords, as reconciliation section 4 records; the topic line was reworded to match
+  - layout: process
+    title: Run both searches and merge
+    tagline: Each search finds pages that the other one misses
+    idea: The question goes down two paths, one by meaning and one by exact words; F-217 is caught on the second, and the two lists merge into one
+    labels: [By meaning, By exact words, Fault F-217, Merged list]
+    narration: >
+      The two kinds of search miss different things, so we run both on every question and combine what they return.
+      Search by meaning is weak on codes, part numbers and names. An embedding represents the subject of a text. Two different fault codes have the same subject, a fault in a machine, so their embeddings are very similar and the search struggles to tell them apart. Keyword search
+      finds a code easily, because it looks for the same characters. Its weakness is a page that describes the problem
+      in other words. When both run, each search returns its own list, and the system merges the two lists and removes
+      the duplicates. The price is a second index to build and maintain. In the technician's case, search by meaning
+      returns the pages on interrupted cycles, but it misses the page that names F-217. Keyword search finds that page,
+      because the same code appears in the question and in the manual. Between them, the two searches have found what
+      the technician needs. The merged list is long, however, and the most useful page could be anywhere in it.
+    sources:
+      - claim: Embeddings blur identifiers and codes, keyword search finds the exact string, and the two lists are merged and deduplicated
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+      - claim: Running both searches needs one extra index
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+      - claim: Illustrative case; search by meaning misses the page that names F-217 and keyword search finds it
+        refs: [segment-plan]
+  - layout: process
+    title: Reranking the shortlist
+    tagline: A second model puts the best passages first
+    idea: A merged stack passes a reader that holds the question beside each passage; the page that answers it climbs to the top and the rest fall away
+    labels: [Shortlist, Reranker, Best passage first]
+    narration: >
+      Reranking is a second pass over that merged list, our shortlist, and it puts the most relevant passages first. The first search
+      has to be fast, because it covers every passage in the index, and that speed makes it rough. It relies on positions and word lists that the system stored before anyone asked this question. A reranker is a slower, more careful model.
+      It reads the question and one passage together, and it scores how well that passage answers that question. It
+      does this for every passage on the shortlist. The system then sorts the passages by score and gives only the best
+      few to the model. In the technician's case, several general pages on interrupted cycles may come ahead of the
+      page that names F-217. The reranker reads each one with the question, and the page about this fault moves to
+      first place. Reranking has two limits. Every question now waits for one more model call, and we pay for that
+      call. A reranker also sorts only what it receives, so it cannot recover a page that both searches missed.
+    sources:
+      - claim: A reranker reads the question and each shortlisted passage together, scores the pair and puts the most relevant first
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://docs.cohere.com/reference/rerank
+        date: 2026-12-31
+      - claim: Each query adds a reranker call and latency
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+      - claim: A reranker cannot recover a passage that the first search missed
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/pdf/2604.01733
+        date: 2026-12-31
+      - claim: Illustrative case; the page that names F-217 moves to first place after reranking
+        refs: [segment-plan]
+  - layout: number
+    title: Fewer passages missed
+    tagline: Anthropic measured the misses as it added each stage
+    idea: One bar of missed passages shrinks as each stage is added, from 5.7 percent to 2.9 percent to 1.9 percent
+    labels: [Passages missed, Embeddings alone, Notes and keywords added, Reranking added]
+    narration: >
+      Each stage we add should reduce the share of needed passages that never reach the model, and we can measure
+      whether it does. Anthropic published its own test of these stages on code, fiction and scientific papers. It
+      measured the share of needed passages that were missing from the first twenty results. The starting point was
+      embeddings alone, which missed five point seven percent. Anthropic then attached a short note to each passage,
+      explaining where it fits in its document, and ran keyword search as well. The misses fell to two point nine
+      percent. With reranking added, they fell to one point nine percent, about a third of the starting figure. This is a company's own test, on its own choice of documents and with models from twenty twenty-four, so the gain on our documents may be different. The method is
+      still the one to copy. We add one stage, measure the misses again, and keep the stage only when the improvement
+      is worth its cost. Whoever approves the budget for a search system can ask for that measurement.
+    sources:
+      - claim: "Share of relevant chunks missing from the top 20 fell from 5.7% (embeddings alone) to 2.9% (contextual embeddings and keyword search) to 1.9% (reranking), a 67% reduction, in Anthropic's own test on 2024 models"
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+        monitor: true
+      - claim: Contextual embeddings alone gave 3.7%; the narration combines that step with keyword search and names the note attached to each passage
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+        monitor: true
+      - claim: Independent work found smaller gains from notes of this kind (behind "our documents may show a smaller gain")
+        refs: [research-brief-claude]
+        url: https://arxiv.org/pdf/2610.10170
+        date: 2026-12-31
+  - layout: process
+    title: Which step failed?
+    tagline: Check the passages first, then judge the answer
+    idea: A wrong answer meets one question, whether the right page was retrieved; the path splits toward the search or toward the prompt
+    labels: [Wrong answer, "Page retrieved?", Fix the search, Fix the answer]
+    narration: >
+      Even a search with every stage in place will sometimes miss, so a wrong answer can have two different causes. A
+      retrieval failure means that the right passage never reached the model. An answer failure means that the passage
+      did reach the model, and the model misread it, ignored it or claimed more than it says. Both produce a wrong
+      answer, but each needs its own repair. To tell them apart, we ask whether the right page was among the passages
+      the search returned. If the page is missing, we fix the search, for example by adding keyword search. If the page
+      is there, we fix the answer, by changing the prompt or the model. Suppose the technician's agent searches by meaning alone and gives the wrong cause for the fault, because the page on F-217 is missing from its passages. A new prompt cannot help, because the model never saw
+      that page. So we check the passages first and judge the answer second. The measure for that first check is
+      recall: the share of the needed passages that the search returned.
+    sources:
+      - claim: A retrieval failure and an answer failure are different faults with different fixes, and retrieval is checked first
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/pdf/2307.03172
+        date: 2026-12-31
+      - claim: Recall at k is the fraction of relevant passages that appear in the first k results
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/pdf/2604.01733
+        date: 2026-12-31
+      - claim: Illustrative case; the agent gives the wrong cause for the fault because the page on F-217 was not retrieved
+        refs: [segment-plan]
+  - layout: excerpt
+    title: Count how often the page arrives
+    tagline: A few lines of code measure the search on its own
+    idea: Seven lines of code count how often the right page is in the top five; the score moves from 19 to 26 of 30, then the leftovers split into 4 and 3
+    labels: [Marked questions, Top five, Count the hits, 19 of 30, 26 of 30, 4 retrieval failures, 3 answer failures]
+    # The exact lines shown on screen.
+    code: |
+      def recall_at_5(tests, search):
+          hits = 0
+          for t in tests:
+              top_five = search(t["question"])[:5]
+              if t["correct_page"] in top_five:
+                  hits += 1
+          return hits / len(tests)
+    narration: >
+      Recall gives us a number to compare each time we change the search. To measure it, we write a set of test
+      questions, and someone who knows the documents marks the correct page for each one. The code then does three
+      things. First, it runs the search for each question and keeps the top five pages. Second, it checks whether the
+      marked page is among those five, and counts a hit when it is. Third, it divides the hits by the number of
+      questions, and the result is the recall. Suppose we mark thirty questions on the technician's manuals. Search by
+      meaning alone returns the right page for nineteen of them. With keyword search and reranking added, that rises to
+      twenty-six. The remaining four are retrieval failures. We then read the answers to the twenty-six, and three are
+      wrong even though the model had the right page. Those three are answer failures. So seven questions still need
+      work, and we know where each one goes. Four go to the person who maintains the search, and three go to the person
+      who maintains the prompt.
+    sources:
+      - claim: The code counts how often the labelled passage appears in the top k results, before any answer is judged
+        refs: [research-brief-claude]
+      - claim: Illustrative case; 30 marked questions, 19 found by meaning alone, 26 with keyword search and reranking, 4 retrieval failures, 3 answer failures, 23 right
+        refs: [segment-plan]
+  - layout: summary
+    title: What we established
+    tagline: Find by meaning and by words, sort, then check
+    idea: The points build one per line, then all stay lit for the hand-off; the F-217 page is the small anchor
+    labels: [Meaning finds paraphrases, Exact words find codes, Rerank the shortlist, Check passages before answers]
+    bullets:
+      - Meaning finds paraphrases
+      - Exact words find codes
+      - Rerank the shortlist
+      - Check passages before answers
+    narration: >
+      Embeddings let a search match by meaning, so people can ask in words the document never uses. Keyword search finds
+      the codes and names that embeddings confuse, so we run both and merge the results. Reranking then reads each
+      passage on the shortlist with the question and puts the best ones first. Even so, the right page will sometimes
+      be missing, so we check the passages before we judge the answer. If the page is missing, we repair the search. If
+      it is there, we repair the prompt or change the model. One habit follows from this. When an answer is wrong, open
+      the passages the model received before you change the prompt. All of this assumes that the question needs a search,
+      and some questions need no search at all.
+    sources:
+      - claim: Recap of scenes 3 to 10; the fault F-217 page is the illustrative case's anchor
+        refs: [segment-plan]

@@ -1,0 +1,11 @@
+INTRO: Answers From Your Documents
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: direct and formal, a practitioner briefing colleagues. "RAG" is said as the word "rag".
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A support agent answers a question about warranty terms it has never seen, and a customer receives a wrong promise.
+3. The approach: RAG gives the agent the documents when someone asks. The video follows one dishwasher warranty question, then one the documents do not cover.
+
+SCRIPT (as spoken)
+Hi everyone. A support agent that has never seen your warranty terms will still answer a question about them. It describes what is usual in the industry, and a customer may receive a promise that the company never made. Retrieval-augmented generation, or RAG, gives the agent your own documents when someone asks a question. In this video, we follow one question about a dishwasher warranty to its cited answer. Then we ask a question that the documents do not cover.

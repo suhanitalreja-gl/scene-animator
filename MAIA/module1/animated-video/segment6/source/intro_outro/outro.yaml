@@ -1,0 +1,31 @@
+points:
+  - head: Goal, then context
+    body: State the outcome, then ground the agent in named sources.
+  - head: Pass or fail criteria
+    body: Two reviewers reach the same verdict on every success criterion.
+  - head: A stop and a hand-back
+    body: The prompt says when a run ends and which cases escalate.
+  - head: Version every change
+    body: Each version has a reason and passes a regression test.
+
+known: Supplier review agent
+unknown: Any delegated workflow
+
+pronounce: {}
+
+cues:
+  - text: A production prompt starts with the goal and the context behind it,
+    show: p1
+  - text: so the agent works from named sources of truth.
+  - text: Success criteria pass or fail, so two reviewers reach one verdict.
+    show: p2
+  - text: The stopping condition ends the run, and the hand-back escalates.
+    show: p3
+  - text: Every edit becomes a version, with a reason and a regression test.
+    show: p4
+  - text: We built that for one supplier review agent,
+    show: known
+  - text: and the same structure holds for any delegated workflow.
+    show: unknown
+  - text: When behavior shifts, we can trace the change and roll it back.
+    show: output

@@ -1,0 +1,33 @@
+points:
+  - head: Plan before searching
+    body: Give each smaller question a place to look and a test for done.
+  - head: Read the full page
+    body: A preview can leave out the sentence that changes the answer.
+  - head: Cite while reading
+    body: Save the address of the passage together with the claim.
+  - head: Three ways to stop
+    body: The agent answers, says what is missing, or asks a person.
+
+known: Forty sales accounts
+unknown: Any open question
+
+pronounce: {}
+
+cues:
+  - text: A research agent plans first,
+    show: p1
+  - text: so each smaller question has a place to look and a test for done.
+  - text: It reads the full page, because a preview can leave out
+    show: p2
+  - text: the sentence that changes the answer.
+  - text: It saves each claim with the address of its passage.
+    show: p3
+  - text: The run ends when the agent answers, says what is missing,
+    show: p4
+  - text: or hands the question to a person.
+  - text: Our example was forty sales accounts,
+    show: known
+  - text: and the same steps apply to any open question.
+    show: unknown
+  - text: We can open the page behind each claim and check it.
+    show: output

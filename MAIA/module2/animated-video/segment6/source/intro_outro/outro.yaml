@@ -1,0 +1,37 @@
+# The outro: the last scene of the video. Rules: references/intro-outro.md.
+module: Research and Reporting Agents
+segment: 6
+video_title: The Research Brief
+
+points:
+  - head: Write four limits
+    body: Set the question, source authority, time window and exclusions.
+  - head: Know what is enforced
+    body: A tool can enforce allowed sites, and a date is often only a request.
+  - head: Check before answering
+    body: Check the publisher, the date and the exclusions on every page.
+  - head: Read, never obey
+    body: Treat every web page as text to read, never as an instruction.
+
+known: Charger grant search
+unknown: Any open web question
+
+pronounce: {}
+
+cues:
+  - text: A research brief sets four limits before an agent searches the web.
+    show: p1
+  - text: The search tool can enforce a list of allowed sites,
+    show: p2
+  - text: and a date in the prompt is often only a request.
+  - text: So we check the publisher, the date and the exclusions
+    show: p3
+  - text: before the agent answers.
+  - text: We treat every page as text to read, never as an instruction.
+    show: p4
+  - text: We did this on a search for charger grants,
+    show: known
+  - text: and the same four lines suit any open question.
+    show: unknown
+  - text: The answer then rests on pages we have checked.
+    show: output

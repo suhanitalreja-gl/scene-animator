@@ -1,0 +1,28 @@
+points:
+  - head: Supply private facts
+    body: The model never saw your documents, so the prompt has to include them.
+  - head: Index before anyone asks
+    body: Cut each document into passages and tag every one with its section.
+  - head: Write the rule
+    body: Tell the model to answer from the passages and cite the section.
+  - head: Allow "not in the documents"
+    body: The agent should say when the documents do not answer the question.
+known: Dishwasher warranty
+unknown: Any set of documents
+pronounce: {}
+cues:
+  - text: A model never saw your private documents in training,
+  - text: so the prompt has to include the passages it needs.
+    show: p1
+  - text: We cut and tag those passages before anyone asks a question,
+    show: p2
+  - text: and we tell the model to cite the section behind every claim.
+    show: p3
+  - text: When the documents have no answer, the agent should say so.
+    show: p4
+  - text: We followed these steps for one dishwasher warranty,
+    show: known
+  - text: and they work the same way for contracts, policies and manuals.
+    show: unknown
+  - text: The reader can now open the cited section and check the answer.
+    show: output

@@ -1,0 +1,302 @@
+profile: maia
+module: Foundations and Prompting for Agents
+segment: 5
+example: property repair requests
+title: Task or Goal
+topic: "Task against goal: one-off prompts against long-running delegated work; TCR for tasks and GCS for goals; labelling your own work as one or the other"
+learning_outcomes:
+  - "Understand the difference between a task and a goal, and why task-oriented work suits a TCR (Task-Context-Result) prompt while goal-oriented agentic work needs GCS (Goal-Context-Success) (difference supported or partly supported; TCR and GCS have no source outside the programme)"
+description: How to classify work as a task or a goal, which prompt pattern specifies each, and what a wrong classification costs.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"TCR" is read as letters, "T C R". "GCS" is read as letters, "G C S".'
+  - Numbers, percentages, amounts and years are written in words and read as written. 
+pronounce:
+  TCR: T C R
+  GCS: G C S
+slides:
+  - layout: cover
+    title: Task or Goal
+    tagline: "Two requests to one AI system, two kinds of delegation"
+    idea: "Two work requests reach one AI system; the first returns a finished one-page summary at once, the second branches into open paths with no finish marked."
+    labels: [Contract summary, Dispute backlog, AI system]
+    narration: >
+      Two requests reach the same AI system on one working day.
+      The first asks for a one-page summary of a contract, and the second asks the system to clear a backlog of supplier disputes.
+      The first is a task: one deliverable, and one person who reviews it.
+      The second is a goal: an outcome, with the method delegated to the system.
+      Both can arrive as a single sentence, and that similarity carries a risk.
+      For the contract, a one-shot prompt is usually enough, meaning one request and one response.
+      For the disputes, that same sentence is underspecified: it does not say what counts as resolved, which decisions need a person, or when the run should end.
+      The output may still read well, so the gap can stay hidden until someone audits the work.
+      How do we tell a task from a goal, and what specification does each one need?
+
+  - layout: agenda
+    title: What this video covers
+    tagline: "Classify the work, then specify it"
+    idea: "Numbered chips appear as each item is spoken; the first item lists task and goal as pills."
+    labels: [Task and goal, Supervised or delegated, Two prompts, One question]
+    bullets:
+      - Define task and goal
+      - Compare supervised work with delegated work
+      - Build a TCR prompt and a GCS prompt
+      - Classify work with one question
+    narration: >
+      Classification comes first, because the type of work sets how much specification the prompt has to carry.
+      We start by defining a task and a goal.
+      We then compare supervised work with delegated work, and establish who checks the output in each.
+      Next, we build a prompt for both.
+      TCR stands for task, context, result, and GCS stands for goal, context, success.
+      Finally, we classify a few workloads with one question, and see what a wrong classification costs in tokens and reliability.
+
+  - layout: comparison
+    title: "Task and goal, defined"
+    tagline: "Known steps to a deliverable, or an open route to an outcome"
+    idea: On one card a list of repair requests becomes a table by a known route; on the other a month of repair requests must reach a finished state by a route nobody has drawn.
+    labels: [Task, Goal, Known steps, Open route]
+    narration: >
+      The dividing line between a task and a goal is how much of the work you can specify before it starts.
+      A task has a defined deliverable and known steps, so its scope is fixed in advance.
+      A goal is an outcome with an open route: you can state the end condition, but the steps depend on what the work turns up.
+      For a goal, an agent plans those steps.
+      An agent is a model in a loop, with tools and memory, that chooses its own next step.
+      You are granting it autonomy, the authority to make decisions during the run.
+      The distinction reaches the budget as well.
+      A task has a predictable cost per run, while a goal’s token consumption varies with the number of steps the agent decides to take.
+      Consider a property management team that handles twelve hundred repair requests a month.
+      Converting an export of those requests into a table is a task, because every row gets the same treatment.
+      Bringing every repair request that month to a decision is a goal, because the exceptions set the path.
+      One request has no unit number, another exceeds a cost limit, and the agent learns that only by looking each one up.
+    sources:
+      - claim: A task is a bounded piece of work with a known output and steps you could describe; a goal is an outcome with an open route
+        refs: [prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/research/harness-design-long-running-apps
+        date: 2026-12-28
+        contradiction: 'research-brief-openai: "a *goal* is a broader, ongoing mission (e.g. “Improve department efficiency”)"'
+        side_taken: A goal is an outcome with an end you can state, as in the seed and the other two briefs; an ongoing mission with no stated end is the vague wish of scene 8.
+      - claim: An agent takes a step, reads what came back and decides the next step
+        refs: [research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/engineering/building-effective-agents
+        date: 2026-12-28
+      - claim: A property management team handles 1,200 repair requests a month (illustrative case, introduced with "picture")
+        refs: [segment5]
+      - claim: A single prompt has the lowest and most predictable cost; an agent's cost varies across turns
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-28
+
+  - layout: process
+    title: "Who checks the work"
+    tagline: "Supervised tasks get human review, and agents need a check"
+    idea: "A short job runs under a reviewer’s eye and ends; a long-running one continues past the point where the reviewer has left."
+    labels: [Supervised, Unattended, Who checks]
+    narration: >
+      Autonomy also moves the quality check, because a long-running agent keeps working after its user has stopped watching.
+      A task runs as a one-shot prompt.
+      The model responds in a single pass, a person reviews the output, and a weak prompt costs one more attempt.
+      A goal is delegated work, in which the agent calls tools and reads results over many steps, often unattended.
+      The agent therefore has to check the output along the way, through self-verification: it tests its own work against criteria you supplied.
+      Without those criteria, its only signal is its own impression that the work is complete, so it stops when the work looks done, whether or not the output is correct.
+      For our property team, human review covers one table easily.
+      Reviewing twelve hundred decisions line by line does not scale, so each one needs a check the agent can run.
+      That puts reliability in the hands of whoever writes the criteria.
+      When you assess an agent product, ask what the agent checks itself against, and who signs off the result.
+    sources:
+      - claim: What divides the two is how long the work runs unwatched, and who checks it
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/best-practices
+        date: 2026-12-28
+      - claim: A task prompt runs in a single pass; a goal prompt in an agent loop tests each result against success criteria and stopping triggers
+        refs: [research-brief-gemini, research-brief-openai]
+        url: https://www.honeyhive.ai/learn/prompt-engineering-techniques
+        date: 2026-12-28
+      - claim: Without a check it can run, the model has only its own impression that the work is complete
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/best-practices
+        date: 2026-12-28
+      - claim: '"Claude stops when the work looks done." (Anthropic, Claude Code documentation)'
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/best-practices
+        date: 2026-12-28
+      - claim: Twelve hundred decisions a month (illustrative case)
+        refs: [segment5]
+      - claim: Before leaving a run alone, settle what counts as done, how the agent checks itself and who signs off the result
+        refs: [research-brief-claude]
+        url: https://code.claude.com/docs/en/best-practices
+        date: 2026-12-28
+
+  - layout: excerpt
+    title: "TCR, a prompt for a task"
+    tagline: "Specify the deliverable so a reviewer can accept or reject it"
+    idea: A three-block prompt for one table of repair requests (its lines are in bullets); callouts light Task, Context and Result as each is spoken.
+    labels: [Task, Context, Result]
+    bullets:
+      - TASK
+      - List every repair estimated above $800 in this month’s requests file.
+      - CONTEXT
+      - Use the requests file and nothing else.
+      - The table goes to the manager who decides these repairs.
+      - RESULT
+      - One table, with one row per repair.
+      - Columns for request number, unit and estimate.
+      - Every estimate matches the requests file.
+    narration: >
+      Human review works when we specify the deliverable precisely, and a task prompt exists to do that.
+      TCR has three blocks.
+      The task block states the instruction, and the wording counts, because current models follow instructions literally.
+      Ask whether the model can suggest changes, and it returns suggestions.
+      The context block supplies what the model cannot infer: the input file, the constraints, and who uses the output.
+      The result block defines the deliverable and its acceptance criteria, the conditions it has to meet before sign-off.
+      A task prompt rarely needs a stopping rule, because the run ends when the model returns the deliverable.
+      For the property team, the task is to list every repair estimated above eight hundred dollars in this month’s file.
+      The context is that file alone, and the manager who decides those repairs.
+      The result is one row per repair, with request number, unit and estimate, and every estimate matching the file.
+      TCR keeps the scope tight: one model call does the work, one person reviews it, and there is no agent to build or maintain.
+    sources:
+      - claim: TCR is Task, Context, Result
+        refs: [prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai]
+        contradiction: 'prompt-template-seed names the third block "SUCCESS CRITERIA" for both kinds of prompt'
+        side_taken: Taught as Result, the exact output with its checks, which keeps the seed's idea of a checkable third block under the name in the learning outcome.
+      - claim: The pattern is stated directly as practice
+        refs: [prompt-template-seed, research-brief-claude, research-brief-gemini]
+        contradiction: 'research-brief-gemini: "neither TCR nor GCS is an external vendor or peer-reviewed prompting standard"'
+        side_taken: Narration states the pattern as practice and claims no outside standard; the status is held here and in the learning outcome.
+      - claim: Models follow instructions literally, so "can you suggest changes" gets suggestions and "change this function" gets changes
+        refs: [prompt-template-seed]
+      - claim: A task prompt rarely needs a stopping condition, because the task is the boundary
+        refs: [prompt-template-seed, research-brief-gemini]
+        contradiction: 'research-brief-claude: "vendors ask small tasks for a done condition as well"'
+        side_taken: The seed's "rarely" is kept, and the Result block carries the checks that say when the output is right.
+      - claim: Repairs estimated above $800 go to a person (illustrative policy)
+        refs: [segment5]
+
+  - layout: excerpt
+    title: "GCS, a prompt for a goal"
+    tagline: "Specify the outcome, the stop and the escalation"
+    idea: A three-block prompt for the month's repair requests (its lines are in bullets); callouts light Goal, the stop, the hand-back, Context and Success as each is spoken.
+    labels: [Goal, Stop, Hand back, Context, Success]
+    bullets:
+      - GOAL
+      - "Every repair request this month has a decision: approve, decline or hand back."
+      - Stop when every request has a decision.
+      - Hand back any repair above $800.
+      - CONTEXT
+      - Use the repair policy and the requests file.
+      - Two tools, both read-only. Never book a contractor.
+      - SUCCESS
+      - Each request has one decision and names its policy rule.
+      - Every repair above $800 went to a person.
+      - The run stopped once every request had a decision.
+    narration: >
+      An unattended agent needs limits on its autonomy, and a goal prompt has to state them.
+      GCS has three blocks.
+      The goal block states the end condition, then adds two controls.
+      The stopping condition is the rule that ends the run, because without one an agent may quit early or keep consuming tokens.
+      The hand-back trigger is the escalation rule: it names the cases the agent passes to a person.
+      The context block sets the constraints: the policy, the files and the tools the agent may call.
+      The success block lists acceptance criteria as yes or no checks, and it restates both controls, so the agent tests them too.
+      For the property team, the goal is a decision on every repair request: approve, decline or hand back.
+      The run stops when every request has one, and any repair above eight hundred dollars goes to a person, such as a water heater replacement at fourteen hundred.
+      The context is the repair policy, the requests file and two read-only tools.
+      Success is one decision per request, with the policy rule behind it.
+      You design the exception handling before the run, and human review goes where the financial risk is.
+    sources:
+      - claim: GCS is Goal, Context, Success
+        refs: [prompt-template-seed, research-brief-claude, research-brief-gemini, research-brief-openai]
+        url: https://learn.chatgpt.com/guides/best-practices
+        date: 2026-12-28
+        contradiction: 'research-brief-claude: "No source tests or names GCS. Its ingredients are supported"'
+        side_taken: Narration states the pattern as practice and claims no outside standard; the closest published pattern is OpenAI's goal, context, constraints and "done when".
+      - claim: A goal prompt needs two additions, a stopping condition and a hand-back trigger, in the Goal block and repeated as checks under Success
+        refs: [prompt-template-seed, research-brief-gemini]
+        contradiction: 'research-brief-claude: "put sources and constraints under Context, and stopping and hand-back rules under Success"'
+        side_taken: The seed's placement, in the Goal block and restated under Success; that brief says it had not seen the seed.
+      - claim: Success criteria are lines answerable yes or no
+        refs: [prompt-template-seed]
+      - claim: Repairs above $800 go to a person; a water heater replacement at $1,400 goes to a person; two read-only tools (illustrative case)
+        refs: [segment5]
+
+  - layout: process
+    title: "One question classifies the work"
+    tagline: Could you write the steps, and would you want them followed?
+    idea: "Work requests arrive one at a time at a decision point with a single question and route to one side or the other."
+    labels: ["Can I write steps?", Task, Goal]
+    narration: >
+      Most workloads arrive unclassified, so we need one question that applies to all of them.
+      Could you write the steps yourself, and would you want the model to follow them?
+      If you could, it is a task, and TCR fits.
+      If the steps depend on intermediate findings, it is a goal, and GCS fits.
+      Extracting the commitments from one sales call transcript is a task.
+      Finding out why operating costs came in above plan is a goal, since each finding decides the next query.
+      A wrong classification is costly in both directions.
+      Running a task through an agent is over-engineering: it adds tokens, latency and variance where a single call would do.
+      Forcing a goal into a fixed script makes it brittle, and it fails when live data departs from the expected path.
+      The boundary is a spectrum.
+      Scale that one transcript to forty, and the output outgrows human review, so the task starts to behave like a goal.
+      The less of the output you can review yourself, the more the prompt needs a stopping condition and a hand-back trigger.
+    sources:
+      - claim: One question separates them, could I write the steps myself and would I want the AI to follow them
+        refs: [prompt-template-seed]
+      - claim: Listing commitments from a call transcript is a task; finding out why operating costs came in above plan is a goal
+        refs: [prompt-template-seed]
+      - claim: A task run as an agent loop wastes tokens and adds latency and variance; a goal forced into a step-by-step script breaks when live data deviates
+        refs: [research-brief-gemini, research-brief-openai]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-28
+      - claim: The line is a spectrum; a task that requires reading forty files behaves like a goal, and a task grows into a goal when the input outruns what you can check by eye
+        refs: [prompt-template-seed, research-brief-claude]
+
+  - layout: number
+    title: "A goal needs a fuller specification"
+    tagline: Models met about 41% of the requirements nobody stated
+    idea: A ring of requirements nobody wrote down fills to only 41 percent.
+    labels: [Unstated requirements, 41% met]
+    narration: >
+      A goal delegates the steps to the agent, which can sound like permission for a shorter prompt, and in practice the specification gets longer.
+      You leave out the procedure, and you state every requirement the agent cannot infer.
+      Models infer unstated requirements poorly.
+      In a study from twenty twenty-five, they met only about forty-one percent of them.
+      Those were older models answering single prompts, so for agents, treat the figure as a strong indication.
+      Unstated conditional rules, of the form if this, then that, did even worse, and a hand-back trigger is a conditional rule.
+      An instruction such as improve repair handling is therefore underspecified.
+      It has no end condition, no constraints and no acceptance criteria, so the agent may declare success early, or drift through steps you pay for.
+      When an agent pilot gives unreliable results, check the specification before you pay for a larger model.
+      Delegate the route, and state the outcome, the constraints and the escalation rules.
+    sources:
+      - claim: Models met 41.1% of requirements nobody had stated (Yang and colleagues, 2025; older models, single prompts, not agents)
+        refs: [research-brief-claude]
+        url: https://arxiv.org/html/2505.13360v2
+        date: 2026-12-28
+        monitor: true
+      - claim: Unstated conditional requirements, such as "if X, then do Y", did worse, at 22.9% (spoken as "even worse", no figure)
+        refs: [research-brief-claude]
+        url: https://arxiv.org/html/2505.13360v2
+        date: 2026-12-28
+        monitor: true
+      - claim: A vague wish is no goal prompt, because it has no constraints and no verifiable definition of done, which leaves agents prone to early victory or drift
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        date: 2026-12-28
+        contradiction: 'research-brief-openai offers "Improve department efficiency" as an example of a goal'
+        side_taken: A wish with no stated end is taught as no goal yet, following the seed's need for a stopping condition.
+
+  - layout: summary
+    title: "Two kinds of work, two prompts"
+    tagline: "Classify the work first, and the specification follows"
+    idea: The four points build one per line, in the order taught, then all stay lit for the hand-off.
+    labels: [Task, Goal, TCR and GCS, State the requirements]
+    bullets:
+      - A task has known steps
+      - A goal has an open route
+      - TCR for tasks, GCS for goals
+      - State what the model can’t infer
+    narration: >
+      There are two kinds of work to delegate, and each one calls for its own specification.
+      A task has known steps and a deliverable that a person can review.
+      A goal has an open route, and the agent often runs unattended, so it has to check its own work.
+      TCR specifies a task through the task, the context and the result.
+      GCS specifies a goal through the goal, the context and success, with a stopping condition and a hand-back trigger.
+      In both, we state the requirements the model cannot infer.
+      Before you write another prompt, take three items from this week’s workload and classify each one, task or goal.
+      You will very probably find a goal that you were about to request in a single line.
+      That one needs a full agent prompt, and writing it comes next.

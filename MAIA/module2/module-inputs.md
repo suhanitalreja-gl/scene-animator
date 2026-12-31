@@ -34,7 +34,7 @@ After this week, a learner can:
 1 - Research agents: how an agent plans a question, retrieves, reads and cites; what changes from the Week 1 loop
 2 - Retrieval-augmented generation (RAG), explained simply: why an agent needs your own documents; the path from question to retrieved passage to grounded answer
 3 - Chunking: chunk size and overlap; splitting by document structure; comparing what each approach retrieves
-4 - Embeddings, vector search and reranking: finding passages by meaning, not keywords; putting the most relevant passages first; telling a retrieval failure from an answer failure
+4 - Embeddings, vector search and reranking: finding passages by meaning as well as keywords; putting the most relevant passages first; telling a retrieval failure from an answer failure
 5 - Choosing the approach: documents in the prompt, RAG or web search; what the size of the document set and how often it changes tell you
 6 - Extending to the web: the research brief (question, source authority, time window, exclusions); collecting and checking the right pages first, then reusing the same steps
 7 - Writing for a named reader: what the reader needs to decide; a citation for every claim; what a citation does and does not prove

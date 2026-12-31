@@ -1,0 +1,11 @@
+INTRO: Finding the Right Passage
+Format: speaker full screen, talking to camera. About 30 seconds (83 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A wrong answer often sends a team to the prompt, and that work is wasted when the search never returned the right page.
+3. The approach: Search by meaning and by exact words, put the best passages first, and check the search before the answer, shown on a technician's question about a faulty press.
+
+SCRIPT (as spoken)
+Hi everyone. When an agent gives a wrong answer, it is tempting to rewrite the prompt. If the search never found the right page, that work changes nothing, and people keep acting on wrong answers while we do it. This video explains how an agent searches by meaning and by exact words, and how a second pass puts the best passages first. We follow a technician's question about a faulty press, and we work out whether the search failed or the model did.

@@ -1,0 +1,33 @@
+points:
+  - head: Find where the answer lives
+    body: Write down which documents hold the answer before choosing a tool.
+  - head: Short documents
+    body: When they must be read whole, put them in the prompt after a test.
+  - head: Large or changing sets
+    body: RAG searches an updated index and sends the model a few passages.
+  - head: Public and current
+    body: Web search finds public facts that other people keep changing.
+
+known: The store leases
+unknown: Any set of documents
+
+pronounce:
+  RAG: rag
+
+cues:
+  - text: Every choice of approach starts with where the answer lives,
+    show: p1
+  - text: so we write that down before choosing a tool.
+  - text: Short documents that must be read whole go in the prompt,
+    show: p2
+  - text: once we have tested that the model reads them reliably.
+  - text: A large set, or one that changes often, goes to RAG,
+    show: p3
+  - text: and public facts that keep changing go to web search.
+    show: p4
+  - text: We used these tests on a retailer’s store leases,
+    show: known
+  - text: and they apply to any documents.
+    show: unknown
+  - text: The choice is then made before anyone builds a pipeline.
+    show: output

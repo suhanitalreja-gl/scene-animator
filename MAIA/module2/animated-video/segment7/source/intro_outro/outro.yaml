@@ -1,0 +1,33 @@
+points:
+  - head: One named reader
+    body: Include a finding when it could change what that person decides.
+  - head: Recommendation first
+    body: Give the advice in one sentence, and then the reasons for it.
+  - head: Cite every claim
+    body: Put a source beside each statement that could be found false.
+  - head: Open the source
+    body: Read the whole passage and ask whether it supports the claim.
+
+known: Warehouse upgrade
+unknown: Any cited report
+
+pronounce: {}
+
+cues:
+  - text: A useful report is written for one person with a decision to make,
+    show: p1
+  - text: and it gives that person the recommendation first.
+    show: p2
+  - text: We put a source beside every statement that could be false,
+    show: p3
+  - text: and we open that source to see whether it agrees.
+    show: p4
+  - text: In the warehouse upgrade report,
+    show: known
+  - text: the release notes called the billing connector a read-only preview,
+  - text: so we rethought the advice.
+  - text: The same check works for a supplier review or a budget request.
+    show: unknown
+  - text: The reader can then decide,
+    show: output
+  - text: and can see what each claim is based on.

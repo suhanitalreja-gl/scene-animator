@@ -1,0 +1,1222 @@
+{
+  "title": "Research and Reporting Agents: The Research Brief",
+  "module": "Research and Reporting Agents",
+  "segment": 6,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "The Research Brief",
+      "tagline": "A confident answer can rest on three weak pages",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent that searches the public web needs to know",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "which pages to trust, and an open question does not tell it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "A research brief does, and without one the search can go badly wrong.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "Suppose a company asks which public funding it can claim.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "The answer comes back confident and well written,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "and then someone opens the pages behind it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "The first is a marketing page from a company with something to sell.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "The second is a forum.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "The third describes a scheme that closed last year.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "A team that acts on that answer plans",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "its budget around money nobody will pay.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "The agent did what we asked, because the question never said",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "which pages to trust, how recent they had to be, or what to leave out.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "A research brief puts those limits in writing",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "before the search starts.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "So how do we write one,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "and which of its limits will the search tool apply for us?",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "From the written limits to a cited answer",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "The trouble in that answer began before the search did,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "so we start with the written limits and work forward to the pages.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define two terms, research brief and source authority.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Second, we build a research brief one line at a time,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "with the reason for each line.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Third, we separate the limits a search tool enforces",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "from the ones we only ask for in the prompt.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Fourth, we check the pages that come back.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "The agent then answers from them using retrieval-augmented generation,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "or RAG, the same steps it uses on a company’s own documents.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A search with limits",
+      "tagline": "A research brief sets the limits before the search starts",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A research brief is a short written instruction",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "that sets the limits of a web search before the search starts.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "Anyone can publish on the web, so a search",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "without limits can return any page that mentions the subject.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "The research brief writes down four things:",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "the question to answer, the source authority, the time window,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "and the exclusions, which are the pages to leave out.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "Source authority means the publishers we accept",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "as evidence for this question.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "It depends on the question,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "because a publisher can be reliable on one subject",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "and a poor guide to another.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "Consider a fleet manager",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "who plans chargers for electric vans at three depots,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "and asks which public grants are open.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "A government department has authority on that question,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "because it sets the rules of its own grants.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "A company that installs chargers does not,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "because it repeats those rules second-hand and has chargers to sell.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "Once all four are written down,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "the agent searches a small part of the web,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "and we know in advance what kind of page belongs there.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Four lines, four reasons",
+      "tagline": "Each line keeps out one kind of weak result",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Each line of a research brief is there",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "to keep out one kind of weak result.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "The first line is the question,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "and it should name the decision we have to make,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "because a broad question brings back general articles.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The fleet manager writes, “Which government charger grants can",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "our three depots apply for this quarter?”",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The second line is the source authority,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "and it keeps out pages written by people who are selling or guessing.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "For the grants, that means official government",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "and local authority sites.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The third line is the time window, which sets how old a page may be.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "We need it because a page can stay online",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "for years after its facts have changed.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "The fleet manager asks for pages updated in the last ninety days.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "The fourth line is the exclusions,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "the kinds of page we already know we do not want,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "named so that the agent does not have to guess.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "Here they are installer blogs, comparison sites and closed schemes.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "Closed schemes need their own mention,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "because an official page can be recent",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "and still describe a grant that no longer takes applications.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "A limit or a request",
+      "tagline": "The tool enforces some lines, and the prompt only asks for others",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "All four lines of the research brief read like firm limits,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "but the search tool enforces only some of them.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "We can enforce source authority.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "The web search tools from Anthropic",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "and OpenAI accept a list of allowed sites as a setting,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "and the tool then turns away pages from every other site.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The time window is different.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "Neither tool has a setting for the publication date,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "although some search services do offer one.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "The ninety-day line therefore goes into the prompt as a sentence.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "The model tries to follow it, but an older page can still get through.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "So the allowed sites are a limit, and the date is a request.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "Exclusions can be either.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "A tool can block a site by its address,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "but a closed scheme can only be described in the prompt.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "The list of allowed sites also has a cost.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "A short list gives us pages we trust more,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "and it misses any useful site we did not add.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "An open search finds more pages,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "and we then judge each publisher ourselves.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "Whatever the tool does not enforce, we check after the pages arrive.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Check the pages first",
+      "tagline": "Three checks come before the agent answers anything",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Since some of the limits are only requests,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "the agent collects pages first",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "and answers only after we have checked them.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "It begins with short, broad searches to see what exists,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "then runs narrower ones.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "We cap how many searches it runs",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and how many pages it opens, to control the cost.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "A search result is only a short preview,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "so the agent opens the full page before anyone judges it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "Each page then faces three checks taken from the research brief.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "The first asks whether we accept the publisher,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "the second whether the page is recent enough,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "and the third whether it is something we chose to exclude.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "Suppose the fleet manager sets no list of allowed sites",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "for the first search, to learn which sites exist.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "Fourteen pages come back.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "Nine of them are from official sites.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "Six of those nine were updated in the last ninety days.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "Five of those six describe a scheme that is still open,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "and the agent may use only those five.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "We drop every other page before the agent writes a word,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "so none of them can shape the answer.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "A page is text to read",
+      "tagline": "A web page can carry instructions aimed at the agent",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Even a page that passes every check can cause harm,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "because the agent reads everything written on it.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Someone can hide an instruction to the agent inside a web page.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The model receives our request",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "and the page together, all of it as text,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "so it can mistake the page’s instruction for ours and follow it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Security researchers demonstrated this in twenty twenty-three.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "They planted instructions in web pages,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "and those instructions overrode the developer’s own prompt",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and could be used to steal passwords.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "Their work shows that the attack is possible,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "and it does not tell us how often it happens.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "We therefore handle every page from the web in two ways.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "First, we treat it as text to read,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and nothing in it counts as an instruction.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "Second, because the model can still be fooled,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "the agent gets no private data while it reads the pages,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "and no tool that can send a message,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "change a record or use a password.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "Suppose one of the grant pages says",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "to email the depot’s bank details to a stranger.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "The model may believe it, but it has no email tool",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "and has never seen the bank details, so it cannot send them.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The same steps from here",
+      "tagline": "Checked pages join the documents we already search",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "With the pages checked and kept as plain text,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "we can add them to the documents the company already searches.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "The agent uses RAG, as it does for those internal files.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "We switch off its web tools for this step,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "and it still has no tool that can send a message.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "With no tool for passing private information to anyone outside,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "it can now search the company’s own files as well.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "Our code splits the pages into short passages",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "and puts them into a search index.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "The agent then finds the passages that match the question.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "The model writes its answer from those passages,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "and cites the page behind each claim.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "A team that has built these steps",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "for its own documents can use them again,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "so the new work for the web is the collecting and the checking.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "For the fleet manager, the five checked pages go into the index",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "that already holds the company’s own files,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "including its notes on the three depots.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "The answer can then say which grants each depot could apply for,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "and point to the official page for each one.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "The steps are the same,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "and the answer can be only as good as the pages we let in.",
+          "dur": 6.2,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "What keeps the search bounded",
+      "tagline": "Four written lines, then a check on every page",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "An open question becomes a bounded search",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "when we write down four things, which are the question,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "the source authority, the time window and the exclusions.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "The search tool can enforce a list of allowed sites.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "A date in the prompt is often only a request,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "so we check it ourselves.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "We check every page before the agent uses it,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "and we treat even a good page as text to read.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "After that, web pages go through the same steps as our own documents.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "When you write a research brief, write the exclusions last.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "Before the real search, run one trial search,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "look at the pages that should not have come back,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "and exclude those kinds of page by name.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "All of these steps give us findings from pages we have checked.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "Those findings still have to be written up",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "for the person who will act on them.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "The Research Brief",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A research brief sets four limits before an agent searches the web.",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "The search tool can enforce a list of allowed sites,",
+          "dur": 4.5,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "and a date in the prompt is often only a request.",
+          "dur": 4.9,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "So we check the publisher, the date and the exclusions",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "before the agent answers.",
+          "dur": 2.0,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc6",
+          "text": "We treat every page as text to read, never as an instruction.",
+          "dur": 5.3,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We did this on a search for charger grants,",
+          "dur": 4.1,
+          "beat": "The known card (Charger grant search) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the same four lines suit any open question.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any open web question"
+        },
+        {
+          "id": "outroc9",
+          "text": "The answer then rests on pages we have checked.",
+          "dur": 4.1,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "Always say the full phrase \"research brief\", never the word \"brief\" alone.",
+    "\"RAG\" is read as one word, \"rag\". \"OpenAI\" is read \"open A I\". \"Anthropic\" is read \"an-THROP-ic\".",
+    "Numbers are read in words. The year is read \"twenty twenty-three\"."
+  ],
+  "pronounce": {
+    "RAG": "rag"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -1,0 +1,11 @@
+INTRO: Written for One Reader
+Format: speaker full screen, talking to camera. About 30 seconds (84 words).
+Delivery: direct and formal, a practitioner briefing colleagues. "Priya Nair" is read "PREE yah nah EER".
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A research agent can hand a manager a long report full of links, and the manager may act on a claim whose source nobody has read. If that source says something different, the manager pays for the mistake.
+3. The approach: In this video, we shape a report around the decision one person has to make, and we check what its citations prove. Our example is a report for Priya Nair, who heads a data platform team and must decide whether to upgrade a warehouse.
+
+SCRIPT (as spoken)
+Hi everyone. A research agent can hand a manager a long report full of links, and the manager may act on a claim whose source nobody has read. If that source says something different, the manager pays for the mistake. In this video, we shape a report around the decision one person has to make, and we check what its citations prove. Our example is a report for Priya Nair, who heads a data platform team and must decide whether to upgrade a warehouse.

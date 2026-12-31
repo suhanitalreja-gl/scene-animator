@@ -1,0 +1,11 @@
+INTRO: Testing the Citation Checker
+Format: speaker full screen, talking to camera. About 30 seconds.
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A report can carry a link beside every sentence while some of the linked pages say something else, and an untested checker lets those claims reach the person making the decision.
+3. The approach: Build a citation checker, test it with wrong citations planted in saved sustainability reports, and decide what happens to claims it cannot confirm.
+
+SCRIPT (as spoken)
+Hi everyone. An agent can write a report with a link beside every sentence, and some of those links may lead to pages that say something else. A checker can open each source before the report goes out. If nobody has tested the checker, a wrong claim can still reach the person making the decision. In this video we build a citation checker, test it with wrong citations planted in saved sustainability reports, and decide what happens to claims it cannot confirm.

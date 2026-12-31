@@ -1,0 +1,11 @@
+INTRO: Choosing Your Chunks
+Format: speaker full screen, talking to camera. About 30 seconds (88 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent can find the right table and lose the heading that explains it, so staff receive a number that may not apply to them.
+3. The approach: Chunk size, overlap and splitting by section, tested on an HR benefits manual.
+
+SCRIPT (as spoken)
+Hi everyone. Before an agent can search a long document, software cuts that document into pieces. If a cut separates a table from its heading, the agent can quote a number without knowing what it measures, and an employee may plan around the wrong figure. This video explains how large those pieces should be, how much text they should share, and when to cut at the headings. As an example, we take an HR benefits manual, cut it in two different ways and compare what each one finds.

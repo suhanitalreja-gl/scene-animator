@@ -1,0 +1,11 @@
+INTRO: The Research Brief
+Format: speaker full screen, talking to camera. About 30 seconds (82 words).
+Delivery: direct and formal, a practitioner briefing colleagues. Always say the full phrase "research brief".
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: An agent sent to the web with a loose question can build a confident answer on weak or outdated pages, and a team may plan around it.
+3. The approach: A research brief sets the limits before the search starts; the worked example is a fleet manager looking for charger grants.
+
+SCRIPT (as spoken)
+Hi everyone. When we send an agent to the web with a loose question, it can build a confident answer on a sales page, a forum post and a funding scheme that has already closed. A team may plan its budget around that answer before anyone opens the pages. A research brief lowers that risk, because it sets the limits before the search starts. We write one for a fleet manager looking for charger grants, then check the pages that come back.

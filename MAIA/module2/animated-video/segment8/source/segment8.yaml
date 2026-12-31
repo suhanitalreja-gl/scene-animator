@@ -1,0 +1,310 @@
+profile: maia
+module: Research and Reporting Agents
+segment: 8
+title: Testing the Citation Checker
+example: "annual sustainability report check"
+topic: "Evals and guardrails for this week: a checker that opens each source and confirms the claim; testing it on saved runs with planted wrong citations; removing, flagging or handing back claims it cannot confirm"
+learning_outcomes:
+  - "Write up findings for a named reader, with every claim cited, and understand why a citation is not proof until someone has opened the source and confirmed the claim (Supported by two briefs; one rates reader-first structure Not supported, the rest Supported)"
+  - "Build a checker that opens each cited source and confirms the claim before the report goes out, and measure how many planted wrong citations it catches on saved runs, but also recognise that planted errors show only the failures you thought of, and so decide what happens to claims it cannot confirm (Supported by one brief, Partly supported by two)"
+description: How to build a citation checker step by step, measure it with planted wrong citations, and decide what happens to the claims it cannot confirm.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"Eval" is read "EE val", and "evals" is read "EE vals".'
+  - Numbers and percentages are spoken in words. The year is read "twenty fourteen".
+pronounce:
+  eval: "EE val"
+  Eval: "EE val"
+slides:
+  - layout: cover
+    title: Testing the Citation Checker
+    tagline: Reports go out faster, and nobody knows what the check misses
+    idea: Reports pass through a green gate at speed; one with a wrong citation inside passes too, and nothing records it
+    labels: [Reports, Checker, Released, Missed]
+    narration: >
+      A team adds an automatic check to the citations in its reports, and the reports start going out faster. Nobody
+      has measured which wrong citations the check lets through. That matters because an agent can attach a working
+      link to a sentence that the linked page does not support. If the check tests only whether the link opens, it
+      will pass that sentence, and the reader will assume that someone has confirmed it. What this team needs is a
+      citation checker, which reads the page behind each link before the report goes out. The checker is software
+      too, so it makes mistakes of its own, and we have to find out which ones. So how do we build a checker we can
+      measure, and what do we do with the claims it cannot confirm?
+    sources:
+      - claim: Research agents frequently attach working links to sentences the source does not support
+        refs: [research-brief-gemini, research-brief-claude, research-brief-chatgpt]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-31
+      - claim: A citation checker is code that opens every cited source before a report goes out and decides whether it supports the claim
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Build the checker, test it, then handle the claims in doubt
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its three terms as pills
+    labels:
+      - Define checker, guardrail and eval
+      - Build the checker step by step
+      - Test it with planted citations
+      - Decide what happens to doubtful claims
+    bullets:
+      - Define citation checker, guardrail and eval.
+      - Build the checker one step at a time.
+      - Test the checker with citations made wrong on purpose.
+      - Decide what happens to a claim it cannot confirm.
+    narration: >
+      We have to build the checker before we can test it, and test it before we can rely on it, so we take the work
+      in that order. First, we define three terms, which are citation checker, guardrail and eval. Then we build the
+      checker one step at a time, and read the few lines of code that hold those steps together. Next, we test it on
+      earlier reports in which we have made some citations wrong on purpose. Finally, we decide what happens to a
+      claim that the checker cannot confirm.
+
+  - layout: definition
+    title: One checker, two jobs
+    tagline: It guards live reports, and we test it on stored ones
+    idea: A ring holds the checker; the guardrail lights as it stops a live report, and the eval lights as it scores the checker on stored reports
+    labels: [Citation checker, Guardrail, Eval]
+    narration: >
+      A citation checker is a program that opens every source a report cites and decides whether that source
+      supports the claim. We meet the same program in two situations, and each has its own name. When it runs on a
+      live report, it is a guardrail, which means an automatic check that can stop a piece of work before it reaches
+      anyone. When we want to know how well the checker performs, we run an eval. An eval gives a system cases whose
+      right answers we already know, and scores how many it gets right. We need both, because the guardrail protects
+      the reader, and the eval tells us how far to trust the guardrail. Consider a communications team that is about
+      to release its company's annual sustainability report. The guardrail holds that report back when a cited page
+      does not support its sentence. The eval runs the same checker over ten earlier reports, in which the team
+      already knows the wrong citations, and counts how many of them it finds.
+    sources:
+      - claim: An eval measures the checker; the guardrail decides what happens to claims before the report goes out
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+      - claim: A verification guardrail sits between draft generation and delivery
+        refs: [research-brief-gemini]
+        url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        date: 2026-12-31
+      - claim: Illustrative case, a communications team checks an annual sustainability report and keeps ten earlier reports for testing
+        refs: [segment-plan]
+
+  - layout: process
+    title: Three steps for every claim
+    tagline: Open the page, find the passage, then judge what it supports
+    idea: A claim travels three stations, open the page, find the passage, judge the support; each station has its own way out, and one end is marked confirmed
+    labels: [Open the page, Find the passage, Judge the support, Confirmed]
+    narration: >
+      Inside that checker, every claim goes through three steps, and each step can stop it for a different reason.
+      First, code opens the cited page, because a page that will not open cannot confirm anything. Second, code
+      searches the page for the passage that the report quotes. If the passage is missing, the citation probably
+      points to the wrong place. Third, a model reads the claim and the passage together, and judges whether the
+      passage supports the claim. Code can match words, and it takes a model to compare meanings. The model also
+      goes last because it is the step that costs money, so it reads only the claims that have passed the first two.
+      A claim that passes all three steps is confirmed. In the sustainability report, suppose one sentence says that
+      the company recycles sixty percent of its packaging. The cited page opens, and the quoted passage is there.
+      But the passage gives sixty percent for cardboard alone, so the third step stops the claim. The first two
+      steps show that the passage exists, and the third shows whether it agrees with the report.
+    sources:
+      - claim: Code fetches the page, a string check tests for the quoted text, and a model judges whether it supports the claim
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+      - claim: The code checks catch dead links and invented references at zero token cost, before the model reads anything
+        refs: [research-brief-gemini]
+        url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        date: 2026-12-31
+      - claim: Illustrative case, sixty percent of packaging in the claim against sixty percent of cardboard in the source; written for this scene, not in the plan
+        refs: [segment-plan]
+
+  - layout: excerpt
+    title: The checker in ten lines
+    tagline: Four possible answers, and each one tells us what to do next
+    idea: Ten lines of code in a panel; the four possible results light up in turn as the voice reaches them
+    labels: [Unreachable, Passage missing, Unsupported, Confirmed]
+    code: |
+      def check(claim, url, quote):
+          page = open_page(url)
+          if page is None:
+              return "unreachable"
+          passage = find_passage(quote, page)
+          if passage is None:
+              return "passage missing"
+          if judge(claim, passage) != "supports":
+              return "unsupported"
+          return "confirmed"
+    narration: >
+      Those three steps fit in about ten lines of code, and the code can give four different answers. It receives a
+      claim, the address of the source and the quotation from the report. It tries to open the page, and if the page
+      will not open, the answer is unreachable. That says nothing about the claim itself, which may still be true.
+      Next, it looks for the paragraph that contains the quotation, and if there is no such paragraph, the answer is
+      passage missing. Then a model judges whether that paragraph supports the claim, and if it does not, the answer
+      is unsupported. Only a claim that gets past all three tests comes back as confirmed. We keep the three
+      failures separate because each needs a different repair. An unreachable page needs a working link, a missing passage needs the right page, and an unsupported claim needs a corrected sentence. The technical lead also chooses the size of the judging
+      model. A small model is cheap enough to check most claims, and a larger one is worth its price where a missed
+      error would be costly.
+    sources:
+      - claim: The function tests that the page opens, that the quotation is present and that a model judges it as support, and returns one of four labels
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: The code shown is a shortened version of the check() excerpt, with placeholder names open_page, find_passage and judge
+        refs: [research-brief-claude]
+      - claim: A small, low-cost model can judge most claims, and a larger one is used where misses are costly
+        refs: [research-brief-claude, research-brief-gemini]
+
+  - layout: process
+    title: Wrong citations, planted on purpose
+    tagline: We can count what the checker misses only if we know the answers
+    idea: A stored report opens, three of its seven citations are swapped for wrong ones of three kinds, and it goes back through the checker
+    labels: [Saved run, Wrong page, Changed number, Reversed meaning]
+    narration: >
+      Once the checker runs, we need to know how much it misses. A live report cannot tell us, because nobody knows
+      how many of its citations are wrong. So we make the errors ourselves. We begin with a saved run, which is a
+      stored copy of a report the agent wrote, together with the pages it read. An agent can write a different
+      report each time, even for the same request, so stored copies give every version of the checker the same test.
+      In each saved run we make some of the citations wrong, and we write down which ones. Those are planted
+      citations. We leave the rest correct, because otherwise a checker that rejected everything would earn a
+      perfect score. Suppose the communications team takes ten saved reports with seven citations each. In each one
+      it plants three wrong citations and leaves four correct, which makes thirty wrong and forty correct. The wrong
+      ones come in three kinds, ten of each. Some point to the wrong page, some have a changed number, and some
+      reverse the meaning of the source. Then all ten reports go back through the checker.
+    sources:
+      - claim: Saved runs are needed because agents vary between runs, even with identical prompts
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: A saved run stores the earlier draft plus the source texts the agent fetched
+        refs: [research-brief-gemini]
+      - claim: Testing a checker by planting wrong citations in saved runs and counting how many it catches
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+      - claim: The test set keeps correct cases beside the wrong ones, so the checker neither over-flags nor under-flags
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-31
+      - claim: Illustrative case, ten saved reports with seven citations each, three planted and four correct in each, thirty planted and forty correct, in three kinds of ten
+        refs: [segment-plan]
+
+  - layout: comparison
+    title: What the first score shows
+    tagline: Count each kind of error, and count the false alarms
+    idea: Three bars fill to ten, nine and five out of ten; the short one opens to show a sentence with the same words and the opposite meaning
+    labels: [Wrong page, Changed number, Reversed meaning, False alarms]
+    narration: >
+      A single total would tell us how many errors got through, and it would hide which kind they were, so we count
+      each kind separately. We also count false alarms, which are correct citations that the checker rejects. Each
+      one wastes a reviewer's time or takes a true claim out of the report. In our case, the checker catches all ten
+      wrong pages, nine of the ten changed numbers and only five of the ten reversed meanings. That makes
+      twenty-four of thirty, with three false alarms among the forty correct citations. Reversed meanings are the
+      hardest kind because the words still match. The source might say that water use did not fall at two sites, and
+      the planted sentence says that it did. A judging model can mistake those matching words for support. So the team changes the model's instructions, and the model must now write down what the source says before it decides. On the same ten reports, the checker now catches all ten wrong pages, all ten changed numbers and eight of the ten reversed meanings. That is twenty-eight of thirty. The
+      team also counts the false alarms again, since a stricter judge can reject more correct citations.
+    sources:
+      - claim: Illustrative case, the checker catches ten, nine and five of ten (twenty-four of thirty) with three false alarms in forty, then ten, ten and eight (twenty-eight of thirty)
+        refs: [segment-plan]
+      - claim: A checker catches wrong pages and misses reversed paraphrases, so the judging prompt is revised (a worked example in the brief)
+        refs: [research-brief-claude]
+      - claim: Fact-checking models pass a claim because its words repeat from the source, and struggle with negation (Rao, Han and Callison-Burch, University of Pennsylvania, 2025)
+        refs: [research-brief-gemini]
+        url: https://www.cis.upenn.edu/~ccb/publications/thinkncheck-grounded-claim-verification.pdf
+        date: 2026-12-31
+      - claim: Having the judge write a short rationale before its verdict improves its accuracy
+        refs: [research-brief-gemini]
+        url: https://www.cis.upenn.edu/~ccb/publications/thinkncheck-grounded-claim-verification.pdf
+        date: 2026-12-31
+      - claim: The evaluation tracks both the catch rate and the rate of valid claims wrongly flagged
+        refs: [research-brief-gemini]
+
+  - layout: number
+    title: What a perfect score cannot tell us
+    tagline: Planted errors test only the mistakes we thought of
+    idea: 27 percent counts up on a ring of real faults; the ones that planted faults match light up, and a part of the ring stays dark
+    labels: [Real faults, No link found]
+    narration: >
+      Twenty-eight of thirty sounds like a measure of how safe our reports are. What it measures is how well the
+      checker finds the three kinds of error we thought of planting. Even thirty of thirty would say nothing about a
+      kind we did not think of. Software testers know this limit, because they plant faults in a program to see
+      whether their tests catch them. In twenty fourteen, a software testing study compared the faults that testers
+      commonly plant with more than three hundred and fifty real ones. The planted faults were a useful guide, yet twenty-seven percent of the real faults had no link to any of them. The study covered software faults, so its figure
+      is only a comparison here. Now suppose a live report cites a page that someone edited after the agent read it.
+      The quotation is still there, so the checker confirms the claim. Further down, a new correction withdraws the
+      figure, and nobody had planted an error like that. We add each new failure to the planted ones, and a person
+      keeps opening some live citations by hand.
+    sources:
+      - claim: 27% of 357 real software faults were not coupled to common planted faults (mutants), while detecting planted faults did correlate with detecting real ones (Just et al., FSE 2014); a study of software faults, used here as a comparison
+        refs: [research-brief-claude]
+        url: https://homes.cs.washington.edu/~rjust/publ/mutants_real_faults_fse_2014.pdf
+        date: 2026-12-31
+        monitor: true
+      - claim: Planting wrong citations applies mutation testing from software engineering, and planted errors cover only the failures the builder anticipated
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+      - claim: Planted-error scores are paired with regular human checks of live reports
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+        date: 2026-12-31
+      - claim: Illustrative case, a live report cites a page that was edited after the agent read it, a failure nobody had planted; the correction further down the page was written for this scene
+        refs: [segment-plan]
+
+  - layout: process
+    title: When a claim stays unconfirmed
+    tagline: The stakes decide whether we remove it, flag it or hand it back
+    idea: One doubtful claim reaches a fork; what is at stake sends it to one of three ends, remove, flag or hand back
+    labels: [Remove, Flag, Hand back]
+    narration: >
+      However well the checker scores, some claims will come back unconfirmed, and we need a rule for them. Such a
+      claim may still be true, since its page may need a login or fail to load. We have three choices, and the right
+      one depends on how much the reader will rely on the claim. We remove it when the report loses little without
+      it. We flag it when readers can still use it with care, and the flag tells them why the check failed. We hand
+      it back to a person when a decision about money, law or a customer rests on it. If we deleted it, the people who most need to know would never learn that we could not confirm it. Suppose the checker cannot open the page behind one figure in the
+      sustainability report. If it sits in a photo caption, the team can remove it. In an internal draft, it can
+      stay, with a flag. If customers and regulators will rely on it, a person has to find the source before the
+      report goes out. The technical lead sets these rules before the first live report, so that nobody invents them
+      at a deadline.
+    sources:
+      - claim: Unconfirmed claims are removed, flagged or handed back to a person
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+      - claim: An unconfirmed claim can be true, for example when the page is paywalled, behind a login or does not load
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+      - claim: The stakes decide which of the three outcomes applies
+        refs: [research-brief-gemini, research-brief-claude]
+        contradiction: "One brief's code removes a claim whose quotation is missing (\"QUOTE_NOT_FOUND\": \"remove\"); another hands high-risk gaps to a person, because removal \"could drop a legal requirement unnoticed\"."
+        side_taken: The stakes decide. Remove, flag and hand back each get the condition that calls for them.
+      - claim: Illustrative case, one unconfirmed figure in the sustainability report under three levels of reliance
+        refs: [segment-plan]
+
+  - layout: summary
+    title: What makes a checker worth trusting
+    tagline: Three steps, a measured score and a rule for doubtful claims
+    idea: The four points build one per line, then all stay lit for the hand-off
+    labels:
+      - Open, find, judge
+      - Plant errors and count
+      - A score covers known failures
+      - Stakes decide the outcome
+    narration: >
+      A claim is confirmed only when the checker has opened the source, found the passage and judged that the
+      passage supports it. We learn how often the checker gets this right by planting wrong citations in saved runs,
+      then counting the errors it catches and the correct citations it rejects. That score covers only the failures
+      we thought of, so a person still opens some live citations by hand. When a claim stays unconfirmed, what the
+      reader stands to lose decides whether we remove it, flag it or hand it back. After your next eval, read the
+      errors the checker missed before you quote its score, because those errors show you what to change. Checking the citations is the last step in a research agent's work, which began with a question.
+
+  - layout: close
+    title: What each of us can now do
+    tagline: One idea, and a use for it in each role
+    idea: Three columns build, one on the line that addresses each reader
+    labels:
+      - Functional professional
+      - Builder
+      - Technical lead
+      - Limit the question and open the source
+      - Build the agent and test its checker
+      - Choose the approach and settle doubtful claims
+    narration: >
+      A research agent's answer is only as good as the passages it was given, and only as trustworthy as the check
+      made on its citations. If you work in a function such as finance, HR or operations, you can now write a
+      research brief that sets limits on a question. You can also open the source behind any claim that a decision
+      rests on. If you are a developer, an analyst or a data scientist, you can build an agent that answers from
+      documents, and measure whether it found the right passage. You can also test the checker that guards its
+      citations. If you lead the technical work or manage its delivery, you can decide which approach suits a
+      question, what it will cost when people ask it many questions, and what happens to a claim that nobody can confirm.
+
+  - layout: landing
+    title: One thing to keep
+    tagline: Read a little further than the quotation
+
+    idea: One sentence builds clause by clause, then the reason joins it, and both hold
+    text: The next time a report looks finished, pick the sentence that would change your decision, open its source, and read one paragraph further than the quotation. That paragraph is where a condition or a correction may be.
+    narration: >
+      The next time a report looks finished, pick the sentence that would change your decision, open its source, and
+      read one paragraph further than the quotation. That paragraph is where a condition or a correction may be.

@@ -1,0 +1,247 @@
+profile: maia
+module: Research and Reporting Agents
+segment: 7
+title: Written for One Reader
+example: "warehouse upgrade report for Priya Nair"
+topic: "Writing for a named reader: what the reader needs to decide; a citation for every claim; what a citation does and does not prove"
+learning_outcomes:
+  - "Write up findings for a named reader, with every claim cited, and understand why a citation is not proof until someone has opened the source and confirmed the claim (supported by two briefs; one rates reader-first structure Not supported, the rest Supported)"
+description: How to shape a report around one person's decision, which of its sentences need a citation, and why a citation has to be opened before anyone relies on it.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"Priya Nair" is read "PREE yah nah EER".'
+  - Numbers, versions and years are spoken in words, "version nine", "twenty twenty-three", "fifty-one point five percent".
+pronounce:
+  Priya Nair: "PREE yah nah EER"
+slides:
+  - layout: cover
+    title: Written for One Reader
+    tagline: The report is complete, and its reader still cannot decide
+    idea: A thick report lands in front of a reader whose decision card stays blank; one footnote inside the report glows, unopened
+    labels: [Report, Reader, Decision, Unopened footnote]
+    narration: >
+      An agent can write a report that is polished, complete and eleven pages long, and the person who asked for it may still be unable to decide.
+      The findings appear in the order the agent came across them, so the answer that person needs is somewhere near the end.
+      The decision also depends on one figure, and that figure has a footnote that nobody has opened.
+      This report has two separate problems. The first is that it was never shaped for a named reader, the one person who has to act on it.
+      The second concerns its citations. When we see a footnote beside a figure, we tend to assume that somebody has checked the figure.
+      The footnote itself tells us only where we could go to check. If the figure is wrong, the person who acts on it pays for the mistake.
+      So how do we write a report that one person can decide from, and how much do its citations prove?
+    sources:
+      - claim: Illustrative case of an accurate, complete, eleven-page report that its reader cannot decide from
+        refs: [segment-plan]
+      - claim: Handing a decision-maker unprioritized findings is a common reporting failure ("audience mismatch (handing an executive")
+        refs: [research-brief-gemini]
+        url: https://www.dol.gov/sites/dolgov/files/general/Plain-Language-Quick-Reference-Guide.pdf
+        date: 2026-12-31
+      - claim: Readers treat a linked source as verified, and the cost of a wrong citation lands on the reader
+        refs: [research-brief-claude]
+  - layout: agenda
+    title: What this video covers
+    tagline: The reader first, and then the citations
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its two terms as pills
+    labels: [Define named reader and claim, Lead with the decision, Cite every claim, Test what a citation proves]
+    bullets:
+      - Define named reader and claim.
+      - Lead the report with the decision.
+      - Cite every claim in the report.
+      - Test what a citation proves.
+    narration: >
+      We take the reader first and the citations second, because the reader's decision tells us which statements matter most.
+      We begin by defining two terms, named reader and claim, since every later step uses them.
+      Then we arrange a report so that it leads with the decision, and we go through the opening lines of one report written that way.
+      After that, we work out which sentences need a citation and which do not.
+      Finally, we test what a citation proves, by opening a source and comparing it with the sentence that cites it.
+  - layout: definition
+    title: A named reader and a claim
+    tagline: One person with a decision, and statements we can check
+    idea: A reader stands in a ring beside one decision; a sentence below is tagged as a claim because someone could check it and find it false
+    labels: [Named reader, Decision, Claim]
+    narration: >
+      A named reader is one specific person, with a role and a decision to make, for whom we write the report.
+      We choose one person because a whole department reads for many different reasons, and then we cannot tell what to leave out.
+      With one person and one decision, we can ask of every finding whether it could change what that person decides. If it could, it belongs in the report.
+      A claim is a statement that someone could check and find false, such as a price, a date or what a product can do.
+      Claims need the most care, because a false one can lead the reader to the wrong decision.
+      Consider Priya Nair, who heads a data platform team. The decision is whether to upgrade the reporting warehouse, the database behind the company's reports, to version nine this quarter.
+      The speed of version nine could change that decision, so it belongs in the report.
+      The sentence "version nine is faster" is a claim, because a test could show that it is false.
+      So the named reader settles what we include, and the claims are the statements we must back with evidence.
+    sources:
+      - claim: A report is useful when written for a named reader and structured around what that person needs to decide
+        refs: [research-brief-gemini, research-brief-chatgpt, research-brief-claude]
+        url: https://www.dol.gov/sites/dolgov/files/general/Plain-Language-Quick-Reference-Guide.pdf
+        date: 2026-12-31
+        contradiction: 'research-brief-claude, claim 16, "Write for a named reader: what the reader needs to decide", is rated "Not supported", "No retrieved source".'
+        side_taken: Stated as practice, as reconciliation section 4 directs; the federal plain-language guidance stands behind it.
+      - claim: Illustrative case of Priya Nair, head of a data platform team, deciding whether to upgrade the reporting warehouse to version nine this quarter
+        refs: [segment-plan]
+  - layout: comparison
+    title: Two orders for the same findings
+    tagline: Open with the recommendation, then give the reasons
+    idea: The same findings stand in two orders; one follows the research and reaches the recommendation last, the other opens on the recommendation with its reasons beneath
+    labels: [In research order, Decision first, Recommendation, Reasons]
+    narration: >
+      Once we know what the reader has to decide, we can choose the order in which the report presents its findings.
+      Many reports follow the order of the research. They describe the question, then what the agent read, then what it found, and they give the recommendation at the end.
+      The reader has to remember every finding without knowing what it is for, and may stop reading before the recommendation arrives.
+      A decision-first report opens with the recommendation, and the reasons for it come next.
+      This works because a reader who already knows the recommendation can judge each reason as it comes, and ask whether it is good enough.
+      A reader who disagrees can also see which reason to question.
+      In research order, the report for Priya Nair would start with how the team tested version nine, and advise waiting on its last page.
+      In decision-first order, it starts with the advice to wait one quarter, and then gives three reasons.
+      Both versions contain the same findings and cost the same to research. The decision-first version lets the reader decide after the first page.
+    sources:
+      - claim: Lead with the main point, putting the bottom-line answer and key caveats first
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.dol.gov/sites/dolgov/files/general/Plain-Language-Quick-Reference-Guide.pdf
+        date: 2026-12-31
+      - claim: Illustrative case in which the report advises waiting one quarter and gives three reasons
+        refs: [segment-plan]
+  - layout: excerpt
+    title: How the report opens
+    tagline: A recommendation, cited reasons, and what is not confirmed
+    idea: Eight lines of the report build in three groups as the voice reaches each part of the example; a callout marks the recommendation, the cited reasons and the unconfirmed item
+    labels: [Recommendation, Cited reasons, Not confirmed]
+    lines:
+      - For Priya Nair, head of the data platform team
+      - Should we upgrade the reporting warehouse to version 9 this quarter?
+      - We recommend waiting one quarter.
+      - "1. Month-end dashboards loaded more slowly in our trial. [Trial results]"
+      - "2. Version 8 is supported until the end of next year. [Support calendar]"
+      - "3. The billing connector is supported in version 9. [Release notes]"
+      - Not confirmed
+      - We could not confirm the price of version 9 after this quarter.
+    narration: >
+      The opening of a decision-first report has three parts, and each part answers a question the reader is likely to ask.
+      The recommendation comes first, in one sentence, because the reader wants to know what we advise.
+      The reasons come next, each with a citation, because the reader will ask why, and how we know.
+      The last part says what we could not confirm, so that the reader does not decide without knowing about the gap.
+      The report for Priya Nair recommends waiting one quarter.
+      The first reason is that the month-end dashboards loaded more slowly in the team's own trial.
+      The second is that the vendor supports version eight until the end of next year, so waiting is safe.
+      The third is that the team should be ready to upgrade after one quarter. That reason depends on the billing connector, the software that carries billing data into and out of the warehouse. The report says that version nine supports this connector, so the billing work should be able to switch to version nine by then.
+      The report also says that it could not confirm the price of version nine after this quarter.
+      A reader can decide from an opening like this, as long as the reasons are true.
+    sources:
+      - claim: A decision report opens with a short recommendation, cites its supporting facts and isolates what is unverified ("opens with a three-line recommendation"; "a one-page note for the CFO")
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.dol.gov/sites/dolgov/files/general/Plain-Language-Quick-Reference-Guide.pdf
+        date: 2026-12-31
+      - claim: Illustrative case with invented report lines, covering the slower month-end dashboards, support for version 8 until the end of next year, the billing connector in version 9 and the unconfirmed price
+        refs: [segment-plan]
+  - layout: process
+    title: Which sentences need a citation
+    tagline: Ask whether the sentence could be found false
+    idea: Sentences from the report travel one path to a single test; a fact picks up the address of its source, and the recommendation is marked as judgment
+    labels: [Sentence, "Could be false?", Add citation, Mark as judgment]
+    narration: >
+      To know whether those reasons are true, the reader needs a way to check them, and a citation gives them one.
+      A citation is the address of a passage in a source, placed beside the claim it is meant to support.
+      It has to sit beside the claim, because a list of sources at the end does not say which source goes with which sentence.
+      To decide where citations are needed, we take each sentence and ask whether someone could check it and find it false.
+      If the answer is yes, the sentence is a claim, and we add a citation.
+      If the sentence is our own advice, we mark it as a judgment. No source can confirm our advice, and the reader is free to disagree with it.
+      A sentence that only introduces the next part needs neither.
+      In Priya Nair's report, "version eight is supported until the end of next year" could be false, so it cites the vendor's support calendar.
+      "We recommend waiting one quarter" is a judgment, and it depends on the three claims beneath it.
+      So every claim carries its own citation, and the reader can tell the claims from our own advice.
+    sources:
+      - claim: Every verifiable factual claim is cited, while transitions and labeled recommendations are kept distinct from it ("carefully distinguishing verifiable factual assertions"; "After each assertion, add a reference")
+        refs: [research-brief-gemini, research-brief-chatgpt, research-brief-claude]
+        url: https://arxiv.org/pdf/2602.13855
+        date: 2026-12-31
+      - claim: Illustrative case in which the support claim for version eight cites the vendor's support calendar, and the advice to wait one quarter rests on three claims
+        refs: [segment-plan]
+  - layout: comparison
+    title: What a citation proves
+    tagline: The link works, and the source says something different
+    idea: The claim and its source face each other, joined by a working link; the source opens and the words that follow the matching phrase do not agree with the claim
+    labels: [Claim, Release notes, Link works, Read-only preview]
+    narration: >
+      A citation beside a claim proves one thing, which is that the writer has named a place where we can look.
+      It does not prove that the source agrees with the claim. The page may cover another topic, describe an older version, or say the opposite.
+      We find out only when someone opens the source and reads it.
+      Some vendor tools now add citations automatically, and they can guarantee that each one leads to a real passage in the documents we supplied.
+      They do not guarantee that the passage means what the claim says.
+      The third reason in Priya Nair's report depends on one claim, that version nine supports the billing connector. That claim cites the release notes, where the vendor lists what changed in that version, and the link works.
+      The release notes say that the connector is supported in version nine as a read-only preview.
+      Read-only means that the connector can read data from the warehouse and cannot write any. The team's billing jobs write data every night, so they would fail after the upgrade.
+      The citation was real and the link worked, and the claim would still have misled the reader.
+    sources:
+      - claim: A citation is a pointer to where a claim can be checked, and does not show that the source supports it ("a citation is only a pointer"; "It merely points to a source")
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://arxiv.org/html/2509.04499
+        date: 2026-12-31
+      - claim: Citation features in vendor tools guarantee valid pointers to the supplied documents, which does not show that the claim follows ("a valid pointer shows where the text")
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/build-with-claude/citations
+        date: 2026-12-31
+      - claim: Illustrative case in which the release notes describe the billing connector in version nine as a read-only preview, while the nightly jobs write data
+        refs: [segment-plan]
+  - layout: process
+    title: Three checks on one citation
+    tagline: Does the page open, is the passage there, does it agree?
+    idea: One claim travels a path through three checks in order; it passes the first two and stops at the third
+    labels: [Page opens, Passage is there, Supports the claim]
+    narration: >
+      Opening a source involves three separate checks, and we do them in order because each one depends on the one before.
+      First, we check that the page opens. A model can invent an address, and a real page can disappear.
+      Second, we look for the passage that the claim relies on, because a page can open and never mention the subject.
+      Third, we read the whole passage and ask whether it supports the claim as we wrote it.
+      This check takes the most care, because a passage can use the claim's own words and still add a condition that changes the meaning.
+      The billing connector claim passes the first check, because the release notes open. It passes the second, because they do mention the connector.
+      It fails the third, because the claim left out the words "read-only preview".
+      We correct the claim, and then we have to look at the recommendation again. Waiting one quarter was good advice only if billing could move to version nine by then, and with a read-only connector it could not.
+      A claim is confirmed when it has passed all three checks, and a working link is only the first of them.
+    sources:
+      - claim: Citations fail in different ways, including invented sources, dead or unrelated pages, and real sources that are misstated ("They outline failure modes"; "a clickable link can resolve to a dead page")
+        refs: [research-brief-chatgpt, research-brief-gemini]
+      - claim: Support is judged separately, by asking whether a citation supports its statement ("Liu, Zhang and Liang define citation recall")
+        refs: [research-brief-claude, research-brief-gemini, research-brief-chatgpt]
+        url: https://arxiv.org/abs/2304.09848
+        date: 2026-12-31
+        contradiction: 'research-brief-chatgpt has the checker open the source and search it for the claim''s words, "30%" and "growth".'
+        side_taken: Finding the words is one check and judging support is a separate one, as reconciliation section 4 directs.
+      - claim: Illustrative case in which the billing connector claim passes two checks and fails the third
+        refs: [segment-plan]
+  - layout: number
+    title: Good writing can hide weak support
+    tagline: Four AI search products, audited in 2023
+    idea: The figure 51.5 percent counts up on a ring; then a line for how well an answer reads rises while a line for how well it is supported falls
+    labels: [Sentences fully supported, Reads well, Well supported]
+    narration: >
+      A report that reads well feels as though somebody has checked it, and measured results suggest we should be careful with that feeling.
+      In twenty twenty-three, a team of researchers audited four AI search products that answer questions with citations. They found that the citations fully supported only fifty-one point five percent of the sentences. For nearly half of the sentences, a reader who opened the sources would not have found full support.
+      They also compared how well the answers read with how well the citations supported them.
+      The answers that people rated as more fluent and more useful tended to have the weaker citations.
+      Those products have changed since then, so the figure does not describe the tools we use now. It does show that good writing and good support are two different qualities.
+      We can judge the writing by reading the report. We can judge the support only by opening the sources, so a well-written report needs the same checks as a clumsy one.
+    sources:
+      - claim: Liu, Zhang and Liang audited Bing Chat, NeevaAI, perplexity.ai and YouChat in 2023 and found 51.5% of generated sentences fully supported by their citations
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2304.09848
+        date: 2026-12-31
+        monitor: true
+      - claim: In the same audit, fluency and perceived usefulness were inversely correlated with citation quality
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2304.09848
+        date: 2026-12-31
+        monitor: true
+  - layout: summary
+    title: What we established
+    tagline: A report one person can decide from, and check
+    idea: The four points build one per line, then all stay lit for the hand-off, with the report as a small anchor
+    labels: ["One reader, one decision", Recommendation comes first, Cite what could be false, Open the source]
+    bullets:
+      - Write the report for one reader with one decision to make.
+      - Put the recommendation first and the reasons after it.
+      - Cite every statement that could be found false.
+      - Open the source before relying on the claim.
+    narration: >
+      We write a report for one reader, because that person's decision tells us which findings to include.
+      The recommendation comes first, so the reader can judge each reason as it arrives.
+      Every statement that someone could find false carries a citation, and we mark our own advice as a judgment.
+      A citation tells us where to look, and the claim is confirmed only when someone has opened the source and found that it agrees.
+      When time is short, start with the claim that the decision depends on, and open its source before any other.
+      Checking every citation by hand soon takes more time than a team has, and a program that opens each source can do the first round of checking for us.

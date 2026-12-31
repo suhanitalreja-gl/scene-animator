@@ -1,0 +1,1452 @@
+{
+  "title": "Research and Reporting Agents: How Research Agents Work",
+  "module": "Research and Reporting Agents",
+  "segment": 1,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 31
+    },
+    {
+      "id": "s01",
+      "title": "How Research Agents Work",
+      "tagline": "An answer that cannot be traced cannot support a decision",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A chat assistant answers a question about",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "recent events in fluent paragraphs,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "and nobody who reads them can say where any sentence came from.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The model behind it learned from text that ends at a fixed date,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "so a statement about last month may be a guess,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "and the model words a guess as confidently as a fact.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "This matters as soon as someone has to act on the answer,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "because we cannot check a statement",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "when we do not know where it came from.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "A research agent is built for this problem.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "It finds documents, reads them,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "and shows where each statement in its answer came from.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "We know an agent as a model that uses tools in a loop",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "until the work is finished.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "So what has to change in that loop",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "before we can trace every statement in the answer?",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Two definitions, one comparison, one question followed through",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "Before we can say what changes,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "we need to define two terms, research agent and citation,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "because everything after them depends on both.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "Next, we compare the ordinary agent loop",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "with the loop that a research agent runs.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "Then we follow one question through the whole process, from the plan,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "through searching and reading, to a claim with its citation.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "Finally, we decide when the run should stop,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "and what the extra searching costs and gives us in return.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "What you will be able to do",
+      "tagline": "Six abilities these videos build, in order",
+      "bg": "bg.png",
+      "layout": "list",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "Research agents are the subject of all these videos,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "and by the end you will be able to explain how one works.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "You will make it answer from your own documents.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "You will split documents into passages, called chunks,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "and check that a search finds the right ones.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "You will choose between three ways to give a model its facts.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "We can put whole documents in the prompt,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "let the model search the web,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "or use retrieval-augmented generation, or RAG,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "which looks up passages in our documents before the model answers.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "You will write a research brief,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "which sets limits on a web search, and a cited report.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "And you will test a checker that opens each citation,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "and handle doubtful claims.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Research agent and citation",
+      "tagline": "A citation is the address of the passage behind a claim",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A research agent is an agent that answers a question",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "by finding documents, reading them,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "and showing which passage supports each statement it makes.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "Each of those statements is a claim,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "which means it could be true or false.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "A citation is the address of the exact passage behind one claim:",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "the document or web page, and the place inside it.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "The exact place matters,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "because a link to a long document leaves us to search all of it,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "while the address of a passage lets us read those lines",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "and compare them with the claim.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "Consider a sales team that asks which of its forty target accounts",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "appointed a new chief financial officer this year,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "because it wants to contact those companies first.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "The agent opens one company’s announcement,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "reads the sentence that names the new finance chief,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "and attaches the address of that sentence to its claim.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "Anyone on the team can now open the page and check.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "The citation only tells them where to look, so somebody still has",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "to read the passage and decide whether it supports the claim.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "To produce answers like this one,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "the agent has to add something to its loop.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "What changes in the loop",
+      "tagline": "The same loop, with a plan, documents and citations added",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "An agent loop is a cycle that the model repeats",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "until the work is finished.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "The model reasons about what it needs, calls a tool, reads the result,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "and then either chooses the next step or stops.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "A research agent runs the same loop with three additions.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "The first is a plan, which the agent writes before it searches,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "because a broad question does not tell it what to search for.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "The second is that the tools bring documents back.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "An ordinary tool may return a single number",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "or confirm that an action worked, but the model has to read a document",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "and judge it before it can choose the next step.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "The third is a citation on every claim, because the person",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "who receives the answer did not see the pages the agent read.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "So for the sales team, the agent plans how",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "to check the forty accounts, reads the companies’ own pages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "and cites the page behind each appointment it reports.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "When we evaluate a research agent, we should ask to see all three.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "The plan comes first, and every later step depends on it.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Plan the question first",
+      "tagline": "Smaller questions, a place to look, and a test for done",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Planning means splitting one open question into sub-questions,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "which are smaller questions that a search can answer.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "The agent does this first,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "because a search for the whole question returns pages",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "that each touch a part of it and settle none of it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "Next, the agent decides where to look for each sub-question,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "because an organization’s own page is better evidence",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "than a page that repeats it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "Then it writes down what would count as done,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "meaning the evidence that settles that sub-question.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "Without this test,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "the agent cannot tell whether to keep searching or stop.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "For the sales team,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "the plan has three sub-questions about each account.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "The first is who the finance chief is now,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "and the agent looks on the company’s leadership page.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "The second is whether the company appointed that person this year,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "and the agent looks in its announcements.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "The third is whether the appointment is permanent,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "and the announcement itself should say.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "Each one is done when a page from the company gives the answer.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "A person can read and correct a plan this short",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c23",
+          "text": "before the agent spends anything on searching.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c24",
+          "text": "Then the search begins.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Search, then read the full page",
+      "tagline": "A preview helps choose a page, and the full page gives evidence",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A search tool returns a list of pages",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "with a short preview of each one,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "and the agent uses those previews only to choose which pages to open.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "A preview is cut to a line or two,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "so it can leave out the very sentence that changes the answer.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "For that reason the agent works in two steps.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "First, it searches in broad terms",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "and picks the pages most likely to hold the evidence.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Second, it uses another tool to fetch the whole page,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "and the model reads the full text.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "If the page settles the sub-question, the agent moves to the next one.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "If it does not, the agent uses what it learned,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "such as a name or a date, to write a narrower search.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "Suppose a preview for one account mentions a new finance chief.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "The full announcement says that this person joined a subsidiary,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "so the agent searches again for the parent company’s leadership page.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "An agent that trusted the preview would have reported an appointment",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "that the account never made.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "With many full pages to read,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "the agent has to remember where each piece of evidence came from.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Cite while reading",
+      "tagline": "Save the passage address with the claim, then keep them together",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "When the agent takes a claim from a page,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "it has to save the address of that passage with the claim,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "and keep the two together until it writes the report.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "It reads many pages and shortens them into notes,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "and a note that keeps the claim",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "but drops the address leaves no way to tell which page it came from.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "The model may then cite a page that only looks right.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "So every note contains a claim and its address,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "and a claim without an address stays out of the report",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "until the agent finds the passage again.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "For the sales team,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "one note says that an account has a new finance chief,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "and gives the address of the sentence that says so.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "Some systems divide the reading among several agents,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "and a lead agent combines their notes into the report.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "Each time notes pass between agents, a citation can be lost.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "A study published in October twenty twenty-six examined",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "one such system, Nvidia’s AI-Q.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "It traced about eighty-five percent of the errors in the final reports",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "to the lead agent, largely",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "because that agent dropped or altered citations.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "The figure describes one system,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "but the risk exists wherever agents pass notes to each other.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three ways a run can end",
+      "tagline": "A step limit, and three endings the reader can tell apart",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "A research agent can always run one more search,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "so the code around the model has to decide when it stops.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "The code sets a step limit,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "which is the largest number of steps the agent may take.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "We keep that limit in code",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "because the model may always judge that one more search is worthwhile.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Within the limit, a run can end in three ways.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "The first is done: the evidence settles every sub-question,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "and the agent writes the report.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "The second is give up: the agent cannot find the evidence,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "or the steps run out, and it says what is missing.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "The third is hand back: a person needs to judge something,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "so the agent passes the question on with its notes.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "For the forty accounts,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "the agent confirms six appointments from company announcements.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "For thirty-one accounts,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "the company’s own leadership page shows no change.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "For the last three, the company’s own pages contradict each other,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "so the agent hands them back,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "and a person has to judge which page is right.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c21",
+          "text": "If the agent could only finish with an answer,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c22",
+          "text": "it would have to guess at those three,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c23",
+          "text": "and the sales team could not tell those three guesses from the answers",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c24",
+          "text": "for the other accounts, which do have evidence behind them.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "A browser is a small part of it",
+      "tagline": "The same web test, with a browser added and with an agent",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "Web access looks like the feature that turns a model",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "into a research agent, but in one test,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "giving a model a browser changed very little.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "The test is BrowseComp, more than twelve hundred difficult web",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "questions that OpenAI published in April twenty twenty-five.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "OpenAI’s chat model of the time answered under",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "one percent of them correctly.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "With a browser added, the same model still answered under two percent.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "OpenAI’s Deep Research agent, which was trained to reason",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "through a search in many steps, answered about half.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "These are older systems measured by their own vendor,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "and the agent had different training as well",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "as a different way of searching,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "so we cannot say how much each one contributed.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c15",
+          "text": "The test does show that opening pages is a small part of the work.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s10c16",
+          "text": "Something still has to plan the search, read the pages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c17",
+          "text": "and decide what to look for next.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c18",
+          "text": "That extra work costs money,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s10c19",
+          "text": "because every step sends more text through the model.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c20",
+          "text": "Anthropic reported in June twenty twenty-five that its agents",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c21",
+          "text": "typically used about four times as many tokens as a chat,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c22",
+          "text": "and tokens are the units of text we pay for.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c23",
+          "text": "So a long run is worth paying for",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c24",
+          "text": "when acting on a wrong answer would cost you more.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "What a research agent does",
+      "tagline": "Plan, read, cite, and stop for a stated reason",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s11c1",
+          "text": "A research agent therefore runs the agent loop we already know,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c2",
+          "text": "with documents as its evidence.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c3",
+          "text": "It plans before it searches,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c4",
+          "text": "so that each smaller question has a place to look and a test for done.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s11c5",
+          "text": "It saves the address of every claim while it reads,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c6",
+          "text": "because an address lost at that point is hard to recover.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c7",
+          "text": "And it stops in one of three ways: it reports an answer,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s11c8",
+          "text": "it says what it could not find, or it passes the question to a person.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s11c9",
+          "text": "A browser alone does none of that work.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c10",
+          "text": "When you use a research agent,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s11c11",
+          "text": "read its plan before you read its answer,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s11c12",
+          "text": "because a mistake in the plan carries into everything after it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s11c13",
+          "text": "Check first where the plan tells the agent to look.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s11c14",
+          "text": "For many questions at work,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s11c15",
+          "text": "that should be your organization’s own documents.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "How Research Agents Work",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A research agent plans first,",
+          "dur": 2.4,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "so each smaller question has a place to look and a test for done.",
+          "dur": 6.2,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "It reads the full page, because a preview can leave out",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "the sentence that changes the answer.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "It saves each claim with the address of its passage.",
+          "dur": 4.5,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "The run ends when the agent answers, says what is missing,",
+          "dur": 4.9,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "or hands the question to a person.",
+          "dur": 3.3,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc8",
+          "text": "Our example was forty sales accounts,",
+          "dur": 2.8,
+          "beat": "The known card (Forty sales accounts) appears top right"
+        },
+        {
+          "id": "outroc9",
+          "text": "and the same steps apply to any open question.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any open question"
+        },
+        {
+          "id": "outroc10",
+          "text": "We can open the page behind each claim and check it.",
+          "dur": 4.9,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"BrowseComp\" is read \"browse comp\". \"Nvidia\" is read \"en VID ee ah\". \"AI-Q\" is read \"A I Q\". \"RAG\" is read as the word \"rag\".",
+    "\"Chief financial officer\" is said once, where the worked example begins, then \"finance chief\".",
+    "Numbers, percentages and years are written as spoken, for example \"April twenty twenty-five\"."
+  ],
+  "pronounce": {
+    "BrowseComp": "browse comp",
+    "Nvidia": "en VID ee ah",
+    "AI-Q": "A I Q"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -1,0 +1,320 @@
+profile: maia
+module: Research and Reporting Agents
+segment: 1
+title: How Research Agents Work
+description: Introduces the research agent as the agent loop with a plan at the start, documents in the middle and a citation on every claim.
+topic: "Research agents: how an agent plans a question, retrieves, reads and cites; what changes from the Week 1 loop"
+example: "new finance chiefs at forty target accounts"
+learning_outcomes:
+  - "1: Explain how a research agent works (plan the question, retrieve, read, cite), and how it extends the Week 1 agent loop (Supported by all three briefs)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"BrowseComp" is read "browse comp". "Nvidia" is read "en VID ee ah". "AI-Q" is read "A I Q". "RAG" is read as the word "rag".'
+  - '"Chief financial officer" is said once, where the worked example begins, then "finance chief".'
+  - Numbers, percentages and years are written as spoken, for example "April twenty twenty-five".
+pronounce:
+  BrowseComp: "browse comp"
+  Nvidia: "en VID ee ah"
+  AI-Q: "A I Q"
+slides:
+  - layout: cover
+    title: How Research Agents Work
+    tagline: An answer that cannot be traced cannot support a decision
+    idea: A question goes into a chat assistant and a polished answer comes out; threads reach back from its sentences and end in empty space
+    labels: [Question, Chat assistant, Answer, No source]
+    narration: >
+      A chat assistant answers a question about recent events in fluent paragraphs, and nobody who reads them
+      can say where any sentence came from. The model behind it learned from text that ends at a fixed date, so
+      a statement about last month may be a guess, and the model words a guess as confidently as a fact. This
+      matters as soon as someone has to act on the answer, because we cannot check a statement when we do not
+      know where it came from. A research agent is built for this problem. It finds documents, reads them, and
+      shows where each statement in its answer came from. We know an agent as a model that uses tools in a loop
+      until the work is finished. So what has to change in that loop before we can trace every statement in the
+      answer?
+    sources:
+      - claim: A standard chat model answers in one pass from what it learned in training; a research agent looks for evidence and points to where each fact came from
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: A model's training data stops at a fixed cutoff date
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/research/contextual-retrieval
+        date: 2026-12-31
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Two definitions, one comparison, one question followed through
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its terms as pills
+    labels:
+      - Define research agent and citation
+      - Compare the agent loop with research
+      - Follow one question from plan to citation
+      - Decide when the run should stop
+    bullets:
+      - Define research agent and citation.
+      - Compare the agent loop with the loop a research agent runs.
+      - Follow one question from the plan to the citation.
+      - Decide when the run should stop.
+    narration: >
+      Before we can say what changes, we need to define two terms, research agent and citation, because
+      everything after them depends on both. Next, we compare the ordinary agent loop with the loop that a
+      research agent runs. Then we follow one question through the whole process, from the plan, through
+      searching and reading, to a claim with its citation. Finally, we decide when the run should stop, and what
+      the extra searching costs and gives us in return.
+
+  - layout: list
+    title: What you will be able to do
+    tagline: Six abilities these videos build, in order
+    idea: Six short lines appear, one per voice line
+    labels:
+      - Explain how a research agent works
+      - Ground answers in your own documents
+      - Choose chunks and check retrieval
+      - Pick prompt, RAG or web search
+      - Write a research brief and cited report
+      - Test a checker and handle doubtful claims
+    bullets:
+      - Explain how a research agent works
+      - Ground answers in your own documents
+      - Choose chunks and check retrieval
+      - Pick prompt, RAG or web search
+      - Write a research brief and cited report
+      - Test a checker and handle doubtful claims
+    narration: >
+      Research agents are the subject of all these videos, and by the end you will be able to explain how one
+      works. You will make it answer from your own documents. You will split documents into passages, called
+      chunks, and check that a search finds the right ones. You will choose between three ways to give a model its facts. We can put whole documents in the prompt, let the model search the web, or use retrieval-augmented generation, or RAG, which looks up passages in our documents before the model answers. You
+      will write a research brief, which sets limits on a web search, and a cited report. And you will test a
+      checker that opens each citation, and handle doubtful claims.
+
+  - layout: definition
+    title: Research agent and citation
+    tagline: A citation is the address of the passage behind a claim
+    idea: The term appears, then a bot pulls a document toward it and pins a small tag linking one sentence of its answer to one line of the document
+    labels: [Research agent, Document, Claim, Citation]
+    narration: >
+      A research agent is an agent that answers a question by finding documents, reading them, and showing which
+      passage supports each statement it makes. Each of those statements is a claim, which means it could be
+      true or false. A citation is the address of the exact passage behind one claim: the document or web page,
+      and the place inside it. The exact place matters, because a link to a long document leaves us to search
+      all of it, while the address of a passage lets us read those lines and compare them with the claim.
+      Consider a sales team that asks which of its forty target accounts appointed a new chief financial officer
+      this year, because it wants to contact those companies first. The agent opens one company's announcement,
+      reads the sentence that names the new finance chief, and attaches the address of that sentence to its
+      claim. Anyone on the team can now open the page and check. The citation only tells them where to look, so
+      somebody still has to read the passage and decide whether it supports the claim. To produce answers like this one, the agent has to add something to its loop.
+    sources:
+      - claim: A research agent finds documents, reads them and attaches each claim to where it came from
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: A citation is a pointer; someone has to open the source to confirm the claim
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://arxiv.org/abs/2304.09848
+        date: 2026-12-31
+      - claim: "Illustrative case: a sales team asks which of forty target accounts appointed a new chief financial officer this year"
+        refs: [segment-plan]
+
+  - layout: comparison
+    title: What changes in the loop
+    tagline: The same loop, with a plan, documents and citations added
+    idea: Two loops face each other; the left one circles through its steps, then the right one runs the same circle with three additions lighting up in turn
+    labels: [Agent loop, Research loop, Plan first, Documents come back, Every claim cited]
+    narration: >
+      An agent loop is a cycle that the model repeats until the work is finished. The model reasons about what
+      it needs, calls a tool, reads the result, and then either chooses the next step or stops. A research agent
+      runs the same loop with three additions. The first is a plan, which the agent writes before it searches,
+      because a broad question does not tell it what to search for. The second is that the tools bring documents
+      back. An ordinary tool may return a single number or confirm that an action worked, but the model has to
+      read a document and judge it before it can choose the next step. The third is a citation on every claim,
+      because the person who receives the answer did not see the pages the agent read. So for the sales team,
+      the agent plans how to check the forty accounts, reads the companies' own pages, and cites the page behind
+      each appointment it reports. When we evaluate a research agent, we should ask to see all three. The plan
+      comes first, and every later step depends on it.
+    sources:
+      - claim: "The agent loop is reason, call a tool, read the result, decide the next step, stop; a research agent keeps it, with tools that return documents and an answer that carries citations"
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: A research agent adds an upfront planning step and a citation step to the loop
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: 2026-12-31
+      - claim: "Illustrative case: the agent checks forty accounts"
+        refs: [segment-plan]
+
+  - layout: process
+    title: Plan the question first
+    tagline: Smaller questions, a place to look, and a test for done
+    idea: One large question splits into three smaller ones, and each gets a place to look and a test for done
+    labels: [Open question, Sub-questions, Where to look, Done when]
+    narration: >
+      Planning means splitting one open question into sub-questions, which are smaller questions that a search
+      can answer. The agent does this first, because a search for the whole question returns pages that each
+      touch a part of it and settle none of it. Next, the agent decides where to look for each sub-question,
+      because an organization's own page is better evidence than a page that repeats it. Then it writes down
+      what would count as done, meaning the evidence that settles that sub-question. Without this test, the
+      agent cannot tell whether to keep searching or stop. For the sales team, the plan has three sub-questions
+      about each account. The first is who the finance chief is now, and the agent looks on the company's
+      leadership page. The second is whether the company appointed that person this year, and the agent looks in
+      its announcements. The third is whether the appointment is permanent, and the announcement itself should
+      say. Each one is done when a page from the company gives the answer. A person can read and correct a plan
+      this short before the agent spends anything on searching. Then the search begins.
+    sources:
+      - claim: The agent breaks the question into smaller lookup steps and plans the search before it starts
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: Each lookup needs a clear objective, guidance on sources and a boundary; vague instructions led to duplicated or misread searches
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: "Illustrative case: the sales question splits into three sub-questions for each account"
+        refs: [segment-plan]
+
+  - layout: process
+    title: Search, then read the full page
+    tagline: A preview helps choose a page, and the full page gives evidence
+    idea: A marker goes from the bot to a search tool, brings back short previews, opens one full page, and returns to the bot, which chooses the next search
+    labels: [Search, Previews, Full page, Next search]
+    narration: >
+      A search tool returns a list of pages with a short preview of each one, and the agent uses those previews
+      only to choose which pages to open. A preview is cut to a line or two, so it can leave out the very
+      sentence that changes the answer. For that reason the agent works in two steps. First, it searches in
+      broad terms and picks the pages most likely to hold the evidence. Second, it uses another tool to fetch
+      the whole page, and the model reads the full text. If the page settles the sub-question, the agent moves
+      to the next one. If it does not, the agent uses what it learned, such as a name or a date, to write a
+      narrower search. Suppose a preview for one account mentions a new finance chief. The full announcement
+      says that this person joined a subsidiary, so the agent searches again for the parent company's leadership
+      page. An agent that trusted the preview would have reported an appointment that the account never made.
+      With many full pages to read, the agent has to remember where each piece of evidence came from.
+    sources:
+      - claim: Search results are truncated previews, so the agent fetches the full text of the most promising pages before reading
+        refs: [research-brief-gemini]
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
+        date: 2026-12-31
+      - claim: Agents search broadly first, then narrow
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: The model plans, reads and judges, while the tools search and fetch
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: "Illustrative case: a preview names a finance chief who joined a subsidiary of the account"
+        refs: [segment-plan]
+
+  - layout: process
+    title: Cite while reading
+    tagline: Save the passage address with the claim, then keep them together
+    idea: A claim and its passage address are clipped together as the page is read, and travel as one card into the report; a second card that lost its address is stopped
+    labels: [Page, Claim with address, Report, Address lost]
+    narration: >
+      When the agent takes a claim from a page, it has to save the address of that passage with the claim, and
+      keep the two together until it writes the report. It reads many pages and shortens them into notes, and a
+      note that keeps the claim but drops the address leaves no way to tell which page it came from. The model
+      may then cite a page that only looks right. So every note contains a claim and its address, and a claim
+      without an address stays out of the report until the agent finds the passage again. For the sales team,
+      one note says that an account has a new finance chief, and gives the address of the sentence that says so.
+      Some systems divide the reading among several agents, and a lead agent combines their notes into the
+      report. Each time notes pass between agents, a citation can be lost. A study published in October twenty
+      twenty-six examined one such system, Nvidia's AI-Q. It traced about eighty-five percent of the errors in
+      the final reports to the lead agent, largely because that agent dropped or altered citations. The figure describes one system, but the risk exists wherever agents pass notes to each other.
+    sources:
+      - claim: Citations tie each claim to the supporting passage; the address must survive from reading to report
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+      - claim: 84.7 percent of final-report errors in Nvidia AI-Q arose at the lead agent, largely from dropped or corrupted citations (Hirsch et al., EMNLP, October 2026); spoken as about eighty-five percent
+        refs: [research-brief-gemini]
+        url: https://aclanthology.org/2026.emnlp-main.1681.pdf
+        date: 2026-12-31
+        monitor: true
+      - claim: "Illustrative case: one note holds an account's new finance chief and the address of the announcement"
+        refs: [segment-plan]
+
+  - layout: excerpt
+    title: Three ways a run can end
+    tagline: A step limit, and three endings the reader can tell apart
+    idea: Eleven lines of a loop with a step limit; three exits light up in turn as done, give up and hand back
+    labels: [Step limit, Done, Give up, Hand back]
+    code: |-
+      plan, notes = model.plan(question), []
+      for step in range(step_limit):
+          action = model.next_step(plan, notes)
+          if action == "done":
+              return write_report(notes)
+          if action == "give up":
+              return say_what_is_missing(notes)
+          if action == "hand back":
+              return ask_a_person(notes)
+          notes.append(run_tool(action))
+      return say_what_is_missing(notes)
+    narration: >
+      A research agent can always run one more search, so the code around the model has to decide when it stops.
+      The code sets a step limit, which is the largest number of steps the agent may take. We keep that limit in
+      code because the model may always judge that one more search is worthwhile. Within the limit, a run can
+      end in three ways. The first is done: the evidence settles every sub-question, and the agent writes the
+      report. The second is give up: the agent cannot find the evidence, or the steps run out, and it says what
+      is missing. The third is hand back: a person needs to judge something, so the agent passes the question on
+      with its notes. For the forty accounts, the agent confirms six appointments from company announcements.
+      For thirty-one accounts, the company's own leadership page shows no change. For the last three, the company's own pages contradict each other, so the agent hands them back, and a person has to judge which page is right. If the agent could only finish with an answer, it would have to
+      guess at those three, and the sales team could not tell those three guesses from the answers for the other accounts, which do have evidence behind them.
+    sources:
+      - claim: The surrounding code runs the loop, enforces a maximum number of turns and other exits, and hands back to a person
+        refs: [research-brief-claude, research-brief-chatgpt, research-brief-gemini]
+        url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        date: 2026-12-31
+      - claim: A run ends as done, give up or hand back (a convention stated as practice, with no outside source for the three as a set)
+        refs: [research-brief-chatgpt, research-brief-gemini]
+      - claim: "Illustrative case: of forty accounts, six appointments confirmed, thirty-one with no change, three handed back because the company's own pages contradict each other (6 + 31 + 3 = 40; 6 + 31 = 37)"
+        refs: [segment-plan]
+
+  - layout: comparison
+    title: A browser is a small part of it
+    tagline: The same web test, with a browser added and with an agent
+    idea: Two bars for the same test; a model given a browser barely rises, and a research agent reaches about half
+    labels: [Browser added, Research agent, Under two percent, About half]
+    narration: >
+      Web access looks like the feature that turns a model into a research agent, but in one test, giving a
+      model a browser changed very little. The test is BrowseComp, more than twelve hundred difficult web
+      questions that OpenAI published in April twenty twenty-five. OpenAI's chat model of the time answered
+      under one percent of them correctly. With a browser added, the same model still answered under two
+      percent. OpenAI's Deep Research agent, which was trained to reason through a search in many steps,
+      answered about half. These are older systems measured by their own vendor, and the agent had different
+      training as well as a different way of searching, so we cannot say how much each one contributed. The test
+      does show that opening pages is a small part of the work. Something still has to plan the search, read the
+      pages, and decide what to look for next. That extra work costs money, because every step sends more text
+      through the model. Anthropic reported in June twenty twenty-five that its agents typically used about four times as many tokens as a chat, and tokens are the units of text we pay for. So a long run is worth paying for when acting on a wrong answer would cost
+      you more.
+    sources:
+      - claim: BrowseComp, 1,266 web questions, OpenAI, April 2025; browsing added to GPT-4o moved accuracy from 0.6 percent to 1.9 percent, and the Deep Research agent reached 51.5 percent
+        refs: [research-brief-gemini]
+        url: https://arxiv.org/pdf/2504.12516
+        date: 2026-12-31
+        monitor: true
+      - claim: Anthropic reported on 13 June 2025 that its agents typically used about 4 times the tokens of chat
+        refs: [research-brief-claude]
+        url: https://www.anthropic.com/engineering/multi-agent-research-system
+        date: 2026-12-31
+        monitor: true
+
+  - layout: summary
+    title: What a research agent does
+    tagline: Plan, read, cite, and stop for a stated reason
+    idea: The points build one per line, then all stay lit
+    labels: ["Same loop, new evidence", Plan before searching, Cite while reading, Stop in three ways]
+    bullets:
+      - A research agent runs the agent loop on documents
+      - It plans before it searches
+      - It cites each claim while it reads
+      - It ends as done, give up or hand back
+    narration: >
+      A research agent therefore runs the agent loop we already know, with documents as its evidence. It plans
+      before it searches, so that each smaller question has a place to look and a test for done. It saves the
+      address of every claim while it reads, because an address lost at that point is hard to recover. And it
+      stops in one of three ways: it reports an answer, it says what it could not find, or it passes the
+      question to a person. A browser alone does none of that work. When you use a research agent, read its plan
+      before you read its answer, because a mistake in the plan carries into everything after it. Check first
+      where the plan tells the agent to look. For many questions at work, that should be your organization's own
+      documents.

@@ -1,0 +1,11 @@
+INTRO: How Research Agents Work
+Format: speaker full screen, talking to camera. About 30 seconds (81 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A sales team gets a confident list of new finance chiefs, and nothing shows where any name came from. A wrong name costs a wasted call.
+3. The approach: A research agent plans, reads the companies' own pages and cites them. The video follows one question across forty accounts.
+
+SCRIPT (as spoken)
+Hi everyone. A sales team asks a chat assistant which of its target accounts have a new finance chief. The answer is a confident list of names, and nothing shows where any of them came from. If a name is wrong, the team finds out during a call with the customer. A research agent plans the search first, reads the companies' own pages, and cites the page behind each name. In this video, we follow that one question across forty accounts.

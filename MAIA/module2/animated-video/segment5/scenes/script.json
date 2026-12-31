@@ -1,0 +1,1381 @@
+{
+  "title": "Research and Reporting Agents: Prompt, RAG or Web",
+  "module": "Research and Reporting Agents",
+  "segment": 5,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Prompt, RAG or Web",
+      "tagline": "Two teams chose a tool before looking at the question",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A team with questions about two short contracts builds",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "a complete search pipeline for them.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "The pipeline cuts each contract into passages",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "and gives the model only a few,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "so the model never reads either contract whole.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "A second team pastes a thousand pages",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "into one prompt and trusts the reply,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "although nobody has tested whether the model used all of those pages.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "Both teams made the same mistake.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "They chose a tool before they looked at the question",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "and at the documents it depends on.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "What they were choosing is how the facts reach the model,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "and there are three common approaches: documents in the prompt,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "retrieval-augmented generation, known as RAG, and web search.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "Each approach suits some questions and fails on others.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "So how do we tell, before we build anything,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "which one a question needs?",
+          "dur": 2.4,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "A few tests that match a question to an approach",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "A few tests are enough to make that choice,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "and we will take them one at a time.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define the three approaches:",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "documents in the prompt, RAG and web search.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Second, we test whether the documents fit into one prompt,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "and whether the model still reads them reliably.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "Third, we ask how often the documents change,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "because an approach that works from an old copy gives an old answer.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Fourth, we compare what the approaches cost",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "when the same documents receive a thousand questions a month.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c11",
+          "text": "Then we apply the tests to three questions from one team.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Three routes to the model",
+      "tagline": "Each approach selects the text in a different way",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A model can answer reliably from a document only",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "when it can read the text of that document,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "and there are three ways to supply that text.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "The first is documents in the prompt.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "We place the whole text of every document in the prompt,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "together with the question.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "The model has everything,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "and we pay for all of that text each time we ask.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "The second is RAG,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "where a search over our own documents picks out a few passages,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "and only those passages go into the prompt.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Each question costs less,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "but the answer now depends on the search finding the right passage.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "The third is web search.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "While it works on the answer, the model calls a search tool",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "and reads public pages that the tool finds.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "It can then use facts published after its training ended,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "but we no longer control who wrote the text.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "So the three approaches differ in who selects what the model reads.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "We select it, a search over our own documents selects it,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "or a web search does.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c22",
+          "text": "That difference decides which questions each approach can handle.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "When the prompt is enough",
+      "tagline": "Short documents that have to be read whole",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Documents in the prompt are enough when the set is small",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "and the answer depends on reading all of it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "Some questions, such as a comparison of two contracts,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "ask the model to connect statements that sit far apart.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "A search can fail on those questions.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "It picks passages that match the words",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "or the meaning of the question, and a sentence",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "that changes how another sentence should be read may match neither.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "When the whole text is in the prompt,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "the model can read both sentences.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "Consider a legal operations team at a retailer.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "The team wants to compare the break clauses,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "the terms that let a tenant leave early,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "in two store leases of fifteen pages each.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "A definition near the start of a lease can change what its break",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "clause means, so both leases have to be read whole.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "Together they come to about eighteen thousand tokens,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "the units of text a model reads.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "That is short enough, so both go into the prompt,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "and the team builds no search pipeline.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "The approach works because the documents are short,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c22",
+          "text": "so we need to know how long is too long.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Fitting is not enough",
+      "tagline": "A model can accept a text and still miss what it says",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The obvious answer is that a document is too long",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "when it does not fit.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "Every model has a context window,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "the largest amount of text it can take in at one time,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "so a document inside that limit looks safe.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "But fitting proves only that the model accepts the text.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The model can still miss a fact that the text contains.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "A study called NoLiMa, published in twenty twenty-five, measured this.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The researchers hid one fact in a long text,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "then asked about it in words that did not appear in the fact.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "They tested thirteen models, and each was advertised",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "as accepting at least one hundred and twenty-eight thousand tokens.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "The researchers then used texts only a quarter of that length.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "Even there, eleven of the thirteen models scored less",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "than half of what they had scored on short texts.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "Those models are older than the ones on sale now,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "and results differ from one model to another.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "So this study does not give us a safe length for every model.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "To learn how much our own model reads reliably,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "we test it at the length we plan to use,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "with questions whose answers we already know.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "When the set is too large",
+      "tagline": "RAG searches everything and sends the model a few passages",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "Some document sets are larger than any context window,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "so their whole text cannot go into one prompt.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "The leading models accept about one million tokens,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "and one department’s files can exceed that.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "RAG copes with the size because it divides the work.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "The search covers the whole collection,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "and the model reads only the passages that the search returns.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "The collection can keep growing",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "while the prompt stays about the same length.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "This suits a question whose answer sits in one place,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "because one good passage is enough to answer it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "Suppose the same legal operations team needs the notice period",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "for one store, and the lease for that store is one of nine hundred.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "Nine hundred leases are thirteen and a half thousand pages,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "or about eight million tokens,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "which is eight times what the model can accept.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "RAG finds the few passages about",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "that store’s notice period and sends only those.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "But if a question needs every lease read and compared,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "a few passages cannot answer it.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "RAG is therefore the choice when the set is large",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c22",
+          "text": "and the answer sits in a small part of it.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "How often the facts change",
+      "tagline": "The approach has to keep up with the documents",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Documents also change,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "and an answer taken from an old copy reads as well as a correct one.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "Documents that rarely change can stay in the prompt.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The company that provides the model can store text it has already",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "processed and charge less to read it again.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "This is called prompt caching.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "When the text changes,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "we lose that saving and pay the full price again.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "Our own documents that change often suit RAG.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "When one document changes, we update the index,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "the searchable copy of our passages,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "and the next question uses the new text.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "Until someone runs that update, the search still returns the old text.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "Facts that other people publish and change,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "such as prices or regulations, suit web search,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "because we hold no copy of our own to update.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "The retailer’s nine hundred leases change every month,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "so the team updates the index with each signed amendment.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "A city can change its rules for shop fronts without telling the team,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "so a question about whether those rules changed this month goes",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "to web search.",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "So for every document, we ask who changes it",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "and how soon the model will see the change.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "What each question costs",
+      "tagline": "One set of documents, a thousand questions a month",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Size and rate of change can leave us with two approaches",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "that would both work, and then the number of questions matters.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "With documents in the prompt,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "we pay for the model to read every page for every question.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "With RAG, we pay for it to read a few passages.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "We can calculate the difference for one mid-priced model,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "from prices published in December twenty twenty-six.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "Other models give other totals.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "Take a set of five hundred thousand tokens,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "which fits in this model’s window, and one thousand questions a month.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "Sending the whole set every time costs",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "about one thousand dollars a month.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "With prompt caching,",
+          "dur": 1.6,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "it costs about one hundred and fifty-five dollars.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "That figure assumes that the documents do not change.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "The stored copy also lasts only a short time, so we assume",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "that about twenty questions arrive before each copy expires.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "With RAG,",
+          "dur": 1.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "the same thousand questions cost about twenty dollars a month.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "These figures cover only what the providers charge.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "They leave out the time people spend building",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "and maintaining the RAG pipeline,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c23",
+          "text": "and they do not show which approach answers better.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c24",
+          "text": "A technical lead therefore compares the monthly saving",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c25",
+          "text": "with the cost of that work.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c26",
+          "text": "At ten questions a month,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c27",
+          "text": "sending the whole set costs about ten dollars,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c28",
+          "text": "so a pipeline would very probably cost more than it saves.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Three questions, three approaches",
+      "tagline": "The same tests, asked in the same order",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "The tests work best in a fixed order.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "First, we ask where the answer lives.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "If the answer is public and keeps changing, it needs web search.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "If it is in our own private documents, a web search cannot find it.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "Second, for our own documents,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "we ask whether they fit and whether the model reads them reliably.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "Short documents that have to be read whole go in the prompt.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "Third, we ask how often they change and how many questions we expect.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "A large set, frequent changes and many questions all favor RAG.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "The legal operations team can now place its three questions.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "The two leases it wants to compare are short and must be read whole,",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "so they go in the prompt.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "One store’s notice period,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "among nine hundred leases that change every month, goes to RAG.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "A possible change to the city’s shop-front rules goes to web search.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "Some questions need two approaches.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "To learn which stores a new city rule affects,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "an agent first finds the rule on the web,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "then searches the leases for stores in that city.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c20",
+          "text": "We choose for each question, so one team can use all three approaches.",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What decides the approach",
+      "tagline": "The question comes first and the tool follows",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "The question and its documents decide the approach,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "so we look at both before we choose a tool.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "Short documents that have to be read whole go in the prompt.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "The context window tells us only the most we can send,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "so we test how much text our model reads reliably.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "A large set of our own documents, or one that changes often,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "goes to RAG, and RAG also costs less when there are many questions.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "Facts that are public and keep changing need web search.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "Before choosing the tool, write down where the answer lives:",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "which documents hold it, who changes them, and how often.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "That one line usually settles the choice.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "And when the answer lives on the public web,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "anyone may have written the page the model reads,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c14",
+          "text": "so the search needs limits before it starts.",
+          "dur": 3.7,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Prompt, RAG or Web",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "Every choice of approach starts with where the answer lives,",
+          "dur": 4.5,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "so we write that down before choosing a tool.",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc3",
+          "text": "Short documents that must be read whole go in the prompt,",
+          "dur": 4.9,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "once we have tested that the model reads them reliably.",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc5",
+          "text": "A large set, or one that changes often, goes to RAG,",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "and public facts that keep changing go to web search.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc7",
+          "text": "We used these tests on a retailer’s store leases,",
+          "dur": 4.1,
+          "beat": "The known card (The store leases) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and they apply to any documents.",
+          "dur": 2.8,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any set of documents"
+        },
+        {
+          "id": "outroc9",
+          "text": "The choice is then made before anyone builds a pipeline.",
+          "dur": 4.5,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"RAG\" is read as the word \"rag\". \"NoLiMa\" is read \"no LEE mah\".",
+    "Numbers, prices and dates are read in words, \"one hundred and fifty-five dollars\", \"December twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "RAG": "rag",
+    "NoLiMa": "no LEE mah"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

@@ -1,0 +1,1332 @@
+{
+  "title": "Research and Reporting Agents: Written for One Reader",
+  "module": "Research and Reporting Agents",
+  "segment": 7,
+  "profile": "maia",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "blank.png",
+      "layout": "intro",
+      "cues": [],
+      "minDuration": 32
+    },
+    {
+      "id": "s01",
+      "title": "Written for One Reader",
+      "tagline": "The report is complete, and its reader still cannot decide",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "An agent can write a report that is polished,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c2",
+          "text": "complete and eleven pages long,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c3",
+          "text": "and the person who asked for it may still be unable to decide.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c4",
+          "text": "The findings appear in the order the agent came across them,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c5",
+          "text": "so the answer that person needs is somewhere near the end.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s01c6",
+          "text": "The decision also depends on one figure,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c7",
+          "text": "and that figure has a footnote that nobody has opened.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c8",
+          "text": "This report has two separate problems.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c9",
+          "text": "The first is that it was never shaped for a named reader,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c10",
+          "text": "the one person who has to act on it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s01c11",
+          "text": "The second concerns its citations.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c12",
+          "text": "When we see a footnote beside a figure,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s01c13",
+          "text": "we tend to assume that somebody has checked the figure.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c14",
+          "text": "The footnote itself tells us only where we could go to check.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s01c15",
+          "text": "If the figure is wrong,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s01c16",
+          "text": "the person who acts on it pays for the mistake.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s01c17",
+          "text": "So how do we write a report that one person can decide from,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s01c18",
+          "text": "and how much do its citations prove?",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "The reader first, and then the citations",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We take the reader first and the citations second,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c2",
+          "text": "because the reader’s decision tells us which statements matter most.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c3",
+          "text": "We begin by defining two terms, named reader and claim,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s02c4",
+          "text": "since every later step uses them.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c5",
+          "text": "Then we arrange a report so that it leads with the decision,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c6",
+          "text": "and we go through the opening lines of one report written that way.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s02c7",
+          "text": "After that, we work out",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s02c8",
+          "text": "which sentences need a citation and which do not.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s02c9",
+          "text": "Finally, we test what a citation proves,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s02c10",
+          "text": "by opening a source and comparing it with the sentence that cites it.",
+          "dur": 5.8,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "A named reader and a claim",
+      "tagline": "One person with a decision, and statements we can check",
+      "bg": "bg.png",
+      "layout": "definition",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "A named reader is one specific person,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c2",
+          "text": "with a role and a decision to make, for whom we write the report.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s03c3",
+          "text": "We choose one person because a whole department reads",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c4",
+          "text": "for many different reasons, and then we cannot tell what to leave out.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c5",
+          "text": "With one person and one decision, we can ask of every finding whether",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c6",
+          "text": "it could change what that person decides.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c7",
+          "text": "If it could, it belongs in the report.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c8",
+          "text": "A claim is a statement that someone could check and find false,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c9",
+          "text": "such as a price, a date or what a product can do.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c10",
+          "text": "Claims need the most care,",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c11",
+          "text": "because a false one can lead the reader to the wrong decision.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s03c12",
+          "text": "Consider Priya Nair, who heads a data platform team.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c13",
+          "text": "The decision is whether to upgrade the reporting warehouse,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c14",
+          "text": "the database behind the company’s reports,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c15",
+          "text": "to version nine this quarter.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s03c16",
+          "text": "The speed of version nine could change that decision,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c17",
+          "text": "so it belongs in the report.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s03c18",
+          "text": "The sentence “version nine is faster” is a claim,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c19",
+          "text": "because a test could show that it is false.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s03c20",
+          "text": "So the named reader settles what we include,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s03c21",
+          "text": "and the claims are the statements we must back with evidence.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Two orders for the same findings",
+      "tagline": "Open with the recommendation, then give the reasons",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "Once we know what the reader has to decide,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c2",
+          "text": "we can choose the order in which the report presents its findings.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c3",
+          "text": "Many reports follow the order of the research.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c4",
+          "text": "They describe the question, then what the agent read,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c5",
+          "text": "then what it found, and they give the recommendation at the end.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c6",
+          "text": "The reader has to remember every finding",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c7",
+          "text": "without knowing what it is for,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c8",
+          "text": "and may stop reading before the recommendation arrives.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c9",
+          "text": "A decision-first report opens with the recommendation,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c10",
+          "text": "and the reasons for it come next.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c11",
+          "text": "This works because a reader who already knows the recommendation can",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c12",
+          "text": "judge each reason as it comes, and ask whether it is good enough.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s04c13",
+          "text": "A reader who disagrees can also see which reason to question.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s04c14",
+          "text": "In research order, the report for Priya Nair would start",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s04c15",
+          "text": "with how the team tested version nine,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c16",
+          "text": "and advise waiting on its last page.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c17",
+          "text": "In decision-first order, it starts with the advice",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s04c18",
+          "text": "to wait one quarter, and then gives three reasons.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s04c19",
+          "text": "Both versions contain the same findings and cost the same to research.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c20",
+          "text": "The decision-first version lets the reader decide",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s04c21",
+          "text": "after the first page.",
+          "dur": 2.0,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "How the report opens",
+      "tagline": "A recommendation, cited reasons, and what is not confirmed",
+      "bg": "bg.png",
+      "layout": "excerpt",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The opening of a decision-first report has three parts,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c2",
+          "text": "and each part answers a question the reader is likely to ask.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c3",
+          "text": "The recommendation comes first, in one sentence,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c4",
+          "text": "because the reader wants to know what we advise.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c5",
+          "text": "The reasons come next, each with a citation,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s05c6",
+          "text": "because the reader will ask why, and how we know.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c7",
+          "text": "The last part says what we could not confirm,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c8",
+          "text": "so that the reader does not decide without knowing about the gap.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c9",
+          "text": "The report for Priya Nair recommends waiting one quarter.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c10",
+          "text": "The first reason is that the month-end dashboards loaded more",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c11",
+          "text": "slowly in the team’s own trial.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c12",
+          "text": "The second is that the vendor supports version eight",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c13",
+          "text": "until the end of next year, so waiting is safe.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s05c14",
+          "text": "The third is that the team should be ready",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c15",
+          "text": "to upgrade after one quarter.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s05c16",
+          "text": "That reason depends on the billing connector,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c17",
+          "text": "the software that carries billing data into and out of the warehouse.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s05c18",
+          "text": "The report says that version nine supports this connector,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c19",
+          "text": "so the billing work should be able to switch to version nine by then.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s05c20",
+          "text": "The report also says that it could not confirm the price",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s05c21",
+          "text": "of version nine after this quarter.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s05c22",
+          "text": "A reader can decide from an opening like this,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s05c23",
+          "text": "as long as the reasons are true.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Which sentences need a citation",
+      "tagline": "Ask whether the sentence could be found false",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "To know whether those reasons are true,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c2",
+          "text": "the reader needs a way to check them, and a citation gives them one.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s06c3",
+          "text": "A citation is the address of a passage in a source,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c4",
+          "text": "placed beside the claim it is meant to support.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c5",
+          "text": "It has to sit beside the claim,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c6",
+          "text": "because a list of sources at the end does not say",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c7",
+          "text": "which source goes with which sentence.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c8",
+          "text": "To decide where citations are needed, we take each sentence",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c9",
+          "text": "and ask whether someone could check it and find it false.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s06c10",
+          "text": "If the answer is yes, the sentence is a claim, and we add a citation.",
+          "dur": 6.6,
+          "beat": ""
+        },
+        {
+          "id": "s06c11",
+          "text": "If the sentence is our own advice, we mark it as a judgment.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c12",
+          "text": "No source can confirm our advice,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s06c13",
+          "text": "and the reader is free to disagree with it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c14",
+          "text": "A sentence that only introduces the next part needs neither.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s06c15",
+          "text": "In Priya Nair’s report, “version eight is supported",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c16",
+          "text": "until the end of next year” could be false,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c17",
+          "text": "so it cites the vendor’s support calendar.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c18",
+          "text": "“We recommend waiting one quarter” is a judgment,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s06c19",
+          "text": "and it depends on the three claims beneath it.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s06c20",
+          "text": "So every claim carries its own citation,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s06c21",
+          "text": "and the reader can tell the claims from our own advice.",
+          "dur": 4.9,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "What a citation proves",
+      "tagline": "The link works, and the source says something different",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "A citation beside a claim proves one thing,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c2",
+          "text": "which is that the writer has named a place where we can look.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c3",
+          "text": "It does not prove that the source agrees with the claim.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c4",
+          "text": "The page may cover another topic,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c5",
+          "text": "describe an older version, or say the opposite.",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c6",
+          "text": "We find out only when someone opens the source and reads it.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c7",
+          "text": "Some vendor tools now add citations automatically,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c8",
+          "text": "and they can guarantee that each one leads",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c9",
+          "text": "to a real passage in the documents we supplied.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c10",
+          "text": "They do not guarantee that the passage means what the claim says.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c11",
+          "text": "The third reason in Priya Nair’s report depends on one claim,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s07c12",
+          "text": "that version nine supports the billing connector.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c13",
+          "text": "That claim cites the release notes,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s07c14",
+          "text": "where the vendor lists what changed in that version,",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s07c15",
+          "text": "and the link works.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c16",
+          "text": "The release notes say that the connector is supported in version nine",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c17",
+          "text": "as a read-only preview.",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s07c18",
+          "text": "Read-only means that the connector can read data",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c19",
+          "text": "from the warehouse and cannot write any.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c20",
+          "text": "The team’s billing jobs write data every night,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c21",
+          "text": "so they would fail after the upgrade.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s07c22",
+          "text": "The citation was real and the link worked,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s07c23",
+          "text": "and the claim would still have misled the reader.",
+          "dur": 4.1,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "Three checks on one citation",
+      "tagline": "Does the page open, is the passage there, does it agree?",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Opening a source involves three separate checks,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c2",
+          "text": "and we do them in order because each one depends on the one before.",
+          "dur": 6.2,
+          "beat": ""
+        },
+        {
+          "id": "s08c3",
+          "text": "First, we check that the page opens.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c4",
+          "text": "A model can invent an address, and a real page can disappear.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s08c5",
+          "text": "Second, we look for the passage that the claim relies on,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c6",
+          "text": "because a page can open and never mention the subject.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c7",
+          "text": "Third, we read the whole passage",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c8",
+          "text": "and ask whether it supports the claim as we wrote it.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c9",
+          "text": "This check takes the most care,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c10",
+          "text": "because a passage can use the claim’s own words",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c11",
+          "text": "and still add a condition that changes the meaning.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c12",
+          "text": "The billing connector claim passes the first check,",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s08c13",
+          "text": "because the release notes open.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s08c14",
+          "text": "It passes the second, because they do mention the connector.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c15",
+          "text": "It fails the third,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c16",
+          "text": "because the claim left out the words “read-only preview”.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s08c17",
+          "text": "We correct the claim,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s08c18",
+          "text": "and then we have to look at the recommendation again.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s08c19",
+          "text": "Waiting one quarter was good advice only if billing could move",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c20",
+          "text": "to version nine by then, and with a read-only connector it could not.",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s08c21",
+          "text": "A claim is confirmed when it has passed all three checks,",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s08c22",
+          "text": "and a working link is only the first of them.",
+          "dur": 4.5,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Good writing can hide weak support",
+      "tagline": "Four AI search products, audited in 2023",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "A report that reads well feels as though somebody has checked it,",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c2",
+          "text": "and measured results suggest we should be careful with that feeling.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c3",
+          "text": "In twenty twenty-three, a team of researchers audited four AI search",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c4",
+          "text": "products that answer questions with citations.",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c5",
+          "text": "They found that the citations fully supported only fifty-one point",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c6",
+          "text": "five percent of the sentences.",
+          "dur": 2.4,
+          "beat": ""
+        },
+        {
+          "id": "s09c7",
+          "text": "For nearly half of the sentences,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c8",
+          "text": "a reader who opened the sources would not have found full support.",
+          "dur": 5.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c9",
+          "text": "They also compared how well the answers read",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c10",
+          "text": "with how well the citations supported them.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c11",
+          "text": "The answers that people rated as more fluent",
+          "dur": 3.7,
+          "beat": ""
+        },
+        {
+          "id": "s09c12",
+          "text": "and more useful tended to have the weaker citations.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c13",
+          "text": "Those products have changed since then,",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c14",
+          "text": "so the figure does not describe the tools we use now.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s09c15",
+          "text": "It does show that good writing",
+          "dur": 2.8,
+          "beat": ""
+        },
+        {
+          "id": "s09c16",
+          "text": "and good support are two different qualities.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s09c17",
+          "text": "We can judge the writing by reading the report.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s09c18",
+          "text": "We can judge the support only by opening the sources,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s09c19",
+          "text": "so a well-written report needs the same checks as a clumsy one.",
+          "dur": 5.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What we established",
+      "tagline": "A report one person can decide from, and check",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "We write a report for one reader,",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c2",
+          "text": "because that person’s decision tells us which findings to include.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c3",
+          "text": "The recommendation comes first,",
+          "dur": 2.0,
+          "beat": ""
+        },
+        {
+          "id": "s10c4",
+          "text": "so the reader can judge each reason as it arrives.",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c5",
+          "text": "Every statement that someone could find false carries a citation,",
+          "dur": 4.5,
+          "beat": ""
+        },
+        {
+          "id": "s10c6",
+          "text": "and we mark our own advice as a judgment.",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c7",
+          "text": "A citation tells us where to look, and the claim is confirmed only",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c8",
+          "text": "when someone has opened the source and found that it agrees.",
+          "dur": 4.9,
+          "beat": ""
+        },
+        {
+          "id": "s10c9",
+          "text": "When time is short, start with the claim that the decision depends on,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c10",
+          "text": "and open its source before any other.",
+          "dur": 3.3,
+          "beat": ""
+        },
+        {
+          "id": "s10c11",
+          "text": "Checking every citation by hand soon takes more time than a team has,",
+          "dur": 5.8,
+          "beat": ""
+        },
+        {
+          "id": "s10c12",
+          "text": "and a program that opens each source can do",
+          "dur": 4.1,
+          "beat": ""
+        },
+        {
+          "id": "s10c13",
+          "text": "the first round of checking for us.",
+          "dur": 3.3,
+          "beat": ""
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Written for One Reader",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A useful report is written for one person with a decision to make,",
+          "dur": 5.8,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "and it gives that person the recommendation first.",
+          "dur": 3.7,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "We put a source beside every statement that could be false,",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc4",
+          "text": "and we open that source to see whether it agrees.",
+          "dur": 4.5,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "In the warehouse upgrade report,",
+          "dur": 2.4,
+          "beat": "The known card (Warehouse upgrade) appears top right"
+        },
+        {
+          "id": "outroc6",
+          "text": "the release notes called the billing connector a read-only preview,",
+          "dur": 4.5,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "so we rethought the advice.",
+          "dur": 2.4,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc8",
+          "text": "The same check works for a supplier review or a budget request.",
+          "dur": 5.3,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any cited report"
+        },
+        {
+          "id": "outroc9",
+          "text": "The reader can then decide,",
+          "dur": 2.4,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        },
+        {
+          "id": "outroc10",
+          "text": "and can see what each claim is based on.",
+          "dur": 4.1,
+          "beat": "Holds the finished picture"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"Priya Nair\" is read \"PREE yah nah EER\".",
+    "Numbers, versions and years are spoken in words, \"version nine\", \"twenty twenty-three\", \"fifty-one point five percent\"."
+  ],
+  "pronounce": {
+    "Priya Nair": "PREE yah nah EER"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "+0%"
+}

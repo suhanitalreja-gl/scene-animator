@@ -26,11 +26,12 @@ module: Building Custom Agents        # module title (the unit name), appears on
 segment: 2                            # integer, drives every filename
 title: Flare Versus Sunburst          # two to four words
 topic: "Skill design: the specification, the examples, the implementation"   # the conceptual topic, inputs' wording
+example: "expense report review"   # this segment's worked example; no other segment of the unit uses it (add example_reuse: "<reason>" only when the topic continues that work)
 learning_outcomes:                    # the outcomes this segment serves, with status from reconciliation section 7
   - "Turn a piece of recurring work into a skill a colleague can run (supported by both briefs)"
 description: One line on the segment's scope, written into the narration header.
 voice_notes:                          # two lines or more; see references/narration.md, "Spoken forms and pronunciation"
-  - Conversational pace, a host thinking aloud. Plain sentences, no rush.
+  - Measured pace, a practitioner briefing peers. Direct and formal.
   - '"GPT-Image-2.5" is read "G P T Image two point five". "Flare" and "Sunburst" are plain English words.'
   - Dates in spoken form, "the eighth of September, twenty twenty-six". Percentages in words.
 slides:

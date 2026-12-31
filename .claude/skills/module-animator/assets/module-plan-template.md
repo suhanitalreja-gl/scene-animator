@@ -7,7 +7,7 @@ Audience: {the profile's audience}.
 
 The module is planned from the unit's learning outcomes and conceptual topics, one segment per topic, and teaches each topic formally: terms are defined on screen before use, the concept is built before the example, and every subtopic has a scene. Every segment runs on the frame cover, agenda, content, summary (`references/segment-planning.md`, "The segment frame"). Length follows the content, with no minimum and never padded: agenda and summary scenes at most 60 seconds, content scenes up to about 190 words; at most {content_scenes_max} content scenes per segment, cover included. Each scene is one visual idea, built in one to three phases (`references/scene-design.md`).
 
-Illustrative scenarios: narration introduces a brief's illustrative example as a case to picture, never as a reported event. Named studies and vendor figures are told as fact.
+Illustrative scenarios: narration introduces a brief's illustrative example as a case to consider, never as a reported event. Named studies and vendor figures are told as fact.
 
 ## Learning outcomes
 
@@ -31,7 +31,7 @@ Illustrative scenarios: narration introduces a brief's illustrative example as a
 | Terms to define | {per topic} |
 | Chronology | |
 | Binaries | |
-| Worked example | {one per segment; when the profile models it on the deferred work, the deferred items it mirrors} |
+| Worked example | {one per segment, different from every other segment's; when the profile models it on the deferred work, the deferred items it mirrors} |
 | Tensions and costs | |
 | Reversal (click candidate) | |
 | Experience (opening) | |

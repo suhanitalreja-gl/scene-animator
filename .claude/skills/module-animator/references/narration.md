@@ -4,21 +4,21 @@
 
 ## The principle
 
-**Teaching is conceptual. Every scene explains its idea and the reason it holds, in plain words. An example appears only afterward, to enrich what the listener already understands.**
+**Teaching is conceptual. Every scene states its idea and the reason it holds, precisely, to people who already build software, data and AI systems. An example appears only afterward, to show the idea applied.**
 
 Four tests apply to every scene and every segment:
 
 1. **Removal test.** Delete the example sentences and the scene still states the concept, defines its term and gives its reason.
 2. **Order test.** The concept and its reason come first. No scene uses the example to introduce a term or to carry a step of the logic.
 3. **Weight test.** Most of a scene's words go to the concept and its reasons. An example takes a few sentences, and appears only in the scenes where it adds something.
-4. **Scope test.** The segment has one example, with the same names and numbers wherever it appears. The cover opens with a frame of one or two sentences about something ordinary, with no invented names or figures, and names the idea at once.
-5. **Classroom test.** Read the scene aloud as a teacher standing at the board explaining it to students in the room: conversational, patient, one step at a time. If a sentence would sound odd said to a class, rewrite it (section 3).
+4. **Scope test.** The segment has one worked example of its own, with the same names and numbers wherever it appears, and it differs from the examples of the other segments unless the plan records a reason for reuse (section 4). The cover names the technical problem at once, with no invented names or figures.
+5. **Peer test.** Read the scene aloud as a senior practitioner walking experienced colleagues through it. A sentence that explains what they already know, or that would sound condescending to them, is cut or rewritten (section 3).
 
 The sections below apply this principle: section 4 to a single scene, section 8 to the whole segment.
 
 ## 1. Who hears it
 
-The narration is read aloud by an AI voice, word for word, and the same words become the subtitles. The learner has the video and nothing else: not the briefs, the plan, the provenance file or this skill. Every sentence is written for that person. A good test for any scene: could one person say this to a class, in a room, and be glad they said it?
+The narration is read aloud by an AI voice, word for word, and the same words become the subtitles. The learner has the video and nothing else: not the briefs, the plan, the provenance file or this skill. The learner is an experienced software, data or AI professional. A good test for any scene: could one engineer say this to a room of senior colleagues and be taken seriously?
 
 ## 2. Every word, everywhere
 
@@ -37,13 +37,15 @@ These rules hold for every word this skill produces: narration, on-screen text, 
 
 ## 3. The voice
 
-- **A teacher talking to a class.** The narration sounds like a teacher explaining a topic to students in the room: conversational, patient, one step at a time. Say "we" when the class works an idea out together ("so we have two kinds of failure and one loop") and "you" when the learner does the thing ("you run the script and see what actually happens"). "You" is free for the learner's own actions and experience. Never "I", "me", "my", "let me", except inside a practitioner's quoted words.
-- **Say what a teacher says.** Signposts that sound natural aloud are welcome: "Let's start with something simple." "Now, when this goes wrong, it goes wrong in one of two ways." "The good news is that one habit covers both." "Next, ...", "Then, and this is the step people skip, ...", "Finally, ...". Flag the step that is easy to skip and say why it matters. Give each idea a plain handle (the loud way, the sneaky way) and keep using it.
-- **Short plain sentences, about fifteen words on average.** Everyday words and light contractions (that's, we'll, don't). Say, give, ask, look at, try, expect; never utilise or facilitate. Mix lengths: one short sentence after a long one lands the point; four clipped sentences in a row sound machine-made. Split a sentence that packs a list inside, because the voice flattens it.
-- **Sentences may start with So, And or But**, at about the rate people do. "So" carries most restatements and conclusions.
-- **Name the idea the human way first.** A plain name ("the loud failure") before or instead of the technical one, for the two or three ideas the listener must remember. The precise term follows the plain name.
-- **Explain a term in the line that first uses it**, in everyday words. Never use a term, number or name before the video introduces it.
-- **Sentences end in a full stop or a question mark.** No exclamation marks; a twist lands through a flat sentence and then "But".
+- **An experienced practitioner briefing peers.** Formal, precise and direct. Say "we" when working through a design decision together ("we have two failure modes and one control loop") and "you" for the learner's own decisions and actions. Never "I", "me", "my", "let me", except inside a quoted statement.
+- **Use the industry's terms.** Terms in common use in software engineering, data science and AI engineering are spoken as they are, with no gloss and no nickname: API, schema, token, context window, inference, temperature, tool calling, retrieval, embedding, orchestration, state, idempotency, latency, guardrail, ground truth, precision, recall, regression test, evaluation harness, observability. Prefer the exact term to a paraphrase of it.
+- **Define only what this audience is unlikely to know**: delivery and client-facing vocabulary, a term this video coins or uses in a narrower sense than usual, and a framework's own labels. Define it once, in one precise sentence, in the line that first uses it.
+- **No simplification for its own sake.** No nursery nicknames for ideas, no analogies to household life, no reassurance, and no commentary on how easy or hard something is. Do not explain what a file, a server, a database or a function is.
+- **Formal register.** Choose the formal word over the casual one. Use contractions sparingly. Start a sentence with So, And or But only where the logic needs it.
+- **Sentences of about fifteen to twenty words.** Mix lengths. Split a sentence that packs a list inside, because the voice flattens it.
+- **Signposts carry structure only.** "First", "Second", "The consequence is", "This fails when" are welcome. Lines that announce, cheer or coax are cut.
+- **Never use a term, number or name before the video introduces it**, unless it is standard vocabulary as above.
+- **Sentences end in a full stop or a question mark.** No exclamation marks.
 - **No self-corrections or restarts:** no "sorry", "or rather", "let me be exact", mid-sentence "well,", or ellipsis.
 
 ## 4. How a scene teaches
@@ -52,25 +54,24 @@ These rules hold for every word this skill produces: narration, on-screen text, 
 
 Every content scene makes four moves, in order. A move can take one line or several; in a long scene, deliver and show may repeat (concept, example, next concept, example) before the follow-up. The one exception is the click (section 8), which restates and moves on.
 
-1. **Ground.** Why we are looking at this now: continue the thought the last scene ended on and name the question this scene answers, or the stakes. "In this video we'll talk about X" is throat-clearing.
-2. **Deliver.** The concept in plain words, with its definition when it has a term, and its reason. A point or a step without a reason is not finished.
+1. **Ground.** The problem or design question this scene answers, continuing the thought the last scene ended on. "In this video we'll talk about X" is throat-clearing.
+2. **Deliver.** The concept, stated precisely, with its definition when the term needs one (section 3), and its reason. A point or a step without a reason is not finished.
 3. **Show.** Only now the example: the concept applied to the segment's example, with its real names and numbers (section 6, "Substance"). Skip it when the concept is already concrete, or when the example would add nothing the explanation has not said.
 4. **Follow.** A short restatement of the concept (not of the example), then the thought the next scene picks up.
 
 Inside those moves, the teaching works like this:
 
-- **The cover opens the way a teacher opens a lesson; the teaching scenes open on the concept.** The cover starts with a plain invitation into something the learner has done or can picture, in a sentence or two, then names the idea in everyday words with a handle, then asks the question the segment answers. The frame is an ordinary act with no invented names, clause numbers, dates or figures, and never a story with characters and details. The segment's worked example arrives later, in the scene whose concept it enriches. Every teaching scene opens on the idea itself.
-- **Define, then show.** A term arrives with its plain definition before any example: "A stop condition is the rule that tells the agent it is finished." The example follows, to show the rule at work. Across a segment, no scene uses a term before the scene that defines it.
-- **Build in versions, as the example's job.** Once the concept is stated, a demonstration may show the plainest attempt, say what came back, name what is wrong, and make one change, then again, so the listener sees the concept do its work. One change per subtitle line, so the picture moves with the voice.
-- **Place the technique, then show where it breaks.** Say what a technique or tool does and why, then where it helps (usually three conditions, each with a one-line example) and where it does not (two or three). Never imply the newer technique is the better one; match the technique to the job.
+- **The cover opens on the engineering problem; the teaching scenes open on the concept.** The cover states a situation or failure the audience will recognise from building systems, names the concept in its industry term, and states the question the segment answers. No invented names, clause numbers, dates or figures, and no story with characters. The segment's worked example arrives later, in the scene whose concept it enriches. Every teaching scene opens on the idea itself.
+- **Define, then show.** A term that needs a definition (section 3) gets it before any example: "A stop condition is the predicate that ends the agent loop." The example follows, to show the rule at work. Across a segment, no scene relies on such a term before the scene that defines it.
+- **Build in versions, as the example's job.** Once the concept is stated, a demonstration may show the baseline, report what it returned, name the defect and make one change, then again, so the listener sees the concept do its work. One change per subtitle line, so the picture moves with the voice.
+- **Place the technique, then show where it breaks.** Say what a technique or tool does and why, then where it helps (usually three conditions, each shown on the segment's example) and where it does not (two or three). Never imply the newer technique is the better one; match the technique to the job.
 - **Say how many, then walk them.** When a list is coming, say its length, then walk it with "the first", "the second", or Next, Then, Finally. A listener cannot scroll back.
-- **Steps are sentences, not labels.** The step word sits inside a spoken sentence, then what happens, then why. "Next, we read the output and ask whether it looks right", never "Read: the output tells you what went wrong." Repeated steps keep one rhythm and vary the connector each time.
-- **Pose a question and answer it at once.** One or two a content scene, where the walk needs to move on, answered in the same breath: "Is that enough? Not yet, because the answer carries no source." The learner's likely objection may be voiced before they raise it.
-- **One small analogy at most per scene**, from ordinary life, attached to one point and dropped.
+- **Steps are sentences, not labels.** The step word sits inside a spoken sentence, then what happens, then why. "Next, we inspect the output against the schema", never "Inspect: the output shows what failed." Repeated steps keep one rhythm and vary the connector each time.
+- **Pose a question only when the argument turns on it**, and answer it in the same breath. A question that exists to sound like a lesson is cut. The learner's likely objection may be raised and answered.
 - **Hedge a rule of thumb.** Commit to the claim, then mark how firmly: "very probably", "in most cases". Never hedge in the first person.
-- **Call back with "Remember".** Hook a new idea to something already built ("Remember the step limit?"), only to earlier scenes of the same video.
+- **Call back** to something already built when the new idea depends on it, within the same video, or to an earlier video's example under the rule below.
 - **Name the kind of evidence.** A study, a vendor's own figure, a staged rollout and an illustrative case are different things. Say which it was and what it does and does not show ("one randomised trial, so a strong hint rather than a rule").
-- **One example per segment, used where it helps.** The segment has one example, with the same names and numbers wherever it appears; never bring in a new scenario mid-video. It appears only in the scenes where it enriches the concept just explained, not in every scene. Work the numbers out before writing, so the narration, the labels and the bar lengths agree.
+- **One example per segment, and a different one in each segment.** Each segment has its own worked example, with the same names and numbers wherever it appears; never bring in a new scenario mid-video. Vary the industry, the data and the system across the module. A later segment may refer to an earlier segment's example in one or two sentences, when the comparison explains something the new example cannot; it does not rerun it, and the sentence carries enough detail to stand alone. A segment reuses an earlier example as its main one only when its topic continues that same piece of work, and the plan says why. It appears only in the scenes where it adds something. Work the numbers out before writing, so the narration, the labels and the bar lengths agree. The spec names the example in its `example` key.
 - **One idea per subtitle line, and one visual beat.** A line may hold several short sentences when they all serve that idea (a point and its reason, a point and its example). Each line anchors one thing that appears, moves or changes.
 
 ## 5. One talk: openers and joins
@@ -84,10 +85,10 @@ Write the whole segment as one continuous talk, then cut it at the scenes. Each 
 
 | Written as a label | Spoken as a sentence |
 |---|---|
-| Five lines of context, each with a job. | Everything the model needs to do the work well goes in the middle block, and each line exists because something went wrong without it. |
-| Now the word goal, which we have used loosely until now. | We've been saying goal loosely since the start, so it's worth pinning down what makes a piece of work a goal. |
+| Five lines of context, each with a job. | The context block carries everything the model needs for the task, and each line prevents a specific failure. |
+| Now the word goal, which we have used loosely until now. | A piece of work has a goal only when its end state can be checked, and that condition shapes everything the agent does. |
 | Here is the agenda for this segment. | That policy paragraph raises three questions, and we'll take them in the order a careful reader would ask them. |
-| To sum up, four points. | So a fluent answer is a guess until we check it, and the rest of what we covered follows from that. |
+| To sum up, four points. | A fluent answer is therefore unverified until it is checked, and the other results follow from that. |
 
 **Logic flow.** The script must make sense read in order. "Yes", "No", "Correct" and "Exactly" open a line only right after a yes/no question; "Because" answers a why-question. Two open questions in a row leave the first unanswered. First, Second and Third run in order, and Finally comes near the end. The video never ends on a question nobody answers.
 
@@ -95,7 +96,7 @@ Write the whole segment as one continuous talk, then cut it at the scenes. Each 
 
 The narration carries the explanation; the scene is the picture the listener looks at while hearing it. The picture holds what must be seen (the two options, the number, the names, the object); the narration holds the cause and effect, the caveat and the aside. A sentence that describes the picture instead of the substance has nothing to say: cut it and write what the picture is pointing at.
 
-**Say what the picture is for, never where it is.** A line says why the new element matters, as a fact about the thing ("The second call carries the order number the first one lacked."). It never points or reads the on-screen words back. No rail, card, column, cell, band, row, node, panel, grid; no left, right, top, bottom, middle; no "on the slide", "on screen", "here we see", "as you can see", "in this scene"; no furniture as the subject of a sentence ("the table holds"); nothing "side by side". The checker fails the build on this vocabulary.
+**Say what the picture is for, never where it is.** A line says why the new element matters, as a fact about the thing ("The second call carries the order number the first one lacked."). It never points or reads the on-screen words back. Never name a part of the drawing: its rail, card, band, panel or cell. Tables, rows, columns and nodes that belong to the system being taught are named normally. No left, right, top, bottom, middle; no "on the slide", "on screen", "here we see", "as you can see", "in this scene"; no furniture as the subject of a sentence ("the card holds"); nothing "side by side". The checker fails the build on this vocabulary.
 
 | Directs the eye | States the substance |
 |---|---|
@@ -104,15 +105,20 @@ The narration carries the explanation; the scene is the picture the listener loo
 | Put the two answers side by side and the trouble is easier to see. | The model gave a different date each time, and every one sounded certain. |
 | The fourth cell is the one to watch. | The fourth claim is a caution, and it is the one that costs us if we miss it. |
 
-**An example comes after the concept it enriches, and is concrete and checkable:** who did what, what happened, what it cost, with the real number when the briefs have one, in as few sentences as that takes. "An analyst asked an assistant to check some invoices" is a passing mention. "Picture an accounts-payable lead who asks Copilot in Excel to flag duplicate invoices against four criteria, hears that every check passed, then spot-checks five pairs in a fresh session and finds one pair with different vendor IDs" is the account. When the briefs have no figure, the case is introduced as a case to picture, never as a reported event, and a missing number never counts against the scene. Prefer the program's own examples to a scenario a brief wrote, told as plain cases with no label saying where they came from.
+**An example comes after the concept it enriches, and is concrete and checkable:** who did what, what the system returned, what it cost, with the real number when the briefs have one, in as few sentences as that takes. "An analyst asked an assistant to check some invoices" is a passing mention. "An accounts-payable lead asks a model to flag duplicate invoices against four criteria, is told every check passed, then spot-checks five pairs in a fresh session and finds one pair with different vendor IDs" is the account. When the briefs have no figure, the case is introduced as a case to consider, never as a reported event, and a missing number never counts against the scene. Prefer the program's own examples to a scenario a brief wrote, told as plain cases with no label saying where they came from.
 
 **Frameworks are built, not described.** A grid, list or flow is narrated as its construction: each part arrives with the failure, decision or reason that produced it, so the listener could rebuild it from the narration alone. "Five lines make up the context block" describes; "tone follows from who reads it, so the first line names the audience" builds.
 
-**Keep the concrete framings** the briefs supply: the named study, the exact figure, the practitioner's own phrase, and what it cost. Tell it in terms of the learner's work, as decisions, costs, stakes and risks.
+**Explain in our own voice; attribute only when it matters.** The narration teaches the concept as established engineering knowledge. It does not report what a company or an author says about it: no "Google's guidance advises", no "Anthropic puts it this way", no vendor quotation used as support or colour. A company is cited as a source only in two cases (a product or vendor that is itself the subject of the teaching is named freely):
 
-**A name travels with its affiliation.** A person is named only when the same sentence says where they stand: "Ethan Mollick, who studies AI at Wharton". With no affiliation in the briefs, speak the role instead ("one independent study"). Pseudonyms and handles are never spoken.
+1. **A real difference.** Two or more named companies handle the same problem in different ways, and the difference changes a design decision. State each position and what follows from the choice, in the same scene.
+2. **A claim that needs its owner.** A figure, a benchmark result, a study or a documented incident is stated with who measured or reported it, and when (with the `evergreen` pack on, section 13 applies: name the owner, omit the date, state no point-in-time share).
 
-**Audience vocabulary.** The profile's `audience` line and its `writing.md` say which terms this audience uses. If a term needs a glossary entry, it is the wrong term: replace file names, infrastructure terms and jargon with what they do. The specialist still gets the specifics through the exact figure and the named mechanism.
+Everything else is sourced in the provenance file and in `sources`, never in speech. Quotation marks are for text the learner must read exactly: a prompt, an output, a requirement or a stakeholder's words in the worked case.
+
+**A name travels with its affiliation.** When a person is named under the rule above, the same sentence says where they stand. With no affiliation in the briefs, speak the role instead ("one independent study"), and where the profile requires a named owner, leave the claim out. Pseudonyms and handles are never spoken.
+
+**Audience vocabulary.** The profile's `audience` line and its `writing.md` say which terms this audience uses, and section 3 sets the default: standard terms of the field are spoken as they are. A term outside that set is defined where it first appears. A specialist gets the specifics through the exact term, the exact figure and the named mechanism.
 
 **Motif.** When the spec sets a `motif`, the word appears in the first scene and in the last scene's lines (`scene-design.md`, "Motif and pronunciation").
 
@@ -120,7 +126,7 @@ The narration carries the explanation; the scene is the picture the listener loo
 
 The checker fails the build on the vocabulary below; the rule behind each list is the thing to learn.
 
-**Findings are spoken, sources are not.** State the fact. Never refer to where it came from in generic terms: no brief, account, report, source, record, documentation, write-up, "the primary sources", "one of them", "the record says", "unreconciled", "single-source". A specific public actor may be named when the naming is the point: "OpenAI's own system card puts it at thirty-three percent".
+**Findings are spoken, sources are not.** State the fact. Never refer to where it came from in generic terms: no brief, account, report, source, record, documentation, write-up, "the primary sources", "one of them", "the record says", "unreconciled", "single-source". A specific public actor is named only in the two cases of section 6, "Explain in our own voice": "OpenAI's own system card puts it at thirty-three percent".
 
 **Contested claims.** State the reading recorded in the source's `side_taken` plainly (`provenance.md`). The uncertainty lives in the MONITOR caption and the provenance file. Only when two named public parties disagree may both be heard, by name: "OpenAI's paper says X. Kalai and Vempala's earlier proof says Y." Never "one says X, another says Y".
 
@@ -134,7 +140,7 @@ The checker fails the build on the vocabulary below; the rule behind each list i
 
 **Production vocabulary never appears:** brief, briefs, the reconciliation file, provenance, MONITOR, "the slide says", "flagged on this slide", "verify", "before publishing", "the production build". If a sentence would only make sense to the person checking the video, delete it. The word brief in any sense trips the scan; say memo, summary or one-pager.
 
-**Segments have no numbers.** Refer back by content ("earlier, when the policy paragraph came back with invented detail") or by title, never "segment three". "This segment", "the next segment" and "the previous segment" are fine.
+**Segments have no numbers.** Refer back by content ("earlier, when the policy paragraph came back with invented detail") or by title, never "segment three". "This segment", "the next segment" and "the previous segment" are fine unless the profile bans the word "segment".
 
 **Deferred work is built elsewhere.** The narration may say what the learner can now do. It never describes, runs or refers to the work the profile lists under `inputs.deferred`, and never says "hands-on".
 
@@ -142,7 +148,7 @@ The checker fails the build on the vocabulary below; the rule behind each list i
 
 ## 8. The shape of a segment, and how each beat is spoken
 
-A segment teaches one conceptual topic to the profile's audience, who meet it for the first time. It moves through the same beats every time: a situation the learner has met, what the segment will do, the terms, the idea built one link at a time, a click when the evidence has one, then a summary that ends smaller than the segment began. The beat names are plan vocabulary and are never spoken (section 7). The unit's topics decide how many segments a module has and what each teaches (`segment-planning.md`); the word limits per kind are in `segment-planning.md`, "The segment frame".
+A segment teaches one conceptual topic to the profile's audience, who are experienced practitioners meeting this topic in this form for the first time. It moves through the same beats every time: the problem, what the segment will do, the terms, the idea built one link at a time, a click when the evidence has one, then a summary that ends smaller than the segment began. The beat names are plan vocabulary and are never spoken (section 7). The unit's topics decide how many segments a module has and what each teaches (`segment-planning.md`); the word limits per kind are in `segment-planning.md`, "The segment frame".
 
 Each beat is conceptual first. The mechanism takes most of the segment because it is where the concepts are explained; the example enriches it and never replaces it.
 
@@ -156,17 +162,17 @@ Each beat is conceptual first. The mechanism takes most of the segment because i
 | Click, when the evidence has one | one | 12 to 15%, otherwise folded into the mechanism |
 | Summary with closing tip | one, short | about 10% |
 
-### Cover: a teacher's opening
+### Cover: the problem
 
-Three short moves, in a voice a teacher would use at the start of a lesson.
+Three short moves.
 
-1. **Invite.** The first sentence is a plain invitation into something the learner has done or can picture, never a product, a term, a named person or a case with details: "Let's start with something you have probably done." One or two sentences of frame at most.
-2. **Name the idea.** Within the first half of the cover, say in everyday words what the segment is about, and give it a handle. If the idea comes in kinds, name them here: the loud failure and the sneaky one. No formal definition yet.
-3. **Ask the question.** State the question the segment answers, after the idea is named, before the first definition.
+1. **State the problem.** The first sentence names a concrete engineering situation or failure the audience will recognise. One or two sentences at most.
+2. **Name the concept.** Within the first half of the cover, give the industry term for what the segment is about. If the concept comes in kinds, name them here. No formal definition yet.
+3. **Ask the question.** State the question the segment answers, after the concept is named.
 
 The worked example does not appear in the cover. It arrives in the scene whose concept it enriches.
 
-Test: the cover names the idea before it tells any story, a student could nod at every sentence, and the segment answers the question the cover raises.
+Test: a senior engineer hears the problem and the concept in the first half of the cover, learns nothing they are told they already do, and the segment answers the question the cover raises.
 
 ### Agenda
 
@@ -176,9 +182,9 @@ Test: every agenda item is delivered by a later scene, in the same order. The it
 
 ### Terms: define before use
 
-The first teaching scene defines the segment's core terms, in plain words, with what each does for the learner's work. Any further term is defined in the line that first uses it (section 3). Each definition is one or two sentences a learner could repeat to a colleague, giving the plain name first and then the precise term. When the field has a standard distinction (a workflow against an agent, sorting against producing), the reason for the definition draws it.
+The first teaching scene defines the segment's core terms that need defining (section 3), with what each changes for the learner's work. Standard terms are used without definition. Any further term is defined in the line that first uses it. Each definition is one or two precise sentences. When the field has a standard distinction (a workflow against an agent, classification against generation), the definition draws it.
 
-Test: no term appears in narration before the scene that defines it.
+Test: no term that needs a definition appears in narration before the scene that defines it.
 
 ### Mechanism: one link at a time
 
@@ -196,17 +202,17 @@ Test: it restates something from earlier in the segment with the meaning changed
 
 ### Summary, with a closing tip
 
-Restates what the segment established as connected thought, in the order taught, never a list read aloud and with no fixed sentence count. Every point was taught in an earlier scene; nothing new appears. Its last sentences carry the closing tip, one small practical action or dry observation, then the hand-off. Vary the recap opener from segment to segment ("So, to recap.", "So where have we got to?").
+Restates what the segment established as connected thought, in the order taught, never a list read aloud and with no fixed sentence count. Every point was taught in an earlier scene; nothing new appears. Its last sentences carry the closing tip, one small practical action or dry observation, then the hand-off. The summary opens on its first conclusion, stated as a full sentence.
 
 Test: the closing narration contains one concrete action or observation.
 
 ### Hand-off
 
-The segment's last sentence points forward in one clause without announcing, by content or title: "which is where the next segment starts" is fine; "in the next segment we will" is not. Never by number.
+The segment's last sentence points forward in one clause without announcing, by content or title: "which is where the next segment starts" is fine (with the profile's word for a segment); "in the next segment we will" is not. Never by number.
 
 ### The module as a whole
 
-- The first segment opens on the module's shared idea, framed as in the cover above. Its cover's subtitle is the line that names that idea. Its agenda follows, then the module objectives scene, then the formal introduction to the module's subject. The objectives scene is spoken as full sentences about what the learner will be able to do, and never describes deferred work (section 7).
+- The first segment opens on the module's shared problem, framed as in the cover above. Its cover's subtitle is the line that names that idea. Its agenda follows, then the module objectives scene, then the formal introduction to the module's subject. The objectives scene is spoken as full sentences about what the learner will be able to do, and never describes deferred work (section 7).
 - Every segment runs its own arc and ends on its summary, whose last sentence hands off to the next segment by content or title. Live modules show titles only.
 - The module's strongest reversal goes wherever its topic sits. Do not move it to the end.
 - The final segment ends with the summary, the module close, then the landing.
@@ -215,12 +221,14 @@ The segment's last sentence points forward in one clause without announcing, by 
 
 ## 9. Banned, because it sounds generated or sells
 
-The checker fails the build on these, in narration, including inside quotations. When a practitioner's exact quote contains one, paraphrase it and mark the paraphrase in provenance, or pick another quote.
+The checker fails the build on these, in narration, including inside quotations. Where a quoted requirement or output contains one, paraphrase it and mark the paraphrase in provenance.
 
 - **Evaluative words:** impressive, powerful, robust, seamless, seamlessly, transformative, exciting, cutting-edge, game-changing, game changer, revolutionary, remarkable, incredible, stunning, groundbreaking, unprecedented, breathtaking, amazing.
 - **Machine words:** leverage, empower, delve, holistic, synergy, paradigm, streamline, elevate, unpack, "deep dive", "dive into", "navigate the landscape", "in today's fast-paced world", "in conclusion", "to sum up".
 - **Phrases:** "here's the thing" and its kin, "the catch is", "the real question is", "notice that / notice how", quietly, surprisingly, "exactly why / what", "it turns out", "let that sink in", "the truth is".
-- **Shapes:** a question answered by a negated fragment ("Did it work? Not at all."), a verbless punchline ("Same tool, opposite result."), and the same recap or closing line in every video.
+- **Shapes:** a question answered by a negated fragment ("Did it work? Not at all."), a verbless punchline ("Same tool, opposite result."), and the same recap or closing line in every video. The checker finds the first; the other two are checked by reading.
+- **Condescending or classroom phrasing:** "something you have probably done", "most of us have", "let's start with something", "in plain words", "in everyday words", "in simple terms", "put simply", "think of it like", "a fancy word for", "don't worry", "the good news", "let's break it down", "the loud way", "the sneaky one".
+- **Reported guidance:** one company's advice, definition or opinion spoken as support for a point (section 6, "Explain in our own voice").
 - **First person singular**, outside a quotation.
 
 ## 10. Spoken forms and pronunciation
@@ -231,7 +239,7 @@ The checker fails the build on these, in narration, including inside quotations.
 - **Acronyms** are spelled out on first use in the module, then said as letters if that is how they are said in practice.
 - **Product names** are written as spoken, with a pronunciation line in the voice notes: "GPT-5.6 Sol is read G P T five point six Sol". Names that are ordinary words (Sonnet, Opus, Gems) need a line saying so.
 
-**Voice notes.** Every spec carries `voice_notes`, two lines or more: the pace and tone in one line ("Conversational pace, a host thinking aloud. Plain sentences, no rush."), the pronunciation of every proper noun and model name, and the number and date conventions used. Edge reads no instructions, so every respelling also goes into the spec's `pronounce` map (`scene-design.md`, "Motif and pronunciation").
+**Voice notes.** Every spec carries `voice_notes`, two lines or more: the pace and tone in one line ("Measured pace, a practitioner briefing peers. Direct and formal."), the pronunciation of every proper noun and model name, and the number and date conventions used. Edge reads no instructions, so every respelling also goes into the spec's `pronounce` map (`scene-design.md`, "Motif and pronunciation").
 
 ## 11. Length
 
@@ -255,8 +263,8 @@ The narration stays one paragraph per scene and is the source of truth. Its `cue
 ## 14. Before reporting a segment
 
 1. Run `scripts/check_animate.py` (with `--transcript` before gate 1.5); fix every error, and clear every warning or justify it in the report. After gate 1.5 the words are locked: report a wording problem, do not fix it.
-2. Read all the narration in order as one talk (`python {SKILL}/scripts/monologue.py {segment}`) and fix every join that sounds like a new report paragraph, a slide caption or a list; the same word three times running; the same idea closing one scene and opening the next; two scenes opening on the same word; any sentence nobody would say to a class.
-3. Check by reading what the machine cannot, using the four tests of the principle: every teaching scene states its concept, defines its term and gives its reason before its example; the explanation would still make sense with the example removed; the four moves in every scene (the click excepted); a reason for every step; a plain gloss for every term; one example per segment, used only where it enriches the concept.
+2. Read all the narration in order as one talk (`python {SKILL}/scripts/monologue.py {segment}`) and fix every join that sounds like a new report paragraph, a slide caption or a list; the same word three times running; the same idea closing one scene and opening the next; two scenes opening on the same word; any sentence that talks down to an experienced practitioner; any company cited where the concept could simply be explained.
+3. Check by reading what the machine cannot, using the five tests of the principle: every teaching scene states its concept, defines the terms that need it and gives its reason before its example; the explanation would still make sense with the example removed; the four moves in every scene (the click excepted); a reason for every step; one example per segment, different from the other segments' unless a reuse reason is recorded, used only where it adds something.
 
 The hand-off note reports, beside the scene list and checker results: the scenes where a real personal story would fit, every figure the narration states with no source in the provenance file, and any scene where the picture cannot carry the line being spoken.
 
@@ -269,7 +277,10 @@ The hand-off note reports, beside the scene list and checker results: the scenes
 | Segment frame: cover, agenda, content, summary; final segment summary, module close, landing; content scenes over the cap | error | the spec | `segment-planning.md`, "The segment frame" |
 | Em dash or en dash | error | narration and subtitles | 2 |
 | Contrastive construction | error | narration | 2 |
-| Evaluative word, machine word, generated phrase or shape, first person singular | error | narration | 9 |
+| Evaluative word, machine word, generated or condescending phrase or shape, first person singular | error | narration | 9 |
+| A scene that reports exactly one company's guidance or opinion (a product behaviour phrased with says, lists or treats also trips it: state what the product does) | error | narration | 6 |
+| A segment whose `example` another segment of the unit already uses, with no `example_reuse` reason | error | the spec | 4 |
+| No `example` key | warning | the spec | 4 |
 | Production vocabulary; generic source reference; design vocabulary spoken as a name; numbered segment; "hands-on" | error | narration | 7 |
 | Eye direction | error | narration | 6 |
 | A rule-pack hit | error | narration and on-screen text | 7 |
@@ -277,7 +288,7 @@ The hand-off note reports, beside the scene list and checker results: the scenes
 | Segment over the profile's cap (default eight minutes at 170 words per minute) | error | narration | 11 |
 | Subtitle line over 70 characters, straight quotes, a line without a beat, an answer with no question before it, the video opening on a connector | error | subtitles | 5, 12 |
 | A date, "currently", "today" or a forecast, when the `evergreen` pack is on | error | narration and on-screen text | 13 |
-| Passive voice, "instead of" or "the point is", a vocal filler, sentences averaging over 24 or under 9 words, "in other words" more than twice, "simply" more than three times, "so far, so good" or "try this out" more than once, fewer than half the content scenes posing a question | warning | narration | 3, 4 |
+| Passive voice, "instead of" or "the point is", a vocal filler, sentences averaging over 24 or under 9 words, "in other words" more than twice, "simply" more than three times, "so far, so good" or "try this out" more than once | warning | narration | 3, 4 |
 | Opener under eight words, ending with a colon, a topic announcement, or eye direction | warning | narration | 5 |
 | Self-correction or restart marker | warning | narration | 3 |
 | First-person plural absent from half the scenes | warning | narration | 3 |
@@ -288,12 +299,12 @@ The hand-off note reports, beside the scene list and checker results: the scenes
 
 ## 16. Same content, two scripts
 
-Topic: why a screening test needs a second number.
+Topic: why a classifier needs a second metric.
 
-| Generic, wrong for this voice | In this voice |
+| Wrong for this voice | In this voice |
 |---|---|
-| A screening model has high accuracy. However, accuracy alone is insufficient. Precision and recall provide a more complete picture. Let's explore both. | Accuracy tells us how often a test is right overall, and that one number can hide the cases we care about most. So a screening test needs a second number, recall: the share of people who have the condition that the test finds. Accuracy counts every answer; recall counts only the patients. Why does that matter? Because when a condition is rare, a test can be right almost every time and still find nobody. Consider a condition that one in a hundred people have, and a model that answers no for everyone. Its accuracy is ninety-nine percent. Its recall is zero, because it has not found a single patient. So a very accurate test can be a very useless one, and recall is the number that shows it. |
+| Let's start with something simple. A screening test can be right a lot and still miss things. Google's guidance says accuracy isn't enough, so let's look at two helpful friends, precision and recall. | Accuracy reports the share of predictions that are correct, and under class imbalance it can hide the errors that matter most. Screening therefore needs a second metric, recall: the fraction of actual positives the classifier identifies. Consider a condition with one percent prevalence and a model that predicts negative for every case. Its accuracy is ninety-nine percent and its recall is zero. Accuracy is dominated by the majority class, so it cannot show whether the model detects anything. We report recall alongside it, and set the decision threshold against the cost of a missed positive. |
 
-The second script states the concept and defines the term first, gives the reason it matters, answers the listener's question at once, and only then brings in an example the listener can check, which confirms what was already explained. It passes the removal test: take out the last five sentences and the concept still stands. The first script names terms with no definition, gives no reason, and announces instead of teaching.
+The second script assumes the listener knows what a classifier and a prediction are. It states the problem in the field's terms, gives the reason, and only then brings in an example the listener can check. It reports no company's opinion. The first script coaxes, leans on a vendor for a textbook point and names its terms without saying what they measure.
 
-**Turning a flat line into a spoken one.** Find the fact. Add the ground the listener needs first. State the idea and its reason. Then walk through what happens in the example, in order, in short sentences. Set up the false impression in a flat sentence, then break it with "But". Give the reason it matters. A script sounds robotic when every line states a fact with nothing before it; the fix is the ground, the reason and the follow-up, not friendlier words.
+**Turning a flat line into a spoken one.** Find the fact. State the condition it applies under. Give the mechanism that makes it true. Then show it on the example. A script sounds robotic when every line states a fact with nothing connecting it to the last; the fix is the reason and the consequence, not friendlier words.

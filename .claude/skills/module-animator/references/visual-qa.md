@@ -39,8 +39,18 @@ Then read the subtitle flow sheet (`check_animate.py --review`) line by line: ev
 
 Record anything you could not fix in the worker report under "plan deviations".
 
+## Motion
+
+Run `scripts/motion_eval.py` after the build. It measures how much moves; only eyes can judge whether the movement means something. For every teaching scene, look at its action with `verify.py at` (start, middle, end) and answer:
+
+- [ ] The eval says BALANCED, or the report gives the reason the flag stands.
+- [ ] What acts is what the voice is talking about on that line.
+- [ ] The movement explains: with the sound off, it shows what happens to what.
+- [ ] Nothing moves only to avoid a STILL flag. Remove it and give the main object an action instead.
+- [ ] There is a still moment after each action, long enough to read the labels.
+
 ## Density
 
 - [ ] No frame has more than about six labelled objects, or more than one sentence besides the subtitle (scene-design.md, "Keep the screen light").
 - [ ] No card body over four lines; no text under 22 px except the MONITOR caption.
-- [ ] Nothing enters faster than 0.5 s; a phase change shows an empty moment between the old and the new.
+- [ ] Nothing enters faster than 0.5 s, except the 0.4 s fade-in of a swap or a value change. Dotted lines fade in and are never drawn in. A phase change shows an empty moment between the old and the new.

@@ -83,6 +83,15 @@
     h.set(el, { o: p * (o.max === undefined ? 1 : o.max), s: f + (1 - f) * p, x: (o.dx || 0) * (1 - p), y: (o.dy || 0) * (1 - p) });
     return p;
   }
+  /* travel: carry el (built at the START of path) along it during line i; fades in at the start, out over the last 15 % unless o.stay. */
+  function travel(h, el, path, i, off, d, o = {}) {
+    const p = h.seg(i, off, d, o.ease || 'inOut'), a = h.along(path, 0), b = h.along(path, p);
+    h.set(el, { x: b.x - a.x, y: b.y - a.y, o: h.seg(i, off - 0.5, 0.5) * (o.stay ? 1 : 1 - GL.clamp((p - 0.85) / 0.15)) });
+    return p;
+  }
+  /* idle: a small float in px to add to ONE object's y, eased in at line i + off and out when line j starts.
+   * Only for a wait over 4 s with no action of its own (animation-patterns.md, section 4, rule 8). */
+  function idle(h, i, off, j, amp = 4) { return h.breathe(3.5, amp) * h.seg(i, off, 0.8) * (1 - h.seg(j, -0.5, 0.5)); }
   function drawIn(h, path, p) { h.draw(path, p); h.set(path, { o: p > 0.001 ? 1 : 0 }); }
 
   /* ------------------------------------------------------------------ scene1 (example: replace) */

@@ -14,7 +14,7 @@ A content scene carries about 60 seconds of narration, 8 to 14 subtitle lines, a
 
 1. Write the `cues` first. Each line gets a `beat`: what appears, moves, lights up or changes on that line. A line that adds nothing new still gets a beat ("the bot stays lit; the dotted path glows").
 2. Group consecutive lines into phases by the narration's own steps.
-3. Between phases, fade the whole previous phase out (`1 - h.seg(firstLineOfNextPhase, 0, 0.5)`) before the next fades in (`h.seg(firstLine, 0.55, 0.7)`). Elements enter over 0.5 to 0.7 s, not 0.3: quick pops read as rushed. Never two phases on screen at once; never a ghost behind new text (`animation-patterns.md`, rule 7).
+3. Between phases, fade the whole previous phase out (`1 - h.seg(firstLineOfNextPhase, 0, 0.5)`) before the next fades in (`h.seg(firstLine, 0.55, 0.7)`). Elements enter over 0.5 to 0.7 s, not 0.3: quick pops read as rushed. The one exception is a swap or a value change (`animation-patterns.md`, rules 2 and 3), which fades out over 0.25 s and in over 0.4 s. Never two phases on screen at once; never a ghost behind new text (`animation-patterns.md`, rule 7).
 4. Within a phase, one new element or one state change per line, anchored with `h.seg(lineIndex, offset, duration)`. A label that names a thing appears when the word is spoken (roughly the words before it / 2.4 s).
 5. Keep one persistent anchor where the narration keeps one (the running example's object): it moves to a corner when a phase needs the room and comes back.
 
@@ -27,6 +27,7 @@ A frame is read in the time a subtitle line is spoken.
 - Labels of one to four words. At most one sentence besides the subtitle, never a paragraph.
 - One element enters per line; give the eye a line with no new element after a busy one (a highlight or a state change on what is there).
 - Prefer one large picture that builds to many small cards; leave at least a fifth of `GL.AREA` empty.
+- Motion is balanced: one main object acts in every teaching scene, two things move at most, and there is rest after each action (`animation-patterns.md`, section 4).
 - Objects act: a document moves, a bot reaches for a server, a marker travels the path. Text appearing is the last resort, not the default.
 - No decorative rows of tiny icons or dots (thirty-one dots for "31 actions"): a counter or one bar says it.
 
@@ -41,7 +42,7 @@ Starting shapes; the `beat`s decide the details. Positions are the engine's test
 | `list` | Up to six short lines, one per voice line, numbered chips down the left; spoken ones stay. |
 | `definition` | The term first, as a large label on the line that names it, and a short definition label under it as the definition is spoken. Then the example object, working, beside or below the definition. One term per scene. |
 | `comparison` | Two cards at centres about 520 and 1400. Build the left through its lines, then the right; on the comparing line both light and a thin line joins them. Up to five short rows inside the cards when the contrast has dimensions, one row per line. |
-| `process` | Objects in a row or a loop, the dotted path drawn on the line that reaches it, a marker travelling when the narration follows one thing through; `loop_back` is a path that returns and a marker that circles once. A step counter when the steps are numbered. |
+| `process` | Objects in a row or a loop, the dotted path fading in on the line that reaches it (dotted lines are never drawn in), a marker travelling when the narration follows one thing through; `loop_back` is a path that returns and a marker that circles once. A step counter when the steps are numbered. |
 | `number` | The figure counts up (`Math.round(value * p)`) on the line that says it, the label fades in beneath it; a bar or ring when it is a share; a second figure on the same scale only when the narration compares. |
 | `excerpt` | A panel with five to fifteen lines; one callout per line group fades in as the voice reaches it, the earlier ones dimming. Nothing outside the panel but the callout. |
 | `summary` | The points build one per line or pair of lines as the narration restates them, each as a short label on a tile, in the order taught; then all stay lit for the closing tip and the hand-off. Reuse the segment's persistent anchor as a small element beside the list. Nothing new on screen. |

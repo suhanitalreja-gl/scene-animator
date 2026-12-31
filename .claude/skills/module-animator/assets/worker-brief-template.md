@@ -43,14 +43,17 @@ python {SKILL}/scripts/build_scenes.py  {OUT}/segment{M}
 python {SKILL}/scripts/check_animate.py {OUT}/segment{M} --review
 python {SKILL}/scripts/verify.py check  {OUT}/segment{M}/content/Segment{M}_video.html {OUT}/segment{M}/scenes/script.json
 python {SKILL}/scripts/verify.py sheets {OUT}/segment{M}/content/Segment{M}_video.html {OUT}/segment{M}/scenes/script.json {OUT}/segment{M}/source/_build/sheets
+python {SKILL}/scripts/motion_eval.py   {OUT}/segment{M}/content/Segment{M}_video.html {OUT}/segment{M}/scenes/script.json --json {OUT}/segment{M}/source/_build/motion.json
 ```
+
+Motion is balanced (animation-patterns.md, section 4): plan each teaching scene's one main action in its beats before you write `scenes.js`. Fix a STATIC scene by giving the main object an action that shows what the voice says, never by adding idle motion everywhere. Fix a BUSY scene by removing movement.
 
 Edit only the `cues` and `pronounce` blocks of the yaml, and scenes.js; everything else is generated. Run the subtitle review loop in SKILL.md on the `--review` flow sheet; where it asks for a wording change, report it instead.
 
 SUCCESS CRITERIA
 
 1. `check_animate.py` reports no errors and `"transcript": "locked"`, and every warning is cleared or justified in the report.
-2. `verify.py check` prints "no overlaps, nothing outside GL.AREA, no scene errors".
+2. `verify.py check` prints "no overlaps, nothing outside GL.AREA, no scene errors", and `motion_eval.py` reports every scene BALANCED, or the report gives the reason for each flag left.
 3. Every contact sheet in `source/_build/sheets/` passes {SKILL}/references/visual-qa.md, and every on-screen sentence stands alone with the sound off.
 4. Every number, date, name and quote on screen has a `sources` entry, and every MONITOR claim has its caption drawn in the scene.
 5. The segment follows its plan table scene for scene, or each difference is listed as a plan deviation with its reason.

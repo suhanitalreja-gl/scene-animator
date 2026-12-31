@@ -1,0 +1,33 @@
+# The outro of Segment 3, "Inside a Skill". module, segment and video_title come from the segment spec.
+points:
+  - head: One folder, one task
+    body: A Skill is a folder of know-how for one kind of task.
+  - head: Say when to use it
+    body: The description says what the Skill does and when to use it.
+  - head: Load only what is needed
+    body: Instructions and supporting files load only when the task needs them.
+  - head: Start with something simpler
+    body: Build a Skill if the task needs files, scripts or automatic loading.
+
+known: Covenant check
+unknown: Any repeated task
+
+pronounce: {}
+
+cues:
+  - text: An Agent Skill is a folder of know-how for one kind of task.
+    show: p1
+  - text: Its description says what it does and when to use it,
+    show: p2
+  - text: so the agent knows which folder to open.
+  - text: Instructions and supporting files load only when needed,
+    show: p3
+  - text: and a Skill replaces a prompt file only when the task needs
+    show: p4
+  - text: reference files, scripts or automatic loading.
+  - text: We worked this out on a bank’s covenant check,
+    show: known
+  - text: and a team can package other expert checks the same way.
+    show: unknown
+  - text: The method now sits in files that we can read, test and change.
+    show: output

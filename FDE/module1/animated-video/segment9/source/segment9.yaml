@@ -1,0 +1,550 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 9
+title: Catching Hallucinations
+example: HR leave-and-travel policy assistant
+description: Identifying and repairing hallucinations outside the gold set, then the module close and the landing.
+topic: "8. Evaluating LLM Outputs and Managing Hallucinations, second half: 8.5 Hallucination types; 8.6 Detecting hallucinations outside the gold set; 8.7 Remediation before sharing"
+learning_outcomes:
+  - "8. Evaluate LLM outputs and manage hallucinations: identify and remediate hallucinations before outputs are shared, for outputs outside the gold test-set (Supported in the ChatGPT and Claude briefs; partly supported in the Gemini brief, rolled up at 8.5). The four types are working categories with no frequency claim (OD-7)."
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Formal and direct.
+  - '"HR" is read as letters, "H R". "LLM" is read "L L M". "ML" is read "M L". "AI" is read as letters.'
+  - No figures or percentages are spoken; "March" is read as the month.
+  - Quoted sentences from the assistant's answer are read in the same voice, with a short pause before each.
+pronounce:
+  HR: "H R"
+  LLM: "L L M"
+  ML: "M L"
+slides:
+  - layout: cover
+    title: Catching Hallucinations
+    tagline: A fluent claim that no source supports
+    idea: A draft answer of short lines with dotted ties to a stack of source documents; one lit line has no tie and sits outside the gold set
+    labels: [Source documents, No support, Outside the gold set]
+    narration: >
+      A generated answer can pass every case in the gold set and still state, in production, something that no
+      source supports. The gold set samples the inputs we anticipated, and users will ask questions outside it.
+      The model writes the unsupported claim as fluently as the supported ones, so style offers no signal. This
+      failure is called a hallucination. It takes several forms, and each calls for a different check. So the
+      question for this video is practical. How do we detect and remediate unsupported claims that our evaluation
+      never covered, before anyone relies on the answer?
+    cues:
+      - text: "A generated answer can pass every case in the gold set"
+        beat: "A draft answer card builds beside a Gold set box whose cases all tick"
+      - text: "and still state, in production, something that no source supports."
+        beat: "Source documents stack up; ties reach them from every line but one, which lights: No support"
+      - text: "The gold set samples the inputs we anticipated,"
+        beat: "Sample dots light inside the Gold set box"
+      - text: "and users will ask questions outside it."
+        beat: "A user's question lands outside the Gold set box"
+      - text: "The model writes the unsupported claim as fluently"
+        beat: "A bot writes; every line of the draft takes the same shape"
+      - text: "as the supported ones, so style offers no signal."
+        beat: "The unsupported line loses its colour and looks like the rest"
+      - text: "This failure is called a hallucination."
+        beat: "The line lights again and the term Hallucination lands beside it"
+      - text: "It takes several forms, and each calls for a different check."
+        beat: "Four small form tiles appear, each with a check mark slot"
+      - text: "So the question for this video is practical."
+        beat: "The form tiles fade; a magnifier appears"
+      - text: "How do we detect and remediate unsupported claims"
+        beat: "The magnifier moves onto the unsupported line"
+      - text: "that our evaluation never covered, before anyone relies on the answer?"
+        beat: "Outside the gold set lands under the lit line"
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Name it, check it, then repair it
+    idea: Four numbered chips appear as each is spoken; the first chip carries five term pills
+    labels: [Define the types, Check against sources, Compare three checks, Repair the answer, hallucination, fabricated fact, wrong attribution, unsupported inference, outdated information]
+    bullets:
+      - Define hallucination and its four types.
+      - Check a claim against its source passage.
+      - Compare repeated runs, model judges, human spot checks.
+      - Repair the answer before it is released.
+    narration: >
+      Detection depends on knowing which failure we are looking for, so the taxonomy comes first. First, we define
+      hallucination and four working types: fabricated fact, wrong attribution, unsupported inference and outdated
+      information. Then we verify a single claim against its source passage, which is the most direct check
+      available. Next, we compare repeated runs, a model judge and a human spot check, including the failures each
+      one misses. Finally, we remediate a draft answer before we release it.
+    cues:
+      - text: "Detection depends on knowing which failure we are looking for,"
+        beat: "Four numbered circles appear, empty"
+      - text: "so the taxonomy comes first."
+        beat: "Circle one lights"
+      - text: "First, we define hallucination and four working types:"
+        beat: "Define the types lands, with the hallucination pill"
+      - text: "fabricated fact, wrong attribution,"
+        beat: "Two type pills appear: fabricated fact, wrong attribution"
+      - text: "unsupported inference and outdated information."
+        beat: "Two more pills: unsupported inference, outdated information"
+      - text: "Then we verify a single claim against its source passage,"
+        beat: "Check against sources lands beside circle two"
+      - text: "which is the most direct check available."
+        beat: "A claim ties to a passage"
+      - text: "Next, we compare repeated runs, a model judge and a human spot check,"
+        beat: "Compare three checks lands with three pills"
+      - text: "including the failures each one misses."
+        beat: "Each pill gains an open gap marker"
+      - text: "Finally, we remediate a draft answer before we release it."
+        beat: "Repair the answer lands beside circle four with a draft"
+
+  - layout: definition
+    title: Hallucination and its four types
+    tagline: Four kinds of unsupported statement, each with its check
+    idea: The term Hallucination with its definition and a small draft answer with one lit line; four type cards build in two pairs, each with a check tag
+    labels: [Hallucination, Draft answer, Fabricated fact, Find the event, Wrong attribution, Open the named source, Unsupported inference, Find the premise, Outdated information, Compare the dates]
+    narration: >
+      A hallucination is a generated statement presented as fact without adequate support, or in conflict with the
+      available evidence. We use four working types, because the type determines the check. The first is the
+      fabricated fact, an event or entity that does not exist, and we check it by searching for the original.
+      Second, wrong attribution credits a claim to a source that does not contain it, so we open the named source.
+      Third, an unsupported inference draws a conclusion without the premise it needs, so we ask for that premise.
+      Finally, outdated information was once correct and now appears as current, so we compare effective dates.
+      Consider an assistant that answers leave and travel questions from a company’s HR policy documents. Its
+      draft says, “Unused leave carries over until the end of March.” A fabricated version would cite a circular
+      that HR never issued. A misattributed one would credit the date to a travel policy that never mentions
+      leave. An unsupported inference would treat frequent late approvals as a rule, and an outdated answer would
+      quote a superseded leave policy. A statement can carry more than one label, and these categories imply
+      nothing about frequency.
+    cues:
+      - text: "A hallucination is a generated statement presented as fact"
+        beat: "The term Hallucination lands with a statement presented as fact"
+      - text: "without adequate support, or in conflict with the available evidence."
+        beat: "The definition completes: no support, or evidence against it"
+      - text: "We use four working types, because the type determines the check."
+        beat: "Four empty type slots appear"
+      - text: "The first is the fabricated fact,"
+        beat: "Card one: Fabricated fact"
+      - text: "an event or entity that does not exist,"
+        beat: "A dashed, empty entity appears on card one"
+      - text: "and we check it by searching for the original."
+        beat: "A magnifier; tag Search for the original"
+      - text: "Second, wrong attribution credits a claim to a source"
+        beat: "Card two: Wrong attribution, a claim tied to a source"
+      - text: "that does not contain it, so we open the named source."
+        beat: "The source opens empty; tag Open the named source"
+      - text: "Third, an unsupported inference draws a conclusion"
+        beat: "Card three: Unsupported inference, a conclusion appears"
+      - text: "without the premise it needs, so we ask for that premise."
+        beat: "The premise slot is a gap; tag Ask for the premise"
+      - text: "Finally, outdated information was once correct"
+        beat: "Card four: Outdated information, an old dated page"
+      - text: "and now appears as current, so we compare effective dates."
+        beat: "The old page is shown as current; tag Compare effective dates"
+      - text: "Consider an assistant that answers leave"
+        beat: "Cards leave; an HR assistant bot appears"
+      - text: "and travel questions from a company’s HR policy documents."
+        beat: "HR policy documents appear and feed the assistant"
+      - text: "Its draft says, “Unused leave carries over until the end of March.”"
+        beat: "The draft sentence appears"
+      - text: "A fabricated version would cite a circular that HR never issued."
+        beat: "Variant: fabricated fact, a circular never issued"
+      - text: "A misattributed one would credit the date"
+        beat: "Variant: wrong attribution, the date credited"
+      - text: "to a travel policy that never mentions leave."
+        beat: "The variant shows a travel policy with no leave in it"
+      - text: "An unsupported inference would treat frequent late approvals"
+        beat: "Variant: unsupported inference, late approvals"
+      - text: "as a rule,"
+        beat: "The late approvals become a rule"
+      - text: "and an outdated answer would quote a superseded leave policy."
+        beat: "Variant: outdated information, a superseded leave policy"
+      - text: "A statement can carry more than one label,"
+        beat: "Two type labels attach to the draft sentence"
+      - text: "and these categories imply nothing about frequency."
+        beat: "The four variants stand level; No frequency claim"
+    sources:
+      - claim: A hallucination is a generated statement presented as fact without adequate support or in conflict with the evidence
+        refs: [research-brief-chatgpt, research-brief-claude]
+        url: https://arxiv.org/abs/2401.00396
+        date: 2023-12-31
+      - claim: Grounded output can contain "unsupported or contradictory claims" (RAGTruth, Niu et al.)
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2401.00396
+        date: 2023-12-31
+      - claim: The four types (fabricated fact, wrong attribution, unsupported inference, outdated information), each with its check; more than one label can apply to one sentence
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        contradiction: "research-brief-claude, mapping the unit's types to Huang et al.: wrong attribution is 'Partial: not a top-level category', and outdated knowledge is treated as a cause ('LLMs' parametric knowledge cannot be updated in real-time'). research-brief-gemini says the types 'map cleanly'."
+        side_taken: Taught as the unit's working categories, each tied to a check, with no claim about frequency (OD-7, reconciliation contradiction 8).
+        url: https://arxiv.org/abs/2311.05232
+        date: 2023-11-09
+      - claim: The HR policy assistant, its carry-over sentence, the circular, the travel policy and the late-approval inference are an illustrative case
+        refs: [research-brief-chatgpt]
+        side_taken: Illustrative; the four types and their checks follow the ChatGPT brief's crosswalk, applied to an invented HR policy case.
+
+  - layout: process
+    title: Checking a claim against its source
+    tagline: Verify the exact passage, or remove the claim
+    idea: The carry-over claim travels a dotted path to three documents; no passage lights; five unticked boxes show what a match needs; a stop mark lands
+    labels: [Leave policy, Travel policy, HR circulars, No passage, Entity, Date, Quantity, Scope, Speaker, "Remove, ask HR"]
+    narration: >
+      All four types send us back to evidence, so verification against the source comes first. We locate the
+      passage that supposedly supports the claim, and accept it only when five attributes agree. The entity
+      identifies who or what the claim concerns. The date and the quantity must match exactly. The scope defines
+      the population and period covered. The speaker is the party with authority to make the statement. A passage
+      that fails on any one of these can look like support while supporting nothing. The same standard applies to
+      citations. We require a locator for every claim, meaning the document and the position within it, and we
+      open each one, since a citation can resolve to a real passage that does not entail the sentence. For the
+      carry-over claim, we search the leave policy, the travel policy and the HR circulars. None of them states a
+      carry-over deadline. We therefore remove the date from the answer and ask the policy owner for the governing
+      rule. This procedure verifies one claim at a time, and production traffic generates thousands.
+    cues:
+      - text: "All four types send us back to evidence,"
+        beat: "Four type pills point at one source document"
+      - text: "so verification against the source comes first."
+        beat: "The source document lights"
+      - text: "We locate the passage that supposedly supports the claim,"
+        beat: "A claim ties to the passage said to support it"
+      - text: "and accept it only when five attributes agree."
+        beat: "Five unticked boxes appear"
+      - text: "The entity identifies who or what the claim concerns."
+        beat: "Entity box lights"
+      - text: "The date and the quantity must match exactly."
+        beat: "Date and Quantity boxes light"
+      - text: "The scope defines the population and period covered."
+        beat: "Scope box lights"
+      - text: "The speaker is the party with authority to make the statement."
+        beat: "Speaker box lights"
+      - text: "A passage that fails on any one of these can look like support"
+        beat: "One box fails while the tie still looks sound"
+      - text: "while supporting nothing."
+        beat: "The tie breaks"
+      - text: "The same standard applies to citations."
+        beat: "The passage becomes a citation"
+      - text: "We require a locator for every claim,"
+        beat: "Claim with a locator tag"
+      - text: "meaning the document and the position within it, and we open each one,"
+        beat: "The document opens at the position"
+      - text: "since a citation can resolve to a real passage"
+        beat: "The citation lands on a real passage"
+      - text: "that does not entail the sentence."
+        beat: "The link from passage to claim shows a stop"
+      - text: "For the carry-over claim, we search the leave policy,"
+        beat: "The carry-over claim appears and travels to Leave policy"
+      - text: "the travel policy and the HR circulars."
+        beat: "The path reaches Travel policy and HR circulars"
+      - text: "None of them states a carry-over deadline."
+        beat: "No passage under all three"
+      - text: "We therefore remove the date from the answer"
+        beat: "The date leaves the sentence; stop mark"
+      - text: "and ask the policy owner for the governing rule."
+        beat: "A policy owner appears: Remove, ask HR"
+      - text: "This procedure verifies one claim at a time,"
+        beat: "One claim is ringed"
+      - text: "and production traffic generates thousands."
+        beat: "Claims pile up far beyond the one ringed"
+    sources:
+      - claim: Request a locator, open it, and check support; a citation can point to a passage that does not support the statement
+        refs: [research-brief-chatgpt, research-brief-claude]
+        side_taken: The citation limit follows ALCE (Gao et al., https://arxiv.org/abs/2305.14627), which scores citation quality apart from correctness.
+        url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+      - claim: A matching passage agrees on entity, date, quantity, scope and speaker
+        refs: [research-brief-chatgpt]
+        side_taken: The ChatGPT brief's review plan lists entity, event, date, quantity and qualification, and the checklist adds speaker; the five here are an illustrative teaching set.
+      - claim: Grounded output can still contain unsupported or contradictory claims
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2401.00396
+        date: 2023-12-31
+      - claim: The carry-over case; the leave policy, travel policy and HR circulars are illustrative documents
+        refs: [research-brief-chatgpt]
+        side_taken: Illustrative, following the ChatGPT brief 8.6 pattern of removing an unsupported date and requesting the governing source.
+
+  - layout: comparison
+    title: Checks that sample and judge
+    tagline: Each check catches something and misses something
+    idea: Two sides, Catches and Misses, with three rows built in turn for repeated runs, a model judge and a human spot check
+    labels: [Catches, Misses, Repeated runs, Model judge, Human spot check, Claims that change, The same falsehood, Grades at scale, Order and length bias, High-impact statements, Cases nobody read]
+    narration: >
+      Verifying every claim by hand does not scale, so we add checks that sample and automate, and three are in
+      common use. The first is self-consistency. We run the same prompt several times and flag claims that differ
+      between responses, since a guessed detail tends to vary across samples. It misses systematic errors, which
+      the model reproduces on every run. The second is LLM as judge, where another model grades each statement
+      against a rubric at a volume no review team could cover. Judges show position bias, verbosity bias and
+      self-enhancement bias, a preference for their own outputs. We therefore calibrate the judge against expert
+      labels before relying on its grades. The third is a human spot check, in which a reviewer reads every
+      high-impact statement in full and samples the remainder. It applies the most judgment, and it establishes
+      nothing about the claims outside the sample. In the policy assistant, every run might repeat the same
+      carry-over date, while no document supports it. We combine the three and report what remains unverified.
+    cues:
+      - text: "Verifying every claim by hand does not scale,"
+        beat: "One reviewer faces a growing pile of claims"
+      - text: "so we add checks that sample and automate,"
+        beat: "Sample and Automate appear"
+      - text: "and three are in common use."
+        beat: "Three check names appear as table rows"
+      - text: "The first is self-consistency."
+        beat: "Repeated runs row lights"
+      - text: "We run the same prompt several times"
+        beat: "One prompt card feeds three runs"
+      - text: "and flag claims that differ between responses,"
+        beat: "A differing detail is flagged; Catches: claims that change"
+      - text: "since a guessed detail tends to vary across samples."
+        beat: "The three details are shown as three different guesses"
+      - text: "It misses systematic errors, which the model reproduces on every run."
+        beat: "All three runs show the same wrong detail; Misses"
+      - text: "The second is LLM as judge, where another model grades each statement"
+        beat: "A judge model grades statements"
+      - text: "against a rubric at a volume no review team could cover."
+        beat: "A rubric and many statements; Catches: grades at scale"
+      - text: "Judges show position bias, verbosity bias and self-enhancement bias,"
+        beat: "Three bias chips appear"
+      - text: "a preference for their own outputs."
+        beat: "The judge favours its own output; Misses"
+      - text: "We therefore calibrate the judge against expert labels"
+        beat: "Expert labels sit beside judge grades"
+      - text: "before relying on its grades."
+        beat: "Grades and labels matched; tick"
+      - text: "The third is a human spot check,"
+        beat: "A reviewer appears"
+      - text: "in which a reviewer reads every high-impact statement in full"
+        beat: "High-impact statements are read in full"
+      - text: "and samples the remainder."
+        beat: "A few of the remaining statements are picked"
+      - text: "It applies the most judgment,"
+        beat: "The reviewer's judgment is marked on each read item"
+      - text: "and it establishes nothing about the claims outside the sample."
+        beat: "Unsampled claims show a question mark; Misses"
+      - text: "In the policy assistant,"
+        beat: "The HR assistant appears"
+      - text: "every run might repeat the same carry-over date,"
+        beat: "Three runs all say end of March"
+      - text: "while no document supports it."
+        beat: "HR policy documents hold no passage"
+      - text: "We combine the three and report what remains unverified."
+        beat: "All three rows light; the date is reported unverified"
+    sources:
+      - claim: Sampling several responses and flagging claims that differ between them (SelfCheckGPT); matching guesses are possible
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2303.08896
+        date: 2023-03-15
+      - claim: Consistency checks miss errors repeated every time ("does not help when LLM outputs are systematically bad", Farquhar et al.)
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11186750
+        date: 2024-06-19
+      - claim: Model judges show "position, verbosity, and self-enhancement biases" (Zheng et al.)
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2306.05685
+        date: 2023-06-09
+      - claim: Validate a judge against human or expert labels
+        refs: [research-brief-claude, research-brief-chatgpt]
+        url: https://hamel.dev/blog/posts/evals-faq/
+        date: 2026-09-18
+      - claim: '"Combine metrics with human judgment"; review high-impact statements in full and sample the rest; a sample cannot certify unchecked cases'
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+      - claim: Several runs agreeing on the carry-over date would not supply the missing policy passage
+        refs: [research-brief-chatgpt]
+        side_taken: Illustrative (ChatGPT brief 8.6, "Repeated agreement cannot supply missing evidence").
+
+  - layout: process
+    title: Repairing the answer before release
+    tagline: Ground, tighten, allow unknown, then review
+    idea: A sentence card passes four stations, returns rewritten as a hypothesis, and a loop arrow runs back to recompute both scores
+    labels: [Ground, Tighten, Allow unknown, Review checklist, Hypothesis to test, Recompute both scores]
+    narration: >
+      Once detection has located the gaps, remediation follows in four steps. First, we ground the response. The
+      model answers only from the documents we supply and quotes the supporting passage for each claim, which
+      makes verification direct. Second, we tighten Goal, Context and Success, so that Context lists the permitted
+      documents and Success states what a reviewer will check. Third, we explicitly permit abstention, allowing
+      the model to answer “I do not know.” Scoring on accuracy alone gives an abstention no credit, while a guess
+      sometimes scores, so it favours a model that guesses. Finally, a reviewer applies a five-item checklist.
+      Each material claim needs a source, locator, speaker and date, otherwise we mark it unknown. We check claims
+      outside the gold set as well. We restate unsupported causes as hypotheses. We recompute precision and recall
+      on the edited answer. An authorised reviewer resolves or accepts what remains. If the answer asserts that a
+      travel claim failed for a missing receipt, we treat that cause as a hypothesis for the recorded rejection
+      code to confirm. Grounding reduces unsupported claims without eliminating them, so review stays in the path.
+    cues:
+      - text: "Once detection has located the gaps,"
+        beat: "The answer with lit gaps"
+      - text: "remediation follows in four steps."
+        beat: "Four stations appear on a path"
+      - text: "First, we ground the response."
+        beat: "Ground station lights"
+      - text: "The model answers only from the documents we supply"
+        beat: "Supplied documents feed the model"
+      - text: "and quotes the supporting passage for each claim,"
+        beat: "Each answer line gains a quote"
+      - text: "which makes verification direct."
+        beat: "Each quote ticks against its line"
+      - text: "Second, we tighten Goal, Context and Success,"
+        beat: "Goal, Context, Success cards"
+      - text: "so that Context lists the permitted documents"
+        beat: "Context card fills with permitted documents"
+      - text: "and Success states what a reviewer will check."
+        beat: "Success card fills with what a reviewer checks"
+      - text: "Third, we explicitly permit abstention,"
+        beat: "Allow unknown station lights"
+      - text: "allowing the model to answer “I do not know.”"
+        beat: "The model says I do not know"
+      - text: "Scoring on accuracy alone gives an abstention no credit,"
+        beat: "Accuracy score for abstaining stays empty"
+      - text: "while a guess sometimes scores, so it favours a model that guesses."
+        beat: "The guess score fills in part"
+      - text: "Finally, a reviewer applies a five-item checklist."
+        beat: "A reviewer and five empty checklist rows"
+      - text: "Each material claim needs a source, locator,"
+        beat: "Item one fills: source, locator"
+      - text: "speaker and date, otherwise we mark it unknown."
+        beat: "Item one completes; unknown tag"
+      - text: "We check claims outside the gold set as well."
+        beat: "Item two"
+      - text: "We restate unsupported causes as hypotheses."
+        beat: "Item three"
+      - text: "We recompute precision and recall on the edited answer."
+        beat: "Item four with a loop arrow back to both scores"
+      - text: "An authorised reviewer resolves or accepts what remains."
+        beat: "Item five"
+      - text: "If the answer asserts that a travel claim failed"
+        beat: "The answer card asserts a travel claim failed"
+      - text: "for a missing receipt, we treat that cause as a hypothesis"
+        beat: "The cause is relabelled Hypothesis to test"
+      - text: "for the recorded rejection code to confirm."
+        beat: "A rejection code record is asked to confirm"
+      - text: "Grounding reduces unsupported claims without eliminating them,"
+        beat: "A bar of unsupported claims shrinks, not to zero"
+      - text: "so review stays in the path."
+        beat: "The reviewer stands on the path"
+    sources:
+      - claim: Permit the model to admit uncertainty; extract quotes and cite them for each claim; use only the provided documents (Reduce hallucinations documentation)
+        refs: [research-brief-claude]
+        url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+      - claim: Ground strictly in provided sources and explicitly permit abstention ("state that the information is not available")
+        refs: [research-brief-gemini]
+        url: https://ai.google.dev/gemini-api/docs/prompting-strategies
+        date: 2026-10-13
+      - claim: Accuracy-only grading "reward[s] guessing over acknowledging uncertainty"
+        refs: [research-brief-claude, research-brief-chatgpt]
+        url: https://openai.com/index/why-language-models-hallucinate/
+        date: 2025-09-05
+        side_taken: "Explained as a mechanism in the narration, without the publisher's example or figures. Outside the 12-month evidence window; kept as the original statement of the mechanism (reconciliation section 3)."
+      - claim: The five checklist items (source, locator, speaker and date or unknown; extra claims checked beyond the gold set; unsupported causes as testable hypotheses; both scores recomputed on the edited version; an authorised reviewer resolves or accepts what remains)
+        refs: [research-brief-chatgpt]
+        side_taken: Illustrative teaching choices, as the ChatGPT brief labels them.
+      - claim: 'An asserted cause (a travel claim failing for a missing receipt) restated as a hypothesis that the rejection code could confirm'
+        refs: [research-brief-chatgpt]
+        side_taken: Illustrative HR case, following the ChatGPT brief 8.7 pattern of restating an unsupported cause as a testable hypothesis.
+      - claim: Grounding reduces unsupported claims and does not remove them
+        refs: [research-brief-claude, research-brief-chatgpt]
+        side_taken: Stated as practice; the legal-tools figures (S60) are not used because they fall outside the evidence window.
+
+  - layout: summary
+    title: What we established
+    tagline: From an unsupported claim to a reviewed answer
+    idea: Five points build one per line in the order taught, then all light for the hand-off; the small draft answer anchors the corner
+    labels: [A statement without support, "Four types, four checks", A matching passage or nothing, Every check misses something, "Repair, then score again"]
+    bullets:
+      - A hallucination is a statement without support.
+      - Four working types, each with its check.
+      - A claim stays only with a matching passage.
+      - Runs, judges and spot checks each miss something.
+      - Repair the answer, then score it again.
+    narration: >
+      An unsupported claim stated as fact is a hallucination, and its type determines which check we run.
+      Verification against the source is the most direct check, and a passage counts only when entity, date,
+      quantity, scope and speaker all agree. Self-consistency, a model judge and human spot checks extend
+      coverage, and each leaves a residual risk that we report. We remediate before release through grounding, a
+      tighter specification, permitted abstention and review, then score the edited answer again. A practical
+      habit is to request a locator in the first prompt, so that every claim arrives with its evidence. That habit
+      is one instance of a broader principle running through this module.
+    cues:
+      - text: "An unsupported claim stated as fact is a hallucination,"
+        beat: "Point one"
+      - text: "and its type determines which check we run."
+        beat: "Point two"
+      - text: "Verification against the source is the most direct check,"
+        beat: "Point three"
+      - text: "and a passage counts only when entity, date,"
+        beat: "Entity and date tags"
+      - text: "quantity, scope and speaker all agree."
+        beat: "Quantity, scope, speaker tags"
+      - text: "Self-consistency, a model judge and human spot checks extend coverage,"
+        beat: "Point four"
+      - text: "and each leaves a residual risk that we report."
+        beat: "A report tag on point four"
+      - text: "We remediate before release through grounding,"
+        beat: "Point five"
+      - text: "a tighter specification, permitted abstention and review,"
+        beat: "Repair steps appear as tags"
+      - text: "then score the edited answer again."
+        beat: "Score again tag"
+      - text: "A practical habit is to request a locator in the first prompt,"
+        beat: "A first prompt card asks for a locator"
+      - text: "so that every claim arrives with its evidence."
+        beat: "Each line of the draft gains a locator"
+      - text: "That habit is one instance of a broader principle running"
+        beat: "All five points light"
+      - text: "through this module."
+        beat: "They stay lit"
+
+  - layout: close
+    title: What each of us takes away
+    tagline: Value follows the goal we write and the evidence we check
+    idea: Three columns build left to right, one per reader, each with one short line
+    labels: [Developers and software engineers, "Data, ML and cloud engineers", Architects and consultants who code, Ask questions that separate symptom from cause., "Explain model behaviour; choose prompt, workflow or agent.", Score answers by fact; name what is unchecked.]
+    bullets:
+      - Ask questions that separate symptom from cause.
+      - Explain model behaviour; choose prompt, workflow or agent.
+      - Score answers by fact; name what is unchecked.
+    narration: >
+      The principle connecting this module concerns where an agent’s value originates. An agent works toward
+      whatever goal we give it, so the value of its output depends on the goal, context and success test we write,
+      on what we learn from the client before writing them, and on the evidence we verify before anyone relies on
+      the result. The application differs by role. A developer or software engineer moving into client-facing work
+      can ask the questions that separate a symptom from its cause. A data, ML or cloud engineer adding agentic AI
+      to their stack can explain model behaviour, and can choose between a prompt, a workflow and an agent. A
+      solution architect or technical consultant who still writes code can score an answer fact by fact, and can
+      state what remains unverified.
+    cues:
+      - text: "The principle connecting this module concerns"
+        beat: "An agent bot appears"
+      - text: "where an agent’s value originates."
+        beat: "A value tile appears, with an open question of its source"
+      - text: "An agent works toward whatever goal we give it,"
+        beat: "A goal flag; the agent moves toward it"
+      - text: "so the value of its output depends on the goal,"
+        beat: "Goal block feeds value"
+      - text: "context and success test we write,"
+        beat: "Context and success test blocks join"
+      - text: "on what we learn from the client before writing them,"
+        beat: "Client block joins"
+      - text: "and on the evidence we verify before anyone relies on the result."
+        beat: "Evidence block joins"
+      - text: "The application differs by role."
+        beat: "Three empty columns"
+      - text: "A developer or software engineer moving into client-facing work"
+        beat: "Column one heading"
+      - text: "can ask the questions that separate a symptom from its cause."
+        beat: "Column one line"
+      - text: "A data, ML or cloud engineer adding agentic AI"
+        beat: "Column two heading"
+      - text: "to their stack can explain model behaviour,"
+        beat: "Column two line"
+      - text: "and can choose between a prompt, a workflow and an agent."
+        beat: "Three choice chips"
+      - text: "A solution architect or technical consultant"
+        beat: "Column three heading"
+      - text: "who still writes code can score an answer fact by fact,"
+        beat: "Column three line with fact marks"
+      - text: "and can state what remains unverified."
+        beat: "One fact stays unverified"
+
+  - layout: landing
+    title: One thing to keep
+    tagline: One thing a reviewer could check
+    idea: The closing observation builds clause by clause, then holds
+    text: "Write the success line first. One thing a reviewer could check."
+    narration: >
+      All of this starts well before anyone reviews a draft. Ahead of the next client meeting, we write the
+      success criterion first: the one thing a reviewer could check to confirm completion.
+    cues:
+      - text: "All of this starts well before anyone reviews a draft."
+        beat: "A timeline with a draft review far along it"
+      - text: "Ahead of the next client meeting,"
+        beat: "A client meeting appears early on the timeline"
+      - text: "we write the success criterion first:"
+        beat: "Write the success criterion first."
+      - text: "the one thing a reviewer could check to confirm completion."
+        beat: "One thing a reviewer could check."

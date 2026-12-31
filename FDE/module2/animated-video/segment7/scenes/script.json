@@ -1,0 +1,1326 @@
+{
+  "title": "Context and Process Mapping: Work That Fits Skills",
+  "module": "Context and Process Mapping",
+  "segment": 7,
+  "profile": "FDE",
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "",
+      "tagline": "",
+      "bg": "bg.png",
+      "layout": "intro",
+      "cues": [
+        {
+          "id": "introc1",
+          "text": "Hello again, everyone.",
+          "dur": 1.6,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc2",
+          "text": "Clients often arrive with a list of processes to automate,",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc3",
+          "text": "and a language model will attempt every one of them.",
+          "dur": 4.5,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc4",
+          "text": "Pick the wrong process and its errors go out with nobody checking.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc5",
+          "text": "Pick a suitable one",
+          "dur": 2.0,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc6",
+          "text": "and the review can still cost more than the work it replaced.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc7",
+          "text": "This video covers how to recognise a process that suits a Skill.",
+          "dur": 5.3,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc8",
+          "text": "We then work out the cost per task for an example of a legal team",
+          "dur": 6.6,
+          "beat": "Title holds"
+        },
+        {
+          "id": "introc9",
+          "text": "that reviews supplier contracts.",
+          "dur": 2.0,
+          "beat": "Title holds"
+        }
+      ]
+    },
+    {
+      "id": "s01",
+      "title": "Work That Fits Skills",
+      "tagline": "Some processes finish in a single run, and others cannot",
+      "bg": "bg.png",
+      "layout": "cover",
+      "cues": [
+        {
+          "id": "s01c1",
+          "text": "A client asks for AI across a long list of business processes,",
+          "dur": 5.3,
+          "beat": "A client faces a long list of process cards that arrive one after another"
+        },
+        {
+          "id": "s01c2",
+          "text": "and treats all of them as equal candidates.",
+          "dur": 3.7,
+          "beat": "Every card takes the same outline"
+        },
+        {
+          "id": "s01c3",
+          "text": "Some of them suit an agent Skill,",
+          "dur": 3.3,
+          "beat": "An agent Skill folder appears and a few cards settle into it"
+        },
+        {
+          "id": "s01c4",
+          "text": "the folder of instructions an agent loads for one kind of task.",
+          "dur": 5.3,
+          "beat": "The folder opens and an instruction page slides out"
+        },
+        {
+          "id": "s01c5",
+          "text": "Others need a workflow written in code.",
+          "dur": 3.3,
+          "beat": "The other cards move to a workflow in code"
+        },
+        {
+          "id": "s01c6",
+          "text": "The property that separates them is one-shot execution,",
+          "dur": 3.7,
+          "beat": "The term one-shot execution appears between them"
+        },
+        {
+          "id": "s01c7",
+          "text": "which asks whether a single run can carry the work to its end.",
+          "dur": 5.8,
+          "beat": "A marker runs from start to finish without stopping"
+        },
+        {
+          "id": "s01c8",
+          "text": "A wrong choice is expensive in both directions.",
+          "dur": 3.7,
+          "beat": "Two empty cards for the two wrong choices"
+        },
+        {
+          "id": "s01c9",
+          "text": "A Skill placed on the wrong process makes errors that nobody catches,",
+          "dur": 5.3,
+          "beat": "Left: documents with errors leave the Skill unchecked"
+        },
+        {
+          "id": "s01c10",
+          "text": "and a workflow built for a simple drafting task",
+          "dur": 4.1,
+          "beat": "Right: a simple drafting task gets a workflow"
+        },
+        {
+          "id": "s01c11",
+          "text": "takes engineering time the task may never repay.",
+          "dur": 3.7,
+          "beat": "The engineering time bar grows past the value bar"
+        },
+        {
+          "id": "s01c12",
+          "text": "Even a process that suits a Skill",
+          "dur": 3.3,
+          "beat": "A Skill draft goes to review"
+        },
+        {
+          "id": "s01c13",
+          "text": "can cost more to review than it saves.",
+          "dur": 3.7,
+          "beat": "The review bar grows past the saving bar"
+        },
+        {
+          "id": "s01c14",
+          "text": "So which of them belong in a Skill,",
+          "dur": 3.7,
+          "beat": "The question Which ones fit appears over the two destinations"
+        },
+        {
+          "id": "s01c15",
+          "text": "and how do we show the client that each one pays?",
+          "dur": 4.9,
+          "beat": "A second question, does each one pay, joins it"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "What this video covers",
+      "tagline": "Fit first, then cost",
+      "bg": "bg.png",
+      "layout": "agenda",
+      "cues": [
+        {
+          "id": "s02c1",
+          "text": "We settle fit before cost, because the price of a run means little",
+          "dur": 5.8,
+          "beat": "Fit then cost markers appear in order"
+        },
+        {
+          "id": "s02c2",
+          "text": "if the process should never have been a Skill.",
+          "dur": 4.1,
+          "beat": "The fit marker lights first"
+        },
+        {
+          "id": "s02c3",
+          "text": "First, we define one-shot execution",
+          "dur": 2.4,
+          "beat": "Chip one appears with its term pill"
+        },
+        {
+          "id": "s02c4",
+          "text": "and separate it from a prompting term with a similar name.",
+          "dur": 4.9,
+          "beat": "A second pill, one-shot prompting, sits apart"
+        },
+        {
+          "id": "s02c5",
+          "text": "Next, we check the four signs of a good fit.",
+          "dur": 4.5,
+          "beat": "Chip two appears"
+        },
+        {
+          "id": "s02c6",
+          "text": "Then we compare three pieces of work, on claims,",
+          "dur": 4.1,
+          "beat": "Chip three appears"
+        },
+        {
+          "id": "s02c7",
+          "text": "contracts and proposals, that all follow the same pattern.",
+          "dur": 4.1,
+          "beat": "Three small documents join chip three"
+        },
+        {
+          "id": "s02c8",
+          "text": "After that, we look at the three signs of a poor fit,",
+          "dur": 5.3,
+          "beat": "Chip four appears"
+        },
+        {
+          "id": "s02c9",
+          "text": "and at what to use for that work when a Skill is unsuitable.",
+          "dur": 5.8,
+          "beat": "A workflow pill joins chip four"
+        },
+        {
+          "id": "s02c10",
+          "text": "Finally, we weigh building against buying,",
+          "dur": 2.8,
+          "beat": "Chip five appears"
+        },
+        {
+          "id": "s02c11",
+          "text": "and work out the cost per task against doing the work by hand.",
+          "dur": 5.8,
+          "beat": "A cost per task pill joins chip five"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "One example or one run",
+      "tagline": "Two similar names for two different properties",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s03c1",
+          "text": "One-shot prompting describes what goes into a prompt,",
+          "dur": 3.7,
+          "beat": "Left card: a prompt box appears"
+        },
+        {
+          "id": "s03c2",
+          "text": "which is exactly one worked example for the model to imitate.",
+          "dur": 4.9,
+          "beat": "One example drops into the prompt"
+        },
+        {
+          "id": "s03c3",
+          "text": "One-shot execution describes how the work flows.",
+          "dur": 3.3,
+          "beat": "Right card: an input and an output joined by a path"
+        },
+        {
+          "id": "s03c4",
+          "text": "A single run takes the input to a finished output,",
+          "dur": 4.5,
+          "beat": "A marker runs from input to output without a pause"
+        },
+        {
+          "id": "s03c5",
+          "text": "with no approval partway through and no waiting on another system.",
+          "dur": 4.9,
+          "beat": "Approval and waiting are struck off the path"
+        },
+        {
+          "id": "s03c6",
+          "text": "That run may still contain several model calls.",
+          "dur": 3.7,
+          "beat": "A bracket marks one run holding several calls"
+        },
+        {
+          "id": "s03c7",
+          "text": "The agent can load the Skill, read a reference file, run a script",
+          "dur": 5.8,
+          "beat": "Load Skill and read file steps light as the marker passes"
+        },
+        {
+          "id": "s03c8",
+          "text": "and draft the result, and all of it counts as one run, because",
+          "dur": 5.8,
+          "beat": "Run script and draft steps light, then the whole bracket"
+        },
+        {
+          "id": "s03c9",
+          "text": "nobody has to step in and nothing further has to arrive.",
+          "dur": 4.9,
+          "beat": "A check marks the finished run"
+        },
+        {
+          "id": "s03c10",
+          "text": "One-shot execution matters because a run that stops partway,",
+          "dur": 4.1,
+          "beat": "A run starts and stops halfway"
+        },
+        {
+          "id": "s03c11",
+          "text": "for an approval or a reply, needs other software to manage it.",
+          "dur": 5.3,
+          "beat": "An approval gate holds it and other software appears"
+        },
+        {
+          "id": "s03c12",
+          "text": "That software has to store the progress so far, resume the run later,",
+          "dur": 5.8,
+          "beat": "Store progress and resume later rows appear"
+        },
+        {
+          "id": "s03c13",
+          "text": "and deal with a reply that never comes.",
+          "dur": 3.7,
+          "beat": "A no reply row appears"
+        },
+        {
+          "id": "s03c14",
+          "text": "A Skill is a folder of instructions,",
+          "dur": 3.3,
+          "beat": "A Skill folder appears beside the software"
+        },
+        {
+          "id": "s03c15",
+          "text": "so it can do none of those things.",
+          "dur": 3.7,
+          "beat": "Stop marks land beside each of the three jobs"
+        },
+        {
+          "id": "s03c16",
+          "text": "So the first check on any process is",
+          "dur": 3.7,
+          "beat": "A tray labelled available at the start appears"
+        },
+        {
+          "id": "s03c17",
+          "text": "whether everything the run needs is available when it starts.",
+          "dur": 4.5,
+          "beat": "Three inputs drop into the tray and the run starts"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Four signs of a good fit",
+      "tagline": "Three make the draft useful, and one makes it safe",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s04c1",
+          "text": "A Skill can attempt any process that finishes in one run,",
+          "dur": 4.9,
+          "beat": "A track with a start and end appears"
+        },
+        {
+          "id": "s04c2",
+          "text": "and four signs tell us whether it should.",
+          "dur": 3.7,
+          "beat": "Four dim sign gates appear along the track"
+        },
+        {
+          "id": "s04c3",
+          "text": "The first is a clear input and a clear output, because the agent",
+          "dur": 5.8,
+          "beat": "Gate one lights with an input and an output page"
+        },
+        {
+          "id": "s04c4",
+          "text": "cannot supply information that is missing",
+          "dur": 2.8,
+          "beat": "A gap opens in the input page"
+        },
+        {
+          "id": "s04c5",
+          "text": "from the input, and a reviewer cannot judge an output",
+          "dur": 4.5,
+          "beat": "A question mark sits on the output"
+        },
+        {
+          "id": "s04c6",
+          "text": "if nobody agrees what it should contain.",
+          "dur": 3.3,
+          "beat": "The output outline stays undefined"
+        },
+        {
+          "id": "s04c7",
+          "text": "The second is known steps, so the instructions can state what to do",
+          "dur": 5.8,
+          "beat": "Gate two lights with a numbered step list"
+        },
+        {
+          "id": "s04c8",
+          "text": "and a reviewer can tell what the run missed.",
+          "dur": 4.1,
+          "beat": "One missed step is flagged"
+        },
+        {
+          "id": "s04c9",
+          "text": "The third is expert judgment that the team can write down, because",
+          "dur": 5.3,
+          "beat": "Gate three lights with a written rule"
+        },
+        {
+          "id": "s04c10",
+          "text": "a rule that stays in an expert’s head never reaches the model.",
+          "dur": 5.3,
+          "beat": "A rule stays with the expert while the model waits"
+        },
+        {
+          "id": "s04c11",
+          "text": "The fourth is a person who reviews the result, because a model",
+          "dur": 5.3,
+          "beat": "Gate four lights with a person and a draft"
+        },
+        {
+          "id": "s04c12",
+          "text": "will sometimes be wrong",
+          "dur": 2.0,
+          "beat": "An error mark appears on the draft"
+        },
+        {
+          "id": "s04c13",
+          "text": "and someone has to own the decision.",
+          "dur": 3.3,
+          "beat": "The person takes a check"
+        },
+        {
+          "id": "s04c14",
+          "text": "Consider an in-house legal team that checks supplier contracts",
+          "dur": 4.1,
+          "beat": "A supplier contract appears at the start of the track"
+        },
+        {
+          "id": "s04c15",
+          "text": "against a standard of twenty-five clauses.",
+          "dur": 2.8,
+          "beat": "A 25 clause standard sits beside it"
+        },
+        {
+          "id": "s04c16",
+          "text": "A contract goes in and a list of deviations comes out.",
+          "dur": 4.9,
+          "beat": "The contract passes gate one and gets a check"
+        },
+        {
+          "id": "s04c17",
+          "text": "The lawyers follow known steps, and they can write down, as rules,",
+          "dur": 5.3,
+          "beat": "The contract passes gate two"
+        },
+        {
+          "id": "s04c18",
+          "text": "which contract terms they will accept.",
+          "dur": 2.8,
+          "beat": "The contract passes gate three"
+        },
+        {
+          "id": "s04c19",
+          "text": "A lawyer reads every draft before anyone acts on it,",
+          "dur": 4.5,
+          "beat": "The contract reaches the lawyer at gate four"
+        },
+        {
+          "id": "s04c20",
+          "text": "so all four signs hold.",
+          "dur": 2.4,
+          "beat": "All four gates show a check"
+        },
+        {
+          "id": "s04c21",
+          "text": "The first three signs make the draft useful,",
+          "dur": 3.7,
+          "beat": "A bracket joins the first three gates as useful"
+        },
+        {
+          "id": "s04c22",
+          "text": "and the fourth makes it safe to use.",
+          "dur": 3.7,
+          "beat": "The fourth gate is marked safe to use"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "One pattern, three kinds of work",
+      "tagline": "A document, a written standard and a named reviewer",
+      "bg": "bg.png",
+      "layout": "process",
+      "cues": [
+        {
+          "id": "s05c1",
+          "text": "The same pattern appears in many industries, because",
+          "dur": 3.7,
+          "beat": "A pipeline appears: document and reference to a run"
+        },
+        {
+          "id": "s05c2",
+          "text": "much professional work starts",
+          "dur": 2.0,
+          "beat": "The document page appears"
+        },
+        {
+          "id": "s05c3",
+          "text": "with comparing one document with a known reference.",
+          "dur": 3.7,
+          "beat": "The known reference joins it"
+        },
+        {
+          "id": "s05c4",
+          "text": "The document and the reference are both available at the start,",
+          "dur": 4.9,
+          "beat": "Both pages sit at the start of the path"
+        },
+        {
+          "id": "s05c5",
+          "text": "so a single run can finish the comparison and return a draft.",
+          "dur": 5.3,
+          "beat": "A marker runs once and a draft appears"
+        },
+        {
+          "id": "s05c6",
+          "text": "What changes is the document,",
+          "dur": 2.4,
+          "beat": "The document lights"
+        },
+        {
+          "id": "s05c7",
+          "text": "the reference and the person who decides.",
+          "dur": 3.3,
+          "beat": "The reference and the decider light"
+        },
+        {
+          "id": "s05c8",
+          "text": "In insurance, the run reads a claim against a checklist",
+          "dur": 4.5,
+          "beat": "The pages become a claim and a checklist"
+        },
+        {
+          "id": "s05c9",
+          "text": "and returns a summary showing",
+          "dur": 2.4,
+          "beat": "The draft becomes a summary"
+        },
+        {
+          "id": "s05c10",
+          "text": "which items are met and which are missing.",
+          "dur": 3.7,
+          "beat": "Met and missing marks fill the summary"
+        },
+        {
+          "id": "s05c11",
+          "text": "An adjuster decides what happens to the claim.",
+          "dur": 3.7,
+          "beat": "An adjuster takes the summary"
+        },
+        {
+          "id": "s05c12",
+          "text": "In our legal team,",
+          "dur": 2.0,
+          "beat": "The pages fade to the legal case"
+        },
+        {
+          "id": "s05c13",
+          "text": "the run reads a contract against the clause standard",
+          "dur": 4.1,
+          "beat": "A contract and a clause standard travel through the run"
+        },
+        {
+          "id": "s05c14",
+          "text": "and returns the deviations, each with its page.",
+          "dur": 3.7,
+          "beat": "Deviations appear with page numbers"
+        },
+        {
+          "id": "s05c15",
+          "text": "A lawyer decides what to negotiate.",
+          "dur": 2.8,
+          "beat": "A lawyer takes the draft"
+        },
+        {
+          "id": "s05c16",
+          "text": "In sales, the run reads a buyer’s requirements",
+          "dur": 3.7,
+          "beat": "The pages become buyer requirements"
+        },
+        {
+          "id": "s05c17",
+          "text": "against approved past proposals and returns a first draft.",
+          "dur": 4.1,
+          "beat": "Past proposals join and a first draft appears"
+        },
+        {
+          "id": "s05c18",
+          "text": "An account lead corrects it and decides what to promise.",
+          "dur": 4.5,
+          "beat": "An account lead takes the draft and marks it"
+        },
+        {
+          "id": "s05c19",
+          "text": "Every one of these runs ends at a draft.",
+          "dur": 4.1,
+          "beat": "The draft is ringed as the end of the run"
+        },
+        {
+          "id": "s05c20",
+          "text": "Paying the claim, signing the contract",
+          "dur": 2.8,
+          "beat": "A separate step appears with pay and sign"
+        },
+        {
+          "id": "s05c21",
+          "text": "or submitting the proposal is a separate step,",
+          "dur": 3.7,
+          "beat": "Submit joins behind a divider"
+        },
+        {
+          "id": "s05c22",
+          "text": "and it stays with a person.",
+          "dur": 2.8,
+          "beat": "A person stands over the separate step"
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "title": "Three signs of a poor fit",
+      "tagline": "Work that needs a guarantee belongs in a fixed workflow",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s06c1",
+          "text": "A process is a poor fit when it needs a guarantee",
+          "dur": 4.9,
+          "beat": "A guarantee label and a model run that cannot give it"
+        },
+        {
+          "id": "s06c2",
+          "text": "that a model run cannot give, and three signs show it.",
+          "dur": 4.9,
+          "beat": "Three empty sign slots appear"
+        },
+        {
+          "id": "s06c3",
+          "text": "The first is an output nobody checks.",
+          "dur": 3.3,
+          "beat": "Outputs leave a model past an empty reviewer seat"
+        },
+        {
+          "id": "s06c4",
+          "text": "A model can make an error even when it handles only a few tasks,",
+          "dur": 6.2,
+          "beat": "One output carries an error"
+        },
+        {
+          "id": "s06c5",
+          "text": "and without a reviewer that error gets through.",
+          "dur": 3.7,
+          "beat": "The error reaches the client"
+        },
+        {
+          "id": "s06c6",
+          "text": "So a process with no reviewer should not become a Skill,",
+          "dur": 4.9,
+          "beat": "The no reviewer sign is sent to a workflow"
+        },
+        {
+          "id": "s06c7",
+          "text": "and the more tasks it handles, the more damage the errors do.",
+          "dur": 5.3,
+          "beat": "More errors stack up at the client"
+        },
+        {
+          "id": "s06c8",
+          "text": "The second sign is steps that must run identically every time.",
+          "dur": 4.9,
+          "beat": "The same input feeds three runs"
+        },
+        {
+          "id": "s06c9",
+          "text": "A model interprets its instructions on each run,",
+          "dur": 3.7,
+          "beat": "The three results differ"
+        },
+        {
+          "id": "s06c10",
+          "text": "so a step that allows no variation belongs in code.",
+          "dur": 4.5,
+          "beat": "Code gives three identical results"
+        },
+        {
+          "id": "s06c11",
+          "text": "The third is work that spans many systems, because any update",
+          "dur": 4.9,
+          "beat": "An update travels across four systems"
+        },
+        {
+          "id": "s06c12",
+          "text": "can fail halfway",
+          "dur": 1.6,
+          "beat": "The third system fails"
+        },
+        {
+          "id": "s06c13",
+          "text": "and something has to retry it or undo it.",
+          "dur": 4.1,
+          "beat": "A retry path returns to the failed system"
+        },
+        {
+          "id": "s06c14",
+          "text": "Such work belongs in a deterministic workflow,",
+          "dur": 3.3,
+          "beat": "A fixed workflow appears"
+        },
+        {
+          "id": "s06c15",
+          "text": "where code fixes the order of the steps and enforces the checks.",
+          "dur": 5.3,
+          "beat": "Ordered steps light with a check each"
+        },
+        {
+          "id": "s06c16",
+          "text": "Suppose the legal team’s Skill also approved each contract",
+          "dur": 4.1,
+          "beat": "The legal Skill takes on review and approval"
+        },
+        {
+          "id": "s06c17",
+          "text": "and updated the payment system.",
+          "dur": 2.4,
+          "beat": "A payment update is added to the Skill"
+        },
+        {
+          "id": "s06c18",
+          "text": "No lawyer would see the draft before it became a commitment,",
+          "dur": 4.9,
+          "beat": "The lawyer seat is empty and the contract is signed"
+        },
+        {
+          "id": "s06c19",
+          "text": "and a failed update could leave a signed contract",
+          "dur": 4.1,
+          "beat": "The payment update fails"
+        },
+        {
+          "id": "s06c20",
+          "text": "that finance has no trace of.",
+          "dur": 2.8,
+          "beat": "The finance system stays blank"
+        },
+        {
+          "id": "s06c21",
+          "text": "The review still fits a Skill.",
+          "dur": 2.8,
+          "beat": "Review stays in the Skill with a check"
+        },
+        {
+          "id": "s06c22",
+          "text": "The approval goes back to a lawyer,",
+          "dur": 3.3,
+          "beat": "Approval moves to the lawyer"
+        },
+        {
+          "id": "s06c23",
+          "text": "and the updates move to a workflow.",
+          "dur": 3.3,
+          "beat": "Updates move to a workflow"
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "title": "Build or buy",
+      "tagline": "Buy the standard need, build around the client’s own rules",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s07c1",
+          "text": "Once a process fits a Skill,",
+          "dur": 2.8,
+          "beat": "A process card with a Skill check"
+        },
+        {
+          "id": "s07c2",
+          "text": "we still have to ask whether a product already does the job.",
+          "dur": 5.3,
+          "beat": "A ready product box appears beside a question"
+        },
+        {
+          "id": "s07c3",
+          "text": "That is the build versus buy decision, a choice between paying",
+          "dur": 4.9,
+          "beat": "A buy card appears"
+        },
+        {
+          "id": "s07c4",
+          "text": "for a ready product and making something for this client.",
+          "dur": 4.5,
+          "beat": "A build card appears"
+        },
+        {
+          "id": "s07c5",
+          "text": "Buying suits a standard need,",
+          "dur": 2.4,
+          "beat": "Buy card shows a standard need"
+        },
+        {
+          "id": "s07c6",
+          "text": "one that many organisations meet in much the same way, because",
+          "dur": 4.9,
+          "beat": "Three organisations appear with the same need"
+        },
+        {
+          "id": "s07c7",
+          "text": "the vendor spreads the engineering",
+          "dur": 2.4,
+          "beat": "One product connects to all three"
+        },
+        {
+          "id": "s07c8",
+          "text": "and the upkeep across everyone who uses it.",
+          "dur": 3.7,
+          "beat": "Cost shares flow out from the product"
+        },
+        {
+          "id": "s07c9",
+          "text": "Building suits work that depends on the client’s own rules, because",
+          "dur": 4.9,
+          "beat": "Build card shows the client rules"
+        },
+        {
+          "id": "s07c10",
+          "text": "a general product does not contain them.",
+          "dur": 3.3,
+          "beat": "A product with an empty slot for the rules"
+        },
+        {
+          "id": "s07c11",
+          "text": "Both choices can sit in one solution.",
+          "dur": 3.3,
+          "beat": "One solution line with a bought part and a built part"
+        },
+        {
+          "id": "s07c12",
+          "text": "The legal team can buy a product to store its contracts",
+          "dur": 4.9,
+          "beat": "A contract drops into a bought store"
+        },
+        {
+          "id": "s07c13",
+          "text": "and extract their text.",
+          "dur": 2.0,
+          "beat": "Text comes out of the store"
+        },
+        {
+          "id": "s07c14",
+          "text": "Its clause standard and the terms it will accept are its own,",
+          "dur": 5.3,
+          "beat": "The team’s clause standard and terms appear"
+        },
+        {
+          "id": "s07c15",
+          "text": "and no general product contains them,",
+          "dur": 2.8,
+          "beat": "They stay outside the product"
+        },
+        {
+          "id": "s07c16",
+          "text": "so the team builds the review as a Skill.",
+          "dur": 4.1,
+          "beat": "They feed a Skill that reviews the text"
+        },
+        {
+          "id": "s07c17",
+          "text": "The client should own its rules and its test cases in either case,",
+          "dur": 5.8,
+          "beat": "Rules and test cases sit with the client"
+        },
+        {
+          "id": "s07c18",
+          "text": "including when a vendor runs the software.",
+          "dur": 3.3,
+          "beat": "A vendor appears beside them"
+        },
+        {
+          "id": "s07c19",
+          "text": "With those in hand, the client can test what the vendor delivers,",
+          "dur": 5.3,
+          "beat": "Test cases travel to the vendor and return a check"
+        },
+        {
+          "id": "s07c20",
+          "text": "and can change vendors without writing its standard again.",
+          "dur": 4.1,
+          "beat": "The vendor swaps while the rules stay"
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "The cost of one task",
+      "tagline": "Everything spent to get one approved output",
+      "bg": "bg.png",
+      "layout": "comparison",
+      "cues": [
+        {
+          "id": "s08c1",
+          "text": "Whatever we build has to pay for itself,",
+          "dur": 3.7,
+          "beat": "A cost per task label appears"
+        },
+        {
+          "id": "s08c2",
+          "text": "and the measure is cost per task,",
+          "dur": 3.3,
+          "beat": "One approved output appears"
+        },
+        {
+          "id": "s08c3",
+          "text": "which is everything spent to get one approved output.",
+          "dur": 4.1,
+          "beat": "The output takes a check"
+        },
+        {
+          "id": "s08c4",
+          "text": "Four costs go into it.",
+          "dur": 2.4,
+          "beat": "Four empty cost tiles appear"
+        },
+        {
+          "id": "s08c5",
+          "text": "The model’s share covers every call in the run, retries included.",
+          "dur": 4.9,
+          "beat": "Model tile fills with calls"
+        },
+        {
+          "id": "s08c6",
+          "text": "Review is the time a person spends checking and correcting the draft.",
+          "dur": 5.3,
+          "beat": "Review tile fills with a person and a draft"
+        },
+        {
+          "id": "s08c7",
+          "text": "We divide the build cost across all the tasks the Skill will serve,",
+          "dur": 5.8,
+          "beat": "Build tile splits across many tasks"
+        },
+        {
+          "id": "s08c8",
+          "text": "and the upkeep across each month’s tasks.",
+          "dur": 3.3,
+          "beat": "Upkeep tile splits across a month"
+        },
+        {
+          "id": "s08c9",
+          "text": "An estimate that counts only the model will always look cheap.",
+          "dur": 4.9,
+          "beat": "Only the model tile stays lit"
+        },
+        {
+          "id": "s08c10",
+          "text": "Take illustrative figures for the legal team,",
+          "dur": 3.3,
+          "beat": "A by hand column and a Skill column appear"
+        },
+        {
+          "id": "s08c11",
+          "text": "at sixty dollars an hour.",
+          "dur": 2.4,
+          "beat": "The hourly rate appears"
+        },
+        {
+          "id": "s08c12",
+          "text": "By hand, a contract takes forty minutes, so it costs forty dollars.",
+          "dur": 5.3,
+          "beat": "The by hand bar grows to 40 dollars"
+        },
+        {
+          "id": "s08c13",
+          "text": "With the Skill, review takes twelve minutes, or twelve dollars.",
+          "dur": 4.5,
+          "beat": "The review block stacks on the Skill column"
+        },
+        {
+          "id": "s08c14",
+          "text": "The build costs nine thousand dollars.",
+          "dur": 2.8,
+          "beat": "The build sum appears"
+        },
+        {
+          "id": "s08c15",
+          "text": "Spread over eighteen hundred contracts,",
+          "dur": 2.4,
+          "beat": "It divides by 1,800 contracts"
+        },
+        {
+          "id": "s08c16",
+          "text": "that adds five dollars to each one.",
+          "dur": 3.3,
+          "beat": "A 5 dollar block stacks"
+        },
+        {
+          "id": "s08c17",
+          "text": "Upkeep costs three hundred dollars a month.",
+          "dur": 3.3,
+          "beat": "The upkeep sum appears"
+        },
+        {
+          "id": "s08c18",
+          "text": "Spread over a hundred and fifty contracts,",
+          "dur": 3.3,
+          "beat": "It divides by 150 contracts"
+        },
+        {
+          "id": "s08c19",
+          "text": "that adds two dollars to each.",
+          "dur": 2.8,
+          "beat": "A 2 dollar block stacks"
+        },
+        {
+          "id": "s08c20",
+          "text": "The model adds about nine cents.",
+          "dur": 2.8,
+          "beat": "A thin model sliver lands on top"
+        },
+        {
+          "id": "s08c21",
+          "text": "That assumes five calls for each contract and ten percent retries,",
+          "dur": 4.9,
+          "beat": "The call assumption appears"
+        },
+        {
+          "id": "s08c22",
+          "text": "at the December twenty twenty-six list price of Claude Sonnet 5.6.",
+          "dur": 4.9,
+          "beat": "The price date and model appear"
+        },
+        {
+          "id": "s08c23",
+          "text": "The total is about nineteen dollars a contract,",
+          "dur": 3.7,
+          "beat": "The Skill total appears"
+        },
+        {
+          "id": "s08c24",
+          "text": "against forty dollars by hand,",
+          "dur": 2.4,
+          "beat": "The by hand total lights"
+        },
+        {
+          "id": "s08c25",
+          "text": "and the model is the smallest part of it.",
+          "dur": 4.1,
+          "beat": "The sliver is ringed"
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "title": "Where the saving disappears",
+      "tagline": "The longer the review takes, the less the Skill saves",
+      "bg": "bg.png",
+      "layout": "number",
+      "cues": [
+        {
+          "id": "s09c1",
+          "text": "The reviewer makes the Skill safe to use, and the time they spend",
+          "dur": 5.8,
+          "beat": "By hand bar and Skill bar appear"
+        },
+        {
+          "id": "s09c2",
+          "text": "on each draft decides whether the Skill saves money.",
+          "dur": 4.1,
+          "beat": "The review part of the Skill bar lights"
+        },
+        {
+          "id": "s09c3",
+          "text": "Every minute of review adds a dollar, while the model,",
+          "dur": 4.5,
+          "beat": "A one dollar a minute marker appears"
+        },
+        {
+          "id": "s09c4",
+          "text": "the build and the upkeep stay at about seven dollars a contract.",
+          "dur": 5.3,
+          "beat": "The fixed 7 dollar block locks"
+        },
+        {
+          "id": "s09c5",
+          "text": "With twelve minutes of review, we save about twenty-one dollars.",
+          "dur": 4.5,
+          "beat": "Review bar at 12 minutes, saving 21"
+        },
+        {
+          "id": "s09c6",
+          "text": "With twenty minutes, we save about thirteen.",
+          "dur": 3.3,
+          "beat": "Review bar grows to 20 minutes, saving 13"
+        },
+        {
+          "id": "s09c7",
+          "text": "At about thirty-three minutes, the Skill costs as much",
+          "dur": 4.1,
+          "beat": "Review bar grows to 33 minutes"
+        },
+        {
+          "id": "s09c8",
+          "text": "as doing the work by hand, so the saving is gone.",
+          "dur": 4.9,
+          "beat": "The bars meet and the saving closes"
+        },
+        {
+          "id": "s09c9",
+          "text": "The lawyer is still faster than the forty minutes it took by hand,",
+          "dur": 5.8,
+          "beat": "Two time markers, 33 and 40 minutes"
+        },
+        {
+          "id": "s09c10",
+          "text": "but the seven dollars of other costs use up the difference.",
+          "dur": 4.9,
+          "beat": "The fixed block lights as the difference"
+        },
+        {
+          "id": "s09c11",
+          "text": "Reviews grow that long when the lawyer cannot trust the draft",
+          "dur": 4.9,
+          "beat": "The lawyer holds a doubtful draft"
+        },
+        {
+          "id": "s09c12",
+          "text": "and reads the whole contract again to check it.",
+          "dur": 4.1,
+          "beat": "A reading line sweeps the whole contract"
+        },
+        {
+          "id": "s09c13",
+          "text": "A cheaper model can save at most nine cents,",
+          "dur": 4.1,
+          "beat": "A tiny nine cent saving appears"
+        },
+        {
+          "id": "s09c14",
+          "text": "and one minute less review saves a dollar.",
+          "dur": 3.7,
+          "beat": "A much larger one dollar saving appears"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "title": "What decides the fit",
+      "tagline": "One run, a reviewer, and a saving we can show",
+      "bg": "bg.png",
+      "layout": "summary",
+      "cues": [
+        {
+          "id": "s10c1",
+          "text": "A process suits a Skill",
+          "dur": 2.4,
+          "beat": "The contract anchor appears"
+        },
+        {
+          "id": "s10c2",
+          "text": "when one run can finish it without stopping for anyone.",
+          "dur": 4.5,
+          "beat": "Point one: one run, no pauses"
+        },
+        {
+          "id": "s10c3",
+          "text": "The four signs then show whether its draft will be useful and safe.",
+          "dur": 5.8,
+          "beat": "Point two: four signs of fit"
+        },
+        {
+          "id": "s10c4",
+          "text": "Of those four, the reviewer is the one we never give up, because",
+          "dur": 5.8,
+          "beat": "Point three: a reviewer is required"
+        },
+        {
+          "id": "s10c5",
+          "text": "unchecked errors grow with every extra task.",
+          "dur": 3.3,
+          "beat": "The reviewer joins the contract"
+        },
+        {
+          "id": "s10c6",
+          "text": "We buy where the need is standard,",
+          "dur": 3.3,
+          "beat": "Point four appears"
+        },
+        {
+          "id": "s10c7",
+          "text": "and build where the rules belong to the client.",
+          "dur": 4.1,
+          "beat": "Point four lights"
+        },
+        {
+          "id": "s10c8",
+          "text": "The saving then depends mostly on how long the review takes.",
+          "dur": 4.9,
+          "beat": "Point five: review time sets the saving"
+        },
+        {
+          "id": "s10c9",
+          "text": "So before you price anything else,",
+          "dur": 2.8,
+          "beat": "A draft page moves towards the reviewer"
+        },
+        {
+          "id": "s10c10",
+          "text": "give one draft to the person who will review it, and time them.",
+          "dur": 5.8,
+          "beat": "A timer starts beside the reviewer"
+        },
+        {
+          "id": "s10c11",
+          "text": "That time decides most of what the Skill saves on each task.",
+          "dur": 5.3,
+          "beat": "The timer sweeps once and point five lights"
+        },
+        {
+          "id": "s10c12",
+          "text": "Whether the task was slowing the process down in the first place",
+          "dur": 5.3,
+          "beat": "All points stay lit"
+        },
+        {
+          "id": "s10c13",
+          "text": "is a separate measurement, and the next video starts there.",
+          "dur": 4.5,
+          "beat": "A dotted path leads onwards from the contract"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "Key principles",
+      "tagline": "Work That Fits Skills",
+      "bg": "bg.png",
+      "layout": "numbered_list",
+      "cues": [
+        {
+          "id": "outroc1",
+          "text": "A process suits a Skill when a single run can finish it,",
+          "dur": 5.3,
+          "beat": "Principle card 1 rises in"
+        },
+        {
+          "id": "outroc2",
+          "text": "and when a person reviews every draft it produces.",
+          "dur": 4.1,
+          "beat": "Principle card 2 rises in"
+        },
+        {
+          "id": "outroc3",
+          "text": "We buy a product for the standard need,",
+          "dur": 3.7,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc4",
+          "text": "and build where the work depends on the client’s own rules.",
+          "dur": 4.9,
+          "beat": "Principle card 3 rises in"
+        },
+        {
+          "id": "outroc5",
+          "text": "In the cost per task, we count the review time first,",
+          "dur": 4.9,
+          "beat": "Principle card 4 rises in"
+        },
+        {
+          "id": "outroc6",
+          "text": "because it is the largest part.",
+          "dur": 2.8,
+          "beat": "Holds the finished picture"
+        },
+        {
+          "id": "outroc7",
+          "text": "Supplier contracts gave us the figures,",
+          "dur": 2.8,
+          "beat": "The known card (Supplier contracts) appears top right"
+        },
+        {
+          "id": "outroc8",
+          "text": "and the same checks apply to any client process.",
+          "dur": 4.1,
+          "beat": "A dotted arrow leads down to a stack of cards labelled Any client process"
+        },
+        {
+          "id": "outroc9",
+          "text": "We can now say which ones fit and what each would save.",
+          "dur": 5.3,
+          "beat": "All cards get a blue outline and a green check lands on the stack"
+        }
+      ]
+    }
+  ],
+  "voice_notes": [
+    "Measured pace, a practitioner briefing peers. Direct and formal.",
+    "\"Skill\" is plain English. \"Claude Sonnet 5.6\" is read \"Claude Sonnet five point six\"; Sonnet is the ordinary word.",
+    "Amounts of money and numbers are written in words. The date is \"December twenty twenty-six\"."
+  ],
+  "pronounce": {
+    "Sonnet 5.6": "Sonnet five point six"
+  },
+  "edge_voice": "en-US-AndrewMultilingualNeural",
+  "edge_rate": "-10%"
+}

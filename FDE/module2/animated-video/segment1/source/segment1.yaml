@@ -1,0 +1,669 @@
+profile: FDE
+module: Context and Process Mapping
+segment: 1
+title: Beyond a Single Prompt
+topic: "The Limits of One-Off GCS Prompting: what one tested prompt proves; from a few goals to a series; why ad-hoc prompting does not scale; what a reusable process needs"
+example: "telecoms operations centre: triaging a fibre cut from network alarms"
+learning_outcomes:
+  - "Understand the limitations of one-off GCS prompting: real client work needs an agent to execute a series of goals and tasks rather than just a few, and ad-hoc prompting does not scale across runs, people and cases (ChatGPT brief Medium; Claude brief Partly supported, runs and wording measured, people not; Gemini brief Supported)"
+description: What a tested one-off prompt proves, how errors move through dependent steps, and what must stay fixed for a process to repeat.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"GCS" is read as letters, "G C S". "Skill" is a plain English word.'
+  - Percentages in words. The year is read "twenty twenty-four".
+pronounce:
+  GCS: "G C S"
+slides:
+  - layout: cover
+    title: Beyond a Single Prompt
+    tagline: A test result holds only for the exact wording that was tested
+    idea: One prompt card earns a pass mark, then two colleagues type their own versions and three different answers come back.
+    labels: [Passed once, Three wordings, Three answers]
+    narration: >
+      A prompt that passed its test can return a different answer if a colleague types the same request but in their own words.
+      If another colleague were to try again in their own words, the team could now hold three different answers to the same question, each of them plausible.
+      The model was the same every time.
+      It was the wording which varied, and in such situations, often nobody recorded which version passed the test.
+      This practice, something we can call “One-off Prompting”, where we write a request for the problem in front of us, check the reply and move on, may work well for a single question.
+      In client work, however, several people will need to use the same request in many cases, and the answers from the model will often feed into another task.
+      One passed test says very little about how the prompt will perform in such cases, where reusability and continuity are paramount.
+      So what does a tested prompt prove, and what has to stay the same before a process can repeat?
+    cues:
+      - text: "A prompt that passed its test can return a different answer"
+        beat: "One prompt card travels to the model; the first answer comes back and earns a pass mark"
+      - text: "if a colleague types the same request but in their own words."
+        beat: "A second person appears and types a second wording"
+      - text: "If another colleague were to try again in their own words,"
+        beat: "A third person appears and types a third wording"
+      - text: "the team could now hold three different answers to the same question,"
+        beat: "Both new wordings travel through the model; answers B and C appear"
+      - text: "each of them plausible."
+        beat: "All three answers light up alike"
+      - text: "The model was the same every time."
+        beat: "The model pulses once and takes the label Same model"
+      - text: "It was the wording which varied, and in such situations,"
+        beat: "The three prompt cards are outlined under the label Three wordings"
+      - text: "often nobody recorded which version passed the test."
+        beat: "The pass mark fades to Not recorded; a question mark moves down the three wordings"
+      - text: "This practice, something we can call “One-off Prompting”,"
+        beat: "The old picture clears and the term appears large"
+      - text: "where we write a request for the problem in front of us,"
+        beat: "The first of three stages appears, with a prompt on the track under it"
+      - text: "check the reply and move on, may work well for a single question."
+        beat: "The prompt travels to the check, takes a pass mark and moves on"
+      - text: "In client work, however,"
+        beat: "The picture clears; one prompt card stands alone"
+      - text: "several people will need to use the same request in many cases,"
+        beat: "Three people link to the prompt and a grid of cases fills in"
+      - text: "and the answers from the model will often feed into another task."
+        beat: "An answer travels from the cases to the next task"
+      - text: "One passed test says very little about how the prompt will perform"
+        beat: "One case in the grid turns green"
+      - text: "in such cases, where reusability and continuity are paramount."
+        beat: "The other cases take question marks one by one, under the label The rest untested"
+      - text: "So what does a tested prompt prove,"
+        beat: "The first question card appears, with one tested prompt"
+      - text: "and what has to stay the same before a process can repeat?"
+        beat: "The second question card appears, with three fixed bars"
+    sources:
+      - claim: A meaning-equivalent change of wording can change the output, so one tested prompt is one data point
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/html/2502.06065v1
+        date: 2025-02-09
+  - layout: agenda
+    title: From one answer to a process
+    tagline: Terms first, then the causes, then what to fix
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its two terms as pills.
+    labels: [Define the terms, Follow one incident, Find lost know-how, Test temperature zero]
+    bullets:
+      - Define one-off prompt and reusable process
+      - Follow one incident through dependent steps
+      - Find where ad-hoc prompting loses know-how
+      - Test whether temperature zero fixes it
+    narration: >
+      Both questions depend on precise terms, so we begin by defining a one-off prompt and a reusable process.
+      We then follow one incident through a series of dependent steps, because client work rarely stops at the first answer.
+      After that, we find out where ad-hoc prompting loses know-how as a request passes between people.
+      Last, we test whether temperature zero fixes this variation, since it is often the first setting an engineer tries.
+      With those causes established, we can name what a repeatable process has to hold constant.
+    cues:
+      - text: "Both questions depend on precise terms,"
+        beat: "The first numbered row appears"
+      - text: "so we begin by defining a one-off prompt and a reusable process."
+        beat: "The two terms appear as pills beside it"
+      - text: "We then follow one incident through a series of dependent steps,"
+        beat: "The second row appears"
+      - text: "because client work rarely stops at the first answer."
+        beat: "Three linked dots appear beside it"
+      - text: "After that, we find out where ad-hoc prompting loses know-how"
+        beat: "The third row appears"
+      - text: "as a request passes between people."
+        beat: "Two people with a chat between them appear beside it"
+      - text: "Last, we test whether temperature zero fixes this variation,"
+        beat: "The fourth row appears"
+      - text: "since it is often the first setting an engineer tries."
+        beat: "The setting appears as a pill beside it"
+      - text: "With those causes established,"
+        beat: "All four rows are outlined"
+      - text: "we can name what a repeatable process has to hold constant."
+        beat: "A closing line appears under the four rows"
+  - layout: list
+    title: Context and Process Mapping
+    tagline: What you will be able to do
+    idea: Six numbered lines appear one per voice line.
+    labels: [Prompt into file, Know-how as Skill, Share with limits, Evaluate ten cases, Choose suitable processes, Map and set target]
+    bullets:
+      - Turn a prompt into a file
+      - Package know-how as a Skill
+      - Share a Skill with enforced limits
+      - Evaluate a Skill on ten cases
+      - Choose processes that suit a Skill
+      - Map a process and set its target
+    narration: >
+      Making work repeatable for a client is the subject of Context and Process Mapping.
+      You will be able to turn a tested prompt into a file that a team can review and reuse.
+      You will package expert know-how as a Skill, a folder of instructions that an agent loads when a task needs it.
+      You will share that Skill with a version, an owner and limits on what it can do, enforced by the system that runs it.
+      You will evaluate it on ten cases, and state what ten cases can and cannot show.
+      You will choose the business processes that suit a Skill, after counting what it costs and how long people spend checking its output.
+      Finally, you will map how a client’s process runs now, measure it, and agree a target with the client before building anything.
+    cues:
+      - text: "Making work repeatable for a client is the subject of"
+        beat: "Six empty numbered places appear one after another"
+      - text: "Context and Process Mapping."
+        beat: "A thin line links the six places"
+      - text: "You will be able to turn a tested prompt into a file"
+        beat: "The first outcome lights up"
+      - text: "that a team can review and reuse."
+        beat: "Its note appears beside it"
+      - text: "You will package expert know-how as a Skill,"
+        beat: "The second outcome lights up"
+      - text: "a folder of instructions that an agent loads when a task needs it."
+        beat: "Its note appears beside it"
+      - text: "You will share that Skill with a version, an owner"
+        beat: "The third outcome lights up"
+      - text: "and limits on what it can do, enforced by the system that runs it."
+        beat: "Its note appears beside it"
+      - text: "You will evaluate it on ten cases,"
+        beat: "The fourth outcome lights up"
+      - text: "and state what ten cases can and cannot show."
+        beat: "Its note appears beside it"
+      - text: "You will choose the business processes that suit a Skill,"
+        beat: "The fifth outcome lights up"
+      - text: "after counting what it costs"
+        beat: "Its note appears beside it"
+      - text: "and how long people spend checking its output."
+        beat: "The note is outlined"
+      - text: "Finally, you will map how a client’s process runs now, measure it,"
+        beat: "The sixth outcome lights up"
+      - text: "and agree a target with the client before building anything."
+        beat: "Its note appears beside it"
+    sources:
+      - claim: The six outcomes, including the ten-case evaluation, are the unit’s own learning outcomes as given in the module inputs
+        refs: [module-inputs]
+  - layout: definition
+    title: What one test proves
+    tagline: One wording, checked on one problem
+    idea: One test stamp covers a single dot in a large field of cases, and the uncovered dots stay grey.
+    labels: [One-off prompt, One wording, One problem, Repeated runs, Reusable process]
+    narration: >
+      A one-off prompt is a request written for one problem and judged on the reply it returns.
+      If it’s a goal-oriented prompt, it can state its Goal, Context and Success, the pattern known as GCS, and its output can be tested with care.
+      But the test still only covers one wording on one problem.
+      A reusable process has to meet a wider standard: an acceptable result on each new case, whoever runs it and however often.
+      One good reply obviously cannot show that, because a model may answer the same request differently on a second run, and a small change of wording can shift its accuracy.
+      Consider, for example, the operations centre of a telecom company, where an engineer uses a prompt to read the network alarms after a fibre cut.
+      If the reading is correct, we can assume the prompt worked for that one cut.
+      However, every other cut remains untested.
+      One-off prompts are, of course, still the right choice for a new, exploratory question that is unlikely to be a recurring one, because building a maintained process around such exploratory questions would cost more effort than it saves.
+      However, there are often two signs that tell us that a one-off prompt is no longer enough.
+      The first is that we keep running it, and the second is that another task uses the reply from this as input.
+    cues:
+      - text: "A one-off prompt is a request written for one problem"
+        beat: "The term appears; one problem and one prompt appear under it"
+      - text: "and judged on the reply it returns."
+        beat: "A request travels from the prompt and the reply appears"
+      - text: "If it’s a goal-oriented prompt,"
+        beat: "The prompt card is outlined"
+      - text: "it can state its Goal, Context and Success, the pattern known as GCS,"
+        beat: "Goal, Context and Success fill the prompt card, which becomes a GCS prompt"
+      - text: "and its output can be tested with care."
+        beat: "The reply takes a pass mark"
+      - text: "But the test still only covers one wording on one problem."
+        beat: "The labels One problem and One wording appear under the cards"
+      - text: "A reusable process has to meet a wider standard:"
+        beat: "The picture clears; the second term appears over a field of cases"
+      - text: "an acceptable result on each new case,"
+        beat: "A marker crosses the field and every case lights up as it passes"
+      - text: "whoever runs it and however often."
+        beat: "Three people appear beside the field"
+      - text: "One good reply obviously cannot show that,"
+        beat: "The field goes grey again and a single case stays green"
+      - text: "because a model may answer the same request"
+        beat: "One request card appears and a first reply comes back"
+      - text: "differently on a second run,"
+        beat: "The same request travels again and a different reply comes back"
+      - text: "and a small change of wording can shift its accuracy."
+        beat: "A new wording appears and its accuracy bar shortens"
+      - text: "Consider, for example, the operations centre of a telecom company,"
+        beat: "The picture clears; a network map appears node by node"
+      - text: "where an engineer uses a prompt"
+        beat: "An engineer appears with a prompt"
+      - text: "to read the network alarms after a fibre cut."
+        beat: "One link breaks in red and the prompt travels to it"
+      - text: "If the reading is correct,"
+        beat: "The cut takes a pass mark"
+      - text: "we can assume the prompt worked for that one cut."
+        beat: "The label One cut tested appears"
+      - text: "However, every other cut remains untested."
+        beat: "Question marks appear on every other link"
+      - text: "One-off prompts are, of course, still the right choice"
+        beat: "The picture clears; a one-off prompt appears with a pass mark"
+      - text: "for a new, exploratory question"
+        beat: "A question travels to the prompt"
+      - text: "that is unlikely to be a recurring one,"
+        beat: "The label Unlikely to recur appears under it"
+      - text: "because building a maintained process"
+        beat: "A long bar grows for the effort to build"
+      - text: "around such exploratory questions"
+        beat: "The long bar holds and an empty track appears under it"
+      - text: "would cost more effort than it saves."
+        beat: "A short bar grows for the effort saved"
+      - text: "However, there are often two signs that tell us"
+        beat: "The picture clears; two numbered cards appear"
+      - text: "that a one-off prompt is no longer enough."
+        beat: "A prompt appears in each card"
+      - text: "The first is that we keep running it,"
+        beat: "A marker circles the first prompt under the label Repeated runs"
+      - text: "and the second is that another task uses the reply from this as input."
+        beat: "A reply travels from the second prompt to the next task"
+    sources:
+      - claim: One tested prompt proves one wording on one input; identical runs can disagree and wording shifts accuracy
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://arxiv.org/abs/2408.04667
+        date: 2024-08
+      - claim: A one-off prompt is right for unique, exploratory, non-repeating tasks
+        refs: [research-brief-gemini]
+        url: https://www.anthropic.com/research/building-effective-agents
+        date: accessed 2026-12-29
+        contradiction: 'The Claude brief says of the same point: "Not measured."'
+        side_taken: stated as reasoning about effort, with no figure and no claim of measurement
+  - layout: process
+    title: A series of dependent tasks
+    tagline: Each result becomes the input to the next task
+    idea: Three linked tasks pass a dispatch ticket along a dotted path; a wrong node in the first task turns the later two red.
+    labels: [Find the node, Set severity, Write dispatch, Error carried forward]
+    narration: >
+      A client’s goal usually breaks into a series of smaller goals, and each one depends on the result before it.
+      That dependence changes how errors behave.
+      The output of one step enters the context of the next, and the next step treats it as fact.
+      A mistake in one step is therefore passed on, and then the later steps can reason correctly and still give a wrong result, because they started from a wrong fact.
+      From our previous example, let’s suppose our engineer handles the fibre cut in three steps.
+      First, the model finds the failed node in the alarms.
+      Next, it decides how severe the incident is by looking at the customers that node serves.
+      Then it writes the dispatch note that sends a field crew to the site.
+      If the first step names the wrong node, the second step judges the severity for the wrong customers, and the crew drives to the wrong building.
+      The dispatch note is still well written, so nobody reading just that note would suspect a mistake.
+      So that’s an example of how errors being passed on compound their cost.
+      Client work of this kind needs an agent that can execute the whole series with a check between steps, and a prompt tested on one step says nothing about the rest.
+      Even when each step looks solid on its own, reliability drops faster than most teams expect, and we can use simple arithmetic to estimate by how much.
+    cues:
+      - text: "A client’s goal usually breaks into a series of smaller goals,"
+        beat: "One goal opens into three smaller goals"
+      - text: "and each one depends on the result before it."
+        beat: "Dotted links join the three in order"
+      - text: "That dependence changes how errors behave."
+        beat: "The two links are outlined by arrow heads"
+      - text: "The output of one step enters the context of the next,"
+        beat: "A result travels from the first goal to the second"
+      - text: "and the next step treats it as fact."
+        beat: "The second goal takes the label Taken as fact"
+      - text: "A mistake in one step is therefore passed on,"
+        beat: "The first goal turns red and a red result travels to the second"
+      - text: "and then the later steps can reason correctly"
+        beat: "The second and third goals take pass marks for sound reasoning"
+      - text: "and still give a wrong result, because they started from a wrong fact."
+        beat: "The red result travels on and a wrong result drops out at the end"
+      - text: "From our previous example,"
+        beat: "The picture clears; the engineer appears with a fibre cut"
+      - text: "let’s suppose our engineer handles the fibre cut in three steps."
+        beat: "Three numbered step cards appear in a row"
+      - text: "First, the model finds the failed node in the alarms."
+        beat: "Node A appears in the first card and a ticket starts under it"
+      - text: "Next, it decides how severe the incident is"
+        beat: "The ticket travels to the second card"
+      - text: "by looking at the customers that node serves."
+        beat: "The customers of node A appear in the second card"
+      - text: "Then it writes the dispatch note that sends a field crew to the site."
+        beat: "The ticket reaches the third card and the crew drives to building A"
+      - text: "If the first step names the wrong node,"
+        beat: "The first card changes to node B in red; the ticket turns red"
+      - text: "the second step judges the severity for the wrong customers,"
+        beat: "The red ticket travels to the second card, which turns red"
+      - text: "and the crew drives to the wrong building."
+        beat: "The third card turns red and the crew drives to building B"
+      - text: "The dispatch note is still well written,"
+        beat: "The third card takes the label Well written"
+      - text: "so nobody reading just that note would suspect a mistake."
+        beat: "A reader’s lens passes over the note and finds nothing"
+      - text: "So that’s an example of how errors being passed on"
+        beat: "A red line runs under all three cards"
+      - text: "compound their cost."
+        beat: "The line takes the label Error carried forward"
+      - text: "Client work of this kind needs an agent"
+        beat: "The picture clears; an agent appears over the three steps"
+      - text: "that can execute the whole series with a check between steps,"
+        beat: "Two checks appear and a ticket travels through the whole series"
+      - text: "and a prompt tested on one step says nothing about the rest."
+        beat: "The first step is marked tested; the other two take question marks"
+      - text: "Even when each step looks solid on its own,"
+        beat: "All three steps take pass marks"
+      - text: "reliability drops faster than most teams expect,"
+        beat: "A reliability bar under the steps shortens"
+      - text: "and we can use simple arithmetic to estimate by how much."
+        beat: "The bar takes the label Multiply the steps"
+    sources:
+      - claim: An early error stays in the context and corrupts later steps; the three-step fibre-cut triage is an illustrative case
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://arxiv.org/abs/2509.09677
+        date: 2025-09-11
+  - layout: number
+    title: Reliability across five steps
+    tagline: Ninety percent a step, multiplied five times
+    idea: A bar shrinks step by step from 90% to 59% as five steps multiply.
+    labels: [90% per step, 59% after five, Assumes independent steps]
+    narration: >
+      When every step must be right for the overall result to be right, we multiply the success rates of each of the steps to get the likelihood of the overall sequence of steps succeeding.
+      Take a series in which each step succeeds ninety percent of the time.
+      After two steps, the series succeeds eighty-one percent of the time.
+      After three it is about seventy-three, after four about sixty-six, and after five, only about fifty-nine percent.
+      This is simplified arithmetic, and it assumes that the steps fail independently of one another.
+      Real work departs from that assumption.
+      An error left in the context actually makes later errors more likely, while a check between steps stops some of these errors from spreading.
+      Even so, the estimate shows that a series is likely to succeed less often than any single step in it.
+      If we only test each prompt alone, we’re expecting too much from the series as a whole.
+      In the telecom example, if each of our three fibre-cut steps also succeeds only ninety percent of the time, at least one would go wrong in more than one incident out of four.
+      And that calculation is generous in assuming that each step succeeds at the same rate every time, which may not be true when each person writes their own sub-optimal version of the prompt.
+    cues:
+      - text: "When every step must be right for the overall result to be right,"
+        beat: "Three steps appear one by one, each with a pass mark"
+      - text: "we multiply the success rates of each of the steps"
+        beat: "Multiplication signs appear between them"
+      - text: "to get the likelihood of the overall sequence of steps succeeding."
+        beat: "An equals sign and the whole series appear"
+      - text: "Take a series in which each step succeeds ninety percent of the time."
+        beat: "The first bar grows as the figure counts to 90%"
+      - text: "After two steps, the series succeeds eighty-one percent of the time."
+        beat: "A second, shorter bar grows and the figure falls to 81%"
+      - text: "After three it is about seventy-three, after four about sixty-six,"
+        beat: "The third and fourth bars grow and the figure falls to 73%, then 66%"
+      - text: "and after five, only about fifty-nine percent."
+        beat: "The fifth bar grows and the figure falls to 59%"
+      - text: "This is simplified arithmetic,"
+        beat: "The label Simplified arithmetic appears under the figure"
+      - text: "and it assumes that the steps fail independently of one another."
+        beat: "The label Assumes independent steps appears under it"
+      - text: "Real work departs from that assumption."
+        beat: "The assumption takes a warning mark"
+      - text: "An error left in the context actually makes later errors more likely,"
+        beat: "The picture clears; a red error travels along four steps and each turns red"
+      - text: "while a check between steps stops some of these errors from spreading."
+        beat: "A check appears; the error travels again and stops there"
+      - text: "Even so, the estimate shows that a series is likely"
+        beat: "The picture clears; the bar for a single step grows to 90%"
+      - text: "to succeed less often than any single step in it."
+        beat: "The bar for the series stops at 59%"
+      - text: "If we only test each prompt alone,"
+        beat: "Five prompts take pass marks one by one"
+      - text: "we’re expecting too much from the series as a whole."
+        beat: "The gap between the two bars is outlined"
+      - text: "In the telecom example,"
+        beat: "The picture clears; the three fibre-cut steps appear"
+      - text: "if each of our three fibre-cut steps also succeeds"
+        beat: "The three steps are linked"
+      - text: "only ninety percent of the time,"
+        beat: "Each step takes its 90%"
+      - text: "at least one would go wrong in more than one incident out of four."
+        beat: "A red share grows along a bar of all incidents, past the one in four mark"
+      - text: "And that calculation is generous in assuming"
+        beat: "The picture clears; three equal bars appear"
+      - text: "that each step succeeds at the same rate every time,"
+        beat: "A level line joins their tops"
+      - text: "which may not be true when each person writes"
+        beat: "A person appears under each bar"
+      - text: "their own sub-optimal version of the prompt."
+        beat: "The three bars fall to three different heights"
+    sources:
+      - claim: 0.90 to the power of five is 59.0 percent (intermediate values 81, 72.9 and 65.6 percent by the same multiplication); three steps at 90 percent fail 27.1 percent of the time
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.confident-ai.com/blog/llm-agent-evaluation-complete-guide
+        date: 2026-10-15
+      - claim: The multiplication assumes independent steps; self-conditioning makes real chains worse and checks between steps make them better
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2509.09677
+        date: 2025-09-11
+  - layout: process
+    title: Why ad-hoc prompting does not scale
+    tagline: People rewrite the prompt, and their fixes are lost with the chat
+    idea: A colleague's private chat holds the correction that made a prompt work; the chat window closes and the rest of the team works without it.
+    labels: [Rewritten each time, Different results, Lost in chat]
+    narration: >
+      Ad-hoc prompting means that each person writes the request again for each case, and it fails to scale for three reasons.
+      The first is the rewriting itself.
+      A prompt typed from memory is a new prompt, and nobody has tested its wording.
+      The second is that different people get different results.
+      Each of them includes the rules they happen to remember, and the model has only those rules to apply.
+      The third is lost know-how.
+      The correction that finally made a prompt work stays in one chat history, where no colleague can find it, review it or improve it.
+      When those chats close, that know-how is gone, and the rest of the team works without it.
+    cues:
+      - text: "Ad-hoc prompting means that each person writes the request again"
+        beat: "Three people appear, each with a private chat window"
+      - text: "for each case, and it fails to scale for three reasons."
+        beat: "Three empty numbered places appear above them"
+      - text: "The first is the rewriting itself."
+        beat: "The first reason is named"
+      - text: "A prompt typed from memory is a new prompt,"
+        beat: "A different prompt is typed in each window in turn"
+      - text: "and nobody has tested its wording."
+        beat: "Each window takes the label Untested"
+      - text: "The second is that different people get different results."
+        beat: "The second reason is named and three different results appear"
+      - text: "Each of them includes the rules they happen to remember,"
+        beat: "A different rule appears in each window"
+      - text: "and the model has only those rules to apply."
+        beat: "The three rules are outlined"
+      - text: "The third is lost know-how."
+        beat: "The third reason is named; one engineer’s chat window appears alone"
+      - text: "The correction that finally made a prompt work"
+        beat: "A correction slides into the chat and the wrong reply becomes right"
+      - text: "stays in one chat history,"
+        beat: "The window takes the label One chat history"
+      - text: "where no colleague can find it, review it or improve it."
+        beat: "Three colleagues appear; a search travels to the window and stops at its edge"
+      - text: "When those chats close, that know-how is gone,"
+        beat: "The window shrinks away with the correction inside it"
+      - text: "and the rest of the team works without it."
+        beat: "Each colleague holds a prompt with the correction missing"
+    sources:
+      - claim: Retyping prompts across chats introduces phrasing drift, and instructions vanish inside individual chat histories
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://arxiv.org/html/2502.06065v1
+        date: 2025-02-09
+        contradiction: 'The Claude brief says of lost prompts: "No measured study exists."'
+        side_taken: stated as a mechanism with an illustrative case, with no figure and no claim of measurement
+  - layout: comparison
+    title: What temperature zero changes
+    tagline: The same prompt can still give a different answer
+    idea: One card expects identical answers at temperature zero; the other shows runs drifting apart as other requests join the server batch.
+    labels: ["Expected: identical", "Observed: varied", Shared server batch]
+    narration: >
+      Temperature zero is the setting that tells a model to choose its most probable token every time.
+      When temperature has been set to zero and the wording of the prompt is kept fixed, it is reasonable to expect the same answer when the same prompt is run every time, because the model, the prompt and the rule for choosing a token are all the same.
+      Non-Determinism of “Deterministic” LLM Settings, a preprint from twenty twenty-four, ran five language models on eight tasks, ten times each, at temperature zero.
+      Accuracy varied by up to fifteen percent between those runs.
+      One cause lies in the server.
+      A shared service processes requests from many users in one batch, and the batch changes from moment to moment.
+      The mix of requests in a batch affects the order in which the hardware adds numbers.
+      Floating-point addition gives slightly different totals when that order changes.
+      The model gives each possible token a score.
+      When two tokens have almost the same score, that small difference decides which one is chosen, and every later token depends on that choice.
+      With temperature zero, the model always picks the token with the highest score.
+      The scores themselves can still change slightly from one run to the next.
+      On a shared service, we should plan for some variation in the reply, and control the things we decide ourselves, such as the wording.
+    cues:
+      - text: "Temperature zero is the setting that tells a model"
+        beat: "The setting appears over three candidate tokens"
+      - text: "to choose its most probable token every time."
+        beat: "A selection frame moves up to the most probable token"
+      - text: "When temperature has been set to zero"
+        beat: "The picture clears; the Expected card opens with its first condition"
+      - text: "and the wording of the prompt is kept fixed,"
+        beat: "The second condition appears"
+      - text: "it is reasonable to expect the same answer"
+        beat: "A first answer appears"
+      - text: "when the same prompt is run every time,"
+        beat: "Two identical answers appear beside it"
+      - text: "because the model, the prompt and the rule for choosing a token"
+        beat: "The third condition appears"
+      - text: "are all the same."
+        beat: "The three answers are outlined alike"
+      - text: "Non-Determinism of “Deterministic” LLM Settings,"
+        beat: "The Observed card opens"
+      - text: "a preprint from twenty twenty-four,"
+        beat: "The label 2024 preprint appears in it"
+      - text: "ran five language models on eight tasks,"
+        beat: "The models and tasks appear"
+      - text: "ten times each, at temperature zero."
+        beat: "The number of runs appears"
+      - text: "Accuracy varied by up to fifteen percent between those runs."
+        beat: "A band widens on the accuracy scale to show the spread"
+      - text: "One cause lies in the server."
+        beat: "The picture clears; a shared server appears"
+      - text: "A shared service processes requests from many users in one batch,"
+        beat: "Our request travels into a batch with the requests of others"
+      - text: "and the batch changes from moment to moment."
+        beat: "The other requests are replaced and ours moves to a new place"
+      - text: "The mix of requests in a batch affects the order"
+        beat: "The picture clears; the first batch adds a, b, c"
+      - text: "in which the hardware adds numbers."
+        beat: "The second batch adds the same numbers in another order"
+      - text: "Floating-point addition gives slightly different totals"
+        beat: "A total bar grows for each batch"
+      - text: "when that order changes."
+        beat: "The small difference between the two totals is marked"
+      - text: "The model gives each possible token a score."
+        beat: "The picture clears; score bars grow for three tokens"
+      - text: "When two tokens have almost the same score,"
+        beat: "The two longest bars are bracketed as almost equal"
+      - text: "that small difference decides which one is chosen,"
+        beat: "Token B edges ahead and the selection frame moves to it"
+      - text: "and every later token depends on that choice."
+        beat: "The tokens that follow B appear one by one"
+      - text: "With temperature zero,"
+        beat: "The setting appears over the tokens"
+      - text: "the model always picks the token with the highest score."
+        beat: "The label Highest score wins appears"
+      - text: "The scores themselves can still change slightly"
+        beat: "Token B’s score falls a little"
+      - text: "from one run to the next."
+        beat: "The frame moves back to token A and a different reply follows"
+      - text: "On a shared service, we should plan for some variation in the reply,"
+        beat: "The picture clears; three slightly different replies appear on one card"
+      - text: "and control the things we decide ourselves, such as the wording."
+        beat: "One prompt with a pass mark appears on the other card"
+    sources:
+      - claim: Five LLMs, eight tasks, ten runs each at temperature 0; accuracy varied by up to 15 percent across runs (Atil et al.)
+        refs: [research-brief-claude]
+        url: https://arxiv.org/abs/2408.04667
+        date: 2024-08
+      - claim: Dynamic batching on shared inference servers changes floating-point reduction order, which can flip a token choice at temperature 0
+        refs: [research-brief-gemini]
+        url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+        date: 2025-09-10
+        contradiction: 'The ChatGPT brief''s claim matrix reads: "LLM outputs vary randomly unless fixed by low temperature."'
+        side_taken: temperature zero does not make output repeatable, per the two dated sources and the reconciliation’s first genuine reversal
+  - layout: definition
+    title: What a reusable process keeps fixed
+    tagline: Three parts stay the same while the cases change
+    idea: A ring labelled reusable process gathers three fixed parts while different incidents pass through it.
+    labels: [Reusable process, Same instructions, Same context, Same success definition]
+    narration: >
+      A process becomes reusable when three parts stay the same on every run and only the case changes.
+      The first part is the instructions.
+      With one agreed wording, we can compare results from one run to the next, and the wording changes only when someone decides to change it.
+      The second is the context, meaning the standing rules and reference material that every case needs.
+      Once the team shares it, the result stops depending on what one person remembers.
+      The third is the definition of success.
+      Replies will still vary, so each one has to meet the same written condition, whoever checks it.
+      In the example about the telecom operations centre, the alarms are different for every fibre cut.
+      The three steps keep their wording, the network map and the rule to ignore equipment under planned maintenance are always supplied, and every dispatch note must name one node and the alarms that point to it.
+      An engineer on any shift can run that process, and a colleague can check the note.
+      The model’s replies will still vary, and because our own changes no longer add to that, we can measure fairly how much variation comes from the model.
+    cues:
+      - text: "A process becomes reusable when three parts"
+        beat: "A ring is drawn with three empty places inside it"
+      - text: "stay the same on every run and only the case changes."
+        beat: "A case travels into the ring"
+      - text: "The first part is the instructions."
+        beat: "The first place fills with Same instructions"
+      - text: "With one agreed wording,"
+        beat: "One agreed wording appears beside the ring"
+      - text: "we can compare results from one run to the next,"
+        beat: "Two runs appear under it, ready to compare"
+      - text: "and the wording changes only when someone decides to change it."
+        beat: "The label Changed by decision appears"
+      - text: "The second is the context, meaning the standing rules"
+        beat: "The second place fills with Same context; the standing rules appear"
+      - text: "and reference material that every case needs."
+        beat: "The reference material appears"
+      - text: "Once the team shares it,"
+        beat: "Three people appear under the shared material"
+      - text: "the result stops depending on what one person remembers."
+        beat: "Links join all three people to the material"
+      - text: "The third is the definition of success."
+        beat: "The third place fills with Same success definition"
+      - text: "Replies will still vary,"
+        beat: "Another case enters the ring; three different replies appear under the label Replies still vary"
+      - text: "so each one has to meet the same written condition, whoever checks it."
+        beat: "Each reply takes a pass mark against one written condition"
+      - text: "In the example about the telecom operations centre,"
+        beat: "The picture clears; three fibre cuts appear"
+      - text: "the alarms are different for every fibre cut."
+        beat: "A different alarm pattern appears on each cut"
+      - text: "The three steps keep their wording,"
+        beat: "The process panel opens with its fixed steps and one cut travels to it"
+      - text: "the network map and the rule to ignore equipment"
+        beat: "The network map appears in the panel"
+      - text: "under planned maintenance are always supplied,"
+        beat: "The maintenance rule appears in the panel"
+      - text: "and every dispatch note must name one node"
+        beat: "A dispatch note leaves the panel and names one node"
+      - text: "and the alarms that point to it."
+        beat: "The note adds its alarms"
+      - text: "An engineer on any shift can run that process,"
+        beat: "An engineer appears under the panel"
+      - text: "and a colleague can check the note."
+        beat: "A colleague appears under the note, which takes a pass mark"
+      - text: "The model’s replies will still vary,"
+        beat: "The picture clears; a bar grows for the variation of the model"
+      - text: "and because our own changes no longer add to that,"
+        beat: "The bar for our own changes shrinks to nothing"
+      - text: "we can measure fairly how much variation comes from the model."
+        beat: "A measure is drawn along the remaining bar"
+    sources:
+      - claim: Fixing the standing instructions removes wording variance and leaves inference variance; a saved prompt makes the request repeatable across cases
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2411.10541
+        date: 2024-11-15
+        contradiction: 'The Gemini brief says "saving it as a Markdown file makes it repeatable"; the Claude brief says a file "removes wording variance, but not inference variance".'
+        side_taken: the narration says the fixed parts leave some variation in the model
+  - layout: summary
+    title: What has to stay the same
+    tagline: Instructions, context and a definition of success
+    idea: The points build one per line beside a small dispatch ticket from the running example, then all stay lit.
+    labels: [One test, Errors travel, Know-how lost, Three fixed parts]
+    bullets:
+      - One test covers one case
+      - Errors travel down a chain
+      - Private prompts lose know-how
+      - Three things stay fixed
+    narration: >
+      One passed test covers one case, which is enough for a question that will not return.
+      Client work is usually a series of dependent steps, and an early error travels into every step that relies on it.
+      When a rule stays in one person’s private chat, the rest of the team works without it.
+      Setting the temperature to zero does not guarantee an identical reply either.
+      What we can hold constant is the instructions, the context and the definition of success.
+      As a first step, write down the prompt you retyped most often this month.
+      A file is the first place to keep it, because a whole team can open the same file, and that is where the idea of Prompts as Files begins.
+    cues:
+      - text: "One passed test covers one case,"
+        beat: "The first point appears, with the dispatch ticket beside the list"
+      - text: "which is enough for a question that will not return."
+        beat: "The ticket takes a pass mark"
+      - text: "Client work is usually a series of dependent steps,"
+        beat: "The second point appears; three linked steps appear under the ticket"
+      - text: "and an early error travels into every step that relies on it."
+        beat: "The linked steps turn red one after another"
+      - text: "When a rule stays in one person’s private chat,"
+        beat: "The third point appears"
+      - text: "the rest of the team works without it."
+        beat: "The third point is outlined"
+      - text: "Setting the temperature to zero"
+        beat: "The setting appears under the ticket"
+      - text: "does not guarantee an identical reply either."
+        beat: "The label Reply still varies appears under it"
+      - text: "What we can hold constant is the instructions,"
+        beat: "The fourth point appears, then Instructions"
+      - text: "the context and the definition of success."
+        beat: "Context and Success definition appear beside it"
+      - text: "As a first step,"
+        beat: "The ticket clears and an empty prompt card appears"
+      - text: "write down the prompt you retyped most often this month."
+        beat: "The prompt is written line by line"
+      - text: "A file is the first place to keep it,"
+        beat: "The prompt moves down into a file"
+      - text: "because a whole team can open the same file,"
+        beat: "Three people appear under the file"
+      - text: "and that is where the idea of Prompts as Files begins."
+        beat: "The name Prompts as Files appears on the file"

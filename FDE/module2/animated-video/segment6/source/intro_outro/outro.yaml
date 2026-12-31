@@ -1,0 +1,29 @@
+# The outro, the last scene of this video. module, segment and video_title come from segment6.yaml.
+points:
+  - head: Check loading first
+    body: If the Skill never opened, the answer tells us nothing about it.
+  - head: Three kinds of case
+    body: Cover typical work, awkward inputs and requests the Skill should ignore.
+  - head: Run without the Skill too
+    body: The same cases without the Skill show what the Skill adds.
+  - head: Fix, then rerun all
+    body: Change the file behind a failure, then run the whole set again.
+known: Customs code Skill
+unknown: Any shared Skill
+pronounce: {}
+cues:
+  - text: The first check on any shared Skill is whether it loads at all.
+    show: p1
+  - text: The test cases cover typical work, awkward inputs,
+    show: p2
+  - text: and requests the Skill should leave alone.
+  - text: We run them with the Skill and without it, to see what it adds,
+    show: p3
+  - text: and after any fix, we run the whole set again.
+    show: p4
+  - text: The freight broker’s customs codes gave us one set,
+    show: known
+  - text: and the same method fits any Skill a team shares.
+    show: unknown
+  - text: We can now tell a client what a score shows, and what it leaves open.
+    show: output

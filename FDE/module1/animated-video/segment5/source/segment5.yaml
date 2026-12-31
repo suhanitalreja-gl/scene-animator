@@ -1,0 +1,465 @@
+profile: fde
+module: Prompting, Discovery and Evaluations
+segment: 5
+title: Goal, Context, Success
+description: What a request has to hold so a reviewer can check the result, built as Goal, Context and Success on a KYC review memo, then used to diagnose a weak result.
+example: finance KYC review memo
+topic: "5. The GCS Pattern (Goal-Context-Success): 5.1 Goal; 5.2 Context; 5.3 Success criteria; 5.4 Anatomy of a GCS prompt; 5.5 Iterating on GCS prompts"
+learning_outcomes:
+  - "Understand Goal-oriented prompts with the GCS (Goal-Context-Success) pattern, with clear goals, constraints, sources and a definition of success (partly supported: ChatGPT, Gemini; Claude: supported per element, the name is the program's)"
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal; a small pause before each of the three parts is named.
+  - '"KYC" is read as the letters "K Y C". "GCS" is read as the letters "G C S". "Goal", "Context" and "Success" are said with a slight stress when they name a part of a request.'
+  - Numbers in words ("forty-one of fifty-seven"). The one date is said "November twenty twenty-six".
+pronounce:
+  KYC: K Y C
+  GCS: G C S
+  We re-read: We re-reed
+slides:
+  - layout: cover
+    title: Goal, Context, Success
+    tagline: What a request has to hold
+    idea: A Request card slides out and a Result document slides back; a speech label lands on the Result, a question label on the Request, then the handle (the tagline) and the question
+    labels: [Request, Result, Result rejected, "Which part was missing?"]
+    narration: >
+      A delegated task often comes back fluent and well structured, and the person who asked for it still rejects it. We re-read the request and struggle to locate the gap, since it never stated its acceptance criteria. An agent fills each unstated decision with an assumption: the objective, the permitted sources, the required evidence and the point at which to stop. The output can satisfy the wording of the request and still fail its purpose, and the cost surfaces as rework or a poor decision. A goal-style prompt makes those decisions explicit, so a reviewer can verify the output like any other deliverable. That leaves one design question. What must a request hold so a reviewer can check the result against it?
+    cues:
+      - text: "A delegated task often comes back fluent and well structured,"
+        beat: "A bot returns a Result document to the requester, tagged Fluent and Structured"
+      - text: "and the person who asked for it still rejects it."
+        beat: "A stop mark lands on the Result: Result rejected"
+      - text: "We re-read the request and struggle to locate the gap,"
+        beat: "The Request card appears under the question Which part was missing?"
+      - text: "since it never stated its acceptance criteria."
+        beat: "An empty dashed slot labelled Acceptance criteria opens on the Request"
+      - text: "An agent fills each unstated decision with an assumption:"
+        beat: "The pair leaves; the agent faces four empty decision slots"
+      - text: "the objective, the permitted sources,"
+        beat: "Objective and Permitted sources fill with Assumed"
+      - text: "the required evidence and the point at which to stop."
+        beat: "Required evidence and Stopping point fill with Assumed"
+      - text: "The output can satisfy the wording of the request"
+        beat: "An Output document appears and the Wording check turns green"
+      - text: "and still fail its purpose,"
+        beat: "The Purpose check turns red"
+      - text: "and the cost surfaces as rework or a poor decision."
+        beat: "Two tiles drop out: Rework and Poor decision"
+      - text: "A goal-style prompt makes those decisions explicit,"
+        beat: "A goal-style prompt card lists the four decisions, each ticked"
+      - text: "so a reviewer can verify the output like any other deliverable."
+        beat: "A reviewer checks the Output against the card"
+      - text: "That leaves one design question."
+        beat: "A lone Request card with a question mark"
+      - text: "What must a request hold"
+        beat: "The question What must a request hold appears above the card"
+      - text: "so a reviewer can check the result against it?"
+        beat: "A path runs from the Request to a Result and on to a reviewer"
+
+  - layout: agenda
+    title: What this video covers
+    tagline: Name the parts, rewrite a request, diagnose a result
+    idea: Three numbered chips appear one per spoken item; the first carries three pills, Goal, Context and Success
+    labels: [Goal, Context, Success, Rewrite, Diagnose]
+    bullets:
+      - Define Goal, Context and Success.
+      - Rewrite a weak KYC memo request.
+      - Trace a weak result to its missing part.
+    narration: >
+      A request has to hold three parts, and each one answers a question a reviewer will ask. First, we define the Goal, the Context and the Success condition, since a gap is easier to diagnose once it has a name. Then we rewrite a weak request for a compliance review memo, so all three parts appear on one piece of work. Finally, we use the three parts to trace a weak result back to its likely cause.
+    cues:
+      - text: "A request has to hold three parts,"
+        beat: "A Request card with three empty slots"
+      - text: "and each one answers a question a reviewer will ask."
+        beat: "A reviewer with a question beside each slot"
+      - text: "First, we define the Goal, the Context and the Success condition,"
+        beat: "Chip 1 with pills Goal, Context and Success; the slots take the names"
+      - text: "since a gap is easier to diagnose once it has a name."
+        beat: "The three named slots light up"
+      - text: "Then we rewrite a weak request for a compliance review memo,"
+        beat: "Chip 2; the Request card becomes a KYC memo request"
+      - text: "so all three parts appear on one piece of work."
+        beat: "The three parts sit together on the one memo"
+      - text: "Finally, we use the three parts"
+        beat: "Chip 3; a Weak result document appears"
+      - text: "to trace a weak result back to its likely cause."
+        beat: "A dotted trace runs from the Weak result to one part, marked with a warning"
+
+  - layout: definition
+    title: The Goal
+    tagline: One outcome, and the decision it serves
+    idea: The term Goal and its definition; a Before card splits into two arrows to two unrelated targets, then fades for an After card with one arrow to the compliance officer
+    labels: [Goal, "One outcome, one decision", Before, Review this customer, Fix onboarding checks, After, Escalate or not, Compliance officer]
+    narration: >
+      Every other choice in a request depends on what the work is for, so we fix that first. A Goal is a single outcome, stated together with the decision it serves. A single outcome matters because an agent given two objectives may trade one against the other without reporting which it favoured. The decision matters because it tells the agent what is relevant, how much depth is enough and what the reader will act on. Consider the periodic review that a bank runs under its Know Your Customer obligations, usually shortened to KYC. In an illustrative case, a business customer declared an expected monthly turnover of two hundred thousand dollars at onboarding. Over the last six months, the account has averaged about five hundred thousand a month. An analyst sends an agent one line: “review this customer and fix our onboarding checks”. That line holds two outcomes, a judgement about one customer and a change to a process, with different evidence and owners. We separate them and restate the first: prepare a one-page review memo so the compliance officer can decide whether to escalate the customer. That Goal still leaves open what the agent should read and whom it writes for.
+    cues:
+      - text: "Every other choice in a request depends on what the work is for,"
+        beat: "Three choice pills link to a centre card, What the work is for"
+      - text: "so we fix that first."
+        beat: "The centre card lights; Fix first"
+      - text: "A Goal is a single outcome,"
+        beat: "The term Goal with One outcome under it"
+      - text: "stated together with the decision it serves."
+        beat: "One outcome, one decision; an arrow to the decision"
+      - text: "A single outcome matters because an agent given two objectives"
+        beat: "The agent faces two objective cards"
+      - text: "may trade one against the other without reporting which it favoured."
+        beat: "One objective lights, the other fades back; Trade not reported"
+      - text: "The decision matters because it tells the agent what is relevant,"
+        beat: "A Decision card feeds the agent; What is relevant appears"
+      - text: "how much depth is enough and what the reader will act on."
+        beat: "Enough depth and Reader acts on appear"
+      - text: "Consider the periodic review that a bank runs"
+        beat: "A bank and its periodic review document"
+      - text: "under its Know Your Customer obligations, usually shortened to KYC."
+        beat: "The label Know Your Customer (KYC)"
+      - text: "In an illustrative case, a business customer declared an expected"
+        beat: "A business customer appears beside an empty turnover chart"
+      - text: "monthly turnover of two hundred thousand dollars at onboarding."
+        beat: "The declared bar grows to $200,000"
+      - text: "Over the last six months,"
+        beat: "A second row, Last six months"
+      - text: "the account has averaged about five hundred thousand a month."
+        beat: "The recorded bar grows to $500,000"
+      - text: "An analyst sends an agent one line:"
+        beat: "An analyst and an agent, joined by a dotted path"
+      - text: "“review this customer and fix our onboarding checks”."
+        beat: "The line travels as the Before card"
+      - text: "That line holds two outcomes, a judgement about one customer"
+        beat: "An arrow splits to Review this customer"
+      - text: "and a change to a process, with different evidence and owners."
+        beat: "A second arrow to Fix onboarding checks; separate evidence and owners"
+      - text: "We separate them and restate the first: prepare a one-page review memo"
+        beat: "The split leaves; an After card, a one-page review memo"
+      - text: "so the compliance officer can decide whether to escalate the customer."
+        beat: "One arrow to the compliance officer: Escalate or not"
+      - text: "That Goal still leaves open what the agent should read"
+        beat: "A dashed slot, What to read"
+      - text: "and whom it writes for."
+        beat: "A dashed slot, Written for whom"
+    sources:
+      - claim: "Illustrative case, invented for teaching: a bank’s periodic KYC review of a business customer that declared 200,000 dollars expected monthly turnover and has averaged about 500,000 over the last six months"
+        refs: [research-brief-chatgpt]
+      - claim: A Goal is one outcome and the decision it serves; two aims in one request may be traded off by the agent without telling us (stated as practice; providers support an explicit goal, never exactly one)
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://ai.google.dev/gemini-api/docs/prompting-strategies
+        date: 2026-12-24
+      - claim: "Illustrative rewrite: “review this customer and fix our onboarding checks” becomes a one-page review memo so the compliance officer can decide whether to escalate"
+        refs: [research-brief-chatgpt]
+      - claim: Separate objectives that need unrelated evidence or different decision owners
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works
+        date: 2016-08-04
+
+  - layout: definition
+    title: The Context
+    tagline: What the agent should know, use and trust
+    idea: The term Context and its definition; six facet pills appear one per spoken facet, then fade for three source documents, each taking a role tag
+    labels: [Context, "Know, use and trust", Background, Reader, Scope, Format, Tone, Avoid, Onboarding file, Transaction export, KYC policy, Declared profile, Recorded activity, Required checks]
+    narration: >
+      With the objective fixed, the agent needs the information and the limits that govern the work. Context is everything the agent should know, use and trust to reach the Goal. It covers the background, the reader, the scope, the format, the tone and the exclusions, and anything left unstated invites an assumption. Where a constraint matters, we state its reason, so the model can apply it to cases the wording never listed. Context also assigns each source a role, since a document can only establish the kind of fact it records. In the KYC review, the onboarding file records what the customer declared. The transaction export records what moved through the account. The bank’s policy sets the checks a review requires, and it is no evidence that anyone performed them for this customer. Order matters as well: long documents go above the instruction, so the request follows the material it governs. Context settles what to read and how far to trust it, while completion remains undefined.
+    cues:
+      - text: "With the objective fixed,"
+        beat: "The Goal tile, Escalate or not"
+      - text: "the agent needs the information and the limits that govern the work."
+        beat: "Information and Limits travel to the agent"
+      - text: "Context is everything the agent should know,"
+        beat: "The term Context with the pill Know"
+      - text: "use and trust to reach the Goal."
+        beat: "Pills Use and Trust join it"
+      - text: "It covers the background, the reader, the scope, the format, the tone"
+        beat: "Five facet pills appear one per facet"
+      - text: "and the exclusions, and anything left unstated invites an assumption."
+        beat: "The Avoid pill, then an empty slot marked Assumption"
+      - text: "Where a constraint matters, we state its reason,"
+        beat: "A Constraint card linked to its Reason"
+      - text: "so the model can apply it to cases the wording never listed."
+        beat: "The agent carries it to an Unlisted case"
+      - text: "Context also assigns each source a role,"
+        beat: "Three source documents with empty role tags"
+      - text: "since a document can only establish the kind of fact it records."
+        beat: "Each document points to the one fact it records"
+      - text: "In the KYC review,"
+        beat: "The heading KYC review over the documents"
+      - text: "the onboarding file records what the customer declared."
+        beat: "Onboarding file takes the tag Declared profile"
+      - text: "The transaction export records what moved through the account."
+        beat: "Transaction export takes the tag Recorded activity"
+      - text: "The bank’s policy sets the checks a review requires,"
+        beat: "KYC policy takes the tag Required checks"
+      - text: "and it is no evidence that anyone performed them for this customer."
+        beat: "A stop mark: no proof the checks ran"
+      - text: "Order matters as well: long documents go above the instruction,"
+        beat: "A prompt panel fills with long documents first"
+      - text: "so the request follows the material it governs."
+        beat: "The instruction lands below them"
+      - text: "Context settles what to read and how far to trust it,"
+        beat: "Two ticked tiles, What to read and How far to trust"
+      - text: "while completion remains undefined."
+        beat: "A third dashed tile, When is it done?"
+    sources:
+      - claim: Context supplies background, reader, scope, format, tone, what to avoid, and the sources with their roles
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+        url: https://learn.microsoft.com/en-us/copilot/security/prompting-tips
+        date: 2026-06-02
+      - claim: Anthropic’s guidance says giving the reason behind a rule lets the model generalise beyond the bare rule
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+        date: 2026-12-24
+      - claim: Google’s guidance advises putting long documents at the top of the prompt and the instruction at the end
+        refs: [research-brief-gemini]
+        url: https://aistudio.google.com/docs/prompting-strategies
+        date: 2026-12-24
+      - claim: A source’s role limits what it can establish; an intended process is no evidence that a given case followed it
+        refs: [research-brief-chatgpt]
+        url: https://www.gov.uk/service-manual/user-research/user-research-in-discovery
+        date: 2016-11-18
+      - claim: "Illustrative documents and roles: onboarding file for what the customer declared, transaction export for recorded activity, bank KYC policy for required checks (adapted from the ChatGPT brief’s source-role example, per OD-21)"
+        refs: [research-brief-chatgpt]
+
+  - layout: definition
+    title: The Success condition
+    tagline: Something a reviewer can inspect
+    idea: The term Success and its definition; a grey “Make it accurate” card with a question mark fades, then a Reviewer and a draft appear and four checks light green one per line, then the stop rule
+    labels: [Success, What a reviewer inspects, Make it accurate, Reviewer, Draft, Document and locator, Hypotheses labelled, Evidence against, Unknowns left unknown, Stop after supplied documents]
+    narration: >
+      An agent works in a loop, so it needs a testable condition for ending that loop, and so does the reviewer. A Success condition is a set of criteria that a reviewer can verify on the finished result. It specifies the required content, the evidence behind each claim, the treatment of unknowns and the stopping point. We write these criteria before testing the prompt, because criteria written after reading an output tend to accommodate it. Automated checks cover part of the set, and human judgement covers the rest. A format check can confirm that a citation exists, but it cannot establish that the cited passage supports the claim. An instruction such as “make the memo accurate” gives a reviewer nothing to test. We replace it with four checks. Each customer fact carries a document and a locator, such as a page or a row. The memo labels each explanation of the turnover gap as a hypothesis. It lists the evidence against each one separately. It marks as unknown anything the sources cannot resolve. The stop rule is to finish after the supplied documents. A reviewer can now answer yes or no on every line.
+    cues:
+      - text: "An agent works in a loop,"
+        beat: "The agent inside a loop, a marker circling"
+      - text: "so it needs a testable condition for ending that loop,"
+        beat: "An exit path to a tile, Testable end condition"
+      - text: "and so does the reviewer."
+        beat: "A reviewer links to the same tile"
+      - text: "A Success condition is a set of criteria"
+        beat: "The term Success over a criteria card"
+      - text: "that a reviewer can verify on the finished result."
+        beat: "What a reviewer inspects, on a finished result"
+      - text: "It specifies the required content, the evidence behind each claim,"
+        beat: "Criteria rows Required content and Evidence per claim"
+      - text: "the treatment of unknowns and the stopping point."
+        beat: "Rows Unknowns and Stopping point"
+      - text: "We write these criteria before testing the prompt, because criteria"
+        beat: "Criteria card, then an arrow to Test the prompt"
+      - text: "written after reading an output"
+        beat: "A second route: Output read first, then criteria"
+      - text: "tend to accommodate it."
+        beat: "The late criteria bend towards the output"
+      - text: "Automated checks cover part of the set,"
+        beat: "A criteria bar; one part taken by Automated checks"
+      - text: "and human judgement covers the rest."
+        beat: "The remainder taken by Human judgement"
+      - text: "A format check can confirm that a citation exists,"
+        beat: "A claim carries a citation; a format check ticks it"
+      - text: "but it cannot establish that the cited passage supports the claim."
+        beat: "A dashed link to the cited passage with a warning"
+      - text: "An instruction such as “make the memo accurate”"
+        beat: "A grey card, Make the memo accurate"
+      - text: "gives a reviewer nothing to test."
+        beat: "The reviewer faces it with a question mark"
+      - text: "We replace it with four checks."
+        beat: "A draft memo and four empty check rows"
+      - text: "Each customer fact carries a document and a locator,"
+        beat: "Check 1 lights: Document and locator"
+      - text: "such as a page or a row."
+        beat: "The draft's fact takes Page and Row tags"
+      - text: "The memo labels each explanation of the turnover gap as a hypothesis."
+        beat: "Check 2: two explanations labelled Hypothesis"
+      - text: "It lists the evidence against each one separately."
+        beat: "Check 3: evidence against beside each hypothesis"
+      - text: "It marks as unknown anything the sources cannot resolve."
+        beat: "Check 4: one item marked Unknown"
+      - text: "The stop rule is to finish after the supplied documents."
+        beat: "The stop rule tile under the checks"
+      - text: "A reviewer can now answer yes or no on every line."
+        beat: "Each check takes a yes or no box"
+    sources:
+      - claim: A success criterion is a condition a reviewer can inspect, covering required content, evidence, uncertainty handling and an exit rule
+        refs: [research-brief-chatgpt, research-brief-claude, research-brief-gemini]
+      - claim: Anthropic advises defining measurable success criteria before testing and refining a prompt
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://platform.claude.com/docs/en/test-and-evaluate/define-success
+        date: 2026-12-24
+        monitor: true
+      - claim: OpenAI advises combining metrics with human judgement
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+        date: 2026-12-24
+      - claim: Formatting checks cannot establish that a cited passage supports a claim
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2305.14627
+        date: 2023-05-24
+      - claim: "Illustrative rewrite: “make it accurate” becomes a document and locator for each client fact, a label for each hypothesis, listed disconfirming evidence, unresolved figures left unknown, and a stop after the supplied documents"
+        refs: [research-brief-chatgpt]
+
+  - layout: comparison
+    title: One request, before and after
+    tagline: The same request with all three parts written in
+    idea: A Before card holds one short line; an After card builds three rows, Goal, Context and Success, with three small document shapes above it; on the comparing line both light and a thin line labelled Same evidence joins them
+    labels: [Before, After, Goal, Context, Success, Same evidence]
+    narration: >
+      The three definitions combine into a template that we can version and test like any other artefact. The Goal reads: prepare this deliverable so that this person can decide this question. The Context reads: for this reader, use these sources in these roles, within these limits. The Success condition reads: include these elements, check the locators, mark the unknowns and stop at this point. We call the pattern GCS, for Goal, Context and Success, and we can edit each part independently. A second weak version of the request reads, “Analyse these documents and tell me what’s wrong.” It states no decision and no standard of proof. In the rewrite, the three documents come first. The Goal asks for a one-page review memo, so the compliance officer can decide whether to escalate. The Context names the officer as reader, assigns the three roles and forbids inferring intent from missing data. The Success condition asks for a likely explanation and a credible alternative, each with what could disprove it, plus a locator for every fact. A tighter specification can still fail, so we run both versions on the same evidence and checks before claiming an improvement.
+    cues:
+      - text: "The three definitions combine into a template"
+        beat: "Goal, Context and Success blocks stack into one template"
+      - text: "that we can version and test like any other artefact."
+        beat: "Tags Versioned and Tested"
+      - text: "The Goal reads: prepare this deliverable"
+        beat: "The Goal row reads Prepare this deliverable"
+      - text: "so that this person can decide this question."
+        beat: "It gains so this person can decide"
+      - text: "The Context reads: for this reader,"
+        beat: "The Context row reads For this reader"
+      - text: "use these sources in these roles, within these limits."
+        beat: "It gains sources, roles and limits"
+      - text: "The Success condition reads: include these elements,"
+        beat: "The Success row reads Include these elements"
+      - text: "check the locators, mark the unknowns and stop at this point."
+        beat: "It gains check, mark and stop"
+      - text: "We call the pattern GCS, for Goal, Context and Success,"
+        beat: "The name GCS lands over the template"
+      - text: "and we can edit each part independently."
+        beat: "One row lights at a time"
+      - text: "A second weak version of the request reads,"
+        beat: "The template leaves; an empty Before card"
+      - text: "“Analyse these documents and tell me what’s wrong.”"
+        beat: "The line appears on the Before card"
+      - text: "It states no decision and no standard of proof."
+        beat: "Two dashed gaps: Decision and Standard of proof"
+      - text: "In the rewrite, the three documents come first."
+        beat: "An After card opens with three documents at the top"
+      - text: "The Goal asks for a one-page review memo,"
+        beat: "The Goal row: One-page review memo"
+      - text: "so the compliance officer can decide whether to escalate."
+        beat: "It gains Officer decides on escalation"
+      - text: "The Context names the officer as reader, assigns the three roles"
+        beat: "The Context row: officer reads; documents take role tags"
+      - text: "and forbids inferring intent from missing data."
+        beat: "It gains No inferred intent"
+      - text: "The Success condition asks for a likely explanation"
+        beat: "The Success row: Likely explanation"
+      - text: "and a credible alternative, each with what could disprove it,"
+        beat: "Credible alternative, and what could disprove each"
+      - text: "plus a locator for every fact."
+        beat: "A locator for every fact"
+      - text: "A tighter specification can still fail,"
+        beat: "Both cards light; a warning on the After card"
+      - text: "so we run both versions on the same evidence"
+        beat: "A line joins the cards: Same evidence"
+      - text: "and checks before claiming an improvement."
+        beat: "Same checks, then Improvement still unproven"
+    sources:
+      - claim: "Illustrative template: Goal, prepare a deliverable so a decision maker can decide a question; Context, for an audience use named sources and their roles within limits; Success, include required elements, verify locators, mark unknowns, stop at a condition (stated as practice)"
+        refs: [research-brief-chatgpt]
+      - claim: "Illustrative worked rewrite of “Analyse these documents and tell me what’s wrong” into Goal, Context and Success for the KYC review (documents illustrative, per OD-21)"
+        refs: [research-brief-chatgpt, research-brief-gemini]
+      - claim: Documents placed first, then the goal, context and pass conditions
+        refs: [research-brief-gemini]
+      - claim: A better-specified request can still fail; compare both versions on the same evidence and grading rules before inferring improvement
+        refs: [research-brief-chatgpt]
+        url: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+        date: 2026-12-24
+
+  - layout: process
+    title: Diagnose before editing
+    tagline: Trace the failure, change one thing, rerun the same cases
+    idea: A weak draft sends three tags to Goal, Context and Success; then a loop of three nodes builds and a marker circles once; then two yellow caution cards
+    labels: [Weak draft, Wrong decision target, Wrong source or audience, Untestable ending, Goal, Context, Success, Change one thing, Rerun same cases, Inspect new failures, Passage absent, Many changes at once]
+    narration: >
+      A complete request can still return a weak result, and the tempting response is to rewrite the whole prompt. We diagnose before editing, starting from the check that failed. A wrong decision target points to the Goal. An unapproved source, or the wrong audience, points to the Context. An ending that nobody can test points to the Success condition. The mapping is a heuristic for where to look first, and a single failure can have several causes. Suppose the draft memo proposes new onboarding controls and never addresses escalation. We restore the Goal, rerun the same cases and inspect any new failures. We make one change at a time, because nobody can attribute a gain from several changes to any one of them. In a November twenty twenty-six Anthropic simulation of agent memory, the first version captured forty-one of fifty-seven graded facts, and the revised version captured all fifty-seven. The storage design and the instructions had changed together, so neither change can claim the gain. Inputs need checking too: if the relevant passage was absent, truncated or overlooked, rewriting the Goal is likely to achieve little.
+    cues:
+      - text: "A complete request can still return a weak result,"
+        beat: "A complete request goes to the agent and a weak draft comes back"
+      - text: "and the tempting response is to rewrite the whole prompt."
+        beat: "The whole request is struck for a rewrite"
+      - text: "We diagnose before editing, starting from the check that failed."
+        beat: "A failed check on the draft; Goal, Context and Success wait"
+      - text: "A wrong decision target points to the Goal."
+        beat: "A tag, Wrong decision target, travels to Goal"
+      - text: "An unapproved source, or the wrong audience, points to the Context."
+        beat: "Wrong source or audience travels to Context"
+      - text: "An ending that nobody can test points to the Success condition."
+        beat: "Untestable ending travels to Success"
+      - text: "The mapping is a heuristic for where to look first,"
+        beat: "The label Where to look first"
+      - text: "and a single failure can have several causes."
+        beat: "One failure links to all three parts"
+      - text: "Suppose the draft memo proposes new onboarding controls"
+        beat: "A draft memo proposing new onboarding controls"
+      - text: "and never addresses escalation."
+        beat: "An empty slot, Escalation, with a stop mark"
+      - text: "We restore the Goal, rerun the same cases"
+        beat: "Loop nodes Restore the Goal and Rerun same cases"
+      - text: "and inspect any new failures."
+        beat: "Node Inspect new failures closes the loop"
+      - text: "We make one change at a time, because nobody can attribute a gain"
+        beat: "A marker circles the loop; One change per loop"
+      - text: "from several changes to any one of them."
+        beat: "Three changes feed one gain with a question mark"
+      - text: "In a November twenty twenty-six Anthropic simulation of agent memory,"
+        beat: "The loop leaves; an agent memory simulation chart"
+      - text: "the first version captured forty-one of fifty-seven graded facts,"
+        beat: "First version bar grows to 41 of 57"
+      - text: "and the revised version captured all fifty-seven."
+        beat: "Revised version bar grows to 57 of 57"
+      - text: "The storage design and the instructions had changed together,"
+        beat: "Two changes, Storage design and Instructions, linked"
+      - text: "so neither change can claim the gain."
+        beat: "A yellow card, Many changes at once"
+      - text: "Inputs need checking too:"
+        beat: "The chart leaves; the input passage and the agent"
+      - text: "if the relevant passage was absent, truncated or overlooked,"
+        beat: "The passage shows absent, truncated, overlooked"
+      - text: "rewriting the Goal is likely to achieve little."
+        beat: "An edited Goal reaches the agent; the gap stays"
+    sources:
+      - claim: "Diagnostic mapping (a heuristic, stated as one): wrong decision target suggests a Goal edit; unapproved source or wrong audience suggests a Context edit; untestable ending suggests a Success edit; try one change and rerun comparable cases"
+        refs: [research-brief-chatgpt, research-brief-claude]
+      - claim: "Illustrative: a draft memo proposing new onboarding controls misses the requested decision, so the Goal is restored"
+        refs: [research-brief-chatgpt]
+      - claim: "Anthropic memory simulation, 6 November 2026: the initial version captured 41 of 57 graded facts; revised instructions, separate pages per contract and verbatim term capture yielded 57 of 57; storage design and instructions changed together, so the gain cannot be attributed to a single change"
+        refs: [research-brief-chatgpt]
+        url: https://www.anthropic.com/research/components-of-agent-memory
+        date: 2026-11-06
+        monitor: true
+      - claim: If the right passage was absent, truncated or overlooked, rewriting the goal alone may achieve little; check inputs
+        refs: [research-brief-chatgpt]
+        url: https://arxiv.org/abs/2307.03172
+        date: 2023-07-06
+
+  - layout: summary
+    title: What a request has to hold
+    tagline: Three parts, and a way to find the one that failed
+    idea: Four tiles build one per spoken point beside a small Request card, then all stay lit for the tip and the hand-off
+    labels: [Request, Goal, Context, Success, Diagnose]
+    bullets:
+      - The Goal names one outcome and its decision.
+      - The Context sets the reader and document roles.
+      - The Success condition gives a checkable ending.
+      - Diagnose first, then change one thing.
+    narration: >
+      A request that a reviewer can verify holds three parts, and each prevents a different failure. The Goal ties one outcome to the decision it serves. The Context names the reader and limits each source to what it can establish. The Success condition converts “done” into criteria, including the handling of unknowns and the stopping point. When a result is weak, we trace the failed check to one part and change one thing at a time. After any rewrite, rerun the same cases before you credit the change. That discipline takes a single prompt a long way, which raises the question of when a problem needs anything more.
+    cues:
+      - text: "A request that a reviewer can verify holds three parts,"
+        beat: "A small Request card and a reviewer"
+      - text: "and each prevents a different failure."
+        beat: "Three empty tiles beside the card"
+      - text: "The Goal ties one outcome to the decision it serves."
+        beat: "Tile Goal"
+      - text: "The Context names the reader"
+        beat: "Tile Context"
+      - text: "and limits each source to what it can establish."
+        beat: "The Context tile adds the source limit"
+      - text: "The Success condition converts “done” into criteria,"
+        beat: "Tile Success"
+      - text: "including the handling of unknowns and the stopping point."
+        beat: "The Success tile adds unknowns and stop"
+      - text: "When a result is weak, we trace the failed check to one part"
+        beat: "Tile Diagnose; a trace to one part"
+      - text: "and change one thing at a time."
+        beat: "The Diagnose tile adds one change"
+      - text: "After any rewrite, rerun the same cases before you credit the change."
+        beat: "A marker reruns the same cases"
+      - text: "That discipline takes a single prompt a long way,"
+        beat: "All four tiles light"
+      - text: "which raises the question of when a problem needs anything more."
+        beat: "The Request card takes a question mark"

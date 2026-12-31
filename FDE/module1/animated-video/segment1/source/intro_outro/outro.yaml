@@ -1,0 +1,32 @@
+# Outro for "How Models Behave": the last scene of the segment's own video. Rules: references/intro-outro.md.
+points:
+  - head: Confidence is not evidence
+    body: A model generates probable text, whether or not it is true.
+  - head: Tokens set the limits
+    body: Tokens determine what one call can hold and what it costs.
+  - head: Reasoning has a price
+    body: Reasoning adds tokens and latency, and only sometimes accuracy.
+  - head: One run proves little
+    body: Outputs can vary between runs, even at temperature zero.
+
+known: The claims question
+unknown: Any model call
+
+pronounce: {}
+
+cues:
+  - text: A language model generates probable text,
+  - text: so confidence in an answer is never evidence that it is correct.
+    show: p1
+  - text: Tokens determine what one call can hold and what it costs.
+    show: p2
+  - text: Reasoning adds tokens and latency, and only sometimes accuracy.
+    show: p3
+  - text: Outputs can vary between runs, even at temperature zero.
+    show: p4
+  - text: We applied these principles to the insurer’s claims question,
+    show: known
+  - text: and they hold for any model call in production.
+    show: unknown
+  - text: So we sample more than once, and price each call before relying on it.
+    show: output

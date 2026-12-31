@@ -1,0 +1,11 @@
+INTRO: Writing Down Know-How
+Format: spoken by the built-in voice over the video title. About 30 seconds (126 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hello again.
+2. Why it matters: Expert judgment sits with two people who cannot explain it, and copying the whole shared drive makes the agent’s answers worse.
+3. The approach: Choose what goes into a Skill and turn unwritten judgment into rules, shown on a software company’s support desk.
+
+SCRIPT (as spoken)
+Hello again. Here’s an example to consider that highlights the importance of writing down know-how in a Skill. A support desk may depend on two people who know when a ticket needs to be routed to a manager. If you were to ask them how they know, they often cannot say. If you try to compensate by giving an agent the whole shared drive to make up for it, the answers may actually get worse, because old and conflicting files are present too. The best way out is to create a Skill and choose what goes into that Skill, and hence turn that unwritten judgment into rules of some kind. This example, a software company’s support desk, is what we’ll be referring to in this video.

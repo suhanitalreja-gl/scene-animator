@@ -1,0 +1,80 @@
+{
+  "lead": "A Skill works best with a small set of files chosen on purpose, and with the expert’s judgment written down as rules. This page uses a software company’s support desk to show how to choose the files, capture the judgment and check the result.",
+  "outcomes": "understand how to curate the context an agent needs, and how to package expert know-how into a reusable Skill.",
+  "reading_time": "about 7 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Writing Down Know-How",
+      "sub": "More files, worse answers",
+      "caption": "Files from a shared drive fill the Skill, while the expert’s judgment stays unwritten.",
+      "html": "<ul><li><b>More files, worse answers.</b> With every policy, old draft and meeting note, an agent’s replies grow vague and begin to contradict each other.</li><li><b>Files compete.</b> Every file the agent opens in a Skill competes for the model’s attention.</li><li><b>Context Curation</b> is the work of choosing those files.</li><li><b>Too many files is half of the difficulty.</b> The judgment that makes an expert good at the task is often missing from the drive, because nobody has written it down.</li></ul><div class=\"panel\"><div class=\"t\">The question</div><p>What belongs in a Skill, and how do we capture know-how that exists only in someone’s head?</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "Context curation",
+      "sub": "The smallest set of material that does the job",
+      "caption": "The support desk’s chosen set, with other files kept outside.",
+      "html": "<p>Context curation is deciding what an agent reads for a task, and what it never sees. The aim is the smallest set that lets the agent do the task well.</p><table><tr><th>Part</th><th>What it does</th><th>At the support desk</th></tr><tr><td>Instructions</td><td>State the steps, the rules and the limits</td><td>How to handle a ticket</td></tr><tr><td>Reference files</td><td>Hold facts to look up when the agent would otherwise guess</td><td>The current refund policy</td></tr><tr><td>Worked examples</td><td>Pair an input with a good output</td><td>Three past tickets, customer details removed: a routine question, a billing dispute, a complaint that went to a manager</td></tr></table><div class=\"panel\"><div class=\"t\">How many examples</div><p>A few varied examples are usually enough. Accuracy tends to level off after the first handful and can then fall.</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "What stays out of the folder",
+      "sub": "Outdated, duplicate, conflicting and sensitive files",
+      "caption": "What remains is short, current and consistent, and the expert’s know-how is still missing.",
+      "html": "<table><tr><th>Keep out</th><th>Why</th><th>On the support desk’s drive</th></tr><tr><td>Outdated files</td><td>The text rarely tells the model that a policy has expired</td><td>Last year’s refund policy</td></tr><tr><td>Duplicates</td><td>They add length and no information</td><td>A second price list</td></tr><tr><td>Conflicting files</td><td>The model may pick either instruction arbitrarily</td><td>Another team’s reply rules</td></tr><tr><td>Sensitive material</td><td>It travels with every copy of the Skill</td><td>A spreadsheet of customer accounts</td></tr></table><ul><li><b>Lost in the Middle:</b> a model can overlook a fact in the middle of a long input.</li><li><b>Tested:</b> eighteen models became less reliable as the input grew longer and as distracting passages appeared.</li></ul><p class=\"src\">Source named in the video: Chroma, July 2025.</p>"
+    },
+    {
+      "scene": 5,
+      "title": "Drawing out tacit knowledge",
+      "sub": "Ask about one hard case, and write down what the expert noticed",
+      "caption": "When two specialists disagree, the accountable manager decides, and only the confirmed rule goes in.",
+      "html": "<ul><li><b>Tacit knowledge</b> is what experts use to make decisions and seldom put into words. Asked to describe the job, they give the official steps and leave out many of the real decisions.</li><li><b>Go back through one difficult case.</b> Stop at each decision, and ask what they noticed, what they rejected and what would have changed their mind.</li><li><b>Write each cue as a rule</b> with its exception.</li></ul><div class=\"panel\"><div class=\"t\">“I know when to escalate” becomes</div><p>Pass the ticket to a manager when the customer mentions a lawyer or a regulator, a billing dispute passes $500, or a ticket comes back unresolved for the third time. Exception: a dispute over a duplicate invoice stays with the desk when its refund is already approved.</p></div><p class=\"src\">Method named in the video: the critical decision method, published in 1989.</p>"
+    },
+    {
+      "scene": 6,
+      "title": "Putting judgment into writing",
+      "sub": "Write judgment down as a list, a set of conditions or examples",
+      "caption": "Three statements experts make, and the written form each one takes.",
+      "html": "<table><tr><th>Kind of judgment</th><th>What the expert says</th><th>What we write</th></tr><tr><td>Sorting into categories</td><td>“This clause feels risky”</td><td>A list of clauses to accept, negotiate or reject, with the reason beside each</td></tr><tr><td>When to act</td><td>“I know when to escalate”</td><td>The conditions that send a ticket to a manager</td></tr><tr><td>Style</td><td>“A good proposal sounds like us”</td><td>A standard structure, a few tone rules and two strong past proposals</td></tr></table><ul><li><b>Why the reason matters.</b> It helps the agent with a case the list does not mention. We reject a clause that leaves the client’s liability uncapped, because a single claim could cost more than the contract is worth.</li></ul><div class=\"panel\"><div class=\"t\">The test</div><p>A colleague who has never met the expert should be able to read the written form and reach the same decision.</p></div>",
+      "slide_width": "96%"
+    },
+    {
+      "scene": 7,
+      "title": "From goal, context, success to a Skill",
+      "sub": "Each part of a good prompt has a home in the Skill",
+      "caption": "Each part of the prompt, and its home in the support desk’s Skill.",
+      "html": "<table><tr><th>Part of the prompt</th><th>Home in the Skill</th><th>At the support desk</th></tr><tr><td>Goal</td><td>The description</td><td>Drafts ticket replies and decides when to escalate</td></tr><tr><td>Context</td><td>The instructions and reference files</td><td>Three conditions and their exception; the refund policy</td></tr><tr><td>Success</td><td>The checks every result must pass</td><td>Every reply carries its ticket number; every ticket needing a manager reaches one</td></tr></table><div class=\"panel\"><div class=\"t\">Put the goal in the description</div><p>An agent reads the description to decide whether the Skill fits the task. If the goal is missing there, the agent may never use the Skill.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "Who runs the final check",
+      "sub": "A model often misses its own errors",
+      "caption": "The final check sits outside the model: a script for what we can compute, a person for judgment.",
+      "html": "<ul><li><b>The model is an unreliable judge of its own work.</b> It tends to accept what it has already written.</li><li><b>What one study found.</b> Nine models audited a wrong claim planted in their own earlier reasoning. They caught it anywhere from none to about three quarters of the time. When the claim seemed to come from outside, they caught it far more often in most settings.</li></ul><table><tr><th>Who checks</th><th>What they check</th><th>Example</th></tr><tr><td>A script</td><td>Whatever we can compute</td><td>The ticket number is present; the disputed amount passes the limit</td></tr><tr><td>A person</td><td>Whatever needs judgment</td><td>Whether an angry message amounts to a legal threat</td></tr></table><p class=\"src\">Source named in the video: The Self-Correction Illusion, a preprint from 2026. One preprint, so the exact figures may change.</p>"
+    },
+    {
+      "scene": 9,
+      "title": "When packaging is worth it",
+      "sub": "The task repeats, few people know it, and mistakes are costly",
+      "caption": "The support desk shows all three signals, so its Skill is worth packaging.",
+      "html": "<table><tr><th>Signal</th><th>Why it pays</th><th>At the support desk</th></tr><tr><td>The task repeats</td><td>Most of the work happens once, so each use costs less</td><td>Tickets arrive every day</td></tr><tr><td>Few people know how</td><td>Their judgment is within everyone’s reach, and stays after they move on</td><td>Two specialists know when to escalate</td></tr><tr><td>Mistakes are costly</td><td>Getting the task wrong is expensive</td><td>A missed legal complaint</td></tr></table><div class=\"panel\"><div class=\"t\">Look for all three together</div><p>A frequent task that anyone can do gains little from an expert’s rules. A one-time summary of last month’s tickets shows none of the signals, so a single prompt is enough.</p></div>"
+    },
+    {
+      "scene": 10,
+      "title": "Know-how, with room to decide",
+      "sub": "Require only the steps the expert would never skip",
+      "caption": "Two fixed steps on an otherwise open route to the goal.",
+      "html": "<p>A Skill gives the agent a goal and room to decide. With only a full procedure to follow, nothing guides the agent when a case does not match.</p><table><tr><th>What a wrong step would cost</th><th>How to write it</th></tr><tr><td>Several approaches are valid</td><td>State the goal and leave the method open</td></tr><tr><td>The step is fragile or expensive to miss</td><td>Specify it precisely, and often give it to a script</td></tr></table><ul><li><b>The agent chooses</b> which question to ask first, when to open the refund policy and how to word the reply.</li><li><b>Two steps stay fixed.</b> It compares the ticket with the three conditions before it drafts anything, and the outside check runs before the reply goes out.</li></ul>"
+    },
+    {
+      "scene": 11,
+      "title": "What belongs in a Skill",
+      "sub": "Choose the files, write down the judgment, check from outside",
+      "caption": "The five closing points, and the cue from one hard ticket going into a Skill.",
+      "html": "<ol><li><b>Small context, chosen.</b> An agent does better with a little material we have chosen than with everything a team has saved.</li><li><b>Conflicts stay out.</b> So do old, repeated and sensitive files.</li><li><b>Cases reveal judgment.</b> Ask about real cases, and turn each cue into a rule with its exception.</li><li><b>Checks come from outside.</b> A script or a person confirms that the result is good.</li><li><b>Fix only essential steps.</b> The effort pays when the task repeats, few people know it and mistakes are costly.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have asked an expert about their last difficult case, and written down the cue that decided it.</span></div><div><i></i><span>The cue is a rule with its exception, and a colleague could reach the same decision from it.</span></div><div><i></i><span>Outdated, duplicate, conflicting and sensitive files are out of the folder.</span></div><div><i></i><span>A script or a person makes the final check.</span></div></div>",
+      "slide_width": "91%"
+    }
+  ]
+}

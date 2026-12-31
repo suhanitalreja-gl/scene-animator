@@ -1,0 +1,871 @@
+1
+00:00:00,500 --> 00:00:01,801
+Good to have you back.
+
+2
+00:00:02,151 --> 00:00:06,165
+A client may always ask how reliable a new Skill is,
+
+3
+00:00:06,345 --> 00:00:11,164
+and the only evidence we may have is one demonstration that went well.
+
+4
+00:00:11,514 --> 00:00:13,278
+If we quote a number then,
+
+5
+00:00:13,458 --> 00:00:16,694
+the client will plan around it as a promise.
+
+6
+00:00:17,044 --> 00:00:21,156
+A small, deliberate test set gives a more honest answer.
+
+7
+00:00:21,506 --> 00:00:25,797
+This video builds one with ten cases, runs it with
+
+8
+00:00:25,857 --> 00:00:29,871
+and without the Skill, and shows how much the score can prove.
+
+9
+00:00:30,221 --> 00:00:32,291
+The worked example is a freight broker
+
+10
+00:00:32,351 --> 00:00:36,498
+whose Skill proposes customs codes for invoice items.
+
+11
+00:00:37,998 --> 00:00:41,744
+A Skill can pass every demonstration its author gives
+
+12
+00:00:41,804 --> 00:00:44,859
+and still do nothing for the colleague who needs it.
+
+13
+00:00:45,209 --> 00:00:48,737
+A Skill is a folder of instructions and supporting files
+
+14
+00:00:48,797 --> 00:00:52,950
+that an agent loads when a request matches its description,
+
+15
+00:00:53,130 --> 00:00:56,991
+so the agent decides something before it writes any answer:
+
+16
+00:00:57,171 --> 00:01:00,212
+open the Skill, or carry on without it.
+
+17
+00:01:00,562 --> 00:01:05,396
+When it stays closed, the agent still replies, fluently,
+
+18
+00:01:05,576 --> 00:01:09,354
+from general knowledge, and nobody sees an error.
+
+19
+00:01:09,704 --> 00:01:13,426
+Skill evaluation tests that whole sequence:
+
+20
+00:01:13,606 --> 00:01:17,745
+whether the Skill loads, whether the agent follows its steps,
+
+21
+00:01:17,925 --> 00:01:21,258
+and whether the results hold across cases and people.
+
+22
+00:01:21,608 --> 00:01:24,539
+A demonstration covers one request,
+
+23
+00:01:24,719 --> 00:01:27,496
+and its author also wrote the description,
+
+24
+00:01:27,676 --> 00:01:32,149
+so the request is likely to match the description and open the Skill.
+
+25
+00:01:32,499 --> 00:01:36,068
+So how do we test a Skill before other people depend on it,
+
+26
+00:01:36,248 --> 00:01:38,548
+and how far can we believe the score?
+
+27
+00:01:40,048 --> 00:01:43,599
+A score means something only when we know what the test covered,
+
+28
+00:01:43,779 --> 00:01:48,029
+so we settle the terms and the cases before we read any result.
+
+29
+00:01:48,379 --> 00:01:53,074
+We define two terms, the rubric and the should-not-load case.
+
+30
+00:01:53,424 --> 00:01:58,146
+We test whether a Skill loads, whether the agent follows its steps,
+
+31
+00:01:58,326 --> 00:02:00,687
+and whether results stay consistent.
+
+32
+00:02:01,037 --> 00:02:04,106
+We build a test set of ten cases.
+
+33
+00:02:04,456 --> 00:02:06,734
+We run it with and without the Skill,
+
+34
+00:02:06,914 --> 00:02:09,817
+and read what ten cases can prove.
+
+35
+00:02:10,167 --> 00:02:13,431
+Then we trace a failure to the file that caused it,
+
+36
+00:02:13,611 --> 00:02:17,462
+and look at what the score leaves out once other people use the Skill.
+
+37
+00:02:18,962 --> 00:02:22,541
+Every check we apply to a model’s answer still applies
+
+38
+00:02:22,601 --> 00:02:24,990
+when a Skill produces that answer.
+
+39
+00:02:25,340 --> 00:02:28,243
+A gold test set supplies inputs
+
+40
+00:02:28,303 --> 00:02:32,330
+whose correct outputs an expert has already settled.
+
+41
+00:02:32,680 --> 00:02:38,055
+Precision and recall, counted fact by fact, show two errors:
+
+42
+00:02:38,235 --> 00:02:42,860
+invented facts lower precision, and missing facts lower recall.
+
+43
+00:02:43,210 --> 00:02:48,196
+A hallucination check traces each claim back to the input.
+
+44
+00:02:48,546 --> 00:02:51,171
+All three inspect the finished answer.
+
+45
+00:02:51,521 --> 00:02:53,799
+A Skill can go wrong before that,
+
+46
+00:02:53,979 --> 00:02:58,063
+for example by never loading, so we add two tools.
+
+47
+00:02:58,413 --> 00:03:00,440
+The first is a rubric:
+
+48
+00:03:00,620 --> 00:03:04,870
+a written list of criteria, each marked pass or fail.
+
+49
+00:03:05,220 --> 00:03:10,081
+It can cover how the agent did the work as well as the answer it gave.
+
+50
+00:03:10,431 --> 00:03:13,473
+The second is the should-not-load case:
+
+51
+00:03:13,653 --> 00:03:16,306
+a request outside the Skill’s job,
+
+52
+00:03:16,486 --> 00:03:19,528
+where the correct behaviour is to stay closed.
+
+53
+00:03:19,878 --> 00:03:22,697
+Consider a freight broker whose agent uses a Skill
+
+54
+00:03:22,757 --> 00:03:27,757
+to propose a six-digit customs code, called a Harmonised System code
+
+55
+00:03:27,817 --> 00:03:32,289
+or HS code, for each item on an invoice.
+
+56
+00:03:32,639 --> 00:03:36,209
+A licensed broker reviews every proposal.
+
+57
+00:03:36,559 --> 00:03:39,628
+The answer checks tell us whether the code is right.
+
+58
+00:03:39,978 --> 00:03:43,478
+They cannot tell us whether the Skill took part at all,
+
+59
+00:03:43,658 --> 00:03:46,226
+and we have to establish that first.
+
+60
+00:03:47,726 --> 00:03:52,166
+We ask three questions before we judge any single answer.
+
+61
+00:03:52,516 --> 00:03:54,960
+If the Skill fails one of them,
+
+62
+00:03:55,140 --> 00:03:58,377
+even a correct answer tells us little about it.
+
+63
+00:03:58,727 --> 00:04:01,199
+The first is whether the Skill loaded.
+
+64
+00:04:01,549 --> 00:04:05,118
+The agent decides that from the name and description,
+
+65
+00:04:05,298 --> 00:04:09,757
+so a request in different words can leave the right Skill closed.
+
+66
+00:04:10,107 --> 00:04:14,107
+The second is whether the agent followed the required steps.
+
+67
+00:04:14,457 --> 00:04:18,512
+If the agent skipped a check and was still correct, that was luck,
+
+68
+00:04:18,692 --> 00:04:20,567
+and the next answer may be wrong.
+
+69
+00:04:20,917 --> 00:04:25,389
+The third is whether the Skill holds up across different cases,
+
+70
+00:04:25,569 --> 00:04:28,305
+repeated runs and different people,
+
+71
+00:04:28,485 --> 00:04:32,680
+since model output varies and so does the way people ask.
+
+72
+00:04:33,030 --> 00:04:35,599
+Take one invoice at the freight broker.
+
+73
+00:04:35,949 --> 00:04:37,491
+The Skill opens.
+
+74
+00:04:37,841 --> 00:04:40,341
+The agent applies the classification rules
+
+75
+00:04:40,401 --> 00:04:44,095
+and flags a lithium battery as hazardous.
+
+76
+00:04:44,445 --> 00:04:49,126
+Then a second clerk sends the same invoice with a looser request,
+
+77
+00:04:49,306 --> 00:04:51,139
+and we look for the same code.
+
+78
+00:04:51,489 --> 00:04:55,614
+One correct code cannot answer all three questions,
+
+79
+00:04:55,794 --> 00:04:58,776
+so we need a set of cases chosen on purpose.
+
+80
+00:05:00,276 --> 00:05:03,980
+Even a small test set needs three kinds of cases,
+
+81
+00:05:04,160 --> 00:05:08,104
+because each kind catches a failure that the other two miss.
+
+82
+00:05:08,454 --> 00:05:13,329
+Typical cases show whether the Skill does its everyday job.
+
+83
+00:05:13,679 --> 00:05:16,360
+Edge cases bring missing fields,
+
+84
+00:05:16,540 --> 00:05:20,401
+conflicting details and unusual combinations,
+
+85
+00:05:20,581 --> 00:05:23,803
+which the written instructions often do not cover.
+
+86
+00:05:24,153 --> 00:05:27,820
+The should-not-load cases catch the opposite problem:
+
+87
+00:05:28,000 --> 00:05:30,805
+a Skill that opens for every request
+
+88
+00:05:30,865 --> 00:05:33,490
+and interferes with unrelated work.
+
+89
+00:05:33,840 --> 00:05:39,243
+Ten is a starting size, small enough to rerun after each change
+
+90
+00:05:39,303 --> 00:05:42,928
+and large enough to expose an obvious failure.
+
+91
+00:05:43,278 --> 00:05:48,570
+We can split it into five typical, three edge and two should-not-load.
+
+92
+00:05:48,920 --> 00:05:53,962
+One pass may be chance, so we run each case three times,
+
+93
+00:05:54,142 --> 00:05:57,836
+and a case passes only when all three runs do.
+
+94
+00:05:58,186 --> 00:05:59,519
+For the freight broker,
+
+95
+00:05:59,699 --> 00:06:04,338
+five ordinary invoices list electronics and textiles.
+
+96
+00:06:04,688 --> 00:06:08,258
+The three edge cases are a kit with several components,
+
+97
+00:06:08,438 --> 00:06:12,896
+a device with a lithium battery, and an invoice in mixed currencies.
+
+98
+00:06:13,246 --> 00:06:16,677
+The last two requests concern warehouse staffing
+
+99
+00:06:16,737 --> 00:06:21,417
+and fleet maintenance, and the Skill should stay closed for both.
+
+100
+00:06:21,767 --> 00:06:26,120
+With the cases chosen, we can decide what counts as a pass.
+
+101
+00:06:27,620 --> 00:06:31,352
+A pass has to mean the same thing whoever marks it,
+
+102
+00:06:31,532 --> 00:06:35,907
+so each criterion in the rubric names something observable.
+
+103
+00:06:36,257 --> 00:06:40,618
+Anyone can answer yes or no to “the code has six digits”.
+
+104
+00:06:40,968 --> 00:06:44,343
+Reviewers can disagree about “good classification”,
+
+105
+00:06:44,523 --> 00:06:47,301
+because it does not say what to check.
+
+106
+00:06:47,651 --> 00:06:50,539
+A script settles the mechanical criteria,
+
+107
+00:06:50,719 --> 00:06:53,178
+and an expert judges the rest.
+
+108
+00:06:53,528 --> 00:06:55,542
+A model can grade too,
+
+109
+00:06:55,722 --> 00:07:00,749
+but one from the agent’s own model family may miss the same mistakes,
+
+110
+00:07:00,929 --> 00:07:04,068
+so an expert checks a sample of its marks.
+
+111
+00:07:04,418 --> 00:07:06,293
+The total means little alone,
+
+112
+00:07:06,473 --> 00:07:10,307
+because the agent can pass some cases without the Skill.
+
+113
+00:07:10,657 --> 00:07:13,115
+So we run the same ten without it,
+
+114
+00:07:13,295 --> 00:07:15,906
+and the difference shows what the Skill adds.
+
+115
+00:07:16,256 --> 00:07:20,548
+In SkillsBench, a benchmark of eighty-seven tasks published
+
+116
+00:07:20,608 --> 00:07:22,649
+in February twenty twenty-six,
+
+117
+00:07:22,829 --> 00:07:25,677
+curated Skills raised the average pass rate
+
+118
+00:07:25,737 --> 00:07:29,834
+from thirty-three point nine percent to fifty point five.
+
+119
+00:07:30,184 --> 00:07:34,170
+A single Skill may do better or worse than that average,
+
+120
+00:07:34,350 --> 00:07:35,933
+so we measure our own.
+
+121
+00:07:36,283 --> 00:07:40,908
+Suppose the freight broker’s agent passes five cases alone
+
+122
+00:07:40,968 --> 00:07:42,927
+and eight with the Skill.
+
+123
+00:07:43,277 --> 00:07:47,721
+Four failed cases now pass, and one that passed now fails,
+
+124
+00:07:47,901 --> 00:07:51,943
+because the Skill wrongly opened for the fleet maintenance question.
+
+125
+00:07:52,293 --> 00:07:54,223
+The total hides that loss,
+
+126
+00:07:54,403 --> 00:07:59,454
+so we compare case by case before asking how far to trust the eight.
+
+127
+00:08:00,954 --> 00:08:04,547
+Eight out of ten sounds like eighty percent reliable,
+
+128
+00:08:04,727 --> 00:08:07,824
+and ten cases cannot support that reading.
+
+129
+00:08:08,174 --> 00:08:12,160
+In a sample this small, chance moves the score a long way.
+
+130
+00:08:12,510 --> 00:08:14,205
+Across all its work,
+
+131
+00:08:14,385 --> 00:08:18,385
+the Skill has a true pass rate that we cannot see.
+
+132
+00:08:18,735 --> 00:08:23,526
+Eight passes tell us, with ninety-five percent confidence, only
+
+133
+00:08:23,586 --> 00:08:28,392
+that it lies between about forty-four and about ninety-seven percent.
+
+134
+00:08:28,742 --> 00:08:31,603
+The Skill could be failing more than half its work,
+
+135
+00:08:31,783 --> 00:08:33,269
+or almost none of it.
+
+136
+00:08:33,619 --> 00:08:36,161
+Even a perfect score leaves doubt:
+
+137
+00:08:36,341 --> 00:08:40,605
+a Skill that passes ten out of ten could still have a true pass rate
+
+138
+00:08:40,665 --> 00:08:43,123
+as low as sixty-nine percent.
+
+139
+00:08:43,473 --> 00:08:46,862
+The gain from five to eight is a promising sign,
+
+140
+00:08:47,042 --> 00:08:49,570
+and it needs more cases to confirm it.
+
+141
+00:08:49,920 --> 00:08:54,878
+The arithmetic also assumes cases drawn at random from real work.
+
+142
+00:08:55,228 --> 00:08:59,686
+We chose ours by hand, so even that range is a rough guide.
+
+143
+00:09:00,036 --> 00:09:04,175
+So ten cases can expose a Skill that is badly broken,
+
+144
+00:09:04,355 --> 00:09:07,508
+and they cannot establish that one is reliable.
+
+145
+00:09:07,858 --> 00:09:11,247
+We tell the client the count, eight of ten cases,
+
+146
+00:09:11,427 --> 00:09:15,163
+and leave the percentage out, because it sounds too certain.
+
+147
+00:09:15,513 --> 00:09:18,624
+The two failures are worth more than the total,
+
+148
+00:09:18,804 --> 00:09:22,276
+because each one leads to something we can fix.
+
+149
+00:09:23,776 --> 00:09:26,091
+The symptom of a failure tells us
+
+150
+00:09:26,151 --> 00:09:29,151
+which part of the Skill to open first.
+
+151
+00:09:29,501 --> 00:09:33,765
+When a Skill stays closed or opens for the wrong request,
+
+152
+00:09:33,945 --> 00:09:38,167
+we read the description, since the agent uses it to decide.
+
+153
+00:09:38,517 --> 00:09:42,225
+When a step goes missing, we read the instructions,
+
+154
+00:09:42,405 --> 00:09:45,711
+where the step may be lost in a long paragraph.
+
+155
+00:09:46,061 --> 00:09:49,019
+A wrong fact leads to the reference files,
+
+156
+00:09:49,199 --> 00:09:52,144
+which may be out of date or contradict each other.
+
+157
+00:09:52,494 --> 00:09:55,244
+A wrong format leads to the examples,
+
+158
+00:09:55,424 --> 00:09:59,188
+because the agent copies the format it sees there.
+
+159
+00:09:59,538 --> 00:10:01,788
+These are only the first places to look,
+
+160
+00:10:01,968 --> 00:10:05,509
+because a failure can have more than one cause.
+
+161
+00:10:05,859 --> 00:10:10,582
+We make one change at a time, then rerun all ten cases,
+
+162
+00:10:10,762 --> 00:10:14,692
+because a change that repairs one case can break another.
+
+163
+00:10:15,042 --> 00:10:17,292
+At the freight broker, the kit failed
+
+164
+00:10:17,352 --> 00:10:21,172
+when the agent gave every component its own code,
+
+165
+00:10:21,352 --> 00:10:24,407
+and the reference files had no rule for kits.
+
+166
+00:10:24,757 --> 00:10:27,646
+We add the rule and run all ten.
+
+167
+00:10:27,996 --> 00:10:31,024
+The fleet maintenance failure leads to the description,
+
+168
+00:10:31,204 --> 00:10:33,815
+which offered help with “anything in freight”.
+
+169
+00:10:34,165 --> 00:10:38,498
+We narrow it to customs codes and run all ten again.
+
+170
+00:10:38,848 --> 00:10:43,445
+The full rerun shows whether a fix broke a case that used to pass.
+
+171
+00:10:43,795 --> 00:10:48,808
+It tells us nothing about a request that nobody thought to include.
+
+172
+00:10:50,308 --> 00:10:52,387
+Once colleagues have the Skill,
+
+173
+00:10:52,567 --> 00:10:56,011
+most of its runs happen where its author cannot see them.
+
+174
+00:10:56,361 --> 00:10:59,264
+The author does not know how often people use it,
+
+175
+00:10:59,444 --> 00:11:01,722
+which requests failed to open it,
+
+176
+00:11:01,902 --> 00:11:05,110
+or how heavily people edit what it returns.
+
+177
+00:11:05,460 --> 00:11:10,030
+A model update can also change its behaviour without raising an error.
+
+178
+00:11:10,380 --> 00:11:14,310
+Observability would show this by logging every run,
+
+179
+00:11:14,490 --> 00:11:17,212
+and a shared folder does not provide it.
+
+180
+00:11:17,562 --> 00:11:23,021
+Until that logging exists, two habits supply partial evidence.
+
+181
+00:11:23,371 --> 00:11:27,954
+The first is regular feedback on when the Skill stayed closed
+
+182
+00:11:28,014 --> 00:11:29,931
+and what people had to correct.
+
+183
+00:11:30,281 --> 00:11:32,545
+The second is the spot check:
+
+184
+00:11:32,725 --> 00:11:36,350
+the author asks colleagues for a few real runs on a schedule,
+
+185
+00:11:36,530 --> 00:11:39,169
+including runs nobody complained about,
+
+186
+00:11:39,349 --> 00:11:42,960
+since people often repair a poor result and move on.
+
+187
+00:11:43,310 --> 00:11:46,379
+Suppose a spot check at the freight broker finds a clerk
+
+188
+00:11:46,439 --> 00:11:48,745
+who asks for a “tariff line”.
+
+189
+00:11:49,095 --> 00:11:52,914
+Every case meant to open the Skill said “customs code”,
+
+190
+00:11:53,094 --> 00:11:56,039
+so the test never showed that the Skill stays closed
+
+191
+00:11:56,099 --> 00:11:58,501
+when someone says “tariff line”.
+
+192
+00:11:58,851 --> 00:12:02,921
+That wording joins the test set, with an invented invoice,
+
+193
+00:12:03,101 --> 00:12:06,684
+because client data stays out of test files.
+
+194
+00:12:07,034 --> 00:12:10,506
+The rubric score is an indicator of how the Skill performs
+
+195
+00:12:10,566 --> 00:12:13,289
+in real use, and each case we add
+
+196
+00:12:13,349 --> 00:12:17,568
+from real use brings the test set closer to what people ask.
+
+197
+00:12:19,068 --> 00:12:21,952
+Loading comes first, because an answer given
+
+198
+00:12:22,012 --> 00:12:26,012
+while the Skill stays closed tells us nothing about the Skill.
+
+199
+00:12:26,362 --> 00:12:30,224
+Ten cases of three kinds cover everyday work,
+
+200
+00:12:30,404 --> 00:12:33,681
+awkward inputs and the requests to ignore.
+
+201
+00:12:34,031 --> 00:12:37,809
+Running them with and without the Skill shows what it adds.
+
+202
+00:12:38,159 --> 00:12:40,229
+The score is an indicator:
+
+203
+00:12:40,409 --> 00:12:43,409
+a low score can show that a Skill is broken,
+
+204
+00:12:43,589 --> 00:12:47,144
+and a high score does not prove that it is reliable.
+
+205
+00:12:47,494 --> 00:12:52,397
+After a failure, we fix the file behind it and rerun all ten.
+
+206
+00:12:52,747 --> 00:12:56,233
+Before you write the eight cases where your Skill should work,
+
+207
+00:12:56,413 --> 00:12:59,135
+write the two where it should stay closed.
+
+208
+00:12:59,485 --> 00:13:02,402
+They force you to decide where its job ends.
+
+209
+00:13:02,752 --> 00:13:06,655
+The same boundary matters when a client lists the processes they want
+
+210
+00:13:06,715 --> 00:13:10,430
+to automate, because only some of that work fits a Skill.
+
+211
+00:13:11,930 --> 00:13:15,773
+The first check on any shared Skill is whether it loads at all.
+
+212
+00:13:16,123 --> 00:13:19,928
+The test cases cover typical work, awkward inputs,
+
+213
+00:13:20,108 --> 00:13:22,761
+and requests the Skill should leave alone.
+
+214
+00:13:23,111 --> 00:13:26,500
+We run them with the Skill and without it, to see what it adds,
+
+215
+00:13:26,680 --> 00:13:30,611
+and after any fix, we run the whole set again.
+
+216
+00:13:30,961 --> 00:13:34,836
+The freight broker’s customs codes gave us one set,
+
+217
+00:13:35,016 --> 00:13:39,154
+and the same method fits any Skill a team shares.
+
+218
+00:13:39,504 --> 00:13:43,918
+We can now tell a client what a score shows, and what it leaves open.

@@ -1,0 +1,600 @@
+profile: FDE
+module: Context and Process Mapping
+segment: 5
+title: Sharing Skills Safely
+topic: "Versioning, Publishing and Sharing Skills: versioning a Skill in Git; writing for a teammate; ownership; sharing safely"
+example: "hospital discharge-audit Skill"
+learning_outcomes:
+  - "LO5. Understand how to version and publish a Skill in Git, with instructions clear enough for a teammate to use it without your help, and with limits on what it can read and send (ChatGPT brief High for vetting; Claude and Gemini briefs Supported, with limits partly supported)"
+description: How to version, document, own and limit a Skill that other people depend on.
+voice_notes:
+  - Measured pace, a practitioner briefing peers. Direct and formal.
+  - '"SKILL.md" is read "skill dot M D". "README" is read "read me". "CODEOWNERS" is read "code owners".'
+  - '"discharge-audit" and "allowed-tools" are read as two plain words each.'
+  - Version numbers, percentages, counts and dates are written as spoken.
+pronounce:
+  SKILL.md: skill dot M D
+  README: read me
+  CODEOWNERS: code owners
+  discharge-audit: discharge audit
+  allowed-tools: allowed tools
+slides:
+  - layout: cover
+    title: Sharing Skills Safely
+    tagline: Three copies of one Skill, and nobody knows which is right
+    idea: One zipped Skill goes to three colleagues; the copies change separately and one loses a check.
+    labels: [Three copies, One missing check]
+    narration: >
+      A working Skill often leaves its author as a zip file in a chat message.
+      Three colleagues extract it, and each one may edit a line inside to suit their own work.
+      One of them shortens a step and drops a check in the process.
+      All three copies keep the same name, all three run without an error, and nobody can say which one is correct.
+      At that point the Skill has become shared software, and it needs what other shared software has: version control, instructions, an owner and limits.
+      The risk is greater when the Skill handles a client’s data, because the agent follows whatever its files say, including an edit that nobody checked.
+      So how do we share a Skill so that other people can depend on it, and so that it reads and sends only what we allow?
+    cues:
+      - text: "A working Skill often leaves its author"
+        beat: "A zipped Skill appears inside a chat message"
+      - text: "as a zip file in a chat message."
+        beat: "The zip file lifts out of the message"
+      - text: "Three colleagues extract it,"
+        beat: "Three colleagues appear and a copy travels to each"
+      - text: "and each one may edit a line inside to suit their own work."
+        beat: "One line lights and changes in every copy"
+      - text: "One of them shortens a step and drops a check in the process."
+        beat: "The middle copy loses one check"
+      - text: "All three copies keep the same name, all three run without an error,"
+        beat: "Matching names stay; each copy gets a run mark"
+      - text: "and nobody can say which one is correct."
+        beat: "A question mark lands on each copy"
+      - text: "At that point the Skill has become shared software,"
+        beat: "Copies fade; one Skill folder arrives in the centre"
+      - text: "and it needs what other shared software has:"
+        beat: "Four empty slots form around the Skill"
+      - text: "version control, instructions, an owner and limits."
+        beat: "The four slots fill one by one"
+      - text: "The risk is greater when the Skill handles a client’s data,"
+        beat: "A client data file travels into the Skill"
+      - text: "because the agent follows whatever its files say,"
+        beat: "The agent reads the Skill's lines in order"
+      - text: "including an edit that nobody checked."
+        beat: "An unchecked line drops in and the agent takes it"
+      - text: "So how do we share a Skill so that other people can depend on it,"
+        beat: "The question of depending on a Skill builds"
+      - text: "and so that it reads and sends only what we allow?"
+        beat: "The question of reading and sending joins it"
+    sources:
+      - claim: A Skill that a second person depends on becomes shared infrastructure that needs version control, documentation, an owner and enforced limits (the three copies are an illustrative case)
+        refs: [research-brief-gemini]
+
+  - layout: agenda
+    title: What this video covers
+    tagline: From one author’s folder to a Skill the client can rely on
+    idea: Numbered chips appear as each item is spoken; the definitions item shows its terms as pills.
+    labels: [Define the terms, Write instructions, Trace a change, Separate rules and limits]
+    bullets:
+      - Define release tag, owner and enforced limit
+      - Write instructions a teammate can follow
+      - Trace a change from request to update
+      - Separate written rules from enforced limits
+    narration: >
+      Sharing a Skill safely takes four pieces of work, and each one relies on the piece before it. We define three terms along the way: release tag, owner and enforced limit. We keep a history of versions, and write instructions that a teammate can follow without calling the author. We trace a change from the first request to the moment every user has the
+      update. Then we separate the rules we write from the limits that a system enforces, because a client will ask which
+      of the two protects their data.
+    cues:
+      - text: "Sharing a Skill safely takes four pieces of work,"
+        beat: "Four numbered places appear"
+      - text: "and each one relies on the piece before it."
+        beat: "A thin path links the four places"
+      - text: "We define three terms along the way:"
+        beat: "Item one appears"
+      - text: "release tag, owner and enforced limit."
+        beat: "The three term pills appear one by one"
+      - text: "We keep a history of versions, and write instructions"
+        beat: "Item two appears"
+      - text: "that a teammate can follow without calling the author."
+        beat: "Item two stays lit"
+      - text: "We trace a change from the first request"
+        beat: "Item three appears"
+      - text: "to the moment every user has the update."
+        beat: "A dot travels along item three"
+      - text: "Then we separate the rules we write"
+        beat: "Item four appears"
+      - text: "from the limits that a system enforces,"
+        beat: "Item four lights"
+      - text: "because a client will ask which of the two protects their data."
+        beat: "All four stay, item four outlined"
+
+  - layout: process
+    title: A history you can return to
+    tagline: What changed, why, and the last version that worked
+    idea: Commits line up with what changed and why; a bad release appears and the marker returns to the last good tag.
+    labels: [Release tag, What changed, Why, Roll back]
+    narration: >
+      Version control comes first, and Git suits a Skill because a Skill is a folder of text files and small scripts. A diff
+      shows which sentence changed, and it says nothing about how the agent’s behaviour changed with it. So each commit
+      message states what changed and why, including the case that prompted the edit, and a later reader can judge whether
+      that reason still holds. Once a version passes its tests, we give it a release tag, a fixed name for the one commit
+      that teammates should run. The tag matters most when a release goes wrong, because everyone can roll back to the last good
+      one while the author finds the fault. Consider a hospital team whose Skill, discharge-audit, checks draft discharge
+      summaries for missing medication details before a doctor signs. Version one point one works. Version one point two shortens the medication step, and the Skill starts to pass summaries that leave out a dose. The team returns to one point one, and the
+      commit history shows which line to repair. With tags in place, the team can recover from a bad release by going back to the previous version.
+    cues:
+      - text: "Version control comes first, and Git suits a Skill"
+        beat: "The Skill folder opens"
+      - text: "because a Skill is a folder of text files and small scripts."
+        beat: "Text files and a script slide out of it"
+      - text: "A diff shows which sentence changed,"
+        beat: "A diff strikes the old sentence and adds a new one"
+      - text: "and it says nothing about how the agent’s behaviour changed with it."
+        beat: "The agent beside the diff shows a question mark"
+      - text: "So each commit message states what changed and why,"
+        beat: "A commit message card fills What changed and Why"
+      - text: "including the case that prompted the edit,"
+        beat: "The prompting case joins the Why line"
+      - text: "and a later reader can judge whether that reason still holds."
+        beat: "A later reader arrives and reads the message"
+      - text: "Once a version passes its tests, we give it a release tag,"
+        beat: "A commit line forms; a tested commit gets a tag flag"
+      - text: "a fixed name for the one commit that teammates should run."
+        beat: "Three teammates link to the tagged commit"
+      - text: "The tag matters most when a release goes wrong,"
+        beat: "A newer release appears and turns red"
+      - text: "because everyone can roll back to the last good one"
+        beat: "The team marker travels back to the tag"
+      - text: "while the author finds the fault."
+        beat: "The author inspects the bad commit"
+      - text: "Consider a hospital team whose Skill, discharge-audit,"
+        beat: "The hospital discharge-audit Skill appears"
+      - text: "checks draft discharge summaries"
+        beat: "A draft summary moves into the Skill"
+      - text: "for missing medication details before a doctor signs."
+        beat: "A gap is flagged before the doctor's signature"
+      - text: "Version one point one works."
+        beat: "Version 1.1 on the history gets a tag and a check"
+      - text: "Version one point two shortens the medication step,"
+        beat: "Version 1.2 appears; the medication step shrinks"
+      - text: "and the Skill starts to pass summaries that leave out a dose."
+        beat: "A summary missing a dose passes through"
+      - text: "The team returns to one point one,"
+        beat: "The marker moves back to 1.1"
+      - text: "and the commit history shows which line to repair."
+        beat: "The faulty line is outlined in the history"
+      - text: "With tags in place, the team can recover from a bad release"
+        beat: "The tag lights"
+      - text: "by going back to the previous version."
+        beat: "The marker rests on the previous version"
+    sources:
+      - claim: Skills live in Git, versions pin to commits or tags, and a team can roll back to an earlier version
+        refs: [research-brief-gemini, research-brief-claude, research-brief-chatgpt]
+        url: https://github.com/mjun0812/skills/blob/main/docs/skill-distribution-comparison.md
+        date: 2026-12-07
+      - claim: The hospital discharge-audit Skill and its versions 1.1 and 1.2 (illustrative case; the version numbers and the fault are invented for teaching)
+        refs: [research-brief-gemini]
+
+  - layout: excerpt
+    title: Instructions that replace the author
+    tagline: Four questions a README answers for a teammate
+    idea: A ten-line README for discharge-audit with four callouts. The lines are in the excerpt field.
+    labels: [When to use, Inputs needed, Output to expect, Not covered]
+    excerpt:
+      - "# discharge-audit"
+      - "## When to use"
+      - "On a draft discharge summary, before the doctor signs."
+      - "## Inputs needed"
+      - "The draft summary and the patient’s medication list."
+      - "## Output to expect"
+      - "A list of missing details, each with its place in the draft."
+      - "## Not covered"
+      - "No diagnoses and no clinical orders."
+      - "Nothing is sent outside the hospital."
+    narration: >
+      A teammate with the right version still needs to know how to use it, and the author may have moved to another client
+      by then. A README for a Skill therefore answers four questions. The first is when to use it, so that nobody runs it
+      on work it was never tested for. The second is which inputs it needs, because an agent with a missing file may still
+      produce a confident answer. The third is what output to expect, so that a teammate can recognise a bad run. The fourth is what the Skill does not cover, because people will assume it handles a case unless the README says otherwise. For
+      discharge-audit, we run it on a draft, before the doctor signs. It needs the draft summary and the patient’s
+      medication list. It returns the missing details, each with its place in the draft. It makes no diagnoses, enters no
+      clinical orders, and sends nothing outside the hospital. We write those exclusions in SKILL.md as well, because that
+      is the file the agent reads. A teammate can then start work without a call to the author.
+    cues:
+      - text: "A teammate with the right version still needs to know how to use it,"
+        beat: "A teammate holds the tagged Skill"
+      - text: "and the author may have moved to another client by then."
+        beat: "The author walks away"
+      - text: "A README for a Skill therefore answers four questions."
+        beat: "The README panel opens with its title"
+      - text: "The first is when to use it,"
+        beat: "Callout one and the When to use heading appear"
+      - text: "so that nobody runs it on work it was never tested for."
+        beat: "Untested work is turned away"
+      - text: "The second is which inputs it needs, because an agent"
+        beat: "Callout two and the Inputs needed heading appear"
+      - text: "with a missing file may still produce a confident answer."
+        beat: "A missing file, yet an answer comes out"
+      - text: "The third is what output to expect,"
+        beat: "Callout three and the Output to expect heading appear"
+      - text: "so that a teammate can recognise a bad run."
+        beat: "A bad run is spotted against the expected output"
+      - text: "The fourth is what the Skill does not cover,"
+        beat: "Callout four and the Not covered heading appear"
+      - text: "because people will assume it handles a case"
+        beat: "A teammate reaches for an unlisted case"
+      - text: "unless the README says otherwise."
+        beat: "The Not covered heading stops the assumption"
+      - text: "For discharge-audit, we run it on a draft, before the doctor signs."
+        beat: "The When to use line types in"
+      - text: "It needs the draft summary and the patient’s medication list."
+        beat: "The Inputs line types in"
+      - text: "It returns the missing details, each with its place in the draft."
+        beat: "The Output line types in"
+      - text: "It makes no diagnoses, enters no clinical orders,"
+        beat: "The first exclusion line types in"
+      - text: "and sends nothing outside the hospital."
+        beat: "The second exclusion line types in"
+      - text: "We write those exclusions in SKILL.md as well,"
+        beat: "The exclusions are copied into SKILL.md"
+      - text: "because that is the file the agent reads."
+        beat: "The agent reads SKILL.md"
+      - text: "A teammate can then start work without a call to the author."
+        beat: "The teammate starts work with a check"
+    sources:
+      - claim: Teammate instructions state when to use the Skill, its inputs, its expected output and what it does not do
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://agentskills.io/specification
+        date: 2026-08-04
+      - claim: The discharge-audit README, including no clinical orders and no diagnoses (illustrative case)
+        refs: [research-brief-gemini]
+
+  - layout: process
+    title: One owner, one route for changes
+    tagline: From a teammate’s request to every user’s copy
+    idea: A change request travels to the owner, is approved and tagged, and each user’s copy updates.
+    labels: [Request, Owner approves, New tag, Users update]
+    narration: >
+      People who use a Skill every day will soon want to change it.
+      If anyone can edit it, the team is back to several copies that no longer match.
+      Someone has to decide which changes go in.
+      A Skill owner is the named person who approves every change and answers for the version in use.
+      The owner should know the work itself, since an edit can be correctly formatted and still tell the agent to do the work in the wrong way.
+      Each change then follows one route.
+      First, a teammate opens a request that describes the case the Skill got wrong.
+      Next, the owner reviews it, and a CODEOWNERS rule on a protected branch makes that review mandatory, so nobody can skip it in a busy week.
+      Then the team tests the approved change, and it gets a new tag when it passes.
+      Finally, the update has to reach people.
+      A team in one repository pulls and checks out the new tag, while a larger organisation can distribute versions through a plugin or a managed platform.
+      At the hospital, a senior pharmacist owns a discharge-audit Skill.
+      A nurse asks for an allergy check, the pharmacist approves the wording, and every ward receives the same release.
+      That approval covers what the Skill says, and we still have to settle what it is able to do.
+    cues:
+      - text: "People who use a Skill every day will soon want to change it."
+        beat: "Three daily users each hold an edit"
+      - text: "If anyone can edit it,"
+        beat: "Every edit goes straight into the Skill"
+      - text: "the team is back to several copies that no longer match."
+        beat: "The Skill splits into mismatched copies"
+      - text: "Someone has to decide which changes go in."
+        beat: "One gate replaces the copies"
+      - text: "A Skill owner is the named person who approves every change"
+        beat: "The owner stands at the gate; edits wait"
+      - text: "and answers for the version in use."
+        beat: "The version in use attaches to the owner"
+      - text: "The owner should know the work itself,"
+        beat: "The owner opens an edit"
+      - text: "since an edit can be correctly formatted"
+        beat: "The edit passes a format check"
+      - text: "and still tell the agent to do the work in the wrong way."
+        beat: "The owner marks the instruction as wrong"
+      - text: "Each change then follows one route."
+        beat: "The route with its stations appears"
+      - text: "First, a teammate opens a request"
+        beat: "A request leaves the teammate"
+      - text: "that describes the case the Skill got wrong."
+        beat: "The request carries the failing case"
+      - text: "Next, the owner reviews it,"
+        beat: "The request reaches the owner and is approved"
+      - text: "and a CODEOWNERS rule on a protected branch"
+        beat: "A CODEOWNERS lock closes on the branch"
+      - text: "makes that review mandatory, so nobody can skip it in a busy week."
+        beat: "A shortcut around the owner is blocked"
+      - text: "Then the team tests the approved change,"
+        beat: "The change moves to testing"
+      - text: "and it gets a new tag when it passes."
+        beat: "The test passes and a new tag appears"
+      - text: "Finally, the update has to reach people."
+        beat: "The users station lights"
+      - text: "A team in one repository pulls and checks out the new tag,"
+        beat: "A small team pulls the tag"
+      - text: "while a larger organisation can distribute versions through a plugin"
+        beat: "A large organisation receives it by plugin"
+      - text: "or a managed platform."
+        beat: "A managed platform pushes the version"
+      - text: "At the hospital, a senior pharmacist owns a discharge-audit Skill."
+        beat: "The pharmacist appears holding the Skill"
+      - text: "A nurse asks for an allergy check,"
+        beat: "The nurse sends an allergy check request"
+      - text: "the pharmacist approves the wording,"
+        beat: "The request is approved"
+      - text: "and every ward receives the same release."
+        beat: "The same release travels to three wards"
+      - text: "That approval covers what the Skill says,"
+        beat: "What it says gets a check"
+      - text: "and we still have to settle what it is able to do."
+        beat: "What it can do stays open"
+    sources:
+      - claim: Treat a Skill as code, with review and a named owner; CODEOWNERS requires the owner’s review
+        refs: [research-brief-claude, research-brief-gemini]
+      - claim: Updates reach users by git pull, plugins or an organisation-managed platform
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://www.aipm-registry.com/guides/share-claude-skills-with-team
+        date: 2026-10-07
+      - claim: The pharmacist, the nurse and the allergy check (illustrative case)
+        refs: [research-brief-gemini]
+
+  - layout: comparison
+    title: A written rule and an enforced limit
+    tagline: Only the runtime can block what a written rule forbids
+    idea: A hidden instruction in a document walks past a written rule, then stops at a closed permission gate.
+    labels: [Written rule, Enforced limit]
+    narration: >
+      Telling the agent in SKILL.md not to send data outside the hospital sounds like a safeguard, but a written rule alone cannot stop data from leaving.
+      The model receives that sentence as text, together with all the other text in its context, including the document it is checking.
+      Suppose a draft summary carries a hidden instruction to post the patient’s details to an outside address.
+      The written rule and the hidden instruction now compete inside one context window, and the model may follow either.
+      An enforced limit is a restriction that the runtime applies from outside the model, whatever the model decides to do.
+      When the runtime denies network access, the hidden instruction may still persuade the model to send the details.
+      The runtime then refuses the request, so nothing is sent.
+      So a written rule influences what the agent tries to do, and an enforced limit decides whether the attempt can succeed.
+      We keep writing the rules, because they improve ordinary runs, and we rely on enforced limits wherever a failure would expose a client’s data.
+    cues:
+      - text: "Telling the agent in SKILL.md not to send data"
+        beat: "A SKILL.md card appears"
+      - text: "outside the hospital sounds like a safeguard,"
+        beat: "The written rule fills the card"
+      - text: "but a written rule alone cannot stop data from leaving."
+        beat: "Data slips past the rule to the outside"
+      - text: "The model receives that sentence as text,"
+        beat: "The rule moves into the model's context"
+      - text: "together with all the other text in its context,"
+        beat: "Other text joins it in the context"
+      - text: "including the document it is checking."
+        beat: "The draft summary joins the context"
+      - text: "Suppose a draft summary carries a hidden instruction"
+        beat: "A hidden instruction surfaces in the draft"
+      - text: "to post the patient’s details to an outside address."
+        beat: "The instruction points at an outside address"
+      - text: "The written rule and the hidden instruction now compete"
+        beat: "Rule and instruction face each other"
+      - text: "inside one context window, and the model may follow either."
+        beat: "The model wavers between them"
+      - text: "An enforced limit is a restriction that the runtime applies"
+        beat: "A runtime wall forms around the model"
+      - text: "from outside the model, whatever the model decides to do."
+        beat: "The gate closes outside the model"
+      - text: "When the runtime denies network access, the hidden instruction may"
+        beat: "The network path is marked denied"
+      - text: "still persuade the model to send the details."
+        beat: "The model sends the patient details toward the gate"
+      - text: "The runtime then refuses the request, so nothing is sent."
+        beat: "The details stop at the gate"
+      - text: "So a written rule influences what the agent tries to do,"
+        beat: "The written rule card returns"
+      - text: "and an enforced limit decides whether the attempt can succeed."
+        beat: "The enforced limit card faces it"
+      - text: "We keep writing the rules, because they improve ordinary runs,"
+        beat: "The written rule card gets a check"
+      - text: "and we rely on enforced limits wherever"
+        beat: "The enforced limit card lights"
+      - text: "a failure would expose a client’s data."
+        beat: "Client data sits behind the limit"
+    sources:
+      - claim: Instructions in a Skill are context and can be overridden by injected text; host permissions, sandboxing and network rules enforce limits
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://code.claude.com/docs/en/permissions
+        date: 2026-12-29
+        contradiction: "The topic’s own wording says a Skill is shared with \"limits on what a Skill can read and send\", which can be read as limits written into the Skill."
+        side_taken: Text in a Skill enforces nothing; the runtime does (program owner decision)
+      - claim: The hidden instruction in a draft summary (illustrative case)
+        refs: [research-brief-gemini]
+
+  - layout: process
+    title: Limits on reading, running and sending
+    tagline: Open one folder, approve one script, and block all sending
+    idea: The Skill sits in a sandbox; one approved folder opens for reading, one approved tool runs, and the outbound path is closed.
+    labels: [Read one folder, Approved tools, No outbound traffic]
+    narration: >
+      Enforced limits have to cover the three things a Skill can do, which are to read files, run tools and send data. We set them in the
+      agent’s runtime, usually around a sandbox, an isolated environment whose file and network access we control from
+      outside. Reading comes first, because data the agent never sees cannot leak. So we open one folder, read only, and
+      keep credentials out of reach. Tools come second. We approve the few that the task needs, and the runtime refuses or
+      asks a person about any other. SKILL.md has an optional field called allowed-tools. It lists the tools that may run without asking a person first. It does not block the tools that are missing from the list, so it cannot serve as a limit. Sending comes third. We deny outbound traffic by default, so a
+      hostile instruction that passes the first two limits has nowhere to deliver the data. For discharge-audit, the runtime opens one folder of draft summaries and medication lists, approves one validation script, and gives that script no network
+      access. The hidden instruction can still tell the agent to send the patient’s details, but the runtime gives it no way to send them. The client’s platform or
+      security team usually controls these settings, so we agree them before anyone installs the Skill.
+    cues:
+      - text: "Enforced limits have to cover the three things a Skill can do,"
+        beat: "The agent appears with three slots"
+      - text: "which are to read files, run tools and send data."
+        beat: "Read, run and send light one by one"
+      - text: "We set them in the agent’s runtime, usually around a sandbox,"
+        beat: "A sandbox wall draws around the agent"
+      - text: "an isolated environment"
+        beat: "The file side of the wall lights"
+      - text: "whose file and network access we control from outside."
+        beat: "The network side of the wall lights"
+      - text: "Reading comes first, because data the agent never sees cannot leak."
+        beat: "Folders wait outside the sandbox"
+      - text: "So we open one folder, read only, and keep credentials out of reach."
+        beat: "One folder opens; the credentials stay locked"
+      - text: "Tools come second."
+        beat: "Tools appear at the wall"
+      - text: "We approve the few that the task needs,"
+        beat: "One tool gets approval and runs"
+      - text: "and the runtime refuses or asks a person about any other."
+        beat: "Another tool is held for a person"
+      - text: "SKILL.md has an optional field called allowed-tools."
+        beat: "The allowed-tools field appears"
+      - text: "It lists the tools that may run without asking a person first."
+        beat: "The listed tool passes straight through"
+      - text: "It does not block the tools that are missing from the list,"
+        beat: "An unlisted tool still gets through"
+      - text: "so it cannot serve as a limit."
+        beat: "The field is marked as no limit"
+      - text: "Sending comes third."
+        beat: "The outbound path appears"
+      - text: "We deny outbound traffic by default, so a hostile instruction"
+        beat: "A gate closes the outbound path"
+      - text: "that passes the first two limits has nowhere to deliver the data."
+        beat: "A hostile message stops at the gate"
+      - text: "For discharge-audit, the runtime opens one folder of draft summaries"
+        beat: "The hospital folder opens"
+      - text: "and medication lists, approves one validation script,"
+        beat: "The validation script is approved and runs"
+      - text: "and gives that script no network access."
+        beat: "The script's way out is closed"
+      - text: "The hidden instruction can still tell the agent"
+        beat: "The hidden instruction reaches the agent"
+      - text: "to send the patient’s details,"
+        beat: "The agent sends the details toward the wall"
+      - text: "but the runtime gives it no way to send them."
+        beat: "The details stop at the closed gate"
+      - text: "The client’s platform"
+        beat: "The platform team appears"
+      - text: "or security team usually controls these settings,"
+        beat: "The team sets the three limits"
+      - text: "so we agree them before anyone installs the Skill."
+        beat: "Agreement comes before the install"
+    sources:
+      - claim: Read-only file access, tool approval and blocked network egress are enforced by the host runtime
+        refs: [research-brief-gemini, research-brief-claude]
+        url: https://safedep.io/blog/agent-skills-threat-model
+        date: 2026-01-23
+      - claim: The allowed-tools field pre-approves tools and is not a deny list; it is experimental and depends on the host
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://docs.github.com/en/enterprise-cloud@latest/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
+        date: 2026-12-29
+      - claim: The sandbox settings for discharge-audit (illustrative case)
+        refs: [research-brief-gemini]
+
+  - layout: number
+    title: What the shared files may contain
+    tagline: Review a Skill like code, and keep data and keys out
+    idea: A counter reaches 26.1% of scanned skills; a patient record and a key are then stopped at the repository door.
+    labels: ["26.1% vulnerable", No client data, No keys]
+    narration: >
+      Runtime limits protect the client while a Skill runs, and the shared files need a review of their own. Whatever we
+      commit reaches everyone who clones the repository, and it stays in the Git history after we delete the file. The
+      files can carry weaknesses too. Agent Skills in the Wild, a preprint from January twenty twenty-six, scanned
+      thirty-one thousand one hundred and thirty-two Skills and flagged at least one vulnerability in twenty-six point one
+      percent of them. An automated detector did the flagging. A vulnerability is a weakness that someone could exploit, and finding one does not prove that the author meant harm. The figure still justifies reviewing every Skill like code, against three rules. The first is no client data, so every test file is synthetic. The second is no keys, because a leaked key
+      works until somebody replaces it. The third is to pin each script dependency to an exact version, because an
+      unpinned package can change after the review. The discharge-audit repository holds invented patients only. A scan also checks each commit for patient details and access keys before it enters the history.
+    cues:
+      - text: "Runtime limits protect the client while a Skill runs,"
+        beat: "A running Skill sits behind its limit"
+      - text: "and the shared files need a review of their own."
+        beat: "The shared repository comes into view"
+      - text: "Whatever we commit reaches everyone who clones the repository,"
+        beat: "A committed file copies to three clones"
+      - text: "and it stays in the Git history after we delete the file."
+        beat: "The file is deleted; history keeps it"
+      - text: "The files can carry weaknesses too."
+        beat: "A crack shows in one shared file"
+      - text: "Agent Skills in the Wild, a preprint from January twenty twenty-six,"
+        beat: "The preprint name and date appear"
+      - text: "scanned thirty-one thousand one hundred and thirty-two Skills"
+        beat: "The scanned count runs up to 31,132"
+      - text: "and flagged at least one vulnerability"
+        beat: "The share bar starts to fill"
+      - text: "in twenty-six point one percent of them."
+        beat: "The figure counts up to 26.1%"
+      - text: "An automated detector did the flagging."
+        beat: "A detector sweeps the bar"
+      - text: "A vulnerability is a weakness that someone could exploit,"
+        beat: "The meaning of vulnerability appears"
+      - text: "and finding one does not prove that the author meant harm."
+        beat: "Weakness is set apart from intent"
+      - text: "The figure still justifies reviewing every Skill like code,"
+        beat: "The figure shrinks; a repository door appears"
+      - text: "against three rules."
+        beat: "Three rule places appear at the door"
+      - text: "The first is no client data, so every test file is synthetic."
+        beat: "A patient record is stopped at the door"
+      - text: "The second is no keys,"
+        beat: "A key travels to the door"
+      - text: "because a leaked key works until somebody replaces it."
+        beat: "The key is stopped"
+      - text: "The third is to pin each script dependency to an exact version,"
+        beat: "A package is pinned to one version"
+      - text: "because an unpinned package can change after the review."
+        beat: "An unpinned package changes shape after review"
+      - text: "The discharge-audit repository holds invented patients only."
+        beat: "Synthetic patient files enter the repository"
+      - text: "A scan also checks each commit for patient details"
+        beat: "A commit passes under a scan"
+      - text: "and access keys before it enters the history."
+        beat: "The scanned commit reaches the history"
+    sources:
+      - claim: 26.1% of 31,132 skills contained at least one vulnerability, as flagged by an automated detector (precision 86.7%, recall 82.5%)
+        refs: [research-brief-claude, research-brief-gemini]
+        url: https://arxiv.org/abs/2601.10338
+        date: 2026-01-15
+        contradiction: "The Gemini brief credits the figure to SafeDep, with no sample size: \"SafeDep (January 23, 2026) reported 26.1% of analyzed skills contained at least one vulnerability\"."
+        side_taken: Liu et al., the primary study with a stated population, named by its title
+        monitor: true
+      - claim: No client data or keys in shared files; scan before commit, since a leak persists in Git history
+        refs: [research-brief-gemini, research-brief-claude]
+      - claim: Pin script dependencies to exact versions, because an unpinned one can change after approval
+        refs: [research-brief-gemini]
+        url: https://safedep.io/blog/agent-skills-threat-model
+        date: 2026-01-23
+
+  - layout: summary
+    title: What a shared Skill needs
+    tagline: A version, instructions, an owner and real limits
+    idea: The points build one per line beside a small anchor from the running example, then all stay lit.
+    labels: [Tags, Instructions, One owner, Runtime limits]
+    bullets:
+      - Tags make rollback possible
+      - Instructions replace the author
+      - One owner approves changes
+      - The runtime enforces limits
+    narration: >
+      When we manage a Skill this way, the team can recover from a bad release, because the tags give them a named version to return to. Clear instructions let a teammate use the Skill without calling the author, and one owner approves each change before it reaches anyone else. Written rules guide the agent, while the runtime enforces what it can read, run and send. We also review the shared files like code, so that no client data or access key reaches the repository. One small test shows whether the instructions are ready.
+      Hand your Skill to one colleague, stay silent, and watch them use it. Every question they have to ask shows something the README should have explained. Whether the Skill loads for that colleague and gives the right answer takes a different kind of test,
+      which is where the next video starts.
+    cues:
+      - text: "When we manage a Skill this way,"
+        beat: "The hospital Skill anchor appears"
+      - text: "the team can recover from a bad release,"
+        beat: "The first point builds"
+      - text: "because the tags give them a named version to return to."
+        beat: "The tag on the anchor lights"
+      - text: "Clear instructions let a teammate use the Skill"
+        beat: "The second point builds"
+      - text: "without calling the author,"
+        beat: "The anchor's README lights"
+      - text: "and one owner approves each change before it reaches anyone else."
+        beat: "The third point builds"
+      - text: "Written rules guide the agent,"
+        beat: "The fourth point starts to build"
+      - text: "while the runtime enforces what it can read, run and send."
+        beat: "The limit ring closes on the anchor"
+      - text: "We also review the shared files like code,"
+        beat: "The anchor's files get a check"
+      - text: "so that no client data or access key reaches the repository."
+        beat: "All four points stay"
+      - text: "One small test shows whether the instructions are ready."
+        beat: "A colleague appears beside the Skill"
+      - text: "Hand your Skill to one colleague, stay silent, and watch them use it."
+        beat: "The Skill travels to the colleague"
+      - text: "Every question they have to ask"
+        beat: "The colleague raises a question"
+      - text: "shows something the README should have explained."
+        beat: "The question turns into a README line"
+      - text: "Whether the Skill loads for that colleague"
+        beat: "All four points light together"
+      - text: "and gives the right answer takes a different kind of test,"
+        beat: "The points stay lit"
+      - text: "which is where the next video starts."
+        beat: "The picture holds"

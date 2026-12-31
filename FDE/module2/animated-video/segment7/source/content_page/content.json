@@ -1,0 +1,73 @@
+{
+  "lead": "A language model will attempt any process a client lists, and only some of that work suits a Skill. This page shows how to recognise a good fit, and works out the cost per task for a legal team that reviews supplier contracts.",
+  "outcomes": "identify processes that a model can finish in a single run, and weigh build against buy and the cost per task against doing the work by hand.",
+  "reading_time": "about 6 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Work That Fits Skills",
+      "sub": "Some processes finish in a single run, and others cannot",
+      "caption": "The two questions for every process on the client’s list: does it fit, and does it pay?",
+      "html": "<ul><li><b>One-shot execution</b> is the property that separates the candidates. It asks whether a single run can carry the work to its end.</li><li><b>A Skill on the wrong process</b> makes errors that nobody catches.</li><li><b>A workflow for a simple drafting task</b> takes engineering time the task may never repay.</li><li><b>A good fit can still lose money.</b> A process that suits a Skill can cost more to review than it saves.</li></ul><div class=\"panel\"><div class=\"t\">Settle fit before cost</div><p>The price of a run means little if the process should never have been a Skill.</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "One example or one run",
+      "sub": "Two similar names for two different properties",
+      "caption": "The first check: is everything the run needs available when it starts?",
+      "html": "<table><tr><th></th><th>One-shot prompting</th><th>One-shot execution</th></tr><tr><td>What it describes</td><td>What goes into a prompt</td><td>How the work flows</td></tr><tr><td>What it means</td><td>Exactly one worked example for the model to imitate</td><td>A single run takes the input to a finished output, with no approval partway and no waiting on another system</td></tr></table><ul><li><b>One run can hold several model calls.</b> The agent can load the Skill, read a reference file, run a script and draft the result.</li><li><b>A run that stops partway needs other software</b> to store the progress, resume the run later, and deal with a reply that never comes. A Skill is a folder of instructions and can do none of those things.</li></ul><div class=\"panel\"><div class=\"t\">First check on any process</div><p>Is everything the run needs available when it starts?</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "Four signs of a good fit",
+      "sub": "Three make the draft useful, and one makes it safe",
+      "caption": "The legal team’s contract review shows all four signs.",
+      "html": "<table><tr><th>Sign</th><th>Why it matters</th><th>In the legal team</th></tr><tr><td>1. Clear input and output</td><td>The agent cannot supply missing information, and a reviewer needs to know what the output should contain</td><td>A contract goes in, a list of deviations comes out</td></tr><tr><td>2. Known steps</td><td>The instructions can state what to do, and a reviewer can tell what was missed</td><td>The lawyers follow known steps</td></tr><tr><td>3. Judgment written down</td><td>A rule that stays in an expert’s head never reaches the model</td><td>The terms they will accept, written as rules</td></tr><tr><td>4. A person reviews</td><td>A model will sometimes be wrong, and someone has to own the decision</td><td>A lawyer reads every draft</td></tr></table><div class=\"panel\"><div class=\"t\">What the signs give you</div><p>The first three make the draft useful, and the fourth makes it safe to use.</p></div>"
+    },
+    {
+      "scene": 5,
+      "title": "One pattern, three kinds of work",
+      "sub": "A document, a written standard and a named reviewer",
+      "caption": "The sales version of the pattern, ending at a draft that the account lead corrects.",
+      "html": "<p>Much professional work starts with comparing one document with a known reference. Both are available at the start, so a single run can finish the comparison and return a draft.</p><table><tr><th>Field</th><th>Document</th><th>Reference</th><th>Draft</th><th>Who decides</th></tr><tr><td>Insurance</td><td>A claim</td><td>A checklist</td><td>Items met and missing</td><td>An adjuster</td></tr><tr><td>Legal</td><td>A contract</td><td>The clause standard</td><td>Deviations, each with its page</td><td>A lawyer</td></tr><tr><td>Sales</td><td>A buyer’s requirements</td><td>Approved past proposals</td><td>A first draft proposal</td><td>An account lead</td></tr></table><div class=\"panel\"><div class=\"t\">Every run ends at a draft</div><p>Paying the claim, signing the contract or submitting the proposal is a separate step, and it stays with a person.</p></div>"
+    },
+    {
+      "scene": 6,
+      "title": "Three signs of a poor fit",
+      "sub": "Work that needs a guarantee belongs in a fixed workflow",
+      "caption": "The review stays in the Skill. The approval goes to a lawyer, and the updates go to a workflow.",
+      "html": "<p>A process is a poor fit when it needs a guarantee that a model run cannot give.</p><ol><li><b>An output nobody checks.</b> Without a reviewer an error gets through, and the more tasks the process handles, the more damage the errors do.</li><li><b>Steps that must run identically every time.</b> A model interprets its instructions on each run, so a step that allows no variation belongs in code.</li><li><b>Work that spans many systems.</b> Any update can fail halfway, and something has to retry it or undo it.</li></ol><div class=\"panel\"><div class=\"t\">Where that work belongs</div><p>A deterministic workflow, where code fixes the order of the steps and enforces the checks. If the legal team’s Skill also approved contracts and updated payments, no lawyer would see the draft before it became a commitment.</p></div>"
+    },
+    {
+      "scene": 7,
+      "title": "Build or buy",
+      "sub": "Buy the standard need, build around the client’s own rules",
+      "caption": "The client owns its rules and test cases, so it can take the same standard to a new vendor.",
+      "html": "<table><tr><th></th><th>Buy</th><th>Build</th></tr><tr><td>Suits</td><td>A standard need that many organisations meet in much the same way</td><td>Work that depends on the client’s own rules</td></tr><tr><td>Why</td><td>The vendor spreads the engineering and upkeep across everyone who uses it</td><td>A general product does not contain those rules</td></tr><tr><td>In the legal team</td><td>A product to store contracts and extract their text</td><td>The review, as a Skill, with its clause standard and accepted terms</td></tr></table><div class=\"panel\"><div class=\"t\">The client should own its rules and its test cases</div><p>This holds even when a vendor runs the software. The client can then test what the vendor delivers, and change vendors without writing its standard again.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "The cost of one task",
+      "sub": "Everything spent to get one approved output",
+      "caption": "One contract by hand, and the same contract with the Skill (illustrative figures).",
+      "html": "<p>Cost per task is everything spent to get one approved output. Illustrative figures for the legal team, at $60 an hour:</p><table><tr><th>Cost</th><th>How it is worked out</th><th>Per contract</th></tr><tr><td>Review</td><td>12 minutes of a lawyer’s time</td><td>$12</td></tr><tr><td>Build</td><td>$9,000 spread over 1,800 contracts</td><td>$5</td></tr><tr><td>Upkeep</td><td>$300 a month spread over 150 contracts</td><td>$2</td></tr><tr><td>Model</td><td>5 calls for each contract and 10% retries</td><td>about 9 cents</td></tr><tr><td><b>With the Skill</b></td><td></td><td><b>about $19</b></td></tr><tr><td><b>By hand</b></td><td>40 minutes</td><td><b>$40</b></td></tr></table><div class=\"panel\"><div class=\"t\">Count more than the model</div><p>An estimate that counts only the model will always look cheap. Here the model is the smallest part.</p></div><p class=\"src\">Model price used in the video: the December 2026 list price of Claude Sonnet 5.6. Model prices change.</p>",
+      "slide_width": "81%"
+    },
+    {
+      "scene": 9,
+      "title": "Where the saving disappears",
+      "sub": "The longer the review takes, the less the Skill saves",
+      "caption": "At about 33 minutes of review, the Skill costs as much as doing the work by hand.",
+      "html": "<p>Every minute of review adds a dollar, while the model, the build and the upkeep stay at about $7 a contract.</p><table><tr><th>Review time</th><th>Saving per contract</th></tr><tr><td>12 minutes</td><td>about $21</td></tr><tr><td>20 minutes</td><td>about $13</td></tr><tr><td>about 33 minutes</td><td>none</td></tr></table><ul><li><b>Faster can still cost the same.</b> At 33 minutes the lawyer is quicker than the 40 minutes it took by hand, but the $7 of other costs use up the difference.</li><li><b>Why reviews grow long.</b> The lawyer cannot trust the draft, and reads the whole contract again to check it.</li></ul><div class=\"panel\"><div class=\"t\">Where to look for savings</div><p>A cheaper model can save at most 9 cents. One minute less review saves a dollar.</p></div>",
+      "slide_width": "96%"
+    },
+    {
+      "scene": 10,
+      "title": "What decides the fit",
+      "sub": "One run, a reviewer, and a saving we can show",
+      "caption": "The five closing points, and a reviewer being timed on one draft.",
+      "html": "<ol><li><b>One run, no pauses.</b> A process suits a Skill when one run can finish it without stopping for anyone.</li><li><b>Four signs of fit.</b> They show whether the draft will be useful and safe.</li><li><b>A reviewer is required.</b> Unchecked errors grow with every extra task.</li><li><b>Buy standard, build specific.</b> Build where the rules belong to the client.</li><li><b>Review time sets the saving.</b> It decides most of what the Skill saves on each task.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have given one draft to the person who will review it, and timed them.</span></div><div><i></i><span>You have checked the process against all four signs, and named its reviewer.</span></div><div><i></i><span>Your cost per task includes review, build, upkeep and the model.</span></div></div>"
+    }
+  ]
+}

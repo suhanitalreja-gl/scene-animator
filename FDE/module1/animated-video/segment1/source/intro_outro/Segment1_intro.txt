@@ -1,0 +1,11 @@
+INTRO: How Models Behave
+Format: speaker full screen, talking to camera. About 30 seconds (80 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A language model can return two different answers to one identical request, each stated with the same confidence. When a client is about to act on that output, the inconsistency becomes an operational risk.
+3. The approach: The behaviour follows from how models generate and process text. We cover prediction, tokens, context, reasoning, output variation and cost, applied to an illustrative case: an insurer whose claims take too long.
+
+SCRIPT (as spoken)
+Hi everyone. A language model can return two different answers to one identical request, each stated with the same confidence. When a client is about to act on that output, the inconsistency becomes an operational risk. The behaviour follows from how models generate and process text. We cover prediction, tokens, context, reasoning, output variation and cost, applied to an illustrative case: an insurer whose claims take too long.

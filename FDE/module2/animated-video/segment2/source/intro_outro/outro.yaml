@@ -1,0 +1,32 @@
+points:
+  - head: One shared version
+    body: A prompt file in a repository gives the team one version to run.
+  - head: Store only the rules
+    body: The file holds the rules, and we add each case when we run the prompt.
+  - head: Markdown for review
+    body: Plain text lets people read the prompt and Git compare its lines.
+  - head: Test for accuracy
+    body: Run the same cases in two formats on the model you will deploy.
+
+known: Supplier rows
+unknown: Any repeated prompt
+
+pronounce: {}
+
+cues:
+  - text: A prompt file gives a team one version to run,
+    show: p1
+  - text: with a history of every change.
+  - text: The file holds the standing instructions,
+    show: p2
+  - text: and we add the details of each case when we run the prompt.
+  - text: Markdown lets people read the rules and Git compare the lines,
+    show: p3
+  - text: while accuracy needs a test on the model we deploy.
+    show: p4
+  - text: We used a retailer’s supplier data as the example,
+    show: known
+  - text: and any prompt can be divided into fixed rules and case details.
+    show: unknown
+  - text: A correction made once then reaches everyone who runs the file.
+    show: output

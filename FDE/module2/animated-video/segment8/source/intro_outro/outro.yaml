@@ -1,0 +1,33 @@
+points:
+  - head: Map it as it runs
+    body: The map records steps, hand-offs, waits, checks and data sources.
+  - head: Split work from waiting
+    body: A baseline measures touch time and waiting time before any change.
+  - head: Give the target a date
+    body: A target KPI names the value to reach and when to reach it.
+  - head: Sign before building
+    body: The sponsor agrees the baseline and the target in writing.
+
+known: Connection requests
+unknown: Any slow process
+
+pronounce:
+  KPI: "K P I"
+
+cues:
+  - text: First we map the process as it runs today, hand-offs included,
+    show: p1
+  - text: and name the data source behind every step.
+  - text: The baseline separates touch time from waiting time,
+    show: p2
+  - text: because each of them needs a different remedy.
+  - text: A target KPI adds the value to reach and the date,
+    show: p3
+  - text: and the sponsor signs before anyone starts to build.
+    show: p4
+  - text: All of this came from requests for new electricity connections,
+    show: known
+  - text: and it applies to any process where work sits in a queue.
+    show: unknown
+  - text: With a signed baseline, the client can check the result.
+    show: output

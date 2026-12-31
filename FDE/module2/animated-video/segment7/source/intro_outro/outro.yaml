@@ -1,0 +1,36 @@
+module: Context and Process Mapping
+segment: 7
+video_title: Work That Fits Skills
+
+points:
+  - head: Finish in one run
+    body: A Skill suits work that one run can take from input to finished output.
+  - head: A person reviews
+    body: Someone checks every draft before anyone acts on it.
+  - head: Choose to buy or build
+    body: Buy for a common need, and build around the client’s own rules.
+  - head: Count the review time
+    body: The minutes spent checking a draft are most of its cost.
+
+known: Supplier contracts
+unknown: Any client process
+
+pronounce: {}
+
+cues:
+  - text: A process suits a Skill when a single run can finish it,
+    show: p1
+  - text: and when a person reviews every draft it produces.
+    show: p2
+  - text: We buy a product for the standard need,
+  - text: and build where the work depends on the client’s own rules.
+    show: p3
+  - text: In the cost per task, we count the review time first,
+    show: p4
+  - text: because it is the largest part.
+  - text: Supplier contracts gave us the figures,
+    show: known
+  - text: and the same checks apply to any client process.
+    show: unknown
+  - text: We can now say which ones fit and what each would save.
+    show: output

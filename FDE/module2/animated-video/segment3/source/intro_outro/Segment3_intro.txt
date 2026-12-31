@@ -1,0 +1,11 @@
+INTRO: Inside a Skill
+Format: speaker full screen, talking to camera, or the built-in voice over the video title. About 30 seconds (88 words).
+Delivery: direct and formal, a practitioner briefing colleagues. SKILL.md, if spoken, is "skill dot M D".
+
+STRUCTURE
+1. Hello: Welcome back everyone.
+2. Why it matters: An agent can read a loan agreement without knowing how a bank’s credit team checks one, and two analysts who each explain it in their own prompt can get different answers.
+3. The approach: A Skill stores the team’s method in a folder the agent opens when a task calls for it. The video covers its contents, its loading and when it is worth building.
+
+SCRIPT (as spoken)
+Welcome back everyone. An AI agent can read a loan agreement, but it does not know how a bank’s credit team checks one. When two analysts each explain that method in their own prompt, they can get two different answers about the same borrower. A “Skill” is the construct given to us by AI providers that stores the method once, in a folder the agent opens only when a task calls for it. We look at what that folder contains, how it loads, and when to build one.

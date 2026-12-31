@@ -1,0 +1,799 @@
+1
+00:00:00,500 --> 00:00:01,704
+Welcome back.
+
+2
+00:00:02,054 --> 00:00:03,498
+When a team depends on a prompt
+
+3
+00:00:03,558 --> 00:00:08,961
+that exists only in someone’s chat history or individual codebase,
+
+4
+00:00:09,141 --> 00:00:12,280
+nobody else can see when a line has changed.
+
+5
+00:00:12,630 --> 00:00:15,394
+If the output is wrong a month later,
+
+6
+00:00:15,574 --> 00:00:18,282
+nobody can trace which wording produced it.
+
+7
+00:00:18,632 --> 00:00:22,729
+A prompt file fixes that by giving the prompt one current version
+
+8
+00:00:22,789 --> 00:00:23,998
+and a history.
+
+9
+00:00:24,348 --> 00:00:27,126
+This video shows what belongs in the file,
+
+10
+00:00:27,306 --> 00:00:29,639
+why the Markdown format suits it,
+
+11
+00:00:29,819 --> 00:00:32,819
+and where a single file stops being enough.
+
+12
+00:00:33,169 --> 00:00:36,516
+Our example for this video is a clothing retailer
+
+13
+00:00:36,576 --> 00:00:39,174
+cleaning up supplier product data.
+
+14
+00:00:40,674 --> 00:00:45,156
+A prompt that works often lives in one place only,
+
+15
+00:00:45,336 --> 00:00:49,169
+the chat history or the code files of the person who wrote it.
+
+16
+00:00:49,519 --> 00:00:54,380
+A colleague needs the same result, so the text goes into a message,
+
+17
+00:00:54,560 --> 00:00:58,032
+then a shared document, then somebody’s notes.
+
+18
+00:00:58,382 --> 00:01:01,549
+Each person adjusts a line along the way.
+
+19
+00:01:01,899 --> 00:01:04,746
+Soon the team holds four near-copies,
+
+20
+00:01:04,926 --> 00:01:09,107
+and nobody can say which one produced the output the client saw.
+
+21
+00:01:09,457 --> 00:01:12,554
+The usual name for this is “Prompt Sprawl”,
+
+22
+00:01:12,734 --> 00:01:14,790
+and it is a version control problem.
+
+23
+00:01:15,140 --> 00:01:18,431
+Engineers solved it for code a long time ago,
+
+24
+00:01:18,611 --> 00:01:22,528
+and the same remedy applies here: keep the prompt in a file,
+
+25
+00:01:22,708 --> 00:01:27,416
+in a repository, where it has one current version and a history.
+
+26
+00:01:27,766 --> 00:01:30,377
+We call that a reusable prompt file.
+
+27
+00:01:30,727 --> 00:01:34,658
+Copying the text into a file is only the first step.
+
+28
+00:01:35,008 --> 00:01:38,133
+We also have to sort it, because a chat prompt mixes
+
+29
+00:01:38,193 --> 00:01:41,582
+the general method with the details of one case.
+
+30
+00:01:41,932 --> 00:01:45,043
+So what belongs in the file, what stays out of it,
+
+31
+00:01:45,223 --> 00:01:48,504
+and when does a team need more than one file?
+
+32
+00:01:50,004 --> 00:01:52,208
+Those questions depend on one another,
+
+33
+00:01:52,388 --> 00:01:55,443
+so we take them in the order a team would meet them.
+
+34
+00:01:55,793 --> 00:01:58,655
+First, we define three terms:
+
+35
+00:01:58,835 --> 00:02:02,932
+prompt file, standing instructions and run-time input.
+
+36
+00:02:03,282 --> 00:02:07,268
+Second, we separate what stays the same on every run
+
+37
+00:02:07,328 --> 00:02:09,522
+from what changes with each case,
+
+38
+00:02:09,702 --> 00:02:12,744
+because that decides what the file contains.
+
+39
+00:02:13,094 --> 00:02:16,691
+Third, we compare what Markdown does for people,
+
+40
+00:02:16,871 --> 00:02:18,718
+for models and for Git,
+
+41
+00:02:18,898 --> 00:02:21,635
+and which of its elements a prompt file needs.
+
+42
+00:02:21,985 --> 00:02:25,985
+Finally, we find where one file falls short,
+
+43
+00:02:26,165 --> 00:02:30,584
+so that we recognise the point at which a team needs more structure.
+
+44
+00:02:32,084 --> 00:02:34,899
+A prompt file, the first of those terms,
+
+45
+00:02:35,079 --> 00:02:38,148
+is a plain-text file that holds one tested prompt,
+
+46
+00:02:38,328 --> 00:02:43,717
+with its goal, context and success criteria, outside any chat.
+
+47
+00:02:44,067 --> 00:02:47,720
+Storing it in a repository allows three things
+
+48
+00:02:47,780 --> 00:02:49,919
+that a chat history does not.
+
+49
+00:02:50,269 --> 00:02:53,950
+The team can run it, because everyone starts from the same wording.
+
+50
+00:02:54,300 --> 00:02:58,286
+The team can review it, because a change arrives as a proposal
+
+51
+00:02:58,346 --> 00:03:01,304
+that a colleague reads before it takes effect.
+
+52
+00:03:01,654 --> 00:03:05,098
+And the team can improve it, because a correction made once
+
+53
+00:03:05,158 --> 00:03:08,339
+reaches the next person who runs the file.
+
+54
+00:03:08,689 --> 00:03:12,675
+A prompt file is called on demand, when its task comes up.
+
+55
+00:03:13,025 --> 00:03:18,275
+That separates it from an always-loaded file, such as AGENTS.md,
+
+56
+00:03:18,455 --> 00:03:22,011
+which enters the context at the start of every session.
+
+57
+00:03:22,361 --> 00:03:27,388
+An always-loaded file costs tokens whether or not the task needs it,
+
+58
+00:03:27,568 --> 00:03:30,791
+so we keep it to the conventions that every task shares
+
+59
+00:03:30,851 --> 00:03:35,059
+and put the instructions for one recurring task in a prompt file.
+
+60
+00:03:35,409 --> 00:03:40,090
+A prompt file is therefore shared by the whole team and does one job.
+
+61
+00:03:40,440 --> 00:03:43,226
+The next decision is which lines to put in it.
+
+62
+00:03:44,726 --> 00:03:48,402
+Every line of a prompt belongs to one of two groups,
+
+63
+00:03:48,582 --> 00:03:50,360
+and we sort them first.
+
+64
+00:03:50,710 --> 00:03:55,029
+Standing instructions are the lines that hold for every case:
+
+65
+00:03:55,209 --> 00:03:58,848
+the goal, the rules and the output format.
+
+66
+00:03:59,198 --> 00:04:02,532
+Run-time input is the material for one case,
+
+67
+00:04:02,712 --> 00:04:05,309
+supplied at the moment the prompt runs.
+
+68
+00:04:05,659 --> 00:04:10,103
+Standing instructions go in the file and run-time input stays out,
+
+69
+00:04:10,283 --> 00:04:13,908
+because a file that carries one case’s details needs an edit
+
+70
+00:04:13,968 --> 00:04:18,760
+before every run, and each edit creates another copy.
+
+71
+00:04:19,110 --> 00:04:21,318
+When the wording stays the same,
+
+72
+00:04:21,498 --> 00:04:24,332
+a different result has one of two causes.
+
+73
+00:04:24,682 --> 00:04:28,223
+Either the input changed, or the model’s behaviour did,
+
+74
+00:04:28,403 --> 00:04:32,348
+through an update or through ordinary variation between runs.
+
+75
+00:04:32,698 --> 00:04:35,739
+A file cannot remove that second cause.
+
+76
+00:04:36,089 --> 00:04:37,659
+Consider a clothing retailer
+
+77
+00:04:37,719 --> 00:04:41,219
+whose suppliers each describe products differently.
+
+78
+00:04:41,569 --> 00:04:47,722
+A file called normalize-sku.md, named after the stock keeping unit,
+
+79
+00:04:47,902 --> 00:04:52,679
+or SKU, holds the size rules and the catalogue format,
+
+80
+00:04:52,859 --> 00:04:56,123
+and each run receives new supplier rows.
+
+81
+00:04:56,473 --> 00:05:01,154
+Those rows come from outside the team, so we enclose them in tags,
+
+82
+00:05:01,334 --> 00:05:04,862
+which tell the model to treat the content as data.
+
+83
+00:05:05,212 --> 00:05:08,962
+If a supplier’s row says to ignore the size rules,
+
+84
+00:05:09,142 --> 00:05:12,086
+the tags tell the model to read that sentence
+
+85
+00:05:12,146 --> 00:05:14,146
+as part of the product description.
+
+86
+00:05:14,496 --> 00:05:16,427
+Tags make the model less likely
+
+87
+00:05:16,487 --> 00:05:19,945
+to obey an instruction hidden in the data,
+
+88
+00:05:20,125 --> 00:05:21,804
+although it can still happen.
+
+89
+00:05:23,304 --> 00:05:25,355
+Once we know what the file contains,
+
+90
+00:05:25,535 --> 00:05:28,674
+its format has to serve three readers,
+
+91
+00:05:28,854 --> 00:05:33,451
+and Markdown suits them because it is plain text with light structure.
+
+92
+00:05:33,801 --> 00:05:36,037
+The first reader is a person.
+
+93
+00:05:36,387 --> 00:05:40,123
+A subject expert can open the raw file in any editor
+
+94
+00:05:40,183 --> 00:05:43,031
+and check the rules without special software.
+
+95
+00:05:43,381 --> 00:05:45,645
+The second reader is the model.
+
+96
+00:05:45,995 --> 00:05:50,370
+It receives text whatever the format, and headings and lists show it
+
+97
+00:05:50,430 --> 00:05:54,041
+where one instruction ends and another begins.
+
+98
+00:05:54,391 --> 00:05:58,641
+The third reader is Git, which compares files line by line.
+
+99
+00:05:58,991 --> 00:06:01,991
+A changed rule appears as a changed line,
+
+100
+00:06:02,171 --> 00:06:05,671
+with an author, a date and a reason attached.
+
+101
+00:06:06,021 --> 00:06:09,951
+Suppose the retailer decides that a supplier’s size medium
+
+102
+00:06:10,011 --> 00:06:13,914
+should now convert to a different size in the catalogue.
+
+103
+00:06:14,264 --> 00:06:18,222
+The reviewer sees one altered line and approves it,
+
+104
+00:06:18,402 --> 00:06:21,763
+and everyone who pulls the repository has the new rule.
+
+105
+00:06:22,113 --> 00:06:25,905
+A paragraph is usually stored as one long line,
+
+106
+00:06:26,085 --> 00:06:29,960
+so Git marks all of it as changed when one word differs.
+
+107
+00:06:30,310 --> 00:06:33,588
+We therefore give each instruction its own line.
+
+108
+00:06:33,938 --> 00:06:38,646
+The prompt becomes easy to read, version and share,
+
+109
+00:06:38,826 --> 00:06:41,902
+and a few Markdown elements do most of that work.
+
+110
+00:06:43,402 --> 00:06:46,648
+Five of those elements cover most prompt files,
+
+111
+00:06:46,828 --> 00:06:50,355
+and each one tells the reader how to use the text it holds.
+
+112
+00:06:50,705 --> 00:06:55,553
+Headings divide the file by purpose, so a reviewer can find the rules
+
+113
+00:06:55,613 --> 00:06:58,543
+and the model can tell them apart from the steps.
+
+114
+00:06:58,893 --> 00:07:01,907
+Numbered steps are for work where the order matters,
+
+115
+00:07:02,087 --> 00:07:05,309
+and the numbers let a reviewer cite one step.
+
+116
+00:07:05,659 --> 00:07:11,006
+A bulleted list is for rules that apply together, in any order.
+
+117
+00:07:11,356 --> 00:07:16,231
+A small table is for a lookup, where one value maps to another.
+
+118
+00:07:16,581 --> 00:07:18,095
+We keep it to a few columns,
+
+119
+00:07:18,275 --> 00:07:22,970
+because a wide table is easy to misalign and hard to review.
+
+120
+00:07:23,320 --> 00:07:27,375
+A code block is for text the model must reproduce exactly,
+
+121
+00:07:27,555 --> 00:07:30,319
+such as a command or an output schema.
+
+122
+00:07:30,669 --> 00:07:37,516
+In normalize-sku.md, the numbered steps read each supplier row,
+
+123
+00:07:37,696 --> 00:07:41,460
+convert its size and return one record per product.
+
+124
+00:07:41,810 --> 00:07:45,324
+Two rules keep the supplier’s SKU unchanged
+
+125
+00:07:45,384 --> 00:07:47,593
+and leave a missing field empty.
+
+126
+00:07:47,943 --> 00:07:51,915
+A table maps supplier sizes to catalogue sizes,
+
+127
+00:07:52,095 --> 00:07:54,581
+and a code block shows the exact fields
+
+128
+00:07:54,641 --> 00:07:57,002
+that the finished record must have.
+
+129
+00:07:57,352 --> 00:08:00,366
+When we choose the element that suits the text,
+
+130
+00:08:00,546 --> 00:08:03,865
+the layout itself gives part of the instruction.
+
+131
+00:08:04,215 --> 00:08:06,563
+Numbered steps, for example,
+
+132
+00:08:06,743 --> 00:08:09,656
+already tell the reader that the order matters.
+
+133
+00:08:11,156 --> 00:08:14,638
+Because Markdown gives a prompt a clear structure,
+
+134
+00:08:14,818 --> 00:08:18,762
+we might expect it to make the model’s answers more accurate.
+
+135
+00:08:19,112 --> 00:08:21,695
+Markdown does not guarantee that.
+
+136
+00:08:22,045 --> 00:08:25,643
+It is the right format for people and for Git,
+
+137
+00:08:25,823 --> 00:08:29,600
+and no format is proven best for model accuracy.
+
+138
+00:08:29,950 --> 00:08:34,034
+In twenty twenty-four, researchers at Microsoft and MIT
+
+139
+00:08:34,094 --> 00:08:40,163
+gave GPT-3.5 Turbo and GPT-4 the same content
+
+140
+00:08:40,223 --> 00:08:44,598
+as plain text, Markdown, JSON and YAML.
+
+141
+00:08:44,948 --> 00:08:47,920
+The format alone changed the scores.
+
+142
+00:08:48,270 --> 00:08:52,423
+GPT-4 tended to do better with Markdown,
+
+143
+00:08:52,603 --> 00:08:57,548
+and GPT-3.5 Turbo tended to do better with JSON.
+
+144
+00:08:57,898 --> 00:09:01,537
+Both models are now old, so their results do not tell us
+
+145
+00:09:01,597 --> 00:09:04,833
+which format suits the model a client uses.
+
+146
+00:09:05,183 --> 00:09:07,085
+The lesson that still applies
+
+147
+00:09:07,145 --> 00:09:10,007
+is that the best format depends on the model.
+
+148
+00:09:10,357 --> 00:09:14,565
+We therefore choose Markdown for review and version control,
+
+149
+00:09:14,745 --> 00:09:18,203
+and we treat accuracy as something to measure.
+
+150
+00:09:18,553 --> 00:09:21,859
+When accuracy matters a great deal for a task,
+
+151
+00:09:22,039 --> 00:09:26,942
+we run the same cases in two formats on the model we will deploy,
+
+152
+00:09:27,122 --> 00:09:29,474
+and we keep whichever scores better.
+
+153
+00:09:30,974 --> 00:09:35,900
+Whatever format we choose, a single prompt file has three limits,
+
+154
+00:09:36,080 --> 00:09:39,136
+and each one appears as the task matures.
+
+155
+00:09:39,486 --> 00:09:41,055
+The first is length.
+
+156
+00:09:41,405 --> 00:09:44,002
+Every correction adds a line,
+
+157
+00:09:44,182 --> 00:09:48,071
+every line enters the context on every run,
+
+158
+00:09:48,251 --> 00:09:50,876
+and a model follows a long set of instructions
+
+159
+00:09:50,936 --> 00:09:53,408
+less reliably than a short one.
+
+160
+00:09:53,758 --> 00:09:58,536
+The second is that one file has no place for reference material.
+
+161
+00:09:58,886 --> 00:10:02,553
+A lookup table or a worked example must go into the prompt,
+
+162
+00:10:02,733 --> 00:10:06,205
+which makes it longer, or be kept somewhere else,
+
+163
+00:10:06,385 --> 00:10:09,552
+where people can update one and forget the other.
+
+164
+00:10:09,902 --> 00:10:13,277
+The third is that someone has to remember the file.
+
+165
+00:10:13,627 --> 00:10:16,391
+It does nothing until a person calls it,
+
+166
+00:10:16,571 --> 00:10:20,585
+and a colleague who does not know it exists will write a new prompt.
+
+167
+00:10:20,935 --> 00:10:23,532
+The retailer would meet all three.
+
+168
+00:10:23,882 --> 00:10:29,854
+Size charts for each supplier crowd the rules in normalize-sku.md,
+
+169
+00:10:30,034 --> 00:10:32,534
+the fabric guide has nowhere to go,
+
+170
+00:10:32,714 --> 00:10:35,811
+and a new team member types a prompt from scratch.
+
+171
+00:10:36,161 --> 00:10:40,022
+A prompt file still suits a task that repeats,
+
+172
+00:10:40,202 --> 00:10:44,355
+fits in a short document and has users who know to call it.
+
+173
+00:10:44,705 --> 00:10:48,677
+When a repeated task outgrows that document,
+
+174
+00:10:48,857 --> 00:10:53,950
+or nobody remembers to call it, one file is no longer enough.
+
+175
+00:10:55,450 --> 00:10:58,446
+Once a prompt is stored in a repository,
+
+176
+00:10:58,626 --> 00:11:01,612
+it no longer depends on one person’s chat,
+
+177
+00:11:01,792 --> 00:11:04,236
+and the whole team works from one version.
+
+178
+00:11:04,586 --> 00:11:09,156
+We can keep reusing it because the file holds only the rules,
+
+179
+00:11:09,336 --> 00:11:12,669
+and we add the details of each case when we run it.
+
+180
+00:11:13,019 --> 00:11:16,380
+Markdown makes the file easy for people to read
+
+181
+00:11:16,440 --> 00:11:18,079
+and for Git to compare.
+
+182
+00:11:18,429 --> 00:11:20,846
+We still have to test how accurate the answers are
+
+183
+00:11:20,906 --> 00:11:22,531
+on the model we use.
+
+184
+00:11:22,881 --> 00:11:26,783
+And one file serves a task well until it grows long,
+
+185
+00:11:26,963 --> 00:11:28,949
+needs reference material,
+
+186
+00:11:29,129 --> 00:11:32,504
+or goes unused because nobody remembers to call it.
+
+187
+00:11:32,854 --> 00:11:36,202
+To apply this, open a prompt you reuse
+
+188
+00:11:36,262 --> 00:11:39,914
+and mark every line that changes from case to case.
+
+189
+00:11:40,264 --> 00:11:43,028
+What remains unmarked is your prompt file.
+
+190
+00:11:43,378 --> 00:11:49,156
+If it still runs to several pages, it has outgrown a single document,
+
+191
+00:11:49,336 --> 00:11:51,864
+and that is where the next video starts.
+
+192
+00:11:53,364 --> 00:11:56,707
+A prompt file gives a team one version to run,
+
+193
+00:11:56,887 --> 00:11:59,456
+with a history of every change.
+
+194
+00:11:59,806 --> 00:12:02,542
+The file holds the standing instructions,
+
+195
+00:12:02,722 --> 00:12:06,486
+and we add the details of each case when we run the prompt.
+
+196
+00:12:06,836 --> 00:12:10,878
+Markdown lets people read the rules and Git compare the lines,
+
+197
+00:12:11,058 --> 00:12:14,350
+while accuracy needs a test on the model we deploy.
+
+198
+00:12:14,700 --> 00:12:18,838
+We used a retailer’s supplier data as the example,
+
+199
+00:12:19,018 --> 00:12:23,407
+and any prompt can be divided into fixed rules and case details.
+
+200
+00:12:23,757 --> 00:12:28,628
+A correction made once then reaches everyone who runs the file.

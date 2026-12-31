@@ -1,0 +1,32 @@
+points:
+  - head: First answer is a baseline
+    body: A useful first answer sets a baseline and leaves reliability unproven.
+  - head: Goals for open work
+    body: A goal-style prompt fixes end state and constraints, leaving the route.
+  - head: Steps where order is mandatory
+    body: Explicit steps stay wherever order or a policy is mandatory.
+  - head: Settle what vague leaves open
+    body: Name the target, the measure and the stopping rule before sending.
+
+known: Prior-auth summaries
+unknown: Any agent task
+
+pronounce: {}
+
+cues:
+  - text: A first useful answer from an agent gives us a baseline,
+    show: p1
+  - text: with reliability on other inputs still to be shown.
+  - text: A goal-style prompt fixes the end state and the constraints,
+    show: p2
+  - text: and leaves the route to the agent.
+  - text: Explicit steps stay where order or policy is mandatory.
+    show: p3
+  - text: We state the target, the measure and the stopping rule ourselves.
+    show: p4
+  - text: These rules came from summarising prior authorisation requests,
+    show: known
+  - text: and they apply to any task we delegate to an agent.
+    show: unknown
+  - text: The agent then works against a definition of done we can test.
+    show: output

@@ -1,0 +1,32 @@
+# Outro for "When a Prompt Suffices". Rules: references/intro-outro.md. module, segment and video_title come from the spec.
+points:
+  - head: Lowest level first
+    body: We start at the lowest level of build that reliably meets the need.
+  - head: When a prompt is enough
+    body: Supplied material, a bounded task and a reviewer make a prompt enough.
+  - head: Signals point to workflows
+    body: An outgrown prompt points to a fixed workflow or code before an agent.
+  - head: Stages earn their place
+    body: An extra stage stays only for a measured gain or a required control.
+
+known: Utility outage logs
+unknown: Any one-line request
+
+cues:
+  - text: Build at the lowest level
+  - text: that reliably meets the requirements.
+    show: p1
+  - text: A prompt is enough when the task is bounded, the material is supplied
+  - text: and a person reviews the result.
+    show: p2
+  - text: Repeated runs, multiple systems, audits and service levels outgrow it,
+  - text: and point first to a fixed workflow or code.
+    show: p3
+  - text: An extra stage stays only for a measured gain or a required control.
+    show: p4
+  - text: We applied these to a utility's outage logs,
+    show: known
+  - text: and they transfer to any one-line request.
+    show: unknown
+  - text: We can now justify a level of build.
+    show: output

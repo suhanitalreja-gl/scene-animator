@@ -1,0 +1,73 @@
+{
+  "lead": "A Skill stores the method for one kind of task in a folder that an agent opens only when a task calls for it. This page uses a bank’s covenant check to show what the folder holds, how it loads, and when to build one.",
+  "outcomes": "understand what a Skill is, how an agent loads it, and how it extends a reusable prompt file.",
+  "reading_time": "about 7 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Inside a Skill",
+      "sub": "Rules, definitions and a calculation crowd one prompt file",
+      "caption": "The Agent Skill, and the three questions the video answers about it.",
+      "html": "<ul><li><b>A prompt file can outgrow its page.</b> The rules multiply, someone adds a table of definitions, and then a calculation has to come out the same way every time.</li><li><b>One file means paying for all of it.</b> The model reads the whole file on every run, so we pay for all of it in tokens.</li><li><b>Longer files are followed less reliably.</b> Models follow instructions less reliably as the file that holds them grows.</li></ul><div class=\"panel\"><div class=\"t\">The Agent Skill</div><p>gives the rules, the definitions and the calculation separate places, and lets the agent open each one when the work requires it.</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "A folder for one kind of task",
+      "sub": "Stored know-how, built around a SKILL.md file",
+      "caption": "The bank’s covenant-check folder, built around its SKILL.md file.",
+      "html": "<ul><li><b>Definition.</b> A Skill is a folder of stored know-how for doing one kind of task, built around a file named <code>SKILL.md</code>.</li><li><b>Why a folder.</b> It keeps rules, reference material and code in separate files, so we can review and replace each one alone.</li><li><b>Why one kind of task.</b> It helps the agent choose the right Skill.</li><li><b>A Skill never trains the model.</b> The agent reads the files as context and no model weights change, so quality still depends on which model we use.</li><li><b>An open standard.</b> The Agentic AI Foundation has hosted the format since October 2026, so one folder can serve agents from different vendors.</li></ul><div class=\"panel\"><div class=\"t\">The example</div><p>A commercial bank’s Skill, <code>covenant-check</code>, checks whether a borrower has kept a covenant: a condition the borrower accepts for the life of the loan.</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "Reading a SKILL.md",
+      "sub": "A name, a description, then the instructions",
+      "caption": "The covenant-check SKILL.md, with three of its six steps pointing to another file.",
+      "html": "<pre>---\nname: covenant-check\ndescription: Checks a borrower’s quarterly certificate\n  against the debt limit in the loan agreement. Use when\n  a certificate arrives or a covenant review is due.\n---\n1. Read debt and earnings from the certificate.\n2. Adjust earnings using references/definitions.md.\n3. Run scripts/debt_ratio.py on the adjusted figures.\n4. Compare the ratio with the limit in the loan agreement.\n5. Fill in assets/memo-template.md.\n6. Hand the memo to a credit analyst for review.</pre><ul><li><b>Name:</b> identifies the Skill and matches the name of its folder.</li><li><b>Description:</b> says what the Skill does and when to use it. The agent decides from this text whether to open the folder.</li><li><b>Instructions:</b> steps and rules in Markdown, read only after the agent has chosen the Skill.</li></ul>",
+      "slide_width": "82%"
+    },
+    {
+      "scene": 5,
+      "title": "Files that support the steps",
+      "sub": "Each step calls the file it needs",
+      "caption": "Steps 2, 3 and 5 each name the file they use.",
+      "html": "<table><tr><th>Kind of file</th><th>What it is for</th><th>In the covenant check</th></tr><tr><td>Reference material</td><td>Definitions, tables or policy that the agent consults</td><td>The costs a borrower may add back to its earnings</td></tr><tr><td>Example or template</td><td>Shows what the output should look like</td><td>The memo template</td></tr><tr><td>Script</td><td>A step that must give the same answer every time</td><td>Divides debt by the adjusted earnings</td></tr></table><ul><li><b>Tool and Skill.</b> A tool lets the agent do something, such as run code. A Skill explains how to use that tool for the task.</li><li><b>Worked result.</b> The agreement allows debt of 3.5 times earnings and the script finds 3.8 times. The borrower has breached the covenant, and the agent writes that into the memo.</li></ul><div class=\"panel\"><div class=\"t\">Name the file in the step</div><p>The step that uses a file also names it, so the agent knows when to open it.</p></div>"
+    },
+    {
+      "scene": 6,
+      "title": "Three stages of loading",
+      "sub": "The agent opens more only when the task needs it",
+      "caption": "The definitions file opens at step 2, and the memo template stays closed until step 5.",
+      "html": "<p>Skills load by progressive disclosure: the agent reads only enough to make its next decision, and opens more when the task requires it.</p><table><tr><th>Stage</th><th>When</th><th>What loads</th></tr><tr><td>1</td><td>A session starts</td><td>The name and description of every installed Skill, roughly 100 tokens each</td></tr><tr><td>2</td><td>A request matches a description</td><td>That Skill’s full instructions, best kept under 5,000 tokens</td></tr><tr><td>3</td><td>A step calls for a file</td><td>One supporting file. A script can return its output without its code entering the context</td></tr></table><div class=\"panel\"><div class=\"t\">In the example</div><p>An analyst asks whether a borrower met its debt limit. The agent matches the request to <code>covenant-check</code>, reads the six steps, and opens each file only at its step.</p></div>"
+    },
+    {
+      "scene": 7,
+      "title": "What staged loading saves",
+      "sub": "Twenty Skills, loaded in full or by description",
+      "caption": "The agent opens the one Skill it chose. Fewer, distinct Skills make that choice easier.",
+      "html": "<p>Suppose the bank’s agent has 20 Skills, each with 5,000 tokens of instructions.</p><table><tr><th>What is loaded</th><th>Tokens</th></tr><tr><td>Every Skill in full, before the first request</td><td>100,000</td></tr><tr><td>Names and descriptions only</td><td>2,000 (2% of that)</td></tr><tr><td>Added when the agent chooses <code>covenant-check</code></td><td>5,000</td></tr></table><ul><li><b>Lower cost, better quality.</b> A model uses the important text less reliably when irrelevant text surrounds it.</li><li><b>One weakness.</b> The agent chooses from names and descriptions alone. If it misses the right Skill, it never sees the rest of that folder.</li></ul><div class=\"panel\"><div class=\"t\">What to do</div><p>Expose a smaller number of Skills to an agent, and make them as different from each other as possible.</p></div>",
+      "slide_width": "96%"
+    },
+    {
+      "scene": 8,
+      "title": "A relevant Skill can stay closed",
+      "sub": "The agent recognises a Skill from very little text",
+      "caption": "The description leads to the Skill, so it is tested as carefully as the instructions.",
+      "html": "<ul><li><b>A match is a judgment.</b> The model predicts from a few lines of text whether a Skill will help, and some of its predictions can be wrong.</li><li><b>What one study measured.</b> In realistic settings, Claude loaded Skills 44% of the time. When the researchers rewrote the Skills for each task, that rose to 72%.</li><li><b>Misses are hard to detect.</b> The agent raises no error and answers from general knowledge, without the team’s definitions, template or script.</li></ul><div class=\"panel\"><div class=\"t\">What to do</div><p>The description decides whether the agent uses anything inside the folder, so give it the same testing as the instructions.</p></div><p class=\"src\">Source named in the video: an April 2026 preprint by researchers at UC Santa Barbara and MIT. One preprint, so the exact numbers may change.</p>"
+    },
+    {
+      "scene": 9,
+      "title": "When each approach fits",
+      "sub": "Move to a more complex approach only when the task needs it",
+      "caption": "Four approaches from simplest to most complex, with the covenant check resting at Skill.",
+      "html": "<table><tr><th>Approach</th><th>Use it when</th><th>The covenant check</th></tr><tr><td>One-off prompt</td><td>The task is new or exploratory, and unlikely to return</td><td>One question about one borrower</td></tr><tr><td>Prompt file</td><td>The task recurs, or colleagues need the same result</td><td>It returned every quarter</td></tr><tr><td>Skill</td><td>The task needs reference files or scripts, or must load without anyone remembering it, and a person reviews the result</td><td>It needed the definitions, the template and the script</td></tr><tr><td>GenAI workflow</td><td>Steps must run identically at volume, span several systems, or wait for approvals</td><td>Not needed while an analyst reviews each memo</td></tr></table><div class=\"panel\"><div class=\"t\">The rule</div><p>Build a Skill only when a simpler approach is no longer enough, because a Skill takes effort to write, test and maintain.</p></div>"
+    },
+    {
+      "scene": 10,
+      "title": "What a Skill gives the agent",
+      "sub": "What a Skill holds, how it loads and when to build one",
+      "caption": "The four closing points, beside a SKILL.md with its description marked.",
+      "html": "<ol><li><b>A Skill is a folder for one kind of task.</b> <code>SKILL.md</code> directs the work, with supporting files behind it.</li><li><b>The description decides whether it loads.</b> If it is vague, the agent may never open the folder, however good the instructions are.</li><li><b>Detail loads when a step needs it.</b> We pay for the detail only when a task uses it.</li><li><b>Conditions choose the approach.</b> Start with a one-off prompt, and move on only when the simpler approach is no longer enough.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have read your Skill’s description alone, with the rest of the file closed.</span></div><div><i></i><span>The description says what the Skill does and when to use it.</span></div><div><i></i><span>It includes the situations and the words your colleagues would use.</span></div><div><i></i><span>Each supporting file is named in the step that uses it.</span></div></div>"
+    }
+  ]
+}

@@ -1,0 +1,907 @@
+1
+00:00:00,500 --> 00:00:02,023
+Hello everyone.
+
+2
+00:00:02,373 --> 00:00:06,582
+A team can deliver a system that works exactly as specified
+
+3
+00:00:06,642 --> 00:00:10,003
+while the client’s process stays as slow as it was.
+
+4
+00:00:10,353 --> 00:00:12,269
+That is an expensive result,
+
+5
+00:00:12,449 --> 00:00:16,144
+and it follows when nobody has measured where the time goes.
+
+6
+00:00:16,494 --> 00:00:20,786
+In this video, we map a process as it runs today,
+
+7
+00:00:20,966 --> 00:00:23,646
+separate working time from waiting time,
+
+8
+00:00:23,826 --> 00:00:27,409
+and turn a complaint into a target that a client can sign.
+
+9
+00:00:27,759 --> 00:00:31,093
+The worked example is an electricity network company
+
+10
+00:00:31,153 --> 00:00:33,976
+and its requests for new connections.
+
+11
+00:00:35,476 --> 00:00:39,527
+A client tells us that a process is slow because its staff
+
+12
+00:00:39,587 --> 00:00:42,476
+take too long to read the documents.
+
+13
+00:00:42,826 --> 00:00:45,118
+The explanation is plausible,
+
+14
+00:00:45,298 --> 00:00:48,756
+and it describes work that a language model does well,
+
+15
+00:00:48,936 --> 00:00:53,144
+so the obvious response is to build something that reads faster.
+
+16
+00:00:53,494 --> 00:00:56,855
+Nobody has measured the process, however,
+
+17
+00:00:57,035 --> 00:00:59,785
+which means the cause is still a guess.
+
+18
+00:01:00,135 --> 00:01:03,566
+Building on a guess is expensive, because the system
+
+19
+00:01:03,626 --> 00:01:06,015
+can work exactly as designed
+
+20
+00:01:06,075 --> 00:01:08,325
+and leave the turnaround where it was.
+
+21
+00:01:08,675 --> 00:01:12,300
+The discipline that prevents this is process mapping:
+
+22
+00:01:12,480 --> 00:01:15,841
+we draw the work as it runs today, measure it,
+
+23
+00:01:16,021 --> 00:01:18,618
+and agree what will count as an improvement.
+
+24
+00:01:18,968 --> 00:01:21,468
+So how do we find where the time goes,
+
+25
+00:01:21,648 --> 00:01:25,526
+and settle on a target, before we build anything?
+
+26
+00:01:27,026 --> 00:01:31,563
+Replacing that guess with a measurement takes five pieces of work,
+
+27
+00:01:31,743 --> 00:01:34,549
+and each one depends on the one before it.
+
+28
+00:01:34,899 --> 00:01:37,788
+We define four terms as we need them:
+
+29
+00:01:37,968 --> 00:01:42,579
+current state, hand-off, lead time and waiting time.
+
+30
+00:01:42,929 --> 00:01:47,804
+We map the steps of the process and the data source behind each step.
+
+31
+00:01:48,154 --> 00:01:51,473
+On that map, we mark where a Skill fits.
+
+32
+00:01:51,823 --> 00:01:55,573
+Then we measure a baseline and set a target, because a target
+
+33
+00:01:55,633 --> 00:01:59,397
+with no starting point cannot show progress.
+
+34
+00:01:59,747 --> 00:02:04,692
+Finally, we write the problem statement that the client signs.
+
+35
+00:02:06,192 --> 00:02:08,799
+Every process carries the assumptions
+
+36
+00:02:08,859 --> 00:02:11,317
+of the time in which it was designed.
+
+37
+00:02:11,667 --> 00:02:17,042
+Clients usually ask a Forward Deployed Engineer, or FDE,
+
+38
+00:02:17,222 --> 00:02:20,319
+to improve a process that already exists,
+
+39
+00:02:20,499 --> 00:02:23,610
+and its steps often predate language models.
+
+40
+00:02:23,960 --> 00:02:27,794
+They reflect what people and software could do at that time.
+
+41
+00:02:28,144 --> 00:02:32,588
+One person retypes a letter because no system could read it,
+
+42
+00:02:32,768 --> 00:02:35,588
+and a second person checks the typing.
+
+43
+00:02:35,938 --> 00:02:41,063
+Redesign means questioning each step before making it faster.
+
+44
+00:02:41,413 --> 00:02:44,565
+We ask whether the step still needs to exist,
+
+45
+00:02:44,745 --> 00:02:48,815
+who or what should carry it out, and what the next step needs from it.
+
+46
+00:02:49,165 --> 00:02:50,915
+The reason is practical:
+
+47
+00:02:51,095 --> 00:02:55,123
+a model added to one step speeds up only that step.
+
+48
+00:02:55,473 --> 00:02:59,209
+Every other step, and every pause between steps,
+
+49
+00:02:59,389 --> 00:03:01,472
+takes as long as before.
+
+50
+00:03:01,822 --> 00:03:05,989
+To answer those questions, we first need to know the current state.
+
+51
+00:03:06,339 --> 00:03:10,158
+The current state is the process as it actually runs,
+
+52
+00:03:10,338 --> 00:03:14,908
+including its queues, its workarounds and the work that is sent back.
+
+53
+00:03:15,258 --> 00:03:18,716
+A procedure manual describes how the work should run,
+
+54
+00:03:18,896 --> 00:03:20,757
+and the two often differ.
+
+55
+00:03:21,107 --> 00:03:25,822
+We redesign from the current state, so our first job is to draw it.
+
+56
+00:03:27,322 --> 00:03:32,081
+A current-state map records the steps, the hand-offs, the waits,
+
+57
+00:03:32,261 --> 00:03:36,081
+the manual checks, and the data source behind each step.
+
+58
+00:03:36,431 --> 00:03:40,431
+A hand-off is the point where work passes from one person,
+
+59
+00:03:40,611 --> 00:03:43,111
+team or system to another.
+
+60
+00:03:43,461 --> 00:03:47,253
+We mark every one, because that is where work tends to wait
+
+61
+00:03:47,313 --> 00:03:49,938
+and information tends to get lost.
+
+62
+00:03:50,288 --> 00:03:52,343
+We name the data source because a step
+
+63
+00:03:52,403 --> 00:03:54,000
+with no known data
+
+64
+00:03:54,060 --> 00:03:56,755
+can be neither measured nor automated.
+
+65
+00:03:57,105 --> 00:04:00,119
+No single input gives us the whole map.
+
+66
+00:04:00,469 --> 00:04:03,649
+Documents describe the intended process,
+
+67
+00:04:03,829 --> 00:04:06,524
+interviews tend to leave out the waiting,
+
+68
+00:04:06,704 --> 00:04:09,620
+and logs miss the calls and emails.
+
+69
+00:04:09,970 --> 00:04:12,484
+We therefore combine all three,
+
+70
+00:04:12,664 --> 00:04:16,234
+and walk a few logged cases through with the people who handled them.
+
+71
+00:04:16,584 --> 00:04:18,639
+Consider an electricity network company
+
+72
+00:04:18,699 --> 00:04:21,727
+that receives requests for new connections.
+
+73
+00:04:22,077 --> 00:04:24,230
+One team logs each request
+
+74
+00:04:24,290 --> 00:04:28,220
+in the customer relationship management system, or CRM.
+
+75
+00:04:28,570 --> 00:04:32,001
+A second checks the application documents by hand.
+
+76
+00:04:32,351 --> 00:04:35,768
+Engineers assess capacity in the network model,
+
+77
+00:04:35,948 --> 00:04:39,586
+a commercial team prepares the quote from the price list,
+
+78
+00:04:39,766 --> 00:04:42,572
+and a manager approves it by email.
+
+79
+00:04:42,922 --> 00:04:47,828
+The request passes four hand-offs, and it waits at every one.
+
+80
+00:04:49,328 --> 00:04:53,476
+With the map drawn, we can mark the steps that suit a Skill,
+
+81
+00:04:53,656 --> 00:04:56,740
+the folder of instructions and reference files
+
+82
+00:04:56,800 --> 00:04:59,466
+an agent loads for one kind of task.
+
+83
+00:04:59,816 --> 00:05:03,622
+The test has two parts: one-shot execution,
+
+84
+00:05:03,802 --> 00:05:07,052
+where a single run takes the step from complete input
+
+85
+00:05:07,112 --> 00:05:10,917
+to finished output, and a person who reviews the result.
+
+86
+00:05:11,267 --> 00:05:15,642
+A step fails the test when it must pause for an approval,
+
+87
+00:05:15,822 --> 00:05:18,947
+a missing document or another team, because the run
+
+88
+00:05:19,007 --> 00:05:21,813
+then ends with nothing finished to review.
+
+89
+00:05:22,163 --> 00:05:24,066
+A step with fixed rules,
+
+90
+00:05:24,246 --> 00:05:28,885
+such as copying fields between systems, also stays unmarked,
+
+91
+00:05:29,065 --> 00:05:32,676
+since ordinary code runs it the same way every time.
+
+92
+00:05:33,026 --> 00:05:36,456
+On the connections map, the document check passes, because
+
+93
+00:05:36,516 --> 00:05:38,308
+the application and the checklist
+
+94
+00:05:38,368 --> 00:05:40,618
+are both available at the start,
+
+95
+00:05:40,798 --> 00:05:44,034
+and the team that checks by hand can review the result.
+
+96
+00:05:44,384 --> 00:05:46,773
+Drafting the quote passes too,
+
+97
+00:05:46,953 --> 00:05:49,647
+once the engineers have a capacity result.
+
+98
+00:05:49,997 --> 00:05:53,428
+Chasing an applicant for a missing site plan fails, because
+
+99
+00:05:53,488 --> 00:05:57,474
+it needs a wait, and the approval stays with the manager.
+
+100
+00:05:57,824 --> 00:06:00,505
+The marks tell us where a Skill could work.
+
+101
+00:06:00,855 --> 00:06:04,452
+Whether it would shorten the process is a separate matter,
+
+102
+00:06:04,632 --> 00:06:06,912
+and it takes a measurement to settle.
+
+103
+00:06:08,412 --> 00:06:11,533
+A baseline is the measured performance of a process
+
+104
+00:06:11,593 --> 00:06:17,148
+before anyone changes it, and it covers time, cost and errors.
+
+105
+00:06:17,498 --> 00:06:19,484
+Time needs three terms.
+
+106
+00:06:19,834 --> 00:06:22,848
+Lead time runs from the moment a request arrives
+
+107
+00:06:22,908 --> 00:06:25,200
+to the moment it is finished.
+
+108
+00:06:25,550 --> 00:06:29,175
+Touch time is the part in which someone is working on it,
+
+109
+00:06:29,355 --> 00:06:31,980
+and waiting time is the rest.
+
+110
+00:06:32,330 --> 00:06:35,996
+We separate them because they need different remedies.
+
+111
+00:06:36,346 --> 00:06:39,055
+Better tools reduce touch time,
+
+112
+00:06:39,235 --> 00:06:42,443
+while waiting time falls only when the next person
+
+113
+00:06:42,503 --> 00:06:44,128
+picks up the work sooner.
+
+114
+00:06:44,478 --> 00:06:47,464
+Suppose a typical connection request takes
+
+115
+00:06:47,524 --> 00:06:51,691
+a hundred and fifty minutes of work across its five steps.
+
+116
+00:06:52,041 --> 00:06:54,624
+Between the steps it waits four times,
+
+117
+00:06:54,804 --> 00:06:59,124
+for one, three, four and two working days.
+
+118
+00:06:59,474 --> 00:07:03,488
+That makes ten working days, or eighty working hours.
+
+119
+00:07:03,838 --> 00:07:07,435
+The lead time is eighty-two and a half working hours,
+
+120
+00:07:07,615 --> 00:07:10,170
+and about three percent of it is work.
+
+121
+00:07:10,520 --> 00:07:14,104
+For cost we count the staff hours per request,
+
+122
+00:07:14,284 --> 00:07:17,867
+and for errors we count the share of requests sent back.
+
+123
+00:07:18,217 --> 00:07:21,634
+A real baseline covers many requests,
+
+124
+00:07:21,814 --> 00:07:25,758
+so we report the median and the ninetieth percentile, because
+
+125
+00:07:25,818 --> 00:07:29,304
+a few very long cases distort an average.
+
+126
+00:07:29,654 --> 00:07:32,390
+We count open requests separately,
+
+127
+00:07:32,570 --> 00:07:36,195
+since the slowest requests may still be unfinished,
+
+128
+00:07:36,375 --> 00:07:39,312
+and figures from finished requests would miss them.
+
+129
+00:07:40,812 --> 00:07:43,655
+The client blamed slow reading,
+
+130
+00:07:43,835 --> 00:07:47,529
+and the baseline shows that most of the delay is waiting.
+
+131
+00:07:47,879 --> 00:07:50,546
+Suppose a Skill halves the document check,
+
+132
+00:07:50,726 --> 00:07:53,059
+from thirty minutes to fifteen.
+
+133
+00:07:53,409 --> 00:07:57,437
+The request still takes more than eighty-two working hours,
+
+134
+00:07:57,617 --> 00:07:59,881
+and the applicant notices nothing.
+
+135
+00:08:00,231 --> 00:08:04,717
+Now suppose the four-day wait before the quote drops to one day.
+
+136
+00:08:05,067 --> 00:08:07,303
+Three working days disappear,
+
+137
+00:08:07,483 --> 00:08:10,233
+close to thirty percent of the lead time,
+
+138
+00:08:10,413 --> 00:08:12,927
+and nobody has worked any faster.
+
+139
+00:08:13,277 --> 00:08:16,180
+The faster check may still be worth building, because it
+
+140
+00:08:16,240 --> 00:08:17,893
+frees staff time.
+
+141
+00:08:18,243 --> 00:08:22,243
+It cannot deliver the shorter turnaround the client asked for.
+
+142
+00:08:22,593 --> 00:08:25,231
+When most of the lead time is waiting,
+
+143
+00:08:25,411 --> 00:08:28,586
+the queues decide how long the process takes.
+
+144
+00:08:30,086 --> 00:08:32,790
+Locating the delay is a start,
+
+145
+00:08:32,970 --> 00:08:35,637
+and a complaint becomes a measurable problem
+
+146
+00:08:35,697 --> 00:08:38,252
+once we name three things.
+
+147
+00:08:38,602 --> 00:08:40,408
+The first is what we measure.
+
+148
+00:08:40,758 --> 00:08:44,897
+The second is where it stands today, which is the baseline.
+
+149
+00:08:45,247 --> 00:08:49,024
+The third is where it needs to be and by when,
+
+150
+00:08:49,204 --> 00:08:53,899
+which is the target key performance indicator, or target KPI.
+
+151
+00:08:54,249 --> 00:08:56,277
+Each part prevents a dispute.
+
+152
+00:08:56,627 --> 00:09:01,210
+Without the measure, two people can judge the same result differently.
+
+153
+00:09:01,560 --> 00:09:05,421
+Without the baseline, nobody can show an improvement.
+
+154
+00:09:05,771 --> 00:09:09,882
+Without the date, nobody can say that the target was missed.
+
+155
+00:09:10,232 --> 00:09:15,468
+The same three parts work for complaints about time, quality and cost,
+
+156
+00:09:15,648 --> 00:09:18,898
+as three examples with illustrative figures show.
+
+157
+00:09:19,248 --> 00:09:23,109
+“Expense approvals take forever” becomes a target:
+
+158
+00:09:23,289 --> 00:09:25,914
+an approval takes five days today,
+
+159
+00:09:26,094 --> 00:09:29,150
+and it should take two days by the end of the quarter.
+
+160
+00:09:29,500 --> 00:09:33,180
+“Our invoices are full of mistakes” becomes:
+
+161
+00:09:33,360 --> 00:09:35,999
+eight in a hundred need correction today,
+
+162
+00:09:36,179 --> 00:09:39,943
+and the target is two in a hundred within six months.
+
+163
+00:09:40,293 --> 00:09:43,807
+“Onboarding a supplier is too expensive” becomes:
+
+164
+00:09:43,987 --> 00:09:46,807
+each one takes six staff hours today,
+
+165
+00:09:46,987 --> 00:09:49,931
+and the target is three hours by year end.
+
+166
+00:09:50,281 --> 00:09:52,670
+Each statement can now be checked,
+
+167
+00:09:52,850 --> 00:09:55,418
+which means a client can agree to it.
+
+168
+00:09:56,918 --> 00:09:59,400
+The agreement belongs in a short document
+
+169
+00:09:59,460 --> 00:10:02,557
+called the problem statement, which says what is wrong,
+
+170
+00:10:02,737 --> 00:10:05,973
+how big it is, and what the target is.
+
+171
+00:10:06,323 --> 00:10:09,629
+A good target also carries a guardrail measure,
+
+172
+00:10:09,809 --> 00:10:13,156
+a second figure that must not get worse, because a team
+
+173
+00:10:13,216 --> 00:10:17,035
+can easily go faster by doing the work less carefully.
+
+174
+00:10:17,385 --> 00:10:19,955
+The last part is sign-off:
+
+175
+00:10:20,135 --> 00:10:24,093
+written agreement to the baseline and the target from the sponsor,
+
+176
+00:10:24,273 --> 00:10:27,398
+the person at the client who is accountable for the result.
+
+177
+00:10:27,748 --> 00:10:31,526
+We obtain it before anyone starts to build, because otherwise
+
+178
+00:10:31,586 --> 00:10:32,711
+people can change
+
+179
+00:10:32,771 --> 00:10:36,021
+what counts as success once the work is done.
+
+180
+00:10:36,371 --> 00:10:40,732
+For the electricity company, the statement might run as follows.
+
+181
+00:10:41,082 --> 00:10:44,776
+Applicants wait too long for a connection quote.
+
+182
+00:10:45,126 --> 00:10:49,196
+A typical request takes just over ten working days,
+
+183
+00:10:49,376 --> 00:10:52,154
+and about three percent of that is work.
+
+184
+00:10:52,504 --> 00:10:56,712
+The target is under eight working days by the end of the quarter.
+
+185
+00:10:57,062 --> 00:11:00,117
+The share of requests sent back does not rise.
+
+186
+00:11:00,467 --> 00:11:02,634
+The sponsor signs and dates it.
+
+187
+00:11:02,984 --> 00:11:06,887
+The statement does not say that the solution must be a Skill,
+
+188
+00:11:07,067 --> 00:11:10,546
+so the team is free to shorten a queue first.
+
+189
+00:11:12,046 --> 00:11:14,944
+A process has to be drawn as it runs
+
+190
+00:11:15,004 --> 00:11:18,060
+before anyone can say what is wrong with it.
+
+191
+00:11:18,410 --> 00:11:21,813
+The map shows which steps a single run could finish
+
+192
+00:11:21,873 --> 00:11:25,984
+and a person could review, and those are the candidates for a Skill.
+
+193
+00:11:26,334 --> 00:11:28,431
+Separating work from waiting
+
+194
+00:11:28,491 --> 00:11:32,838
+then shows whether a faster step would shorten the turnaround at all.
+
+195
+00:11:33,188 --> 00:11:36,674
+A target adds a value to reach and a date,
+
+196
+00:11:36,854 --> 00:11:39,007
+and the sponsor signs the baseline
+
+197
+00:11:39,067 --> 00:11:42,192
+and the target before anyone chooses what to build.
+
+198
+00:11:42,542 --> 00:11:45,598
+One finished request is enough to begin.
+
+199
+00:11:45,948 --> 00:11:49,545
+Ask for its timestamps, set them along the map,
+
+200
+00:11:49,725 --> 00:11:52,628
+and count the hours in which nobody touched it.
+
+201
+00:11:52,978 --> 00:11:56,644
+Making a step faster does not reduce those hours,
+
+202
+00:11:56,824 --> 00:12:00,382
+however good the tool we build for that step.
+
+203
+00:12:01,882 --> 00:12:07,114
+A team can reuse expert know-how when we write it down as a Skill,
+
+204
+00:12:07,294 --> 00:12:10,196
+test the Skill and limit what it can do.
+
+205
+00:12:10,546 --> 00:12:12,727
+The Skill is worth building only
+
+206
+00:12:12,787 --> 00:12:16,704
+when someone has measured the process and shown that it would help.
+
+207
+00:12:17,054 --> 00:12:21,984
+A developer or software engineer moving into client-facing work
+
+208
+00:12:22,044 --> 00:12:25,183
+can now turn an expert’s unwritten judgment
+
+209
+00:12:25,243 --> 00:12:27,840
+into a Skill that a teammate can run.
+
+210
+00:12:28,190 --> 00:12:33,885
+A data, ML or cloud engineer adding agentic AI to their stack
+
+211
+00:12:33,945 --> 00:12:37,570
+can test whether a Skill loads and holds up,
+
+212
+00:12:37,750 --> 00:12:40,139
+and enforce its limits in the runtime.
+
+213
+00:12:40,489 --> 00:12:43,225
+A solution architect or technical consultant
+
+214
+00:12:43,285 --> 00:12:48,132
+who still codes can map a process, measure its waiting time,
+
+215
+00:12:48,312 --> 00:12:51,354
+and agree a target before anything is built.
+
+216
+00:12:52,854 --> 00:12:58,141
+A request that sits in a queue for three days still waits three days,
+
+217
+00:12:58,321 --> 00:13:00,168
+whichever model we use.
+
+218
+00:13:00,518 --> 00:13:02,144
+Look at the queue first.
+
+219
+00:13:03,644 --> 00:13:08,265
+First we map the process as it runs today, hand-offs included,
+
+220
+00:13:08,445 --> 00:13:11,681
+and name the data source behind every step.
+
+221
+00:13:12,031 --> 00:13:15,572
+The baseline separates touch time from waiting time,
+
+222
+00:13:15,752 --> 00:13:18,697
+because each of them needs a different remedy.
+
+223
+00:13:19,047 --> 00:13:23,922
+A target KPI adds the value to reach and the date,
+
+224
+00:13:24,102 --> 00:13:27,241
+and the sponsor signs before anyone starts to build.
+
+225
+00:13:27,591 --> 00:13:31,480
+All of this came from requests for new electricity connections,
+
+226
+00:13:31,660 --> 00:13:35,826
+and it applies to any process where work sits in a queue.
+
+227
+00:13:36,176 --> 00:13:39,772
+With a signed baseline, the client can check the result.

@@ -1,0 +1,72 @@
+{
+  "lead": "One good demonstration says little about how reliable a Skill is. This page builds a test set of ten cases for a freight broker’s customs code Skill, runs it with and without the Skill, and shows how much the score can prove.",
+  "outcomes": "understand how evaluating a Skill differs from evaluating a single prompt, and why a ten-case score is only an indicator.",
+  "reading_time": "about 7 minutes",
+  "skipped_note": "Scene 2, the agenda, is not repeated here.",
+  "scenes": [
+    {
+      "scene": 1,
+      "title": "Ten Cases, One Skill",
+      "sub": "The Skill works in the demo and never opens for a colleague",
+      "caption": "Ten empty cases and an unknown score: the test the video goes on to build.",
+      "html": "<ul><li><b>The agent decides first.</b> Before it writes any answer, it either opens the Skill or carries on without it.</li><li><b>A closed Skill is silent.</b> The agent still replies, fluently, from general knowledge, and nobody sees an error.</li><li><b>A demonstration is an easy test.</b> It covers one request, and its author also wrote the description, so the request is likely to match and open the Skill.</li></ul><div class=\"panel\"><div class=\"t\">Skill evaluation</div><p>tests the whole sequence: whether the Skill loads, whether the agent follows its steps, and whether the results hold across cases and people.</p></div>"
+    },
+    {
+      "scene": 3,
+      "title": "The checks that carry over",
+      "sub": "Answer checks still apply, and a Skill needs two more tools",
+      "caption": "The answer checks ask if the code is right. They cannot show whether the Skill took part.",
+      "html": "<table><tr><th>Check</th><th>What it does</th></tr><tr><td>Gold test set</td><td>Supplies inputs whose correct outputs an expert has already settled</td></tr><tr><td>Precision and recall</td><td>Counted fact by fact: invented facts lower precision, missing facts lower recall</td></tr><tr><td>Hallucination check</td><td>Traces each claim back to the input</td></tr><tr><td><b>Added:</b> rubric</td><td>A written list of criteria, each marked pass or fail, covering how the work was done as well as the answer</td></tr><tr><td><b>Added:</b> should-not-load case</td><td>A request outside the Skill’s job, where the correct behaviour is to stay closed</td></tr></table><div class=\"panel\"><div class=\"t\">The example</div><p>A freight broker’s agent uses a Skill to propose a six-digit Harmonised System (HS) code for each item on an invoice. A licensed broker reviews every proposal.</p></div>"
+    },
+    {
+      "scene": 4,
+      "title": "Three questions before the answer",
+      "sub": "Did it load, were the steps followed, does it hold up",
+      "caption": "One invoice passes through the three questions before anyone judges the answer.",
+      "html": "<ol><li><b>Did the Skill load?</b> The agent decides from the name and description, so a request in different words can leave the right Skill closed.</li><li><b>Were the required steps followed?</b> If the agent skipped a check and was still correct, that was luck, and the next answer may be wrong.</li><li><b>Does it hold up?</b> Look across different cases, repeated runs and different people, since model output varies and so does the way people ask.</li></ol><div class=\"panel\"><div class=\"t\">At the freight broker</div><p>The Skill opens, applies the classification rules and flags a lithium battery as hazardous. Then a second clerk sends the same invoice with a looser request, and we look for the same code.</p></div>"
+    },
+    {
+      "scene": 5,
+      "title": "Ten cases, three kinds",
+      "sub": "Five typical, three edge, two that should stay closed",
+      "caption": "The freight broker’s ten cases, grouped by kind.",
+      "html": "<table><tr><th>Kind</th><th>Count</th><th>What it catches</th><th>At the freight broker</th></tr><tr><td>Typical</td><td>5</td><td>Whether the Skill does its everyday job</td><td>Ordinary invoices for electronics and textiles</td></tr><tr><td>Edge</td><td>3</td><td>Missing fields, conflicting details and unusual combinations</td><td>A kit with several components, a device with a lithium battery, an invoice in mixed currencies</td></tr><tr><td>Should-not-load</td><td>2</td><td>A Skill that opens for every request</td><td>Warehouse staffing and fleet maintenance</td></tr></table><ul><li><b>Why ten.</b> It is a starting size: small enough to rerun after each change, and large enough to expose an obvious failure.</li></ul><div class=\"panel\"><div class=\"t\">Run each case three times</div><p>One pass may be chance, so a case passes only when all three runs do.</p></div>"
+    },
+    {
+      "scene": 6,
+      "title": "The same ten cases, run twice",
+      "sub": "Pass or fail per criterion, with and without the Skill",
+      "caption": "Case by case, with and without the Skill. The fleet maintenance case passed before and now fails.",
+      "html": "<ul><li><b>Write observable criteria.</b> Anyone can answer yes or no to “the code has six digits”. Reviewers can disagree about “good classification”.</li><li><b>Choose who marks.</b> A script settles the mechanical criteria, and an expert judges the rest. If a model grades, an expert checks a sample of its marks.</li><li><b>Run the same ten without the Skill.</b> The difference shows what the Skill adds.</li></ul><table><tr><th>Freight broker’s agent</th><th>Without the Skill</th><th>With the Skill</th></tr><tr><td>Cases passed</td><td>5 of 10</td><td>8 of 10</td></tr><tr><td>What changed</td><td></td><td>4 failed cases now pass; 1 that passed now fails</td></tr></table><p class=\"src\">Benchmark named in the video: SkillsBench (87 tasks, February 2026). Curated Skills raised the average pass rate from 33.9% to 50.5%. A single Skill may do better or worse, so measure your own.</p>"
+    },
+    {
+      "scene": 7,
+      "title": "What eight out of ten proves",
+      "sub": "Ten cases are too few to show the true pass rate",
+      "caption": "Ten cases can expose a badly broken Skill. They cannot establish a reliable one.",
+      "html": "<table><tr><th>Score on ten cases</th><th>What it supports, with 95% confidence</th></tr><tr><td>8 of 10</td><td>A true pass rate between about 44% and about 97%</td></tr><tr><td>10 of 10</td><td>A true pass rate that could still be as low as 69%</td></tr></table><ul><li><b>The range is a rough guide.</b> The arithmetic assumes cases drawn at random from real work, and we chose ours by hand.</li><li><b>Going from five to eight is a promising sign.</b> It needs more cases to confirm it.</li><li><b>The two failures are worth more than the total,</b> because each one leads to something we can fix.</li></ul><div class=\"panel\"><div class=\"t\">What to tell the client</div><p>Give the count, eight of ten cases, and leave the percentage out, because it sounds too certain.</p></div>"
+    },
+    {
+      "scene": 8,
+      "title": "From a failed case to the file to fix",
+      "sub": "Find the cause, change one file, rerun every case",
+      "caption": "The four parts of the Skill to look in, followed by a rerun of all ten cases.",
+      "html": "<table><tr><th>Symptom</th><th>Open first</th><th>Why</th></tr><tr><td>Stays closed, or opens for the wrong request</td><td>Description</td><td>The agent uses it to decide</td></tr><tr><td>A step goes missing</td><td>Instructions</td><td>The step may be lost in a long paragraph</td></tr><tr><td>A wrong fact</td><td>Reference files</td><td>They may be out of date or contradict each other</td></tr><tr><td>A wrong format</td><td>Examples</td><td>The agent copies the format it sees there</td></tr></table><ul><li><b>The kit failed</b> because the reference files had no rule for kits. We add the rule and run all ten.</li><li><b>Fleet maintenance failed</b> because the description offered help with “anything in freight”. We narrow it to customs codes and run all ten again.</li></ul><div class=\"panel\"><div class=\"t\">One change at a time, then rerun everything</div><p>A change that repairs one case can break another.</p></div>",
+      "slide_width": "96%"
+    },
+    {
+      "scene": 9,
+      "title": "What the author cannot see",
+      "sub": "Test cases are visible, and daily use is hidden",
+      "caption": "Test cases are visible to the author. Most daily runs are not.",
+      "html": "<ul><li><b>What stays hidden.</b> How often people use the Skill, which requests failed to open it, and how heavily people edit what it returns. A model update can also change its behaviour without raising an error.</li><li><b>Observability</b> would show this by logging every run, and a shared folder does not provide it.</li></ul><p>Until that logging exists, two habits supply partial evidence:</p><ol><li><b>Regular feedback</b> on when the Skill stayed closed and what people had to correct.</li><li><b>Spot checks:</b> ask colleagues for a few real runs on a schedule, including runs nobody complained about.</li></ol><div class=\"panel\"><div class=\"t\">At the freight broker</div><p>A clerk asks for a “tariff line”, and every test case said “customs code”. The new wording joins the test set with an invented invoice, because client data stays out of test files.</p></div>"
+    },
+    {
+      "scene": 10,
+      "title": "What the ten cases tell us",
+      "sub": "Test it, compare it, repair it, and read the score with care",
+      "caption": "The five closing points of the video.",
+      "html": "<ol><li><b>Loading comes first.</b> An answer given while the Skill stays closed tells us nothing about the Skill.</li><li><b>Ten cases, three kinds.</b> Cover everyday work, awkward inputs and the requests to ignore.</li><li><b>Compare with and without.</b> The difference shows what the Skill adds.</li><li><b>Ten cases only indicate.</b> A low score can show that a Skill is broken. A high score does not prove that it is reliable.</li><li><b>Fix, then rerun all.</b> Change the file behind a failure, and run all ten again.</li></ol><div class=\"done\"><div class=\"t\">Done when</div><div><i></i><span>You have written the two cases where your Skill should stay closed, before the eight where it should work.</span></div><div><i></i><span>Every criterion in your rubric can be answered yes or no.</span></div><div><i></i><span>You have run the same ten cases with and without the Skill, and compared them case by case.</span></div><div><i></i><span>You report the result as a count of cases.</span></div></div>"
+    }
+  ]
+}

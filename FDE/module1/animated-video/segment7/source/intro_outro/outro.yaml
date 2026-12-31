@@ -1,0 +1,35 @@
+# Outro for Discovery as Meta-Prompting. Key principles follow section 13 of the segment plan.
+points:
+  - head: Discovery comes first
+    body: Discovery establishes what is true before anything is built.
+  - head: Causes are hypotheses
+    body: One symptom can have several causes, and each needs evidence.
+  - head: Answers fill the prompt
+    body: Cause informs Goal, constraints form Context, and KPIs define Success.
+  - head: The client confirms
+    body: A model drafts questions and finds gaps; the client confirms the measure.
+
+known: Insurer claims delay
+unknown: Any client problem
+
+pronounce:
+  KPIs: "K P Is"
+
+cues:
+  - text: Discovery establishes what is true about a problem
+  - text: before anyone commits to building a solution.
+    show: p1
+  - text: One symptom can have several causes, so every answer is a hypothesis
+    show: p2
+  - text: that neutral questions about specific cases help test.
+  - text: The suspected cause informs the Goal, constraints form the Context,
+    show: p3
+  - text: and the client’s KPIs define Success.
+  - text: A model drafts questions and finds gaps; the client confirms.
+    show: p4
+  - text: We applied this to an insurer’s claims delay,
+    show: known
+  - text: and the same method transfers to other client problems.
+    show: unknown
+  - text: The build then starts from an agreed problem and measure.
+    show: output

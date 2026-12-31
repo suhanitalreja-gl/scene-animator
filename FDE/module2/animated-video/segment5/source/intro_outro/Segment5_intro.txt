@@ -1,0 +1,11 @@
+INTRO: Sharing Skills Safely
+Format: the built-in voice speaks this over the video title. About 30 seconds.
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi again, everyone.
+2. Why it matters: A Skill passed around as a zip file soon exists in several versions, and nobody can say which one handled a client’s data.
+3. The approach: Manage the Skill like code, let the runtime enforce its limits, and apply both to a hospital Skill.
+
+SCRIPT (as spoken)
+Hi again, everyone. A Skill that works for its author often reaches the team as a zip file, and soon every copy is different. If it handles a client’s data, nobody can say which version ran or what it was able to send. We need to manage a Skill the way we manage code, with versions, instructions and an owner, and let the runtime enforce its limits. This video applies that to an example of a hospital Skill that checks draft discharge summaries before a doctor signs.

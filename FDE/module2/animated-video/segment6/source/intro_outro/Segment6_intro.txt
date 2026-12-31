@@ -1,0 +1,11 @@
+INTRO: Ten Cases, One Skill
+Format: speaker full screen, talking to camera. About 30 seconds (91 words).
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Good to have you back.
+2. Why it matters: A client asks how reliable a new Skill is, and the only evidence is one demonstration that went well. If we quote a number then, the client will plan around it as a promise.
+3. The approach: A small, deliberate test set gives a more honest answer. This video builds one with ten cases, runs it with and without the Skill, and shows how much the score can prove. The worked example is a freight broker whose Skill proposes customs codes for invoice items.
+
+SCRIPT (as spoken)
+Good to have you back. A client may always ask how reliable a new Skill is, and the only evidence we may have is one demonstration that went well. If we quote a number then, the client will plan around it as a promise. A small, deliberate test set gives a more honest answer. This video builds one with ten cases, runs it with and without the Skill, and shows how much the score can prove. The worked example is a freight broker whose Skill proposes customs codes for invoice items.

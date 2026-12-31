@@ -1,0 +1,915 @@
+1
+00:00:00,500 --> 00:00:01,968
+Welcome back everyone.
+
+2
+00:00:02,318 --> 00:00:04,873
+An AI agent can read a loan agreement,
+
+3
+00:00:05,053 --> 00:00:08,553
+but it does not know how a bank’s credit team checks one.
+
+4
+00:00:08,903 --> 00:00:12,945
+When two analysts each explain that method in their own prompt,
+
+5
+00:00:13,125 --> 00:00:16,306
+they can get two different answers about the same borrower.
+
+6
+00:00:16,656 --> 00:00:19,142
+A “Skill” is the construct given to us
+
+7
+00:00:19,202 --> 00:00:23,132
+by AI providers that stores the method once,
+
+8
+00:00:23,312 --> 00:00:27,396
+in a folder the agent opens only when a task calls for it.
+
+9
+00:00:27,746 --> 00:00:29,857
+We look at what that folder contains,
+
+10
+00:00:30,037 --> 00:00:32,656
+how it loads, and when to build one.
+
+11
+00:00:34,156 --> 00:00:36,874
+A reusable prompt file works well
+
+12
+00:00:36,934 --> 00:00:41,170
+until the task it describes outgrows a single page.
+
+13
+00:00:41,520 --> 00:00:46,548
+The rules multiply, someone adds a table of definitions,
+
+14
+00:00:46,728 --> 00:00:50,214
+and then a calculation has to come out the same way every time.
+
+15
+00:00:50,564 --> 00:00:53,578
+All three sit in one Markdown file,
+
+16
+00:00:53,758 --> 00:00:57,369
+and the model reads the whole file on every run,
+
+17
+00:00:57,549 --> 00:01:00,021
+so we pay for all of it in tokens.
+
+18
+00:01:00,371 --> 00:01:03,829
+Models also follow instructions less reliably
+
+19
+00:01:03,889 --> 00:01:06,945
+as the file that holds them grows longer.
+
+20
+00:01:07,295 --> 00:01:11,198
+The format built for this situation is called the “Agent Skill”,
+
+21
+00:01:11,378 --> 00:01:15,044
+which gives the rules, the definitions and the calculation
+
+22
+00:01:15,104 --> 00:01:18,729
+separate places and lets the agent open each one
+
+23
+00:01:18,789 --> 00:01:20,442
+when the work requires it.
+
+24
+00:01:20,792 --> 00:01:25,056
+What goes inside a Skill, how does an agent decide to open it,
+
+25
+00:01:25,236 --> 00:01:27,662
+and when does a task need one?
+
+26
+00:01:29,162 --> 00:01:31,449
+Those three questions build on each other,
+
+27
+00:01:31,629 --> 00:01:34,768
+because we cannot judge when a task needs a Skill
+
+28
+00:01:34,828 --> 00:01:39,786
+before we know what exactly a Skill holds, and how it loads.
+
+29
+00:01:40,136 --> 00:01:45,220
+Three terms carry the explanation, and we define each as it comes up:
+
+30
+00:01:45,400 --> 00:01:49,191
+Skill, Description, and Progressive Disclosure.
+
+31
+00:01:49,541 --> 00:01:52,847
+We read the parts of a SKILL.md file,
+
+32
+00:01:53,027 --> 00:01:57,041
+then place references, examples and scripts around it.
+
+33
+00:01:57,391 --> 00:02:01,113
+After that, we follow three stages of loading
+
+34
+00:02:01,173 --> 00:02:03,409
+and count the tokens they save.
+
+35
+00:02:03,759 --> 00:02:07,273
+Finally, we understand how to choose among a one-off prompt,
+
+36
+00:02:07,453 --> 00:02:11,467
+a prompt file, a Skill and a GenAI workflow,
+
+37
+00:02:11,647 --> 00:02:14,182
+because each has its place in your toolkit.
+
+38
+00:02:15,682 --> 00:02:20,608
+A Skill is a folder of stored know-how for doing one kind of task,
+
+39
+00:02:20,788 --> 00:02:24,496
+built around a file conventionally named SKILL.md.
+
+40
+00:02:24,846 --> 00:02:28,694
+An agent, a system built around a large language model
+
+41
+00:02:28,754 --> 00:02:32,726
+that plans and acts through tools across several steps,
+
+42
+00:02:32,906 --> 00:02:35,906
+opens the Skill folder when a task calls for it.
+
+43
+00:02:36,256 --> 00:02:41,603
+A folder keeps rules, reference material and code in separate files,
+
+44
+00:02:41,783 --> 00:02:45,103
+so we can review and replace each one alone.
+
+45
+00:02:45,453 --> 00:02:47,994
+Keeping each folder to one kind of task
+
+46
+00:02:48,054 --> 00:02:50,485
+helps the agent choose the right one.
+
+47
+00:02:50,835 --> 00:02:54,460
+It’s important to recognise that, like prompting,
+
+48
+00:02:54,640 --> 00:02:57,195
+a Skill never trains the model.
+
+49
+00:02:57,545 --> 00:03:02,643
+The agent reads the files as context and no model weights change,
+
+50
+00:03:02,823 --> 00:03:06,739
+so the quality of the result still depends on which model we use.
+
+51
+00:03:07,089 --> 00:03:09,617
+The format is an open standard,
+
+52
+00:03:09,797 --> 00:03:14,519
+hosted since October twenty twenty-six by the Agentic AI Foundation,
+
+53
+00:03:14,699 --> 00:03:18,158
+so one folder can serve agents from different vendors.
+
+54
+00:03:18,508 --> 00:03:21,008
+As an example, consider a commercial bank
+
+55
+00:03:21,068 --> 00:03:23,693
+with a Skill named covenant-check.
+
+56
+00:03:24,043 --> 00:03:28,723
+It covers one task: checking whether a borrower has kept a covenant,
+
+57
+00:03:28,903 --> 00:03:32,223
+a condition the borrower accepts for the life of the loan.
+
+58
+00:03:32,573 --> 00:03:37,324
+Whatever else that folder holds, the agent starts from one file.
+
+59
+00:03:38,824 --> 00:03:42,278
+A SKILL.md file has two parts,
+
+60
+00:03:42,458 --> 00:03:45,402
+and the agent reads them at different moments.
+
+61
+00:03:45,752 --> 00:03:50,211
+The first is a short block of YAML with two required fields,
+
+62
+00:03:50,391 --> 00:03:52,460
+the name and the description.
+
+63
+00:03:52,810 --> 00:03:56,435
+YAML is a simple, structured key-value format
+
+64
+00:03:56,495 --> 00:03:58,634
+that’s easy for people to write
+
+65
+00:03:58,694 --> 00:04:02,666
+and lets the agent reliably pull out a Skill’s metadata
+
+66
+00:04:02,726 --> 00:04:05,032
+without reading the rest of the file.
+
+67
+00:04:05,382 --> 00:04:08,646
+The name in the YAML identifies the Skill
+
+68
+00:04:08,706 --> 00:04:11,178
+and matches the name of its folder.
+
+69
+00:04:11,528 --> 00:04:14,431
+The description in the YAML says what the Skill does
+
+70
+00:04:14,491 --> 00:04:16,102
+and when to use it,
+
+71
+00:04:16,282 --> 00:04:19,935
+and the agent decides from that text whether to open the folder.
+
+72
+00:04:20,285 --> 00:04:24,312
+The second part of the SKILL.md file is the instructions,
+
+73
+00:04:24,492 --> 00:04:27,353
+steps and rules in Markdown,
+
+74
+00:04:27,533 --> 00:04:31,311
+which the agent reads only after it has chosen the Skill.
+
+75
+00:04:31,661 --> 00:04:34,856
+In the covenant-check example, the description might say
+
+76
+00:04:34,916 --> 00:04:38,332
+that it checks a borrower’s quarterly certificate,
+
+77
+00:04:38,512 --> 00:04:41,040
+a statement of debt and earnings,
+
+78
+00:04:41,220 --> 00:04:43,942
+against the debt limit in the loan agreement.
+
+79
+00:04:44,292 --> 00:04:46,820
+It adds when to use the Skill:
+
+80
+00:04:47,000 --> 00:04:51,042
+a certificate has arrived, or a covenant review is due.
+
+81
+00:04:51,392 --> 00:04:53,822
+Six numbered instructions follow,
+
+82
+00:04:54,002 --> 00:04:58,516
+from reading the figures to handing a memo to a credit analyst.
+
+83
+00:04:58,866 --> 00:05:02,818
+Three of those six steps also point to another file.
+
+84
+00:05:04,318 --> 00:05:08,744
+Supporting files hold the detail that only one step needs,
+
+85
+00:05:08,924 --> 00:05:11,271
+which keeps the instructions short,
+
+86
+00:05:11,451 --> 00:05:14,562
+and these supporting files come in three kinds.
+
+87
+00:05:14,912 --> 00:05:17,065
+The first is reference material,
+
+88
+00:05:17,245 --> 00:05:22,912
+such as definitions, tables or policy, which the agent consults.
+
+89
+00:05:23,262 --> 00:05:26,262
+The second is an example or a template,
+
+90
+00:05:26,442 --> 00:05:29,581
+which shows the agent what the output should look like.
+
+91
+00:05:29,931 --> 00:05:31,875
+The third is a script,
+
+92
+00:05:32,055 --> 00:05:35,639
+for any step that must give the same answer every time.
+
+93
+00:05:35,989 --> 00:05:39,016
+To run a script, the agent needs a tool.
+
+94
+00:05:39,366 --> 00:05:43,436
+A tool lets the agent do something, such as run code,
+
+95
+00:05:43,616 --> 00:05:46,963
+while a Skill explains how to use that tool for the task.
+
+96
+00:05:47,313 --> 00:05:50,591
+The covenant check has one file of each kind.
+
+97
+00:05:50,941 --> 00:05:54,580
+The bank’s loan agreements let a borrower add certain costs back
+
+98
+00:05:54,640 --> 00:05:58,098
+to its earnings before the debt is compared with them.
+
+99
+00:05:58,448 --> 00:06:01,420
+A definitions file lists those costs.
+
+100
+00:06:01,770 --> 00:06:05,409
+A script divides debt by those adjusted earnings.
+
+101
+00:06:05,759 --> 00:06:10,579
+Suppose the agreement allows debt of three and a half times earnings,
+
+102
+00:06:10,759 --> 00:06:14,092
+and the script finds three point eight times.
+
+103
+00:06:14,442 --> 00:06:18,734
+That is over the limit, so the borrower has breached the covenant,
+
+104
+00:06:18,914 --> 00:06:22,705
+and the agent writes that finding into the memo template.
+
+105
+00:06:23,055 --> 00:06:26,236
+The step that uses a file also names it,
+
+106
+00:06:26,416 --> 00:06:28,702
+so the agent knows when to open it.
+
+107
+00:06:30,202 --> 00:06:33,809
+An agent may have dozens of Skills installed,
+
+108
+00:06:33,989 --> 00:06:36,253
+and reading them all for every request
+
+109
+00:06:36,313 --> 00:06:39,465
+would fill its context with unused material.
+
+110
+00:06:39,815 --> 00:06:43,413
+Skills therefore load by progressive disclosure:
+
+111
+00:06:43,593 --> 00:06:47,273
+the agent reads only enough to make its next decision,
+
+112
+00:06:47,453 --> 00:06:50,231
+and opens more when the task requires it.
+
+113
+00:06:50,581 --> 00:06:54,220
+In practice, this works through Staged Loading.
+
+114
+00:06:54,570 --> 00:06:57,736
+The first stage happens when a session starts.
+
+115
+00:06:58,086 --> 00:07:02,989
+The agent loads the name and description of every installed Skill,
+
+116
+00:07:03,169 --> 00:07:05,197
+roughly a hundred tokens each,
+
+117
+00:07:05,377 --> 00:07:08,530
+because that is enough to recognise a match.
+
+118
+00:07:08,880 --> 00:07:13,394
+The second stage happens when a request matches a description.
+
+119
+00:07:13,744 --> 00:07:16,758
+The agent loads that Skill’s full instructions,
+
+120
+00:07:16,938 --> 00:07:20,174
+best kept under five thousand tokens,
+
+121
+00:07:20,354 --> 00:07:23,548
+since they enter the context window all at once.
+
+122
+00:07:23,898 --> 00:07:26,551
+The third stage happens during the work.
+
+123
+00:07:26,901 --> 00:07:30,873
+A supporting file opens only when a step calls for it,
+
+124
+00:07:31,053 --> 00:07:32,845
+and a script can return its output
+
+125
+00:07:32,905 --> 00:07:35,849
+without its code entering the context.
+
+126
+00:07:36,199 --> 00:07:39,671
+When an analyst asks whether a borrower met its debt limit,
+
+127
+00:07:39,851 --> 00:07:43,115
+the agent matches the request to covenant-check,
+
+128
+00:07:43,295 --> 00:07:47,976
+reads the six steps, and opens the definitions file at step two.
+
+129
+00:07:48,326 --> 00:07:52,048
+The memo template stays closed until step five.
+
+130
+00:07:52,398 --> 00:07:55,028
+We can count the tokens that this saves.
+
+131
+00:07:56,528 --> 00:07:59,412
+Staged Loading saves more context
+
+132
+00:07:59,472 --> 00:08:03,459
+and becomes more useful as the number of Skills grows.
+
+133
+00:08:03,809 --> 00:08:08,031
+The agent reads a short description of every Skill,
+
+134
+00:08:08,211 --> 00:08:12,141
+and it reads the full instructions only for the one it chooses.
+
+135
+00:08:12,491 --> 00:08:17,214
+Staged Loading lowers cost, and it also protects quality,
+
+136
+00:08:17,394 --> 00:08:21,296
+because a model uses the important text less reliably
+
+137
+00:08:21,356 --> 00:08:23,592
+when irrelevant text surrounds it.
+
+138
+00:08:23,942 --> 00:08:27,109
+From our earlier example, let’s suppose the bank’s agent
+
+139
+00:08:27,169 --> 00:08:32,350
+has twenty Skills, each with five thousand tokens of instructions.
+
+140
+00:08:32,700 --> 00:08:36,172
+Loading every set would take a hundred thousand tokens
+
+141
+00:08:36,232 --> 00:08:38,774
+before the first request arrives.
+
+142
+00:08:39,124 --> 00:08:42,957
+Loading only the names and descriptions takes two thousand,
+
+143
+00:08:43,137 --> 00:08:44,998
+or two percent of that.
+
+144
+00:08:45,348 --> 00:08:49,681
+When the agent chooses covenant-check, it adds five thousand more,
+
+145
+00:08:49,861 --> 00:08:52,681
+and the other nineteen Skills stay closed.
+
+146
+00:08:53,031 --> 00:08:56,642
+This approach does have one weakness to keep in mind.
+
+147
+00:08:56,992 --> 00:09:00,464
+The agent chooses from the names and descriptions alone,
+
+148
+00:09:00,644 --> 00:09:02,797
+and if it misses the right Skill,
+
+149
+00:09:02,977 --> 00:09:05,824
+it never sees the rest of that folder.
+
+150
+00:09:06,174 --> 00:09:08,674
+That’s why it’s often important to only expose
+
+151
+00:09:08,734 --> 00:09:11,484
+a smaller number of Skills to an agent,
+
+152
+00:09:11,664 --> 00:09:14,553
+and ensure they’re as different from each other as possible,
+
+153
+00:09:14,733 --> 00:09:18,362
+to make it easier for an agent to identify the right one.
+
+154
+00:09:19,862 --> 00:09:22,844
+A match between a request and a description
+
+155
+00:09:22,904 --> 00:09:25,306
+is a judgment the model makes,
+
+156
+00:09:25,486 --> 00:09:28,792
+so a relevant Skill can stay closed.
+
+157
+00:09:29,142 --> 00:09:32,850
+The model is predicting, from a few lines of text,
+
+158
+00:09:33,030 --> 00:09:34,850
+whether a Skill will help,
+
+159
+00:09:35,030 --> 00:09:37,669
+and some of its predictions can be wrong.
+
+160
+00:09:38,019 --> 00:09:40,755
+In an April twenty twenty-six preprint,
+
+161
+00:09:40,935 --> 00:09:44,518
+researchers at UC Santa Barbara and MIT measured
+
+162
+00:09:44,578 --> 00:09:49,092
+how often Claude loaded Skills in realistic settings.
+
+163
+00:09:49,442 --> 00:09:54,025
+In that study, Claude loaded them forty-four percent of the time.
+
+164
+00:09:54,375 --> 00:09:58,306
+When the researchers rewrote the Skills for each task,
+
+165
+00:09:58,486 --> 00:10:01,180
+that rose to seventy-two percent.
+
+166
+00:10:01,530 --> 00:10:05,100
+They also report that agents can struggle to recognise
+
+167
+00:10:05,160 --> 00:10:08,951
+a relevant Skill from its name and description alone.
+
+168
+00:10:09,301 --> 00:10:14,343
+These figures come from one preprint, so the exact numbers may change,
+
+169
+00:10:14,523 --> 00:10:19,315
+but the safer lesson is that agents often miss a relevant Skill.
+
+170
+00:10:19,665 --> 00:10:22,304
+These misses can also be hard to detect.
+
+171
+00:10:22,654 --> 00:10:27,126
+The agent raises no error and answers from general knowledge,
+
+172
+00:10:27,306 --> 00:10:30,875
+without the team’s definitions, template or script.
+
+173
+00:10:31,225 --> 00:10:33,142
+The description therefore decides
+
+174
+00:10:33,202 --> 00:10:36,980
+whether the agent uses anything inside the folder,
+
+175
+00:10:37,160 --> 00:10:41,300
+and it deserves the same testing as the instructions.
+
+176
+00:10:42,800 --> 00:10:46,379
+Even a Skill that loads reliably takes effort
+
+177
+00:10:46,439 --> 00:10:49,508
+to write, test and maintain,
+
+178
+00:10:49,688 --> 00:10:54,022
+so we build one only when a simpler approach is no longer enough.
+
+179
+00:10:54,372 --> 00:10:58,719
+The choice then, for tasks at this level of agentic complexity,
+
+180
+00:10:58,899 --> 00:11:01,482
+is often among four approaches.
+
+181
+00:11:01,832 --> 00:11:05,013
+They go from simplest to most complex,
+
+182
+00:11:05,193 --> 00:11:09,596
+and a specific condition tells us when to move to the next one.
+
+183
+00:11:09,946 --> 00:11:14,140
+A one-off goal-oriented prompt suits a task that is new
+
+184
+00:11:14,200 --> 00:11:18,158
+or exploratory in nature, and unlikely to return.
+
+185
+00:11:18,508 --> 00:11:22,550
+Once the task recurs, or colleagues need the same result,
+
+186
+00:11:22,730 --> 00:11:26,063
+it belongs in a prompt file that someone runs by hand.
+
+187
+00:11:26,413 --> 00:11:29,969
+Prompt files, however, are no longer enough
+
+188
+00:11:30,029 --> 00:11:33,612
+when the task needs reference files or scripts,
+
+189
+00:11:33,792 --> 00:11:37,667
+or when the instructions must load without anyone remembering them.
+
+190
+00:11:38,017 --> 00:11:39,559
+That calls for a Skill,
+
+191
+00:11:39,739 --> 00:11:42,725
+which suits repeated work that takes judgment
+
+192
+00:11:42,785 --> 00:11:44,896
+and ends with a person’s review.
+
+193
+00:11:45,246 --> 00:11:50,774
+But, when steps must run identically at volume, span several systems,
+
+194
+00:11:50,954 --> 00:11:53,704
+or have stages such as waiting for approvals,
+
+195
+00:11:53,884 --> 00:11:56,495
+we move to a GenAI workflow,
+
+196
+00:11:56,675 --> 00:12:01,842
+where code fixes the sequence and only calls the model at set points.
+
+197
+00:12:02,192 --> 00:12:05,858
+In our example so far, the covenant check began
+
+198
+00:12:05,918 --> 00:12:08,696
+as one question about one borrower.
+
+199
+00:12:09,046 --> 00:12:13,032
+It became a prompt file when it returned every quarter,
+
+200
+00:12:13,212 --> 00:12:15,796
+and a Skill when it needed the definitions,
+
+201
+00:12:15,976 --> 00:12:17,795
+the template and the script.
+
+202
+00:12:18,145 --> 00:12:22,444
+It stays a Skill while an analyst reviews each memo.
+
+203
+00:12:23,944 --> 00:12:28,648
+An Agent Skill packages the method for one kind of task in a folder,
+
+204
+00:12:28,828 --> 00:12:33,953
+with SKILL.md directing the work and supporting files behind it.
+
+205
+00:12:34,303 --> 00:12:38,942
+If the description is vague, the agent may never open the folder,
+
+206
+00:12:39,122 --> 00:12:41,941
+however good the instructions inside are.
+
+207
+00:12:42,291 --> 00:12:45,305
+The agent loads the rest in stages,
+
+208
+00:12:45,485 --> 00:12:49,110
+so we pay for the detail only when a task uses it.
+
+209
+00:12:49,460 --> 00:12:51,516
+We start with a one-off prompt,
+
+210
+00:12:51,696 --> 00:12:55,307
+and move to a prompt file, a Skill or a workflow
+
+211
+00:12:55,367 --> 00:12:58,506
+only when the simpler approach is no longer enough.
+
+212
+00:12:58,856 --> 00:13:00,995
+One check is worth making now.
+
+213
+00:13:01,345 --> 00:13:03,497
+Read your Skill’s description alone,
+
+214
+00:13:03,677 --> 00:13:05,788
+with the rest of the file closed,
+
+215
+00:13:05,968 --> 00:13:08,913
+and ask whether it says when to use the Skill.
+
+216
+00:13:09,263 --> 00:13:12,027
+If it does not, add the situations
+
+217
+00:13:12,087 --> 00:13:14,295
+and the words your colleagues would use.
+
+218
+00:13:14,645 --> 00:13:17,159
+Once the Skill opens reliably,
+
+219
+00:13:17,339 --> 00:13:20,131
+its answers depend on what we put inside,
+
+220
+00:13:20,311 --> 00:13:22,482
+which is where the next video starts.
+
+221
+00:13:23,982 --> 00:13:28,616
+An Agent Skill is a folder of know-how for one kind of task.
+
+222
+00:13:28,966 --> 00:13:32,633
+Its description says what it does and when to use it,
+
+223
+00:13:32,813 --> 00:13:35,480
+so the agent knows which folder to open.
+
+224
+00:13:35,830 --> 00:13:40,552
+Instructions and supporting files load only when needed,
+
+225
+00:13:40,732 --> 00:13:44,024
+and a Skill replaces a prompt file only when the task needs
+
+226
+00:13:44,084 --> 00:13:47,986
+reference files, scripts or automatic loading.
+
+227
+00:13:48,336 --> 00:13:51,059
+We worked this out on a bank’s covenant check,
+
+228
+00:13:51,239 --> 00:13:54,947
+and a team can package other expert checks the same way.
+
+229
+00:13:55,297 --> 00:14:00,398
+The method now sits in files that we can read, test and change.

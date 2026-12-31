@@ -1,0 +1,11 @@
+INTRO: When a Prompt Suffices
+Format: speaker full screen, talking to camera. About 30 seconds.
+Delivery: direct and formal, a practitioner briefing colleagues.
+
+STRUCTURE
+1. Hello: Hi everyone.
+2. Why it matters: A request for an AI solution often arrives as one sentence, and the first proposal is a multi-agent system. Unneeded layers add cost, latency and failure modes, while an under-built solution never becomes dependable.
+3. The approach: Five criteria settle the level of build. We apply them to outage and maintenance-log summaries at an energy utility and establish when a single prompt is enough.
+
+SCRIPT (as spoken)
+Hi everyone. A request for an AI solution often arrives as one sentence, and the first proposal on the table is a multi-agent system. Unneeded layers add cost, latency and failure modes that the client then has to operate. An under-built solution never becomes dependable. Five criteria settle the level of build: frequency, volume, integrations, need for determinism and risk. We apply them to outage and maintenance-log summaries at an energy utility and establish when a single prompt is enough.

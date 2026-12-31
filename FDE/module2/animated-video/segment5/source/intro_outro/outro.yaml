@@ -1,0 +1,33 @@
+points:
+  - head: Tag every release
+    body: A release tag gives the team a working version to return to.
+  - head: Instructions for a teammate
+    body: The README says when to use the Skill and what it does not cover.
+  - head: One owner approves
+    body: One named person approves every change before it reaches users.
+  - head: Enforce limits in the runtime
+    body: Written rules guide the agent, and the runtime enforces the limits.
+
+known: Discharge audit
+unknown: Any shared Skill
+
+pronounce:
+  README: read me
+
+cues:
+  - text: Every shared Skill needs a version that the team can return to,
+    show: p1
+  - text: so we tag each release that passes its tests.
+  - text: The README answers a teammate’s questions before they ask,
+    show: p2
+  - text: and one owner approves every change.
+    show: p3
+  - text: Written rules guide the agent, and the runtime enforces the limits.
+    show: p4
+  - text: The hospital's discharge audit was our example,
+    show: known
+  - text: and the same steps work for any Skill that a team shares.
+    show: unknown
+  - text: The client can then see which version runs,
+    show: output
+  - text: and what it is able to read and send.

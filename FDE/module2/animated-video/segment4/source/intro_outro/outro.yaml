@@ -1,0 +1,32 @@
+# The outro of "Writing Down Know-How". module, segment and video_title come from the segment spec.
+points:
+  - head: Choose a small context
+    body: Keep only the files the task needs, and leave out old or conflicting ones.
+  - head: Ask about a hard case
+    body: The cue that decided it becomes a rule with its exception.
+  - head: Check from outside
+    body: A script or a person makes the final check on the work.
+  - head: Require the essential steps
+    body: The agent has room to decide everything else.
+
+known: Support tickets
+unknown: Any expert’s work
+
+pronounce: {}
+
+cues:
+  - text: A Skill holds a small set of files that we chose on purpose.
+    show: p1
+  - text: When an expert says they just know, we ask about a hard case
+    show: p2
+  - text: and write down the cue that decided it.
+  - text: A script or a person makes the final check,
+    show: p3
+  - text: and we require only the steps an expert would never skip.
+    show: p4
+  - text: The support desk needed three conditions and one exception,
+    show: known
+  - text: and we can write down other expert work in the same way.
+    show: unknown
+  - text: A colleague can then apply that judgment when the expert is away.
+    show: output
